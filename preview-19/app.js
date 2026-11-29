@@ -8,6 +8,7 @@
   ];
   function externalKnowledgeSection(){return '<section class="external-knowledge"><div class="section-heading"><div><span class="eyebrow">ENGINEERING NOTES</span><h2>یادداشت‌های فنی برای تصمیم بهتر</h2><p>خلاصه‌ای کاربردی از اصول فرایند و معیارهای انتخاب تجهیزات.</p></div></div><div class="external-knowledge-grid">'+externalKnowledge.map(a=>'<article><span class="eyebrow">'+E(a.kicker)+'</span><h3>'+E(a.title)+'</h3><p>'+E(a.lead)+'</p><a class="text-link" href="article.html?id='+a.id+'">مطالعهٔ یادداشت</a></article>').join('')+'</div></section>';}
   document.head.insertAdjacentHTML('beforeend',"<style id=\"product-knowledge-style\">.product-knowledge{margin:1.35rem 0;padding:1.25rem 1.4rem;border:1px solid var(--line,#d8e0eb);border-radius:18px;background:linear-gradient(145deg,rgba(12,36,64,.045),rgba(0,179,210,.045))}.product-knowledge h3{margin:1rem 0 .45rem;font-size:1.05rem}.product-knowledge h3:first-child{margin-top:0}.product-knowledge p{margin:.35rem 0;line-height:1.95}.product-knowledge ul{margin:.25rem 0;padding-inline-start:1.25rem;display:grid;gap:.35rem}.knowledge-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}.knowledge-tag{font-size:.78rem;padding:.28rem .65rem;border-radius:999px;background:rgba(34,111,255,.1);color:var(--accent,#226fff)}</style>");
+  document.head.insertAdjacentHTML('beforeend',"<style id=\"product-row-layout\">.grouped-product-results{display:flex;flex-direction:column;gap:1.25rem}.product-row-section{border-top:1px solid rgba(90,150,180,.38);padding-top:1rem}.product-row-section>summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;color:var(--text,#eef6ff);font-size:1.05rem;font-weight:700;margin-bottom:.8rem}.product-row-section>summary::-webkit-details-marker{display:none}.product-row-section>summary:after{content:'＋';font-size:1.2rem;color:var(--accent,#20d1ec)}.product-row-section[open]>summary:after{content:'−'}.product-row-section>summary b{font-size:.8rem;color:var(--muted,#9eb1c2);font-weight:500;margin-inline-start:auto;margin-inline-end:1rem}.product-row-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;align-items:stretch}.product-row-grid .product-card{min-width:0}.product-row-grid .product-picture{min-height:220px}@media(max-width:1100px){.product-row-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.product-row-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.product-row-section>summary{font-size:.95rem}}@media(max-width:480px){.product-row-grid{grid-template-columns:1fr}.product-row-grid .product-picture{min-height:190px}}</style>");
   const D = window.SAHAND_DATA, C = window.SAHAND_CONFIG;
   const cats = [
     ['cutting','برش لیزر فایبر','برش ورق و مقاطع فلزی','cut'],
@@ -308,7 +309,34 @@
     const search=document.getElementById('product-search'),sort=document.getElementById('sort');
     const types=[['all','همهٔ مدل‌ها'],['single','تک‌میز'],['double','دومیز'],['rotary','روتاری'],['cabin','کابین‌دار'],['tube','لوله‌بر']];
     const isType=(p,type)=>{const n=norm(p.name);return type==='all'||(type==='single'&&/تک ?میز/.test(n))||(type==='double'&&/دو ?میز/.test(n))||(type==='rotary'&&/روتاری/.test(n))||(type==='cabin'&&/کابین/.test(n))||(type==='tube'&&/لوله/.test(n));};
-    function apply(){let ps=D.products.filter(p=>(cat==='all'||p.cat===cat)&&(cat!=='cutting'||isType(p,sub))&&(!search.value.trim()||norm(p.name+' '+p.code+' '+label(p.cat)).includes(norm(search.value.trim()))));if(sort.value==='name')ps.sort((a,b)=>a.name.localeCompare(b.name,'fa'));if(sort.value==='code')ps.sort((a,b)=>a.code.localeCompare(b.code));const results=document.getElementById('product-results');results.classList.toggle('list-view',listView);results.innerHTML=ps.length?ps.map(p=>card(p)).join(''):`<div class="empty-state"><h2>محصولی با این عبارت پیدا نشد.</h2><p>نام یا کد کوتاه‌تری جست‌وجو کنید.</p><button class="button secondary" data-reset>پاک کردن فیلترها</button></div>`;document.getElementById('result-count').textContent=num(ps.length)+' محصول';document.getElementById('active-category').textContent=cat==='all'?'تمام خانواده‌ها':label(cat);document.querySelectorAll('[data-cat]').forEach(b=>{const on=b.dataset.cat===cat;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));});const subs=document.getElementById('subtypes');subs.hidden=cat!=='cutting';subs.innerHTML=types.map(t=>`<button class="${sub===t[0]?'is-active':''}" aria-pressed="${sub===t[0]}" data-sub="${t[0]}">${t[1]}</button>`).join('');const u=new URL(location.href);if(cat==='all')u.searchParams.delete('cat');else u.searchParams.set('cat',cat);if(search.value)u.searchParams.set('q',search.value);else u.searchParams.delete('q');history.replaceState(null,'',u);syncTray();}
-    document.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;sub='all';apply();}const s=e.target.closest('[data-sub]');if(s){sub=s.dataset.sub;apply();}if(e.target.closest('[data-reset]')){cat='all';sub='all';search.value='';apply();}if(e.target.closest('#view-toggle')){listView=!listView;document.getElementById('view-toggle').setAttribute('aria-pressed',String(listView));apply();}});search.addEventListener('input',apply);sort.addEventListener('change',apply);apply();
-  }
-})();
+    const family=(p)=>{
+      const n=norm(p.name+' '+(p.subcategory||''));
+      if(p.cat==='cutting'){if(/کابین/.test(n))return 'کابین‌دار';if(/روتاری/.test(n))return 'دومیز و روتاری';if(/دو ?میز/.test(n))return 'دومیز';return 'تک‌میز';}
+      if(p.cat==='marking'){if(/uv|یو ?وی/.test(n))return 'حکاکی UV';if(/پرتابل|portable/.test(n))return 'فایبر پرتابل';if(/رومیزی|desktop|میزدار/.test(n))return 'فایبر رومیزی';if(/mopa|موپا/.test(n))return 'فایبر MOPA';return 'حکاکی و مارکینگ';}
+      if(p.cat==='welding')return /دستی|handheld|پرتابل/.test(n)?'جوش لیزر دستی و پرتابل':'دستگاه‌های جوش لیزر';
+      return label(p.cat);
+    };
+    const groupTitle=(key)=>key;
+    function groupedMarkup(ps){
+      const order=cat==='all'?['cutting','welding','marking','cleaning','source','head','parts','consumables']:[cat];
+      const sections=[];
+      order.forEach(c=>{
+        const inCat=ps.filter(p=>p.cat===c); if(!inCat.length)return;
+        const groups=new Map();
+        inCat.forEach(p=>{const k=family(p);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p);});
+        groups.forEach((items,k)=>sections.push('<details class="product-row-section" open><summary><span>'+E(k)+'</span><b>'+num(items.length)+' محصول</b></summary><div class="product-row-grid">'+items.map(p=>card(p)).join('')+'</div></details>'));
+      });
+      return sections.join('')||'<div class="empty-state"><h2>محصولی با این عبارت پیدا نشد.</h2><p>نام یا کد کوتاه‌تری جست‌وجو کنید.</p><button class="button secondary" data-reset>پاک کردن فیلترها</button></div>';
+    }
+    function apply(){
+      let ps=D.products.filter(p=>(cat==='all'||p.cat===cat)&&(cat!=='cutting'||isType(p,sub))&&(!search.value.trim()||norm(p.name+' '+p.code+' '+label(p.cat)).includes(norm(search.value.trim()))));
+      if(sort.value==='name')ps.sort((a,b)=>a.name.localeCompare(b.name,'fa'));if(sort.value==='code')ps.sort((a,b)=>a.code.localeCompare(b.code));
+      const results=document.getElementById('product-results');results.classList.toggle('list-view',listView);results.classList.add('grouped-product-results');results.innerHTML=groupedMarkup(ps);
+      document.getElementById('result-count').textContent=num(ps.length)+' محصول';document.getElementById('active-category').textContent=cat==='all'?'تمام خانواده‌ها':label(cat);
+      document.querySelectorAll('[data-cat]').forEach(b=>{const on=b.dataset.cat===cat;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));});
+      const subs=document.getElementById('subtypes');subs.hidden=cat!=='cutting';subs.innerHTML=types.map(t=>'<button class="'+(sub===t[0]?'is-active':'')+'" aria-pressed="'+(sub===t[0])+'" data-sub="'+t[0]+'">'+t[1]+'</button>').join('');
+      const u=new URL(location.href);if(cat==='all')u.searchParams.delete('cat');else u.searchParams.set('cat',cat);if(search.value)u.searchParams.set('q',search.value);else u.searchParams.delete('q');history.replaceState(null,'',u);syncTray();
+    }
+    document.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;sub='all';apply();}const s=e.target.closest('[data-sub]');if(s){sub=s.dataset.sub;apply();}if(e.target.closest('[data-reset]')){cat='all';sub='all';search.value='';apply();}if(e.target.closest('#view-toggle')){listView=!listView;document.getElementById('view-toggle').setAttribute('aria-pressed',String(listView));apply();}});
+    search.addEventListener('input',apply);sort.addEventListener('change',apply);apply();
+  }})();
