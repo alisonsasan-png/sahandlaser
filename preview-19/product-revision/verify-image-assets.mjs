@@ -1,0 +1,113 @@
+import { createHash } from 'node:crypto';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { dirname, isAbsolute, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
+
+const scriptDirectory = dirname(fileURLToPath(import.meta.url));
+const repositoryRoot = resolve(scriptDirectory, '../..');
+const previewDirectory = join(repositoryRoot, 'preview-19');
+const productDataSource = readFileSync(join(previewDirectory, 'data.js'), 'utf8');
+const applicationSource = readFileSync(join(previewDirectory, 'app.js'), 'utf8');
+const dataContext = { window: {} };
+
+runInNewContext(productDataSource, dataContext);
+
+const products = dataContext.window.SAHAND_DATA?.products;
+if (!Array.isArray(products)) throw new Error('Could not read products from preview-19/data.js');
+
+const overrideBlock = applicationSource.match(/const imageOverrides\s*=\s*\{([\s\S]*?)\n\s*\};/);
+if (!overrideBlock) throw new Error('Could not find imageOverrides in preview-19/app.js');
+
+const imageOverrides = Object.fromEntries(
+  Array.from(overrideBlock[1].matchAll(/['"]([^'"]+)['"]\s*:\s*['"]([^'"]+)['"]/g),
+    ([, code, assetPath]) => [code, assetPath]),
+);
+
+function assetPathFromUrl(assetUrl, baseDirectory = previewDirectory) {
+  const pathname = decodeURIComponent(assetUrl.split(/[?#]/, 1)[0]);
+  return isAbsolute(pathname)
+    ? resolve(repositoryRoot, `.${pathname}`)
+    : resolve(baseDirectory, pathname);
+}
+
+function fileIssue(assetPath) {
+  if (!existsSync(assetPath)) return 'missing';
+  const bytes = readFileSync(assetPath);
+  if (bytes.length === 0) return 'empty';
+
+  const extension = assetPath.split('.').pop().toLowerCase();
+  if (extension === 'png' && bytes.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') return 'invalid-png';
+  if (['jpg', 'jpeg'].includes(extension) && !(bytes[0] === 0xff && bytes[1] === 0xd8)) return 'invalid-jpeg';
+  if (extension === 'webp' && bytes.toString('ascii', 8, 12) !== 'WEBP') return 'invalid-webp';
+  if (extension === 'svg' && !/<svg\b/i.test(bytes.toString('utf8', 0, Math.min(bytes.length, 4096)))) return 'invalid-svg';
+  return null;
+}
+
+const codes = products.map(product => product.code);
+const duplicateCodes = codes.filter((code, index) => codes.indexOf(code) !== index);
+const imageIssues = [];
+const drawingIssues = [];
+const nestedSvgIssues = [];
+const hashesByProduct = new Map();
+const categoryCounts = {};
+const missingSpecs = [];
+
+for (const product of products) {
+  categoryCounts[product.cat] = (categoryCounts[product.cat] ?? 0) + 1;
+  if (!Array.isArray(product.specs) || product.specs.length === 0) missingSpecs.push(product.code);
+
+  const imageUrl = imageOverrides[product.code] ?? product.image;
+  if (!imageUrl) {
+    imageIssues.push({ code: product.code, path: imageUrl ?? null, issue: 'empty-reference' });
+  } else {
+    const imagePath = assetPathFromUrl(imageUrl);
+    const issue = fileIssue(imagePath);
+    if (issue) {
+      imageIssues.push({ code: product.code, path: imageUrl, issue });
+    } else {
+      const hash = createHash('sha256').update(readFileSync(imagePath)).digest('hex');
+      (hashesByProduct.get(hash) ?? hashesByProduct.set(hash, []).get(hash)).push(product.code);
+      if (imagePath.toLowerCase().endsWith('.svg')) {
+        const svgSource = readFileSync(imagePath, 'utf8');
+        for (const [, href] of svgSource.matchAll(/<image\b[^>]*\bhref=["']([^"']+)["']/gi)) {
+          if (/^(data:|https?:)/i.test(href)) continue;
+          const nestedPath = assetPathFromUrl(href, dirname(imagePath));
+          const nestedIssue = fileIssue(nestedPath);
+          if (nestedIssue) nestedSvgIssues.push({ code: product.code, href, issue: nestedIssue });
+        }
+      }
+    }
+  }
+
+  for (const drawingUrl of product.drawings ?? []) {
+    const drawingPath = assetPathFromUrl(drawingUrl);
+    const issue = fileIssue(drawingPath);
+    if (issue) drawingIssues.push({ code: product.code, path: drawingUrl, issue });
+  }
+}
+
+const duplicateEffectiveImages = Array.from(hashesByProduct.values()).filter(group => group.length > 1);
+const catalogDirectory = join(repositoryRoot, 'assets/images/catalog');
+const invalidCatalogImages = readdirSync(catalogDirectory, { withFileTypes: true })
+  .filter(entry => entry.isFile() && /\.(jpe?g|png|webp|gif|svg)$/i.test(entry.name))
+  .map(entry => {
+    const assetPath = join(catalogDirectory, entry.name);
+    return { file: entry.name, issue: fileIssue(assetPath) };
+  })
+  .filter(entry => entry.issue);
+const report = {
+  productCount: products.length,
+  duplicateCodes,
+  categoryCounts,
+  productImagesWithIssues: imageIssues,
+  drawingsWithIssues: drawingIssues,
+  nestedSvgAssetsWithIssues: nestedSvgIssues,
+  duplicateEffectiveImages,
+  invalidCatalogImages,
+  productsMissingStructuredSpecs: missingSpecs,
+  imageOverrideCount: Object.keys(imageOverrides).length,
+};
+
+console.log(JSON.stringify(report, null, 2));
+if (duplicateCodes.length || imageIssues.length || drawingIssues.length || nestedSvgIssues.length) process.exitCode = 1;

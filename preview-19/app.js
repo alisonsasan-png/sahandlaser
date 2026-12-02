@@ -20,6 +20,7 @@
     'CN008': 'assets/repaired/parts-clean/CN008-clean.png',
     'CN011': 'assets/repaired/parts-clean/CN011-clean.png',
     'CN012': 'assets/repaired/parts-clean/CN012-clean.png',
+    'CN013': 'assets/repaired/parts-clean/CN013-clean.svg',
     'CT-004': 'assets/repaired/parts-clean/CT-004-clean.png',
     'CT-010': 'assets/repaired/parts-clean/CT-010-clean.png'
   };
