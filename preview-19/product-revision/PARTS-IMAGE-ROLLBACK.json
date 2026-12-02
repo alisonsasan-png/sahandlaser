@@ -3,12 +3,14 @@
   "policy": "Original assets are retained. Restore data.js-linked products by reverting their image value; restore app.js overrides by removing that product code from imageOverrides.",
   "source": {
     "CN009-original.jpg": "assets/products/CN009.jpg",
+    "CN002-TRA-family-source.png": "https://www.raytools-de.com/product/raytools-tra-nozzle-connector-assembly/ (source image: RayTools-TRA-Connecor-1000x1000-1.png)",
     "CN001-source.jpg": "local Downloads/کار و محتوای سهند/پوشه‌های موجود/نازل/61DMkFQE-FL.jpg",
     "SMC-ITV1000-3000-official.jpg": "https://3sapi.smcworld.com/ProductImg/L/ITV1000-3000.jpg",
     "CT-010-official-source.png": "https://sahandlaser.com/wp-content/uploads/2025/06/Professional-single-table-laser-cutting-machine-3015.png",
     "CT-004-official-source.webp": "https://sahandlaser.com/wp-content/uploads/2025/09/Professional-single-table-laser-cutting-machine-6020-1-scaled.webp"
   },
   "products": {
+    "CN002": { "previous": "assets/repaired/7bf2277b1dce6b8989.jpg", "current": "assets/repaired/parts-clean/CN002-TRA-clean.svg", "note": "Official RayTools TRA connector family image on a white background with the Sahand logo; restore by removing the CN002 app.js override." },
     "CN013": { "previous": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20TRA%20%D8%A8%D8%B1%D8%A7%DB%8C%20FL200-FL1501%20-%20CN013.jpg", "current": "assets/repaired/parts-clean/CN013-clean.svg", "note": "SVG crop of the exact local FL200/FL1501 catalog photograph; revert the CN013 app.js override to restore the original poster." },
     "CN009": { "previous": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20TRA%20%D8%A8%D8%B1%D8%A7%DB%8C%20BM111%20-%20CN009.jpg", "current": "assets/repaired/parts-clean/CN009-clean.png", "note": "Clean derivative of the local CN009 BM111 nozzle image; restore by removing this code from app.js imageOverrides." },
     "CN001": { "previous": "assets/repaired/7bf2277b1dce6b8989.jpg", "current": "assets/repaired/parts-clean/CN001-clean.svg", "note": "Three-angle nozzle photo found in the local Downloads nozzle folder; restore by removing this code from app.js imageOverrides." },
