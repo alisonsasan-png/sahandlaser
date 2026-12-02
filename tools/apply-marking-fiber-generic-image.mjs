@@ -31,7 +31,7 @@ for (const file of ['products.html', 'product.html']) {
   const filePath = path.join(repository, 'preview-19', file);
   const html = await readFile(filePath, 'utf8');
   if (!/data\.js\?v=[^"']+/.test(html)) throw new Error(`${file} lacks a data.js cache reference.`);
-  await writeFile(filePath, html.replace(/data\.js\?v=[^"']+/g, 'data.js?v=19-marking-fiber-dimensions-2'), 'utf8');
+  await writeFile(filePath, html.replace(/data\.js\?v=[^"']+/g, 'data.js?v=19-marking-fiber-dimensions-3'), 'utf8');
 }
 
 console.log('Updated MK-FIBER-GENERIC with its clean main image and schematic dimension drawing.');

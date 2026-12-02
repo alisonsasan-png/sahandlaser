@@ -1,87 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title description">
-  <title id="title">نقشه شماتیک ابعادی دستگاه حکاکی فایبر میزدار</title>
-  <desc id="description">نماهای شماتیک جلو، کنار و بالا با نشانه‌های طول، عرض و ارتفاع؛ اندازه عددی برای این پیکربندی در مرجع موجود نیست.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1500" viewBox="0 0 1600 1500" role="img" aria-labelledby="title description">
+  <title id="title">عکس دستگاه و نماهای ابعادی حکاکی فایبر میزدار</title>
+  <desc id="description">عکس واقعی دستگاه در بالا و سه نمای خطی روبه‌رو، جانبی و بالا در پایین. ابعاد از پنل راست بروشور: طول ۹۰، عرض ۷۵ و ارتفاع ۸۸ سانتی‌متر.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse">
-      <path d="M0 0 8 4 0 8Z" fill="#a32027"/>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#2369a8"/>
     </marker>
     <style>
-      .ink{stroke:#263746;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;fill:#fff}
+      .outline{stroke:#263746;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;fill:#fff}
       .detail{stroke:#263746;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;fill:none}
-      .dim{stroke:#a32027;stroke-width:3;fill:none;marker-start:url(#arrow);marker-end:url(#arrow)}
-      .guide{stroke:#a32027;stroke-width:2;fill:none}
-      .label{font-family:Arial,sans-serif;fill:#253746;font-size:24px;font-weight:700}
-      .sub{font-family:Arial,sans-serif;fill:#536574;font-size:18px}
-      .title{font-family:Arial,sans-serif;fill:#1d2c37;font-size:32px;font-weight:700}
-      .view{font-family:Arial,sans-serif;fill:#fff;font-size:20px;font-weight:700}
+      .blue{stroke:#2369a8;stroke-width:3;fill:none}
+      .dim{stroke:#2369a8;stroke-width:3;fill:none;marker-start:url(#arrow);marker-end:url(#arrow)}
+      .title{font-family:Arial,sans-serif;fill:#122f50;font-size:34px;font-weight:700}
+      .label{font-family:Arial,sans-serif;fill:#174f83;font-size:24px;font-weight:700}
+      .small{font-family:Arial,sans-serif;fill:#364d61;font-size:20px}
+      .white{font-family:Arial,sans-serif;fill:#fff;font-size:22px;font-weight:700}
     </style>
   </defs>
-  <rect width="1200" height="900" fill="#fff"/>
-  <rect x="24" y="24" width="1152" height="852" rx="18" fill="#fff" stroke="#d7e0e6" stroke-width="2"/>
-  <image href="../logo-sahand-red.jpg" x="52" y="42" width="220" height="62" preserveAspectRatio="xMinYMid meet"/>
-  <text x="1148" y="73" text-anchor="end" direction="rtl" class="title">نقشهٔ شماتیک ابعادی | دستگاه حکاکی فایبر میزدار</text>
-  <text x="1148" y="108" text-anchor="end" class="sub">MARK-TABLE-FIBER · NOT TO SCALE</text>
-  <line x1="48" y1="132" x2="1152" y2="132" stroke="#d7e0e6" stroke-width="2"/>
+  <rect width="1600" height="1500" fill="#fff"/>
+  <rect x="22" y="22" width="1556" height="1456" rx="18" fill="#fff" stroke="#78a7d1" stroke-width="4"/>
+  <image href="../logo-sahand-red.jpg" x="54" y="40" width="330" height="96" preserveAspectRatio="xMinYMid meet"/>
+  <text x="1535" y="84" text-anchor="end" class="title">دستگاه حکاکی فایبر میزدار</text>
+  <text x="1535" y="122" text-anchor="end" class="small">MARK-TABLE-FIBER · عکس واقعی و نماهای شماتیک دستگاه</text>
+  <line x1="48" y1="156" x2="1552" y2="156" stroke="#b8d2e8" stroke-width="3"/>
 
-  <g transform="translate(74 190)">
-    <rect x="0" y="0" width="500" height="400" rx="12" fill="#f8fafb" stroke="#d7e0e6" stroke-width="2"/>
-    <rect x="20" y="18" width="130" height="34" rx="6" fill="#a32027"/>
-    <text x="85" y="42" text-anchor="middle" class="view">FRONT VIEW</text>
-    <path class="ink" d="M105 252H400V355H105z"/>
-    <path class="ink" d="M130 238H390L410 252H105z" fill="#dce2e5"/>
-    <path class="detail" d="M118 270H390M126 286H385M130 302H384"/>
-    <rect x="184" y="100" width="37" height="140" rx="4" fill="#e3e8eb" stroke="#263746" stroke-width="4"/>
-    <rect x="174" y="83" width="58" height="20" rx="8" fill="#263746"/>
-    <rect x="188" y="54" width="25" height="31" rx="5" fill="#fff" stroke="#263746" stroke-width="4"/>
-    <rect x="142" y="174" width="42" height="51" rx="5" fill="#e8eef1" stroke="#263746" stroke-width="4"/>
-    <rect x="269" y="192" width="112" height="49" rx="6" fill="#f0f3f5" stroke="#263746" stroke-width="4"/>
-    <rect x="288" y="204" width="26" height="8" rx="4" fill="#a32027"/>
-    <circle cx="325" cy="220" r="6" fill="#263746"/><circle cx="346" cy="220" r="6" fill="#263746"/>
-    <path class="detail" d="M125 355v18m248-18v18"/>
-    <circle cx="125" cy="376" r="10" fill="#263746"/><circle cx="373" cy="376" r="10" fill="#263746"/>
-    <path class="guide" d="M105 358v28m295-28v28"/><path class="dim" d="M108 378h289"/>
-    <text x="252" y="416" text-anchor="middle" class="label">L · طول</text>
-    <path class="guide" d="M423 54h28m-28 319h28"/><path class="dim" d="M438 57v313"/>
-    <text x="464" y="214" transform="rotate(90 464 214)" text-anchor="middle" class="label">H · ارتفاع</text>
+  <rect x="52" y="184" width="1496" height="562" rx="12" fill="#f7fbff" stroke="#b8d2e8" stroke-width="2"/>
+  <image href="MK-FIBER-GENERIC-main.jpg" x="76" y="202" width="910" height="526" preserveAspectRatio="xMidYMid meet"/>
+  <line x1="1010" y1="210" x2="1010" y2="720" stroke="#b8d2e8" stroke-width="2"/>
+  <text x="1508" y="246" text-anchor="end" class="label">ابعاد کلی دستگاه</text>
+  <text x="1508" y="286" text-anchor="end" class="small">واحد اندازه‌گیری: میلی‌متر</text>
+  <rect x="1040" y="318" width="468" height="94" rx="10" fill="#eaf3fb" stroke="#b8d2e8" stroke-width="2"/>
+  <text x="1274" y="355" text-anchor="middle" class="label">طول (L)</text>
+  <text x="1274" y="390" text-anchor="middle" class="small">۹۰۰ میلی‌متر</text>
+  <rect x="1040" y="430" width="468" height="94" rx="10" fill="#eaf3fb" stroke="#b8d2e8" stroke-width="2"/>
+  <text x="1274" y="467" text-anchor="middle" class="label">عرض (W)</text>
+  <text x="1274" y="502" text-anchor="middle" class="small">۷۵۰ میلی‌متر</text>
+  <rect x="1040" y="542" width="468" height="94" rx="10" fill="#eaf3fb" stroke="#b8d2e8" stroke-width="2"/>
+  <text x="1274" y="579" text-anchor="middle" class="label">ارتفاع (H)</text>
+  <text x="1274" y="614" text-anchor="middle" class="small">۸۸۰ میلی‌متر</text>
+  <text x="1274" y="682" text-anchor="middle" class="small">ابعاد کلی: ۹۰۰ × ۷۵۰ × ۸۸۰ میلی‌متر</text>
+
+  <text x="800" y="798" text-anchor="middle" class="title">نماهای خطی و جهت اندازه‌گیری</text>
+
+  <g transform="translate(52 830)">
+    <rect width="476" height="570" rx="12" fill="#fff" stroke="#78a7d1" stroke-width="3"/>
+    <rect x="18" y="18" width="440" height="48" rx="7" fill="#2369a8"/>
+    <text x="238" y="51" text-anchor="middle" class="white">نمای روبه‌رو</text>
+    <path class="outline" d="M94 354h290v102H94z"/>
+    <path class="outline" d="M80 336h317l-13 18H94z" fill="#e8eef3"/>
+    <path class="outline" d="M121 456h238v91H121z"/>
+    <path class="detail" d="M141 472h195v55H141zM157 487h160M157 503h160M157 519h160"/>
+    <path class="outline" d="M205 126h40v210h-40z" fill="#e8eef3"/>
+    <path class="outline" d="M189 108h72v22h-72z" fill="#263746"/>
+    <path class="outline" d="M216 75h18v33h-18z"/>
+    <path class="outline" d="M160 216h45v86h-45z" fill="#f4f7f9"/>
+    <path class="outline" d="M309 160h95v118h-95z" fill="#eef3f7"/>
+    <path class="detail" d="M322 174h69v79h-69zM300 279v38m106-38v38"/>
+    <path class="detail" d="M134 547v18m212-18v18"/>
+    <path class="blue" d="M94 553v35m290-35v35"/><path class="dim" d="M98 578h282"/>
+    <text x="238" y="614" text-anchor="middle" class="label">L = ۹۰۰ mm</text>
+    <path class="blue" d="M400 108h26m-26 439h26"/><path class="dim" d="M418 112v431"/>
+    <text x="450" y="330" transform="rotate(90 450 330)" text-anchor="middle" class="label">H = ۸۸۰ mm</text>
+    <text x="238" y="660" text-anchor="middle" class="small">شماتیک بر پایهٔ عکس محصول</text>
   </g>
 
-  <g transform="translate(626 190)">
-    <rect x="0" y="0" width="500" height="400" rx="12" fill="#f8fafb" stroke="#d7e0e6" stroke-width="2"/>
-    <rect x="20" y="18" width="130" height="34" rx="6" fill="#a32027"/>
-    <text x="85" y="42" text-anchor="middle" class="view">SIDE VIEW</text>
-    <path class="ink" d="M110 253H397V355H110z"/>
-    <path class="ink" d="M110 240H376L397 253H110z" fill="#dce2e5"/>
-    <path class="detail" d="M120 276H389M120 297H389M120 318H389"/>
-    <rect x="160" y="100" width="36" height="140" rx="4" fill="#e3e8eb" stroke="#263746" stroke-width="4"/>
-    <rect x="150" y="83" width="58" height="20" rx="8" fill="#263746"/>
-    <rect x="165" y="54" width="25" height="31" rx="5" fill="#fff" stroke="#263746" stroke-width="4"/>
-    <path class="detail" d="M196 130h24v35h-24m25 0h28"/>
-    <path class="detail" d="M130 355v18m245-18v18"/>
-    <circle cx="130" cy="376" r="10" fill="#263746"/><circle cx="375" cy="376" r="10" fill="#263746"/>
-    <path class="guide" d="M110 359v27m287-27v27"/><path class="dim" d="M113 378h281"/>
-    <text x="253" y="416" text-anchor="middle" class="label">W · عرض</text>
+  <g transform="translate(562 830)">
+    <rect width="476" height="570" rx="12" fill="#fff" stroke="#78a7d1" stroke-width="3"/>
+    <rect x="18" y="18" width="440" height="48" rx="7" fill="#2369a8"/>
+    <text x="238" y="51" text-anchor="middle" class="white">نمای جانبی</text>
+    <path class="outline" d="M88 354h306v102H88z"/>
+    <path class="outline" d="M88 336h306l-10 18H88z" fill="#e8eef3"/>
+    <path class="outline" d="M120 456h241v91H120z"/>
+    <path class="detail" d="M138 475h204M138 495h204M138 515h204"/>
+    <path class="outline" d="M160 132h42v204h-42z" fill="#e8eef3"/>
+    <path class="outline" d="M145 111h72v22h-72z" fill="#263746"/>
+    <path class="outline" d="M171 78h18v33h-18z"/>
+    <path class="detail" d="M202 188h36v50h-36m36 0h36"/>
+    <path class="outline" d="M270 184h75v96h-75z" fill="#eef3f7"/>
+    <path class="detail" d="M282 196h51v64h-51M140 547v18m218-18v18"/>
+    <path class="blue" d="M88 553v35m306-35v35"/><path class="dim" d="M92 578h298"/>
+    <text x="241" y="614" text-anchor="middle" class="label">W = ۷۵۰ mm</text>
+    <path class="blue" d="M400 78h26m-26 469h26"/><path class="dim" d="M418 82v461"/>
+    <text x="450" y="330" transform="rotate(90 450 330)" text-anchor="middle" class="label">H = ۸۸۰ mm</text>
+    <text x="238" y="660" text-anchor="middle" class="small">شماتیک؛ نمای واقعی جانبی موجود نیست</text>
   </g>
 
-  <g transform="translate(74 620)">
-    <rect x="0" y="0" width="500" height="190" rx="12" fill="#f8fafb" stroke="#d7e0e6" stroke-width="2"/>
-    <rect x="20" y="18" width="130" height="34" rx="6" fill="#a32027"/>
-    <text x="85" y="42" text-anchor="middle" class="view">TOP VIEW</text>
-    <path d="M123 75h276v88H123z" fill="#fff" stroke="#263746" stroke-width="5" stroke-linejoin="round"/>
-    <path class="detail" d="M143 93h236M143 111h236M143 129h236M143 147h236"/>
-    <rect x="175" y="82" width="30" height="40" fill="#dce2e5" stroke="#263746" stroke-width="3"/>
-    <rect x="293" y="83" width="79" height="25" rx="4" fill="#f0f3f5" stroke="#263746" stroke-width="3"/>
-    <path class="guide" d="M123 167v12m276-12v12"/><path class="dim" d="M126 174h270"/>
-    <text x="260" y="194" text-anchor="middle" class="label">L · طول</text>
-    <path class="guide" d="M407 75h20m-20 88h20"/><path class="dim" d="M418 78v82"/>
-    <text x="441" y="125" transform="rotate(90 441 125)" text-anchor="middle" class="label">W · عرض</text>
+  <g transform="translate(1072 830)">
+    <rect width="476" height="570" rx="12" fill="#fff" stroke="#78a7d1" stroke-width="3"/>
+    <rect x="18" y="18" width="440" height="48" rx="7" fill="#2369a8"/>
+    <text x="238" y="51" text-anchor="middle" class="white">نمای بالا</text>
+    <path class="outline" d="M94 192h290v260H94z"/>
+    <path class="detail" d="M112 211h254v220H112zM122 230h234M122 248h234M122 266h234"/>
+    <path class="outline" d="M135 302h64v92h-64z" fill="#e8eef3"/>
+    <path class="outline" d="M238 306h112v83h-112z" fill="#eef3f7"/>
+    <path class="detail" d="M252 320h84v54h-84M184 293v-44m-27 44v-35"/>
+    <path class="blue" d="M94 459v34m290-34v34"/><path class="dim" d="M98 483h282"/>
+    <text x="238" y="519" text-anchor="middle" class="label">L = ۹۰۰ mm</text>
+    <path class="blue" d="M390 192h28m-28 260h28"/><path class="dim" d="M408 196v252"/>
+    <text x="442" y="323" transform="rotate(90 442 323)" text-anchor="middle" class="label">W = ۷۵۰ mm</text>
+    <text x="238" y="564" text-anchor="middle" class="small">شماتیک؛ نمای واقعی از بالا موجود نیست</text>
   </g>
-
-  <g transform="translate(626 620)">
-    <rect x="0" y="0" width="500" height="190" rx="12" fill="#fff8f0" stroke="#e7c9ad" stroke-width="2"/>
-    <text x="460" y="48" text-anchor="end" direction="rtl" class="label">ابعاد عددی در مرجع موجود نیست</text>
-    <text x="460" y="88" text-anchor="end" direction="rtl" class="sub">اندازهٔ طول، عرض و ارتفاع با توجه به پیکربندی</text>
-    <text x="460" y="119" text-anchor="end" direction="rtl" class="sub">دستگاه و میدان کاری متفاوت است.</text>
-    <text x="460" y="160" text-anchor="end" direction="rtl" class="sub">برای درج اندازهٔ قطعی، دستگاه باید اندازه‌گیری شود.</text>
-  </g>
-  <text x="600" y="850" text-anchor="middle" direction="rtl" class="sub">این طرح راهنمای نماهاست و مقیاس‌دار نیست؛ از اعداد نقشهٔ قبلی استفاده نشده است.</text>
+  <text x="800" y="1448" text-anchor="middle" class="small">نماهای خطی شماتیک هستند؛ ابعاد از دستگاه پنل راست بروشور خوانده شده‌اند: ۹۰ × ۷۵ × ۸۸ سانتی‌متر.</text>
 </svg>
