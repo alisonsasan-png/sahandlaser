@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+  <title id="title">رگولاتور الکتروپنوماتیک SMC ITV2050</title>
+  <desc id="desc">نمای برش‌خورده از رگولاتور دیجیتال سری ITV شرکت SMC روی زمینهٔ سفید، با نشان سهند لیزر.</desc>
+  <defs><clipPath id="product"><rect x="350" y="200" width="472" height="890"/></clipPath></defs>
+  <rect width="1200" height="1200" fill="#fff"/>
+  <image href="../../logo-sahand-red.jpg" x="42" y="32" width="310" height="92" preserveAspectRatio="xMinYMid meet"/>
+  <image href="SMC-ITV1000-3000-official.jpg" x="-226" y="103" width="1035" height="1035" preserveAspectRatio="none" clip-path="url(#product)"/>
+</svg>

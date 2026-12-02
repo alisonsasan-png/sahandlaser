@@ -1,0 +1,22 @@
+{
+  "scope": "Preview 19 parts category",
+  "policy": "Original assets are retained. To restore a product, replace its image value in data.js with its previous value below.",
+  "source": {
+    "SMC-ITV1000-3000-official.jpg": "https://3sapi.smcworld.com/ProductImg/L/ITV1000-3000.jpg"
+  },
+  "products": {
+    "CC001": { "previous": "../assets/images/catalog/S&A%20CWFL-1500%20-%20CC001.jpg", "current": "assets/repaired/parts-clean/CC001-clean.png" },
+    "CC002": { "previous": "../assets/images/catalog/S&A%20CWFL-2000%20-%20CC002.jpg", "current": "assets/repaired/parts-clean/CC002-clean.png" },
+    "CC003": { "previous": "../assets/images/catalog/S&A%20CWFL-3000%20-%20CC003.jpg", "current": "assets/repaired/parts-clean/CC003-clean.png" },
+    "CC004": { "previous": "../assets/images/catalog/Hanli%20HL-1500%20-%20CC004.jpg", "current": "assets/repaired/parts-clean/CC004-clean.png" },
+    "CC005": { "previous": "../assets/images/catalog/Hanli%20HL-2000%20-%20CC005.jpg", "current": "assets/repaired/parts-clean/CC005-clean.png" },
+    "CC006": { "previous": "../assets/images/catalog/Hanli%20HL-3000%20-%20CC006.jpg", "current": "assets/repaired/parts-clean/CC006-clean.png" },
+    "CP-SMC-ITV1050": { "previous": "../CP-SMC-ITV1050.png", "current": "assets/repaired/parts-clean/CP-SMC-ITV1050.svg" },
+    "CP-SMC-ITV2050": { "previous": "../CP-SMC-ITV2050.png", "current": "assets/repaired/parts-clean/CP-SMC-ITV2050.svg" },
+    "CH-S&A-6000": { "previous": "../CH-S&A-6000.png", "current": "assets/repaired/parts-clean/CH-S&A-6000-clean.png" },
+    "CH-S&A-12000": { "previous": "../CH-S&A-12000.png", "current": "assets/repaired/parts-clean/CH-S&A-12000-clean.png" },
+    "CH-S&A-20000": { "previous": "../CH-S&A-20000.png", "current": "assets/repaired/parts-clean/CH-S&A-20000-clean.png" },
+    "CH-HANLI-6000": { "previous": "../assets/images/catalog/Hanli%20HL-6000%20-%20CH-HANLI-6000.jpg", "current": "assets/repaired/parts-clean/CH-HANLI-6000-clean.png" },
+    "CH-HANLI-12000": { "previous": "../assets/images/catalog/Hanli%20HL-12000%20-%20CH-HANLI-12000.jpg", "current": "assets/repaired/parts-clean/CH-HANLI-12000-clean.png" }
+  }
+}
