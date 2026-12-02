@@ -5,6 +5,7 @@
     "SMC-ITV1000-3000-official.jpg": "https://3sapi.smcworld.com/ProductImg/L/ITV1000-3000.jpg"
   },
   "products": {
+    "CN004": { "previous": "assets/repaired/e6e9f3e0f513d98b49.jpg", "current": "assets/repaired/parts-clean/CN004-clean.png", "note": "Clean derivative of the existing single-nozzle photo; restore by removing this code from app.js imageOverrides." },
     "CN006": { "previous": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20%D9%BE%D8%B1%D8%B3%D8%B1%D8%B9%D8%AA%20-%20CN006.jpg", "current": "assets/repaired/parts-clean/CN006-clean.png", "note": "Clean derivative of the existing catalog photo; restore by removing this code from app.js imageOverrides." },
     "CC001": { "previous": "../assets/images/catalog/S&A%20CWFL-1500%20-%20CC001.jpg", "current": "assets/repaired/parts-clean/CC001-clean.png" },
     "CC002": { "previous": "../assets/images/catalog/S&A%20CWFL-2000%20-%20CC002.jpg", "current": "assets/repaired/parts-clean/CC002-clean.png" },
