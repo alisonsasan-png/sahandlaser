@@ -13,7 +13,8 @@
   const imageOverrides = {
     'CN004': 'assets/repaired/parts-clean/CN004-clean.png',
     'CN006': 'assets/repaired/parts-clean/CN006-clean.png',
-    'CT-010': 'assets/repaired/parts-clean/CT-010-clean.svg'
+    'CT-004': 'assets/repaired/parts-clean/CT-004-clean.png',
+    'CT-010': 'assets/repaired/parts-clean/CT-010-clean.png'
   };
   for (const product of window.SAHAND_DATA.products) {
     if (imageOverrides[product.code]) product.image = imageOverrides[product.code];
