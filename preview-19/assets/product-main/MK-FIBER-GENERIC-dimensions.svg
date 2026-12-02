@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title description">
+  <title id="title">نقشه شماتیک ابعادی دستگاه حکاکی فایبر میزدار</title>
+  <desc id="description">نماهای شماتیک جلو، کنار و بالا با نشانه‌های طول، عرض و ارتفاع؛ اندازه عددی برای این پیکربندی در مرجع موجود نیست.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8Z" fill="#a32027"/>
+    </marker>
+    <style>
+      .ink{stroke:#263746;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;fill:#fff}
+      .detail{stroke:#263746;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;fill:none}
+      .dim{stroke:#a32027;stroke-width:3;fill:none;marker-start:url(#arrow);marker-end:url(#arrow)}
+      .guide{stroke:#a32027;stroke-width:2;fill:none}
+      .label{font-family:Arial,sans-serif;fill:#253746;font-size:24px;font-weight:700}
+      .sub{font-family:Arial,sans-serif;fill:#536574;font-size:18px}
+      .title{font-family:Arial,sans-serif;fill:#1d2c37;font-size:32px;font-weight:700}
+      .view{font-family:Arial,sans-serif;fill:#fff;font-size:20px;font-weight:700}
+    </style>
+  </defs>
+  <rect width="1200" height="900" fill="#fff"/>
+  <rect x="24" y="24" width="1152" height="852" rx="18" fill="#fff" stroke="#d7e0e6" stroke-width="2"/>
+  <image href="../logo-sahand-red.jpg" x="52" y="42" width="220" height="62" preserveAspectRatio="xMinYMid meet"/>
+  <text x="1148" y="73" text-anchor="end" direction="rtl" class="title">نقشهٔ شماتیک ابعادی | دستگاه حکاکی فایبر میزدار</text>
+  <text x="1148" y="108" text-anchor="end" class="sub">MARK-TABLE-FIBER · NOT TO SCALE</text>
+  <line x1="48" y1="132" x2="1152" y2="132" stroke="#d7e0e6" stroke-width="2"/>
+
+  <g transform="translate(74 190)">
+    <rect x="0" y="0" width="500" height="400" rx="12" fill="#f8fafb" stroke="#d7e0e6" stroke-width="2"/>
+    <rect x="20" y="18" width="130" height="34" rx="6" fill="#a32027"/>
+    <text x="85" y="42" text-anchor="middle" class="view">FRONT VIEW</text>
+    <path class="ink" d="M105 252H400V355H105z"/>
+    <path class="ink" d="M130 238H390L410 252H105z" fill="#dce2e5"/>
+    <path class="detail" d="M118 270H390M126 286H385M130 302H384"/>
+    <rect x="184" y="100" width="37" height="140" rx="4" fill="#e3e8eb" stroke="#263746" stroke-width="4"/>
+    <rect x="174" y="83" width="58" height="20" rx="8" fill="#263746"/>
+    <rect x="188" y="54" width="25" height="31" rx="5" fill="#fff" stroke="#263746" stroke-width="4"/>
+    <rect x="142" y="174" width="42" height="51" rx="5" fill="#e8eef1" stroke="#263746" stroke-width="4"/>
+    <rect x="269" y="192" width="112" height="49" rx="6" fill="#f0f3f5" stroke="#263746" stroke-width="4"/>
+    <rect x="288" y="204" width="26" height="8" rx="4" fill="#a32027"/>
+    <circle cx="325" cy="220" r="6" fill="#263746"/><circle cx="346" cy="220" r="6" fill="#263746"/>
+    <path class="detail" d="M125 355v18m248-18v18"/>
+    <circle cx="125" cy="376" r="10" fill="#263746"/><circle cx="373" cy="376" r="10" fill="#263746"/>
+    <path class="guide" d="M105 358v28m295-28v28"/><path class="dim" d="M108 378h289"/>
+    <text x="252" y="416" text-anchor="middle" class="label">L · طول</text>
+    <path class="guide" d="M423 54h28m-28 319h28"/><path class="dim" d="M438 57v313"/>
+    <text x="464" y="214" transform="rotate(90 464 214)" text-anchor="middle" class="label">H · ارتفاع</text>
+  </g>
+
+  <g transform="translate(626 190)">
+    <rect x="0" y="0" width="500" height="400" rx="12" fill="#f8fafb" stroke="#d7e0e6" stroke-width="2"/>
+    <rect x="20" y="18" width="130" height="34" rx="6" fill="#a32027"/>
+    <text x="85" y="42" text-anchor="middle" class="view">SIDE VIEW</text>
+    <path class="ink" d="M110 253H397V355H110z"/>
+    <path class="ink" d="M110 240H376L397 253H110z" fill="#dce2e5"/>
+    <path class="detail" d="M120 276H389M120 297H389M120 318H389"/>
+    <rect x="160" y="100" width="36" height="140" rx="4" fill="#e3e8eb" stroke="#263746" stroke-width="4"/>
+    <rect x="150" y="83" width="58" height="20" rx="8" fill="#263746"/>
+    <rect x="165" y="54" width="25" height="31" rx="5" fill="#fff" stroke="#263746" stroke-width="4"/>
+    <path class="detail" d="M196 130h24v35h-24m25 0h28"/>
+    <path class="detail" d="M130 355v18m245-18v18"/>
+    <circle cx="130" cy="376" r="10" fill="#263746"/><circle cx="375" cy="376" r="10" fill="#263746"/>
+    <path class="guide" d="M110 359v27m287-27v27"/><path class="dim" d="M113 378h281"/>
+    <text x="253" y="416" text-anchor="middle" class="label">W · عرض</text>
+  </g>
+
+  <g transform="translate(74 620)">
+    <rect x="0" y="0" width="500" height="190" rx="12" fill="#f8fafb" stroke="#d7e0e6" stroke-width="2"/>
+    <rect x="20" y="18" width="130" height="34" rx="6" fill="#a32027"/>
+    <text x="85" y="42" text-anchor="middle" class="view">TOP VIEW</text>
+    <path d="M123 75h276v88H123z" fill="#fff" stroke="#263746" stroke-width="5" stroke-linejoin="round"/>
+    <path class="detail" d="M143 93h236M143 111h236M143 129h236M143 147h236"/>
+    <rect x="175" y="82" width="30" height="40" fill="#dce2e5" stroke="#263746" stroke-width="3"/>
+    <rect x="293" y="83" width="79" height="25" rx="4" fill="#f0f3f5" stroke="#263746" stroke-width="3"/>
+    <path class="guide" d="M123 167v12m276-12v12"/><path class="dim" d="M126 174h270"/>
+    <text x="260" y="194" text-anchor="middle" class="label">L · طول</text>
+    <path class="guide" d="M407 75h20m-20 88h20"/><path class="dim" d="M418 78v82"/>
+    <text x="441" y="125" transform="rotate(90 441 125)" text-anchor="middle" class="label">W · عرض</text>
+  </g>
+
+  <g transform="translate(626 620)">
+    <rect x="0" y="0" width="500" height="190" rx="12" fill="#fff8f0" stroke="#e7c9ad" stroke-width="2"/>
+    <text x="460" y="48" text-anchor="end" direction="rtl" class="label">ابعاد عددی در مرجع موجود نیست</text>
+    <text x="460" y="88" text-anchor="end" direction="rtl" class="sub">اندازهٔ طول، عرض و ارتفاع با توجه به پیکربندی</text>
+    <text x="460" y="119" text-anchor="end" direction="rtl" class="sub">دستگاه و میدان کاری متفاوت است.</text>
+    <text x="460" y="160" text-anchor="end" direction="rtl" class="sub">برای درج اندازهٔ قطعی، دستگاه باید اندازه‌گیری شود.</text>
+  </g>
+  <text x="600" y="850" text-anchor="middle" direction="rtl" class="sub">این طرح راهنمای نماهاست و مقیاس‌دار نیست؛ از اعداد نقشهٔ قبلی استفاده نشده است.</text>
+</svg>
