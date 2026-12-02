@@ -13,6 +13,11 @@
   const imageOverrides = {
     'CN004': 'assets/repaired/parts-clean/CN004-clean.png',
     'CN006': 'assets/repaired/parts-clean/CN006-clean.png',
+    'CN003': 'assets/repaired/parts-clean/CN003-clean.png',
+    'CN007': 'assets/repaired/parts-clean/CN007-clean.png',
+    'CN008': 'assets/repaired/parts-clean/CN008-clean.png',
+    'CN011': 'assets/repaired/parts-clean/CN011-clean.png',
+    'CN012': 'assets/repaired/parts-clean/CN012-clean.png',
     'CT-004': 'assets/repaired/parts-clean/CT-004-clean.png',
     'CT-010': 'assets/repaired/parts-clean/CT-010-clean.png'
   };
