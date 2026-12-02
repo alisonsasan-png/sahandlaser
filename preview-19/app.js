@@ -13,6 +13,7 @@
   const imageOverrides = {
     'CN001': 'assets/repaired/parts-clean/CN001-clean.svg',
     'CN002': 'assets/repaired/parts-clean/CN002-TRA-clean.svg',
+    'CT-013': 'assets/repaired/parts-clean/CT-013-clean.svg',
     'CN004': 'assets/repaired/parts-clean/CN004-clean.png',
     'CN006': 'assets/repaired/parts-clean/CN006-clean.png',
     'CN003': 'assets/repaired/parts-clean/CN003-clean.png',
