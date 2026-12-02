@@ -96,6 +96,40 @@ const invalidCatalogImages = readdirSync(catalogDirectory, { withFileTypes: true
     return { file: entry.name, issue: fileIssue(assetPath) };
   })
   .filter(entry => entry.issue);
+
+const publicAssetResults = [];
+if (process.argv.includes('--public')) {
+  const publicBase = 'https://alisonsasan-png.github.io/sahandlaser/preview-19/';
+  const publicUrls = Array.from(new Set(products
+    .map(product => imageOverrides[product.code] ?? product.image)
+    .filter(Boolean)
+    .map(assetUrl => new URL(assetUrl, publicBase).href)));
+  let nextUrlIndex = 0;
+  const workerCount = Math.min(2, publicUrls.length);
+  const workers = Array.from({ length: workerCount }, async () => {
+    while (nextUrlIndex < publicUrls.length) {
+      const url = publicUrls[nextUrlIndex++];
+      let result;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(10000) });
+          result = { url, status: response.status };
+          if (response.status >= 500 && attempt < 2) {
+            await new Promise(resolvePromise => setTimeout(resolvePromise, 500));
+            continue;
+          }
+          break;
+        } catch (error) {
+          result = { url, error: error.message };
+          if (attempt < 2) await new Promise(resolvePromise => setTimeout(resolvePromise, 500));
+        }
+      }
+      publicAssetResults.push(result);
+    }
+  });
+  await Promise.all(workers);
+}
+
 const report = {
   productCount: products.length,
   duplicateCodes,
@@ -107,7 +141,10 @@ const report = {
   invalidCatalogImages,
   productsMissingStructuredSpecs: missingSpecs,
   imageOverrideCount: Object.keys(imageOverrides).length,
+  publicAssetUrlsChecked: process.argv.includes('--public') ? publicAssetResults.length : null,
+  publicAssetHttpFailures: publicAssetResults.filter(result => typeof result.status === 'number' && result.status !== 200),
+  publicAssetRequestErrors: publicAssetResults.filter(result => result.error),
 };
 
 console.log(JSON.stringify(report, null, 2));
-if (duplicateCodes.length || imageIssues.length || drawingIssues.length || nestedSvgIssues.length) process.exitCode = 1;
+if (duplicateCodes.length || imageIssues.length || drawingIssues.length || nestedSvgIssues.length || publicAssetResults.some(result => result.status !== 200)) process.exitCode = 1;
