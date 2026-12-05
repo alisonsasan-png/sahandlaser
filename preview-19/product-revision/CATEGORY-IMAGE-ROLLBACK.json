@@ -128,19 +128,47 @@
                                    "rollback":  "No imageOverrides changed; existing data.js paths remain active."
                                },
                    "parts":  {
-                                   "status":  "13 product images audited; white cutouts and new top-left logo exist, but old manufacturer/model text remains on equipment; strict no-text requirement not met",
+                                   "status":  "13 logo frames standardized locally; manufacturer/model text remains on equipment; strict no-text requirement not met and visual QA/publication pending",
                                    "count":  13,
                                    "productsAudited":  13,
-                                   "finding":  "Active images include chillers and SMC components in the actual parts category. Contact-sheet review shows manufacturer logos/model labels on chiller bodies and oversized Sahand marks on the image canvas. Existing prepared image assets are retained; no new override applied in this audit.",
-                                   "rollbackReference":  "PARTS-IMAGE-ROLLBACK.json; restore each data.js image path to its previous value."
+                                   "finding":  "Active images include chillers and SMC components in the actual parts category. New wrappers mask only the old oversized top-left image logo and place the official logo at 220x59 on a white 1200x1200 frame. Manufacturer/model text on equipment bodies remains; do not consider compliant until cleaned and visually verified. Original prepared images are retained.",
+                                   "products":  [
+                                                    {"code":"CC001","previous":"assets/repaired/parts-clean/CC001-clean.png","current":"assets/repaired/logo-standardized/CC001.svg"},
+                                                    {"code":"CC002","previous":"assets/repaired/parts-clean/CC002-clean.png","current":"assets/repaired/logo-standardized/CC002.svg"},
+                                                    {"code":"CC003","previous":"assets/repaired/parts-clean/CC003-clean.png","current":"assets/repaired/logo-standardized/CC003.svg"},
+                                                    {"code":"CC004","previous":"assets/repaired/parts-clean/CC004-clean.png","current":"assets/repaired/logo-standardized/CC004.svg"},
+                                                    {"code":"CC005","previous":"assets/repaired/parts-clean/CC005-clean.png","current":"assets/repaired/logo-standardized/CC005.svg"},
+                                                    {"code":"CC006","previous":"assets/repaired/parts-clean/CC006-clean.png","current":"assets/repaired/logo-standardized/CC006.svg"},
+                                                    {"code":"CP-SMC-ITV1050","previous":"assets/repaired/parts-clean/CP-SMC-ITV1050.svg","current":"assets/repaired/logo-standardized/CP-SMC-ITV1050.svg"},
+                                                    {"code":"CP-SMC-ITV2050","previous":"assets/repaired/parts-clean/CP-SMC-ITV2050.svg","current":"assets/repaired/logo-standardized/CP-SMC-ITV2050.svg"},
+                                                    {"code":"CH-S&A-6000","previous":"assets/repaired/parts-clean/CH-S&A-6000-clean.png","current":"assets/repaired/logo-standardized/CH-S&A-6000.svg","sourceCopy":"assets/repaired/logo-standardized/CH-SA-6000-source.png"},
+                                                    {"code":"CH-S&A-12000","previous":"assets/repaired/parts-clean/CH-S&A-12000-clean.png","current":"assets/repaired/logo-standardized/CH-S&A-12000.svg","sourceCopy":"assets/repaired/logo-standardized/CH-SA-12000-source.png"},
+                                                    {"code":"CH-S&A-20000","previous":"assets/repaired/parts-clean/CH-S&A-20000-clean.png","current":"assets/repaired/logo-standardized/CH-S&A-20000.svg","sourceCopy":"assets/repaired/logo-standardized/CH-SA-20000-source.png"},
+                                                    {"code":"CH-HANLI-6000","previous":"assets/repaired/parts-clean/CH-HANLI-6000-clean.png","current":"assets/repaired/logo-standardized/CH-HANLI-6000.svg"},
+                                                    {"code":"CH-HANLI-12000","previous":"assets/repaired/parts-clean/CH-HANLI-12000-clean.png","current":"assets/repaired/logo-standardized/CH-HANLI-12000.svg"}
+                                                  ],
+                                   "rollbackReference":  "Remove each matching code from app.js imageOverrides; the unchanged data.js path restores the prior image."
                                },
                    "consumables":  {
-                                   "status":  "15 product images audited; 11 CN products use cleaned assets, four items still use old/poster assets; top-left logo scale and product labels need review",
+                                   "status":  "11 CN image logo frames standardized locally; four products still use old/poster assets; body labels, visual QA and publication pending",
                                    "count":  15,
                                    "productsAudited":  15,
                                    "cleanedAssetCodes":  ["CN001","CN002","CN003","CN004","CN006","CN007","CN008","CN009","CN011","CN012","CN013"],
                                    "remainingCodes":  ["CN010","CP-LENS-BLT","CP-LENS-RAY","CP-LENS-WSX"],
-                                   "finding":  "The effective image contact sheet shows white product cutouts with the official logo for listed cleaned CN assets. CN001/CN002 SVG logos are 360 px wide; raster files also show relatively large logos. The remaining four effective images still include poster/watermark branding or lack the requested new logo. Two effective SVGs failed raster decoding in the contact-sheet script but the project verifier found no missing nested assets; visually inspect them in a supported browser before approval.",
+                                   "finding":  "New wrappers mask the previous large top-left logo and place the official logo at 220x59 on a white 1200x1200 frame. Text on product bodies may remain and must be audited. CN010 and CP-LENS-BLT/RAY/WSX still use old/poster assets. The final SVG composition requires browser visual review before publication.",
+                                   "products":  [
+                                                    {"code":"CN001","previous":"assets/repaired/parts-clean/CN001-clean.svg","current":"assets/repaired/logo-standardized/CN001.svg"},
+                                                    {"code":"CN002","previous":"assets/repaired/parts-clean/CN002-TRA-clean.svg","current":"assets/repaired/logo-standardized/CN002.svg"},
+                                                    {"code":"CN003","previous":"assets/repaired/parts-clean/CN003-clean.png","current":"assets/repaired/logo-standardized/CN003.svg"},
+                                                    {"code":"CN004","previous":"assets/repaired/parts-clean/CN004-clean.png","current":"assets/repaired/logo-standardized/CN004.svg"},
+                                                    {"code":"CN006","previous":"assets/repaired/parts-clean/CN006-clean.png","current":"assets/repaired/logo-standardized/CN006.svg"},
+                                                    {"code":"CN007","previous":"assets/repaired/parts-clean/CN007-clean.png","current":"assets/repaired/logo-standardized/CN007.svg"},
+                                                    {"code":"CN008","previous":"assets/repaired/parts-clean/CN008-clean.png","current":"assets/repaired/logo-standardized/CN008.svg"},
+                                                    {"code":"CN009","previous":"assets/repaired/parts-clean/CN009-clean.png","current":"assets/repaired/logo-standardized/CN009.svg"},
+                                                    {"code":"CN011","previous":"assets/repaired/parts-clean/CN011-clean.png","current":"assets/repaired/logo-standardized/CN011.svg"},
+                                                    {"code":"CN012","previous":"assets/repaired/parts-clean/CN012-clean.png","current":"assets/repaired/logo-standardized/CN012.svg"},
+                                                    {"code":"CN013","previous":"assets/repaired/parts-clean/CN013-clean.svg","current":"assets/repaired/logo-standardized/CN013.svg"}
+                                                  ],
                                    "rollbackReference":  "PARTS-IMAGE-ROLLBACK.json and the original image paths in data.js."
                                },
                    "marking":  {
