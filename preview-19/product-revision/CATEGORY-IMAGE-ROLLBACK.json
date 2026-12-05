@@ -87,15 +87,23 @@
       ]
     },
     "marking": {
-      "status": "partial; ML-004 logo placement deployed, category audit pending",
+      "status": "partial; ML-004 deployed, ML-007 local pending validation/publication, category audit pending",
       "count": 9,
       "completed": 1,
+      "inProgress": 1,
       "products": [
         {
           "code": "ML-004",
           "previous": "assets/repaired/ML-004-catalog.png",
           "current": "assets/repaired/ML-004-catalog-logo-position.svg",
           "note": "Preserves the existing product render, masks the misplaced top-right logo, and places the official logo at top-left. Commit 35fbfd3 is on main; page, app.js and SVG return HTTP 200 and public app.js contains the override. Browser navigation timed out, so visual review is pending. Roll back by removing the ML-004 override from app.js."
+        },
+        {
+          "code": "ML-007",
+          "previous": "../assets/images/catalog/MARK-DESKTOP-FIBER_0032.jpg",
+          "current": "assets/repaired/ML-007-clean.svg",
+          "source": "../assets/images/catalog/مارکینگ فایبر رومیزی - MARK-DESKTOP-FIBER.jpg",
+          "note": "Corrects the main-image misassignment from an estimated dimension poster to the matching local product photo; crops external poster text, masks identified old branding/labels, and adds the official logo top-left. Original image and drawing paths remain. Existing drawing measurements still require source verification. Local only; run validator and visually review before publishing. Roll back by removing the ML-007 override from app.js."
         }
       ]
     }
