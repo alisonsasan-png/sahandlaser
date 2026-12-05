@@ -98,7 +98,7 @@
                                                         "code":  "ML-005",
                                                         "previous":  "assets/repaired/ML-005-catalog.png",
                                                         "current":  "assets/repaired/ML-005-catalog.png; drawing: assets/product-main/ML-005-dimensions-final.svg",
-                                                        "note":  "Locally reviewed the square white main image and existing dimension drawing. Drawing shows the product photo plus three schematic views and 60×50×70 cm, matching the user's confirmed overall dimensions for ML-005. Fixed its embedded image reference with xml:base; local URL resolution now targets assets/repaired/ML-005-catalog.png. Browser render and public deployment verification remain pending. Roll back this fix by reverting the change to ML-005-dimensions.svg; preserve both original image and drawing."
+                                                        "note":  "Locally reviewed the square white main image and existing dimension drawing. Drawing shows the product photo plus three schematic views and 60×50×70 cm, matching the user's confirmed overall dimensions for ML-005. Fixed its embedded image reference with xml:base. Commit fb3b187 is on main; the public SVG and embedded PNG hashes match local files, and the public manifest includes this note. Browser screenshot/render QA remains pending. Roll back by reverting the change to ML-005-dimensions.svg; preserve the original image and drawing."
                                                     },
                                                     {
                                                         "code":  "ML-004",
