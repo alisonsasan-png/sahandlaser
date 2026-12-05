@@ -150,12 +150,12 @@
                                    "rollbackReference":  "Remove each matching code from app.js imageOverrides; the unchanged data.js path restores the prior image."
                                },
                    "consumables":  {
-                                   "status":  "11 CN image logo frames standardized locally; four products still use old/poster assets; body labels, visual QA and publication pending",
+                                   "status":  "14 consumable image frames standardized locally; CN010 still needs model-matched verification; body labels, visual QA and publication pending",
                                    "count":  15,
                                    "productsAudited":  15,
-                                   "cleanedAssetCodes":  ["CN001","CN002","CN003","CN004","CN006","CN007","CN008","CN009","CN011","CN012","CN013"],
-                                   "remainingCodes":  ["CN010","CP-LENS-BLT","CP-LENS-RAY","CP-LENS-WSX"],
-                                   "finding":  "New wrappers mask the previous large top-left logo and place the official logo at 220x59 on a white 1200x1200 frame. Text on product bodies may remain and must be audited. CN010 and CP-LENS-BLT/RAY/WSX still use old/poster assets. The final SVG composition requires browser visual review before publication.",
+                                   "cleanedAssetCodes":  ["CN001","CN002","CN003","CN004","CN006","CN007","CN008","CN009","CN011","CN012","CN013","CP-LENS-BLT","CP-LENS-RAY","CP-LENS-WSX"],
+                                   "remainingCodes":  ["CN010"],
+                                   "finding":  "New wrappers mask the previous large top-left logo and place the official logo at 220x59 on a white 1200x1200 frame. Three lens products use product-area crops that omit the poster/header copy; product geometry is preserved. Text on product bodies may remain and must be audited. CN010 exact nozzle identity for BM114S remains unverified. The final SVG composition requires browser visual review before publication.",
                                    "products":  [
                                                     {"code":"CN001","previous":"assets/repaired/parts-clean/CN001-clean.svg","current":"assets/repaired/logo-standardized/CN001.svg"},
                                                     {"code":"CN002","previous":"assets/repaired/parts-clean/CN002-TRA-clean.svg","current":"assets/repaired/logo-standardized/CN002.svg"},
@@ -167,7 +167,10 @@
                                                     {"code":"CN009","previous":"assets/repaired/parts-clean/CN009-clean.png","current":"assets/repaired/logo-standardized/CN009.svg"},
                                                     {"code":"CN011","previous":"assets/repaired/parts-clean/CN011-clean.png","current":"assets/repaired/logo-standardized/CN011.svg"},
                                                     {"code":"CN012","previous":"assets/repaired/parts-clean/CN012-clean.png","current":"assets/repaired/logo-standardized/CN012.svg"},
-                                                    {"code":"CN013","previous":"assets/repaired/parts-clean/CN013-clean.svg","current":"assets/repaired/logo-standardized/CN013.svg"}
+                                                    {"code":"CN013","previous":"assets/repaired/parts-clean/CN013-clean.svg","current":"assets/repaired/logo-standardized/CN013.svg"},
+                                                    {"code":"CP-LENS-BLT","previous":"../CP-LENS-BLT.png","current":"assets/repaired/logo-standardized/CP-LENS-BLT.svg","sourceCopy":"assets/repaired/logo-standardized/CP-LENS-BLT-source.png"},
+                                                    {"code":"CP-LENS-RAY","previous":"assets/repaired/cd1f9832ed2830fe06.jpg","current":"assets/repaired/logo-standardized/CP-LENS-RAY.svg"},
+                                                    {"code":"CP-LENS-WSX","previous":"assets/repaired/971c02ba38fe41e2ee.jpg","current":"assets/repaired/logo-standardized/CP-LENS-WSX.svg"}
                                                   ],
                                    "rollbackReference":  "PARTS-IMAGE-ROLLBACK.json and the original image paths in data.js."
                                },
