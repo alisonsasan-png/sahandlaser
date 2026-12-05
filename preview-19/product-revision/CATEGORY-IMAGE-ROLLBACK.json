@@ -87,7 +87,7 @@
       ]
     },
     "marking": {
-      "status": "partial; ML-004 logo placement corrected locally, category audit pending",
+      "status": "partial; ML-004 logo placement deployed, category audit pending",
       "count": 9,
       "completed": 1,
       "products": [
@@ -95,7 +95,7 @@
           "code": "ML-004",
           "previous": "assets/repaired/ML-004-catalog.png",
           "current": "assets/repaired/ML-004-catalog-logo-position.svg",
-          "note": "Preserves the existing product render, masks the misplaced top-right logo, and places the official logo at top-left. Roll back by removing the ML-004 override from app.js. Visual pixel render verification and publication remain pending."
+          "note": "Preserves the existing product render, masks the misplaced top-right logo, and places the official logo at top-left. Commit 35fbfd3 is on main; page, app.js and SVG return HTTP 200 and public app.js contains the override. Browser navigation timed out, so visual review is pending. Roll back by removing the ML-004 override from app.js."
         }
       ]
     }
