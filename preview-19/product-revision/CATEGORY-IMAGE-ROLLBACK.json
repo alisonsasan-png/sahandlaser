@@ -87,7 +87,7 @@
       ]
     },
     "marking": {
-      "status": "partial; ML-004 deployed, ML-007 local pending validation/publication, category audit pending",
+      "status": "partial; ML-004 and ML-007 deployed; visual review and remaining category audit pending",
       "count": 9,
       "completed": 1,
       "inProgress": 1,
@@ -103,7 +103,7 @@
           "previous": "../assets/images/catalog/MARK-DESKTOP-FIBER_0032.jpg",
           "current": "assets/repaired/ML-007-clean.svg",
           "source": "../assets/images/catalog/مارکینگ فایبر رومیزی - MARK-DESKTOP-FIBER.jpg",
-          "note": "Corrects the main-image misassignment from an estimated dimension poster to the matching local product photo; crops external poster text, masks identified old branding/labels, and adds the official logo top-left. Original image and drawing paths remain. Existing drawing measurements still require source verification. Local only; run validator and visually review before publishing. Roll back by removing the ML-007 override from app.js."
+          "note": "Corrects the main-image misassignment from an estimated dimension poster to the matching local product photo; crops external poster text, masks identified old branding/labels, and adds the official logo top-left. Commit af93b1c is on main; product/category pages, app.js, SVG and source photo return HTTP 200; public app.js contains the override. Browser visual review remains pending after Page.navigate timeout. Original image and drawing paths remain; existing drawing measurements still require source verification. Roll back by removing the ML-007 override from app.js."
         }
       ]
     }
