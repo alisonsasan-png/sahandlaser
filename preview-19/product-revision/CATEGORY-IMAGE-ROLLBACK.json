@@ -155,7 +155,14 @@
                                    "productsAudited":  15,
                                    "cleanedAssetCodes":  ["CN001","CN002","CN003","CN004","CN006","CN007","CN008","CN009","CN011","CN012","CN013","CP-LENS-BLT","CP-LENS-RAY","CP-LENS-WSX"],
                                    "remainingCodes":  ["CN010"],
-                                   "finding":  "New wrappers mask the previous large top-left logo and place the official logo at 220x59 on a white 1200x1200 frame. Three lens products use product-area crops that omit the poster/header copy; product geometry is preserved. Text on product bodies may remain and must be audited. CN010 exact nozzle identity for BM114S remains unverified. The final SVG composition requires browser visual review before publication.",
+                                   "finding":  "New wrappers mask the previous large top-left logo and place the official logo at 220x59 on a white 1200x1200 frame. Three lens products use product-area crops that omit the poster/header copy; product geometry is preserved. Text on product bodies may remain and must be audited. CN010 active source was visually inspected locally: it depicts a single copper nozzle and includes the non-logo caption 'CATALOG VISUAL - NO X-RAY GENERATED'; visual appearance alone does not prove exact BM114S/TRA identity. The similarly named root catalog file assets/images/catalog/CN010.jpg is invalid/unreadable and was preserved. No CN010 override was made. Browser page rendering and final SVG composition review remain pending before publication.",
+                                   "audit":  {
+                                                  "code":  "CN010",
+                                                  "previous":  "assets/repaired/ee441ecf25eac070c7.jpg",
+                                                  "current":  "unchanged; no replacement selected",
+                                                  "verification":  "Local visual review confirms a copper nozzle and a baked-in promotional caption; exact BM114S match is unproven. Root catalog assets/images/catalog/CN010.jpg is unreadable as an image. No replacement or destructive change made.",
+                                                  "rollback":  "No change to revert; preserve the active source and remove no original files."
+                                              },
                                    "products":  [
                                                     {"code":"CN001","previous":"assets/repaired/parts-clean/CN001-clean.svg","current":"assets/repaired/logo-standardized/CN001.svg"},
                                                     {"code":"CN002","previous":"assets/repaired/parts-clean/CN002-TRA-clean.svg","current":"assets/repaired/logo-standardized/CN002.svg"},
