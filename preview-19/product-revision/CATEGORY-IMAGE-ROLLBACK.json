@@ -1,0 +1,92 @@
+{
+  "scope": "Preview 19 category image refresh; first phase welding",
+  "standard": {
+    "canvas": "1200x1200",
+    "background": "#ffffff",
+    "logo": "preview-19/assets/logo-sahand-red.jpg, 220x64, upper-left",
+    "visibleText": "Only the official Sahand Laser logo may be visible; remove all other captions, labels, watermarks, and writing from the final product image without changing product geometry.",
+    "method": "SVG composition with existing product sources; originals preserved"
+  },
+  "rollback": "Remove only the matching product code from preview-19/app.js imageOverrides; do not delete new or original images.",
+  "phases": {
+    "welding": {
+      "status": "static-validation-passed-visual-review-pending",
+      "count": 13,
+      "products": [
+        {
+          "code": "WL-001",
+          "previous": "../assets/images/catalog/WL-001_0055-white.png?v=wl001-final-20261121",
+          "current": "assets/repaired/category-logo-refresh/WL-001.svg"
+        },
+        {
+          "code": "WL-002",
+          "previous": "assets/product-main/WL-002-main.jpg",
+          "current": "assets/repaired/category-logo-refresh/WL-002.svg"
+        },
+        {
+          "code": "WL-003",
+          "previous": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%84%DB%8C%D8%B2%D8%B1%20Air-Cooled%20-%20WL-003.jpg",
+          "current": "assets/repaired/category-logo-refresh/WL-003.svg"
+        },
+        {
+          "code": "WL-004",
+          "previous": "assets/product-main/WL-004-main.jpg",
+          "current": "assets/repaired/category-logo-refresh/WL-004.svg"
+        },
+        {
+          "code": "WL-005",
+          "previous": "assets/product-main/WL-005-main.jpg",
+          "current": "assets/repaired/category-logo-refresh/WL-005.svg"
+        },
+        {
+          "code": "WL-006",
+          "previous": "assets/repaired/35b9f919ed3f06b250.jpg",
+          "current": "assets/repaired/category-logo-refresh/WL-006.svg"
+        },
+        {
+          "code": "WL-007",
+          "previous": "assets/repaired/37383e5ee5a8e9e10c.jpg",
+          "current": "assets/repaired/category-logo-refresh/WL-007.svg"
+        },
+        {
+          "code": "WL-008",
+          "previous": "assets/repaired/9e8b1e7c0c4cbbdf59.jpg",
+          "current": "assets/repaired/category-logo-refresh/WL-008.svg"
+        },
+        {
+          "code": "WL-009",
+          "previous": "assets/repaired/039e4e48ad91fb958f.jpg",
+          "current": "assets/repaired/category-logo-refresh/WL-009.svg"
+        },
+        {
+          "code": "WL-010",
+          "previous": "assets/repaired/0774cc14b441acdb9c.jpg",
+          "current": "assets/repaired/category-logo-refresh/WL-010.svg"
+        },
+        {
+          "code": "WELD-1500",
+          "previous": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%201500%20%D9%88%D8%A7%D8%AA%20-%20WELD-1500.jpg",
+          "current": "assets/repaired/category-logo-refresh/WELD-1500.svg"
+        },
+        {
+          "code": "WELD-2000",
+          "previous": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%202000%20%D9%88%D8%A7%D8%AA%20-%20WELD-2000.jpg",
+          "current": "assets/repaired/category-logo-refresh/WELD-2000.svg"
+        },
+        {
+          "code": "WELD-3000",
+          "previous": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%203000%20%D9%88%D8%A7%D8%AA%20-%20WELD-3000.jpg",
+          "current": "assets/repaired/category-logo-refresh/WELD-3000.svg"
+        }
+      ]
+    }
+  },
+  "pendingCategories": [
+    "marking",
+    "cleaning",
+    "source",
+    "head",
+    "parts",
+    "consumables"
+  ]
+}

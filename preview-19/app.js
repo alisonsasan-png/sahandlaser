@@ -24,7 +24,20 @@
     'CN012': 'assets/repaired/parts-clean/CN012-clean.png',
     'CN013': 'assets/repaired/parts-clean/CN013-clean.svg',
     'CT-004': 'assets/repaired/parts-clean/CT-004-clean.png',
-    'CT-010': 'assets/repaired/parts-clean/CT-010-clean.png'
+    'CT-010': 'assets/repaired/parts-clean/CT-010-clean.png',
+    'WL-001': 'assets/repaired/category-logo-refresh/WL-001.svg',
+    'WL-002': 'assets/repaired/category-logo-refresh/WL-002.svg',
+    'WL-003': 'assets/repaired/category-logo-refresh/WL-003.svg',
+    'WL-004': 'assets/repaired/category-logo-refresh/WL-004.svg',
+    'WL-005': 'assets/repaired/category-logo-refresh/WL-005.svg',
+    'WL-006': 'assets/repaired/category-logo-refresh/WL-006.svg',
+    'WL-007': 'assets/repaired/category-logo-refresh/WL-007.svg',
+    'WL-008': 'assets/repaired/category-logo-refresh/WL-008.svg',
+    'WL-009': 'assets/repaired/category-logo-refresh/WL-009.svg',
+    'WL-010': 'assets/repaired/category-logo-refresh/WL-010.svg',
+    'WELD-1500': 'assets/repaired/category-logo-refresh/WELD-1500.svg',
+    'WELD-2000': 'assets/repaired/category-logo-refresh/WELD-2000.svg',
+    'WELD-3000': 'assets/repaired/category-logo-refresh/WELD-3000.svg'
   };
   for (const product of window.SAHAND_DATA.products) {
     if (imageOverrides[product.code]) product.image = imageOverrides[product.code];
