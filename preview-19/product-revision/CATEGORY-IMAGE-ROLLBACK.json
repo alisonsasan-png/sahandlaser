@@ -10,11 +10,14 @@
   "rollback": "Remove only the matching product code from preview-19/app.js imageOverrides; do not delete new or original images.",
   "phases": {
     "welding": {
-      "status": "published-http-verified-visual-review-pending",
+      "status": "correction-required; currently published SVGs add the logo but retain source-image captions and marks; do not treat as compliant",
       "count": 13,
       "commit": "fd33add",
       "pagesDeployment": "success",
-      "publicAssetHttp": "200 for all 13 welding SVGs",
+      "publicAssetHttp": "200 for all 13 welding SVGs; HTTP success does not verify visual compliance",
+      "knownIssue": "Published SVG wrappers only overlay the official logo and do not remove existing text embedded in source images. User correctly reported that the requested text cleanup was not done. New generative cleanup trials altered product geometry/components and were rejected; their PNGs are not active site assets.",
+      "correctionRule": "Preserve original assets and published versions for rollback. Do not publish regenerated assets unless the exact product geometry is visually checked. Remove all text/marks other than the official small Sahand logo, use white background and consistent square framing.",
+      "rollbackCurrent": "Restore any product immediately by removing its code from preview-19/app.js imageOverrides; original product.image in data.js remains unchanged.",
       "products": [
         {
           "code": "WL-001",
@@ -82,9 +85,23 @@
           "current": "assets/repaired/category-logo-refresh/WELD-3000.svg"
         }
       ]
+    },
+    "marking": {
+      "status": "partial; ML-004 logo placement corrected locally, category audit pending",
+      "count": 9,
+      "completed": 1,
+      "products": [
+        {
+          "code": "ML-004",
+          "previous": "assets/repaired/ML-004-catalog.png",
+          "current": "assets/repaired/ML-004-catalog-logo-position.svg",
+          "note": "Preserves the existing product render, masks the misplaced top-right logo, and places the official logo at top-left. Roll back by removing the ML-004 override from app.js. Visual pixel render verification and publication remain pending."
+        }
+      ]
     }
   },
   "pendingCategories": [
+    "welding-correction",
     "marking",
     "cleaning",
     "source",
