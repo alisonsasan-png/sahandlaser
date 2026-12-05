@@ -1,120 +1,128 @@
-{
-  "scope": "Preview 19 category image refresh; first phase welding",
-  "standard": {
-    "canvas": "1200x1200",
-    "background": "#ffffff",
-    "logo": "preview-19/assets/logo-sahand-red.jpg, 220x64, upper-left",
-    "visibleText": "Only the official Sahand Laser logo may be visible; remove all other captions, labels, watermarks, and writing from the final product image without changing product geometry.",
-    "method": "SVG composition with existing product sources; originals preserved"
-  },
-  "rollback": "Remove only the matching product code from preview-19/app.js imageOverrides; do not delete new or original images.",
-  "phases": {
-    "welding": {
-      "status": "correction-required; currently published SVGs add the logo but retain source-image captions and marks; do not treat as compliant",
-      "count": 13,
-      "commit": "fd33add",
-      "pagesDeployment": "success",
-      "publicAssetHttp": "200 for all 13 welding SVGs; HTTP success does not verify visual compliance",
-      "knownIssue": "Published SVG wrappers only overlay the official logo and do not remove existing text embedded in source images. User correctly reported that the requested text cleanup was not done. New generative cleanup trials altered product geometry/components and were rejected; their PNGs are not active site assets.",
-      "correctionRule": "Preserve original assets and published versions for rollback. Do not publish regenerated assets unless the exact product geometry is visually checked. Remove all text/marks other than the official small Sahand logo, use white background and consistent square framing.",
-      "rollbackCurrent": "Restore any product immediately by removing its code from preview-19/app.js imageOverrides; original product.image in data.js remains unchanged.",
-      "products": [
-        {
-          "code": "WL-001",
-          "previous": "../assets/images/catalog/WL-001_0055-white.png?v=wl001-final-20261121",
-          "current": "assets/repaired/category-logo-refresh/WL-001.svg"
-        },
-        {
-          "code": "WL-002",
-          "previous": "assets/product-main/WL-002-main.jpg",
-          "current": "assets/repaired/category-logo-refresh/WL-002.svg"
-        },
-        {
-          "code": "WL-003",
-          "previous": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%84%DB%8C%D8%B2%D8%B1%20Air-Cooled%20-%20WL-003.jpg",
-          "current": "assets/repaired/category-logo-refresh/WL-003.svg"
-        },
-        {
-          "code": "WL-004",
-          "previous": "assets/product-main/WL-004-main.jpg",
-          "current": "assets/repaired/category-logo-refresh/WL-004.svg"
-        },
-        {
-          "code": "WL-005",
-          "previous": "assets/product-main/WL-005-main.jpg",
-          "current": "assets/repaired/category-logo-refresh/WL-005.svg"
-        },
-        {
-          "code": "WL-006",
-          "previous": "assets/repaired/35b9f919ed3f06b250.jpg",
-          "current": "assets/repaired/category-logo-refresh/WL-006.svg"
-        },
-        {
-          "code": "WL-007",
-          "previous": "assets/repaired/37383e5ee5a8e9e10c.jpg",
-          "current": "assets/repaired/category-logo-refresh/WL-007.svg"
-        },
-        {
-          "code": "WL-008",
-          "previous": "assets/repaired/9e8b1e7c0c4cbbdf59.jpg",
-          "current": "assets/repaired/category-logo-refresh/WL-008.svg"
-        },
-        {
-          "code": "WL-009",
-          "previous": "assets/repaired/039e4e48ad91fb958f.jpg",
-          "current": "assets/repaired/category-logo-refresh/WL-009.svg"
-        },
-        {
-          "code": "WL-010",
-          "previous": "assets/repaired/0774cc14b441acdb9c.jpg",
-          "current": "assets/repaired/category-logo-refresh/WL-010.svg"
-        },
-        {
-          "code": "WELD-1500",
-          "previous": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%201500%20%D9%88%D8%A7%D8%AA%20-%20WELD-1500.jpg",
-          "current": "assets/repaired/category-logo-refresh/WELD-1500.svg"
-        },
-        {
-          "code": "WELD-2000",
-          "previous": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%202000%20%D9%88%D8%A7%D8%AA%20-%20WELD-2000.jpg",
-          "current": "assets/repaired/category-logo-refresh/WELD-2000.svg"
-        },
-        {
-          "code": "WELD-3000",
-          "previous": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%203000%20%D9%88%D8%A7%D8%AA%20-%20WELD-3000.jpg",
-          "current": "assets/repaired/category-logo-refresh/WELD-3000.svg"
-        }
-      ]
-    },
-    "marking": {
-      "status": "partial; ML-004 and ML-007 deployed; visual review and remaining category audit pending",
-      "count": 9,
-      "completed": 1,
-      "inProgress": 1,
-      "products": [
-        {
-          "code": "ML-004",
-          "previous": "assets/repaired/ML-004-catalog.png",
-          "current": "assets/repaired/ML-004-catalog-logo-position.svg",
-          "note": "Preserves the existing product render, masks the misplaced top-right logo, and places the official logo at top-left. Commit 35fbfd3 is on main; page, app.js and SVG return HTTP 200 and public app.js contains the override. Browser navigation timed out, so visual review is pending. Roll back by removing the ML-004 override from app.js."
-        },
-        {
-          "code": "ML-007",
-          "previous": "../assets/images/catalog/MARK-DESKTOP-FIBER_0032.jpg",
-          "current": "assets/repaired/ML-007-clean.svg",
-          "source": "../assets/images/catalog/مارکینگ فایبر رومیزی - MARK-DESKTOP-FIBER.jpg",
-          "note": "Corrects the main-image misassignment from an estimated dimension poster to the matching local product photo; crops external poster text, masks identified old branding/labels, and adds the official logo top-left. Commit af93b1c is on main; product/category pages, app.js, SVG and source photo return HTTP 200; public app.js contains the override. Browser visual review remains pending after Page.navigate timeout. Original image and drawing paths remain; existing drawing measurements still require source verification. Roll back by removing the ML-007 override from app.js."
-        }
-      ]
-    }
-  },
-  "pendingCategories": [
-    "welding-correction",
-    "marking",
-    "cleaning",
-    "source",
-    "head",
-    "parts",
-    "consumables"
-  ]
+﻿{
+    "scope":  "Preview 19 category image refresh; first phase welding",
+    "standard":  {
+                     "canvas":  "1200x1200",
+                     "background":  "#ffffff",
+                     "logo":  "preview-19/assets/logo-sahand-red.jpg, 220x64, upper-left",
+                     "visibleText":  "Only the official Sahand Laser logo may be visible; remove all other captions, labels, watermarks, and writing from the final product image without changing product geometry.",
+                     "method":  "SVG composition with existing product sources; originals preserved"
+                 },
+    "rollback":  "Remove only the matching product code from preview-19/app.js imageOverrides; do not delete new or original images.",
+    "phases":  {
+                   "welding":  {
+                                   "status":  "correction-required; currently published SVGs add the logo but retain source-image captions and marks; do not treat as compliant",
+                                   "count":  13,
+                                   "commit":  "fd33add",
+                                   "pagesDeployment":  "success",
+                                   "publicAssetHttp":  "200 for all 13 welding SVGs; HTTP success does not verify visual compliance",
+                                   "knownIssue":  "Published SVG wrappers only overlay the official logo and do not remove existing text embedded in source images. User correctly reported that the requested text cleanup was not done. New generative cleanup trials altered product geometry/components and were rejected; their PNGs are not active site assets.",
+                                   "correctionRule":  "Preserve original assets and published versions for rollback. Do not publish regenerated assets unless the exact product geometry is visually checked. Remove all text/marks other than the official small Sahand logo, use white background and consistent square framing.",
+                                   "rollbackCurrent":  "Restore any product immediately by removing its code from preview-19/app.js imageOverrides; original product.image in data.js remains unchanged.",
+                                   "products":  [
+                                                    {
+                                                        "code":  "WL-001",
+                                                        "previous":  "../assets/images/catalog/WL-001_0055-white.png?v=wl001-final-20261121",
+                                                        "current":  "assets/repaired/category-logo-refresh/WL-001.svg"
+                                                    },
+                                                    {
+                                                        "code":  "WL-002",
+                                                        "previous":  "assets/product-main/WL-002-main.jpg",
+                                                        "current":  "assets/repaired/category-logo-refresh/WL-002.svg"
+                                                    },
+                                                    {
+                                                        "code":  "WL-003",
+                                                        "previous":  "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%84%DB%8C%D8%B2%D8%B1%20Air-Cooled%20-%20WL-003.jpg",
+                                                        "current":  "assets/repaired/category-logo-refresh/WL-003.svg"
+                                                    },
+                                                    {
+                                                        "code":  "WL-004",
+                                                        "previous":  "assets/product-main/WL-004-main.jpg",
+                                                        "current":  "assets/repaired/category-logo-refresh/WL-004.svg"
+                                                    },
+                                                    {
+                                                        "code":  "WL-005",
+                                                        "previous":  "assets/product-main/WL-005-main.jpg",
+                                                        "current":  "assets/repaired/category-logo-refresh/WL-005.svg"
+                                                    },
+                                                    {
+                                                        "code":  "WL-006",
+                                                        "previous":  "assets/repaired/35b9f919ed3f06b250.jpg",
+                                                        "current":  "assets/repaired/category-logo-refresh/WL-006.svg"
+                                                    },
+                                                    {
+                                                        "code":  "WL-007",
+                                                        "previous":  "assets/repaired/37383e5ee5a8e9e10c.jpg",
+                                                        "current":  "assets/repaired/category-logo-refresh/WL-007.svg"
+                                                    },
+                                                    {
+                                                        "code":  "WL-008",
+                                                        "previous":  "assets/repaired/9e8b1e7c0c4cbbdf59.jpg",
+                                                        "current":  "assets/repaired/category-logo-refresh/WL-008.svg"
+                                                    },
+                                                    {
+                                                        "code":  "WL-009",
+                                                        "previous":  "assets/repaired/039e4e48ad91fb958f.jpg",
+                                                        "current":  "assets/repaired/category-logo-refresh/WL-009.svg"
+                                                    },
+                                                    {
+                                                        "code":  "WL-010",
+                                                        "previous":  "assets/repaired/0774cc14b441acdb9c.jpg",
+                                                        "current":  "assets/repaired/category-logo-refresh/WL-010.svg"
+                                                    },
+                                                    {
+                                                        "code":  "WELD-1500",
+                                                        "previous":  "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%201500%20%D9%88%D8%A7%D8%AA%20-%20WELD-1500.jpg",
+                                                        "current":  "assets/repaired/category-logo-refresh/WELD-1500.svg"
+                                                    },
+                                                    {
+                                                        "code":  "WELD-2000",
+                                                        "previous":  "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%202000%20%D9%88%D8%A7%D8%AA%20-%20WELD-2000.jpg",
+                                                        "current":  "assets/repaired/category-logo-refresh/WELD-2000.svg"
+                                                    },
+                                                    {
+                                                        "code":  "WELD-3000",
+                                                        "previous":  "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%203000%20%D9%88%D8%A7%D8%AA%20-%20WELD-3000.jpg",
+                                                        "current":  "assets/repaired/category-logo-refresh/WELD-3000.svg"
+                                                    }
+                                                ]
+                               },
+                   "marking":  {
+                                   "status":  "partial; ML-004 and ML-007 deployed with visual QA pending; ML-001..003 and ML-005 locally reviewed; remaining marking audit pending",
+                                   "count":  9,
+                                   "completed":  0,
+                                   "deployed":  2,
+                                   "visualReviewPending":  2,
+                                   "inProgress":  0,
+                                   "products":  [
+                                                    {
+                                                        "code":  "ML-005",
+                                                        "previous":  "assets/repaired/ML-005-catalog.png",
+                                                        "current":  "assets/repaired/ML-005-catalog.png; drawing: assets/product-main/ML-005-dimensions-final.svg",
+                                                        "note":  "Locally reviewed the square white main image and existing dimension drawing. Drawing shows the product photo plus three schematic views and 60×50×70 cm, matching the user's confirmed overall dimensions for ML-005. Fixed its embedded image reference with xml:base; local URL resolution now targets assets/repaired/ML-005-catalog.png. Browser render and public deployment verification remain pending. Roll back this fix by reverting the change to ML-005-dimensions.svg; preserve both original image and drawing."
+                                                    },
+                                                    {
+                                                        "code":  "ML-004",
+                                                        "previous":  "assets/repaired/ML-004-catalog.png",
+                                                        "current":  "assets/repaired/ML-004-catalog-logo-position.svg",
+                                                        "note":  "Preserves the existing product render, masks the misplaced top-right logo, and places the official logo at top-left. Commit 35fbfd3 is on main; page, app.js and SVG return HTTP 200 and public app.js contains the override. Browser navigation timed out, so visual review is pending. Roll back by removing the ML-004 override from app.js."
+                                                    },
+                                                    {
+                                                        "code":  "ML-007",
+                                                        "previous":  "../assets/images/catalog/MARK-DESKTOP-FIBER_0032.jpg",
+                                                        "current":  "assets/repaired/ML-007-clean.svg",
+                                                        "source":  "../assets/images/catalog/مارکینگ فایبر رومیزی - MARK-DESKTOP-FIBER.jpg",
+                                                        "note":  "Corrects the main-image misassignment from an estimated dimension poster to the matching local product photo; crops external poster text, masks identified old branding/labels, and adds the official logo top-left. Commit af93b1c is on main; product/category pages, app.js, SVG and source photo return HTTP 200; public app.js contains the override. Browser visual review remains pending after Page.navigate timeout. Original image and drawing paths remain; existing drawing measurements still require source verification. Roll back by removing the ML-007 override from app.js."
+                                                    }
+                                                ]
+                               }
+               },
+    "pendingCategories":  [
+                              "welding-correction",
+                              "marking",
+                              "cleaning",
+                              "source",
+                              "head",
+                              "parts",
+                              "consumables"
+                          ]
 }
