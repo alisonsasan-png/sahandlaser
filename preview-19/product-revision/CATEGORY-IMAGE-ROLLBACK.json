@@ -86,14 +86,34 @@
                                                     }
                                                 ]
                                },
+                   "cleaning":  {
+                                   "status":  "audited; source/model mismatch and embedded text prevent compliance; no image replacements published",
+                                   "count":  5,
+                                   "productsAudited":  5,
+                                   "products":  [
+                                                    {"code":"CL-001","previous":"../assets/images/catalog/CL-001_0001.jpg","finding":"Poster combines 200 W air-cooled product photo, old branding, dimensions and technical drawings; product is identifiable, but main-image crop and removal of body branding need exact visual review."},
+                                                    {"code":"CL-002","previous":"../assets/images/catalog/CL-002_0002.jpg","finding":"Source poster says water-cooled pulsed but the assigned product image is a different 300 W pulsed cleaner; catalog file also includes dimensions and labels. Product is listed as 500 W, so do not use this image as-is."},
+                                                    {"code":"CL-003","previous":"assets/repaired/ef4eb6a8fbe2cf1a90.jpg","finding":"Main image contains catalog watermark text and is duplicated by CLEAN-GENERIC; model match for the 1000 W pulsed unit is unverified."},
+                                                    {"code":"CL-004","previous":"../assets/images/catalog/CL-004_0003.jpg","finding":"Assigned product is 1500 W continuous; source poster shows a different 2000 W machine and includes old branding, captions and dimension drawings. Do not use as-is."},
+                                                    {"code":"CLEAN-GENERIC","previous":"assets/repaired/7c12759858e2bc6d98.jpg","finding":"Same effective image as CL-003, with catalog watermark; generic model match is unverified."}
+                                                  ],
+                                   "next":  "Find model-matched clean source images, then create per-code white square assets with the official logo. Preserve all originals; rollback by removing the imageOverrides entry for that code."
+                               },
                    "marking":  {
                                    "status":  "partial; ML-004 and ML-007 deployed with visual QA pending; ML-001..003 and ML-005 locally reviewed; remaining marking audit pending",
                                    "count":  9,
                                    "completed":  0,
                                    "deployed":  2,
                                    "visualReviewPending":  2,
-                                   "inProgress":  0,
+                                   "inProgress":  1,
                                    "products":  [
+                                                    {
+                                                        "code":  "ML-006",
+                                                        "previous":  "../assets/images/catalog/ML-006_0038.png",
+                                                        "current":  "assets/repaired/ML-006-clean.svg",
+                                                        "source":  "assets/repaired/ML-006-product-crop.png; catalog sheet: assets/repaired/quarantine/ML-006/ML-006-catalog-source.png",
+                                                        "note":  "Repository source ML-006_0038.png is a truncated PNG (786443 bytes; PIL raises Truncated File Read). The local catalog sheet visibly identifies Model ML-006 and shows the Inline machine. Cropped the full product into a standalone Preview 19 PNG; SVG uses white square canvas, small official logo upper-left, and a local mask over the visible body sticker. Original source sheet and corrupt original files are preserved. Dimension data is unavailable; do not infer. Local structural checks passed; browser visual review/publication pending. Roll back by removing only ML-006 from app.js imageOverrides."
+                                                    },
                                                     {
                                                         "code":  "ML-005",
                                                         "previous":  "assets/repaired/ML-005-catalog.png",

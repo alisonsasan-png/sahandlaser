@@ -31,6 +31,7 @@
     'WL-004': 'assets/repaired/category-logo-refresh/WL-004.svg',
     'WL-005': 'assets/repaired/category-logo-refresh/WL-005.svg',
     'ML-004': 'assets/repaired/ML-004-catalog-logo-position.svg',
+    'ML-006': 'assets/repaired/ML-006-clean.svg',
     'ML-007': 'assets/repaired/ML-007-clean.svg',
     'WL-006': 'assets/repaired/category-logo-refresh/WL-006.svg',
     'WL-007': 'assets/repaired/category-logo-refresh/WL-007.svg',
