@@ -99,6 +99,50 @@
                                                   ],
                                    "next":  "Find model-matched clean source images, then create per-code white square assets with the official logo. Preserve all originals; rollback by removing the imageOverrides entry for that code."
                                },
+                   "source":  {
+                                   "status":  "audited; text/logos and one likely model misassignment; replacements pending exact-source verification",
+                                   "count":  12,
+                                   "productsAudited":  12,
+                                   "findings":  [
+                                                    {"code":"FS001","finding":"Catalog visual watermark remains; compact source module otherwise visible."},
+                                                    {"code":"FS002","finding":"Promotional poster with captions and product labels; source module branding present."},
+                                                    {"code":"FS003","finding":"Raycus RFL-C1000 photo with overlaid title/logo and body text."},
+                                                    {"code":"FS004","finding":"Raycus RFL-C1500 photo with overlaid title/logo and body text."},
+                                                    {"code":"FS005","finding":"Raycus RFL-C2000 photo with overlaid title/logo and body text."},
+                                                    {"code":"FS006","finding":"RFL-C3000 image with caption/footer and Raycus logo on the unit."},
+                                                    {"code":"FS007","finding":"4000 W cabinet image with overlaid captions and manufacturer marks."},
+                                                    {"code":"FS008","finding":"6000 W cabinet image with overlaid captions and body marks."},
+                                                    {"code":"SRC-RAY-C3000S","finding":"Poster/banner text and manufacturer branding remain."},
+                                                    {"code":"SRC-RAY-C6000S","finding":"Poster/banner text and manufacturer branding remain."},
+                                                    {"code":"SRC-RAY-C4000S","finding":"Assigned image appears labeled RFL-C6000S; verify exact source before replacement."},
+                                                    {"code":"SRC-RAY-QCW150","finding":"Promotional caption and Raycus mark remain; module model appears consistent with QCW150/1500."}
+                                                  ],
+                                   "rollback":  "No imageOverrides changed during this audit; existing image paths remain active."
+                               },
+                   "head":  {
+                                   "status":  "audited; 17 product images contain promotional headers/branding; clean model-matched replacements pending",
+                                   "count":  17,
+                                   "productsAudited":  17,
+                                   "codes":  ["CH001","CH002","CH003","CH004","CH005","CP-RAY-BM110","CP-TRA","CP-CERAMIC","CTRL-FSCUT2000C","CTRL-FSCUT2000E","CTRL-FSCUT4000E","CP-RAY-BM114E","CP-RAY-BM115","CP-RAY-BM115E","CP-RAY-BM116E","CP-RAY-BT220","CP-RAY-BT240"],
+                                   "finding":  "Contact-sheet review found bilingual headings and Sahand/manufacturer banners baked into the source images. Several heads/controllers have small model/manufacturer labels on the product body; do not erase product geometry or misidentify heads. No overrides changed in this audit.",
+                                   "rollback":  "No imageOverrides changed; existing data.js paths remain active."
+                               },
+                   "parts":  {
+                                   "status":  "13 product images audited; white cutouts and new top-left logo exist, but old manufacturer/model text remains on equipment; strict no-text requirement not met",
+                                   "count":  13,
+                                   "productsAudited":  13,
+                                   "finding":  "Active images include chillers and SMC components in the actual parts category. Contact-sheet review shows manufacturer logos/model labels on chiller bodies and oversized Sahand marks on the image canvas. Existing prepared image assets are retained; no new override applied in this audit.",
+                                   "rollbackReference":  "PARTS-IMAGE-ROLLBACK.json; restore each data.js image path to its previous value."
+                               },
+                   "consumables":  {
+                                   "status":  "15 product images audited; 11 CN products use cleaned assets, four items still use old/poster assets; top-left logo scale and product labels need review",
+                                   "count":  15,
+                                   "productsAudited":  15,
+                                   "cleanedAssetCodes":  ["CN001","CN002","CN003","CN004","CN006","CN007","CN008","CN009","CN011","CN012","CN013"],
+                                   "remainingCodes":  ["CN010","CP-LENS-BLT","CP-LENS-RAY","CP-LENS-WSX"],
+                                   "finding":  "The effective image contact sheet shows white product cutouts with the official logo for listed cleaned CN assets. CN001/CN002 SVG logos are 360 px wide; raster files also show relatively large logos. The remaining four effective images still include poster/watermark branding or lack the requested new logo. Two effective SVGs failed raster decoding in the contact-sheet script but the project verifier found no missing nested assets; visually inspect them in a supported browser before approval.",
+                                   "rollbackReference":  "PARTS-IMAGE-ROLLBACK.json and the original image paths in data.js."
+                               },
                    "marking":  {
                                    "status":  "partial; ML-004 and ML-007 deployed with visual QA pending; ML-001..003 and ML-005 locally reviewed; remaining marking audit pending",
                                    "count":  9,
