@@ -10,8 +10,11 @@
   "rollback": "Remove only the matching product code from preview-19/app.js imageOverrides; do not delete new or original images.",
   "phases": {
     "welding": {
-      "status": "static-validation-passed-visual-review-pending",
+      "status": "published-http-verified-visual-review-pending",
       "count": 13,
+      "commit": "fd33add",
+      "pagesDeployment": "success",
+      "publicAssetHttp": "200 for all 13 welding SVGs",
       "products": [
         {
           "code": "WL-001",
