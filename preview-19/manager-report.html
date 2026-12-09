@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="گزارش مدیریتی توسعهٔ دیجیتال، وضعیت طراحی سایت سهند لیزر و فرصت‌های اجرایی هوش مصنوعی برای شرکت.">
+  <title>گزارش مدیریتی | سهند لیزر</title>
+  <style>
+    @font-face{font-family:Vazirmatn;src:url('assets/vazirmatn.woff2') format('woff2');font-display:swap}
+    :root{color-scheme:dark;--bg:#080d18;--panel:#101827;--panel2:#131e30;--line:#26364d;--ink:#eef4ff;--muted:#9aabc2;--red:#ff4859;--orange:#ff9d59;--cyan:#62e2e5;--green:#59d6a0;--yellow:#ffcb69;--radius:22px;--shadow:0 28px 80px #0005}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.85;overflow-x:hidden}a{color:inherit}button,input{font:inherit}.wrap{width:min(1180px,calc(100% - 36px));margin-inline:auto}.grid-bg{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(#91a8c00a 1px,transparent 1px),linear-gradient(90deg,#91a8c00a 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 92%)}.orb{position:fixed;z-index:-1;pointer-events:none;width:560px;height:560px;border-radius:50%;filter:blur(95px);opacity:.11;animation:drift 18s ease-in-out infinite alternate}.orb.one{background:var(--red);top:-260px;right:-150px}.orb.two{background:#238eae;bottom:-300px;left:-180px;animation-delay:-8s}@keyframes drift{to{transform:translate(55px,75px) scale(1.12)}}
+    .topbar{position:sticky;top:0;z-index:10;backdrop-filter:blur(18px);background:#080d18d9;border-bottom:1px solid #ffffff12}.topbar-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800}.brand img{width:46px;height:46px;object-fit:contain;background:white;border-radius:13px;padding:4px}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:.12em;direction:ltr}.nav{display:flex;gap:18px;overflow:auto;scrollbar-width:none}.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12px;transition:.2s}.nav a:hover{color:white}.top-date{font-size:11px;color:var(--muted);white-space:nowrap}
+    .hero{position:relative;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:42px;padding:66px 0 44px;min-height:480px}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:6px 12px;border:1px solid #ff66774c;border-radius:99px;color:#ff9da7;background:#ff48590d;font-size:11px}.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 #59d6a088;animation:pulse 2s infinite}@keyframes pulse{70%{box-shadow:0 0 0 9px #59d6a000}}h1{font-size:clamp(34px,5vw,62px);line-height:1.28;letter-spacing:-.045em;margin:18px 0 16px}.grad{background:linear-gradient(100deg,#fff 15%,#ffc1a8 50%,#ff6272 88%);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{color:#b6c3d7;max-width:660px;font-size:15px}.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.chip{padding:6px 10px;border:1px solid var(--line);border-radius:99px;font-size:10px;color:#c2cede;background:#0c1422}.hero-art{position:relative;display:grid;place-items:center;min-height:340px}.halo{position:absolute;width:310px;height:310px;border-radius:50%;border:1px solid #63799435;box-shadow:inset 0 0 70px #ff485911,0 0 90px #0eb5d510;animation:spin 35s linear infinite}.halo:before,.halo:after{content:"";position:absolute;border:1px dashed #62e2e53c;border-radius:50%;inset:27px;transform:rotateX(68deg) rotateZ(15deg)}.halo:after{inset:58px;transform:rotateY(67deg) rotateZ(-24deg);border-color:#ff7b7b55}@keyframes spin{to{transform:rotate(360deg)}}.core{position:relative;width:188px;height:188px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ff9c6a 0,#ff4859 24%,#842b55 52%,#15223a 77%);box-shadow:0 0 70px #ff48594f,inset -22px -25px 44px #060a13a8;animation:float 5s ease-in-out infinite}.core:before{content:"";position:absolute;inset:13px;border-radius:50%;border:1px solid #ffffff65}.core span{font-size:44px;font-weight:900;letter-spacing:-.08em;text-shadow:0 5px 24px #0008}.sat{position:absolute;width:13px;height:13px;background:var(--cyan);border-radius:50%;box-shadow:0 0 18px var(--cyan);top:46px;right:89px;animation:float 3.3s ease-in-out infinite}.sat.s2{top:auto;right:auto;bottom:55px;left:84px;width:8px;height:8px;background:var(--orange);box-shadow:0 0 16px var(--orange);animation-delay:-1s}@keyframes float{50%{transform:translateY(-10px)}}.art-label{position:absolute;bottom:4px;text-align:center;color:var(--muted);font-size:10px;letter-spacing:.08em;direction:ltr}
+    .section{padding:42px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:19px}.kicker{color:var(--cyan);font-size:10px;letter-spacing:.14em;direction:ltr;text-transform:uppercase}.section h2{font-size:clamp(22px,3vw,32px);margin:4px 0 0;letter-spacing:-.025em}.section-intro{max-width:530px;color:var(--muted);font-size:12px;margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.stat,.card,.panel{border:1px solid var(--line);background:linear-gradient(145deg,#121d2d,#0d1522);border-radius:var(--radius);box-shadow:var(--shadow)}.stat{padding:19px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;background:var(--glow,#ff4859);filter:blur(46px);opacity:.22;top:-40px;left:-30px}.stat .num{font-size:32px;font-weight:850;line-height:1.2;direction:ltr;text-align:right}.stat .label{font-size:12px;color:#c3cede;margin-top:9px}.stat .note{font-size:10px;color:var(--muted);margin-top:3px}
+    .status-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.panel{padding:22px}.status-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.status-top h3{margin:0;font-size:17px}.tag{font-size:10px;padding:4px 9px;border-radius:99px;border:1px solid #ffffff22;color:var(--yellow);background:#ffcb6910;white-space:nowrap}.tag.done{color:var(--green);background:#59d6a010;border-color:#59d6a044}.tag.plan{color:var(--cyan);background:#62e2e510;border-color:#62e2e544}.panel p{font-size:12px;color:#bac7d8}.evidence{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.evidence a,.evidence span{font-size:10px;color:#a9bacf;text-decoration:none;border:1px solid #ffffff17;padding:5px 8px;border-radius:8px}.evidence a:hover{border-color:var(--cyan);color:white}.callout{padding:13px 15px;border-right:3px solid var(--yellow);background:#ffcb690d;color:#e9d8b6;border-radius:0 12px 12px 0;font-size:11px;margin-top:14px}
+    .timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.timeline:before{content:"";position:absolute;top:18px;right:8%;left:8%;height:1px;background:linear-gradient(90deg,#62e2e555,#ff485966)}.milestone{position:relative;padding-top:41px}.dot{position:absolute;top:10px;right:12px;width:16px;height:16px;border:4px solid var(--bg);border-radius:50%;background:var(--accent,var(--red));box-shadow:0 0 0 1px var(--accent,var(--red)),0 0 16px var(--accent,var(--red))}.milestone .date{font-size:10px;color:var(--cyan)}.milestone h3{font-size:14px;margin:4px 0}.milestone p{font-size:11px;color:var(--muted);margin:0}.milestone .micro{display:inline-block;margin-top:8px;font-size:9px;color:#b7c7d9;border:1px solid #ffffff18;padding:2px 7px;border-radius:99px}
+    .roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.road-card{padding:19px;border-radius:var(--radius);border:1px solid var(--line);background:#0e1725;position:relative;overflow:hidden}.road-card:before{content:attr(data-step);position:absolute;left:12px;top:-19px;font-size:84px;font-weight:900;color:#ffffff08;line-height:1}.road-card h3{font-size:15px;margin:0 0 7px}.road-card p{font-size:11px;color:var(--muted);margin:0}.road-card .road-foot{border-top:1px solid #ffffff16;padding-top:10px;margin-top:14px;font-size:10px;color:#d4e2f1}.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.ai-card{padding:18px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(155deg,#121e2e,#0d1521);transition:transform .25s,border-color .25s}.ai-card:hover{transform:translateY(-4px);border-color:#62e2e577}.ai-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;font-size:19px;background:linear-gradient(140deg,#ff485924,#62e2e51b);border:1px solid #ffffff1c}.ai-card h3{font-size:14px;margin:11px 0 5px}.ai-card p{font-size:11px;color:var(--muted);margin:0}.ai-card .impact{font-size:10px;color:#9ee4ce;margin-top:12px}.safety{border-right:3px solid var(--cyan);padding:9px 12px;background:#62e2e509;border-radius:0 9px 9px 0;margin-top:11px;color:#c7d9e8;font-size:10px}
+    .calc{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.calc-form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.field input{width:100%;color:var(--ink);background:#080e19;border:1px solid var(--line);border-radius:10px;padding:9px 10px;outline:none}.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #62e2e510}.calc-results{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result{padding:15px;border-radius:15px;background:#09111c;border:1px solid #ffffff12}.result strong{display:block;font-size:24px;color:var(--cyan);direction:ltr;text-align:right}.result span{font-size:10px;color:var(--muted)}.calc-note{font-size:10px;color:var(--muted);margin:12px 0 0}
+    .decision{display:grid;grid-template-columns:1fr 1fr;gap:12px}.decision-item{padding:15px;border:1px solid #2a3a50;border-radius:15px;background:#111b29}.decision-item b{display:block;font-size:12px}.decision-item span{display:block;font-size:10px;color:var(--muted);margin-top:4px}.source-list{display:flex;flex-wrap:wrap;gap:8px}.source-list a{font-size:10px;color:#b9c9db;text-decoration:none;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#0d1522}.source-list a:hover{color:#fff;border-color:var(--cyan)}.foot{border-top:1px solid #ffffff16;padding:22px 0 34px;color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.pill-row{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid #ffffff19;border-radius:99px;padding:4px 9px;color:#bac9da;font-size:9px}.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}.reduced-motion *{animation-duration:.01ms!important;scroll-behavior:auto!important}
+    @media(max-width:900px){.hero{grid-template-columns:1fr .7fr;gap:14px}.stats{grid-template-columns:repeat(2,1fr)}.ai-grid{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(2,1fr)}.timeline:before{display:none}}
+    @media(max-width:640px){.wrap{width:min(100% - 24px,520px)}.topbar-inner{height:60px}.nav{display:none}.hero{display:block;padding:42px 0 15px;min-height:0}.hero-art{min-height:275px;margin-top:8px}.halo{width:245px;height:245px}.core{width:150px;height:150px}.core span{font-size:36px}.top-date{font-size:9px}.section{padding:28px 0}.section-head{display:block}.section-intro{margin-top:7px}.status-grid,.calc,.decision{grid-template-columns:1fr}.timeline,.roadmap,.ai-grid{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:15px}.stat .num{font-size:27px}.calc-form{gap:9px}.panel{padding:17px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div><div class="orb one" aria-hidden="true"></div><div class="orb two" aria-hidden="true"></div>
+  <header class="topbar"><div class="wrap topbar-inner">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="سهند لیزر"><span>گزارش مدیریتی<small>SAHAND · DIGITAL OPERATIONS</small></span></a>
+    <nav class="nav" aria-label="بخش‌های گزارش"><a href="#status">وضعیت</a><a href="#history">مسیر طراحی</a><a href="#roadmap">برنامهٔ اجرا</a><a href="#ai">هوش مصنوعی</a><a href="#savings">صرفه‌جویی</a></nav>
+    <div class="top-date">به‌روزرسانی گزارش: ۹ دسامبر ۲۰۲۶</div>
+  </div></header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <span class="eyebrow"><i class="pulse"></i> گزارش تصمیم‌ساز · توسعهٔ دیجیتال شرکت</span>
+        <h1>سایت امروز کجاست؟<br><span class="grad">قدم بعدی چه ارزشی می‌سازد؟</span></h1>
+        <p class="lead">گزارش یکپارچهٔ طراحی Preview 19، کارهای ثبت‌شده، ریسک‌های باز و نقشهٔ کاربردی هوش مصنوعی برای سهند لیزر؛ با تمرکز بر کیفیت قابل‌اندازه‌گیری، کاهش دوباره‌کاری و حفظ کنترل انسانی.</p>
+        <div class="hero-meta"><span class="chip">مخاطب: مدیریت</span><span class="chip">مبنای وضعیت پروژه: یادداشت‌های ثبت‌شده تا ۵ دسامبر ۲۰۲۶</span><span class="chip">گزارش مالی: سناریویی، نه رقم قطعی</span></div>
+      </div>
+      <div class="hero-art" aria-label="نمای گرافیکی اتصال سیستم‌های دیجیتال">
+        <div class="halo"></div><div class="core"><span>AI</span></div><i class="sat"></i><i class="sat s2"></i>
+        <div class="art-label">DESIGN → DATA → AUTOMATION → VERIFIED VALUE</div>
+      </div>
+    </section>
+
+    <section class="wrap section reveal" id="status">
+      <div class="section-head"><div><div class="kicker">EXECUTIVE SNAPSHOT</div><h2>تصویر سریع پروژه</h2></div><p class="section-intro">شمارنده‌ها از فایل‌های پروژه گرفته شده‌اند. «مسیر موجود» به‌معنای تأیید کیفیت بصری همهٔ تصاویر نیست.</p></div>
+      <div class="stats">
+        <article class="stat" style="--glow:#62e2e5"><div class="num">۹۷</div><div class="label">محصول ثبت‌شده</div><div class="note">در دادهٔ Preview 19</div></article>
+        <article class="stat" style="--glow:#ff4859"><div class="num">۸</div><div class="label">دستهٔ محصول</div><div class="note">ساختار کاتالوگ فعلی</div></article>
+        <article class="stat" style="--glow:#ffcb69"><div class="num">۱۳</div><div class="label">دارایی تصویری جوش</div><div class="note">منتشر شده؛ بازبینی دیداری هنوز باز است</div></article>
+        <article class="stat" style="--glow:#9c82ff"><div class="num">۲۶</div><div class="label">محصول با مشخصات ساختاریافتهٔ ناقص</div><div class="note">نیازمند تطبیق با کاتالوگ معتبر</div></article>
+      </div>
+      <div class="status-grid" style="margin-top:15px">
+        <article class="panel">
+          <div class="status-top"><h3>الان روی چه چیزی متمرکزیم؟</h3><span class="tag plan">در انتظار تأیید روند</span></div>
+          <p>تمرکز نزدیک، بازبینی واقعی ۱۳ تصویر محصولات جوش در Preview 19 است: خودِ مدل دستگاه حفظ شود، قاب‌ها یکسان باشند، پس‌زمینه سفید و نشان رسمی بالا-چپ باشد. کاربر خواسته ابتدا همین گزارش را بررسی کند؛ تا تأیید او، اصلاح تازه‌ای برای تصاویر شروع نشده است.</p>
+          <div class="evidence"><a href="products.html?cat=welding">فهرست محصولات جوش</a><a href="AI-HANDOFF.md">یادداشت تحویل</a><span>Preview 12 مبنا و دست‌نخورده می‌ماند</span></div>
+        </article>
+        <article class="panel">
+          <div class="status-top"><h3>کیفیت و مواردی که هنوز باید بسته شوند</h3><span class="tag">نیازمند بازبینی</span></div>
+          <p>گزارش پروژه می‌گوید ۱۳ فایل جوش منتشر و مسیرهایشان بررسی شده‌اند، اما اتصال مرورگر برای بازبینی رندر timeout شده است. همچنین نوشته‌های باقی‌مانده در بعضی عکس‌های منبع با معیار نهایی سازگار نیستند. پاسخ ۲۰۰ فایل، اثبات کیفیت تصویر روی صفحه نیست.</p>
+          <div class="callout">پیش از اعلام اتمام: رندر هر محصول دیده شود، مدل درست باشد، متن ناخواسته نمانده باشد و مسیر بازگشت تغییر آماده باشد.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section reveal" id="history">
+      <div class="section-head"><div><div class="kicker">DESIGN JOURNEY</div><h2>مسیر طراحی و کارهای ثبت‌شده</h2></div><p class="section-intro">این خط زمانی تاریخ‌های موجود در handoff را نشان می‌دهد، نه زمان حضور یا ساعت‌کار افراد.</p></div>
+      <div class="timeline">
+        <article class="milestone" style="--accent:#62e2e5"><i class="dot"></i><div class="date">ساختار فعلی</div><h3>کاتالوگ مستقل Preview 19</h3><p>داده و رندر محصول جدا شده‌اند؛ ۹۷ محصول در ۸ دسته و صفحات فهرست/جزئیات در دسترس‌اند.</p><span class="micro">زیرساخت محتوا</span></article>
+        <article class="milestone" style="--accent:#59d6a0"><i class="dot"></i><div class="date">۲ دسامبر ۲۰۲۶</div><h3>اصلاح هدفمند CT-013</h3><p>منبع رسمی و قاب تمیز مستقل ثبت شد؛ فایل قبلی حفظ و امکان برگشت مستند شد.</p><span class="micro">منبع و override قابل‌بازگشت</span></article>
+        <article class="milestone" style="--accent:#ffcb69"><i class="dot"></i><div class="date">۵ دسامبر ۲۰۲۶</div><h3>دارایی‌های جوش منتشر شدند</h3><p>۱۳ قاب مستقل و checker مسیرها را تأیید کردند؛ بازبینی نهایی تصویر در مرورگر pending ماند.</p><span class="micro">commit fd33add / HTTP 200 ≠ QA بصری</span></article>
+        <article class="milestone" style="--accent:#ff6677"><i class="dot"></i><div class="date">اکنون · ۹ دسامبر ۲۰۲۶</div><h3>گزارش مدیریتی و اولویت بعد</h3><p>این صفحه نقشهٔ وضعیت و فرصت‌ها را یک‌جا می‌آورد؛ اقدام تصویری بعدی منوط به تأیید روند از سوی مدیر است.</p><span class="micro">گزارش شفاف و قابل پیگیری</span></article>
+      </div>
+      <div class="status-grid" style="margin-top:17px">
+        <article class="panel"><div class="status-top"><h3>کارهای انجام‌شده با شاهد ثبت‌شده</h3><span class="tag done">ثبت‌شده</span></div><p>checker تصویر ۹۷ محصول را بررسی کرده و در اجرای ثبت‌شده مسیر مؤثر گم‌شده گزارش نکرده است. دارایی‌های اصلاحی قطعات با نسخهٔ قبلی و مسیر بازگشت نگهداری شده‌اند. برای ML-004 و ML-007 نیز اصلاح‌های مستقل منتشر شده است؛ با این حال، یادداشت‌ها محدودیت بازبینی دیداری را صریحاً ثبت می‌کنند.</p><div class="evidence"><a href="product-revision/SITE-AUDIT-PLAN.md">برنامه و نتایج ممیزی</a><a href="product-revision/CATEGORY-IMAGE-ROLLBACK.json">فهرست بازگشت تصاویر</a><a href="AI-HANDOFF.md">جزئیات و تاریخچه</a></div></article>
+        <article class="panel"><div class="status-top"><h3>ریسک‌هایی که مدیریت باید بداند</h3><span class="tag">باز</span></div><p>۲۶ رکورد محصول مشخصات ساختاریافتهٔ کامل ندارند؛ ۱۴ فایل با پسوند JPG در کاتالوگ ریشه محتوای JPEG معتبر نیستند و از تصاویر مؤثر کنار گذاشته شده‌اند. شباهت تصویر به‌تنهایی برای اثبات یکسان‌بودن مدل کافی نیست.</p><div class="callout">رویکرد: هیچ مدل یا عدد فنی حدس زده نشود؛ منبع و تصمیم هر تغییر در گزارش و manifest ثبت شود.</div></article>
+      </div>
+      <article class="panel" style="margin-top:14px"><div class="status-top"><h3>چرا این کار به مالک اجراییِ بین‌رشته‌ای نیاز دارد؟</h3><span class="tag plan">نقش پیشنهادی</span></div><p>در این پروژه، تصمیم طراحی فقط انتخاب رنگ یا چیدمان نیست: کد محصول باید با مدل واقعی، فایل منبع، دادهٔ فهرست، رندر صفحه، نسخهٔ بازگشت و معیار پذیرش هماهنگ باشد. همین زنجیره در اتوماسیون هم تکرار می‌شود: فرایند شرکت باید فهمیده شود، اتصال امن طراحی شود، خروجی با مسئول واقعی سنجیده شود و صرفه‌جویی با داده ثبت شود. سپردن این زنجیره به یک مالک مشخص، از دوباره‌کاری بین طراحی، فروش و فناوری اطلاعات کم می‌کند و مسئولیت نتیجه را روشن نگه می‌دارد.</p><div class="pill-row"><span class="pill">شناخت محصول</span><span class="pill">طراحی و داده</span><span class="pill">کنترل کیفیت</span><span class="pill">اتوماسیون امن</span><span class="pill">سنجش اثر</span></div></article>
+    </section>
+
+    <section class="wrap section reveal" id="roadmap">
+      <div class="section-head"><div><div class="kicker">DELIVERY ROADMAP</div><h2>از کار تصویری تا عملیات خودکار</h2></div><p class="section-intro">هر مرحله خروجی قابل‌تحویل، معیار پذیرش و مسئول تأیید دارد؛ پروژه‌های هوش مصنوعی هنوز پیشنهاد هستند.</p></div>
+      <div class="roadmap">
+        <article class="road-card" data-step="01"><span class="tag plan">اولویت فعلی</span><h3>بستن کیفیت جوش</h3><p>بازبینی ۱۳ تصویر، اصلاح موردی، تطبیق مدل و ثبت نسخهٔ برگشت؛ سپس بررسی عمومی صفحه.</p><div class="road-foot">خروجی: ۱۳ کارت تأییدشده + گزارش شواهد</div></article>
+        <article class="road-card" data-step="02"><span class="tag">گام بعد</span><h3>ممیزی دسته‌به‌دسته</h3><p>به ترتیب مقرر، marking، cleaning، source، head، قطعات و consumables؛ هر دسته جداگانه بررسی و تحویل شود.</p><div class="road-foot">خروجی: manifest، معیار QA و backlog روشن</div></article>
+        <article class="road-card" data-step="03"><span class="tag">پایهٔ داده</span><h3>تکمیل مشخصات معتبر</h3><p>۲۶ رکورد ناقص با کاتالوگ و سند سازنده تطبیق داده شوند؛ اطلاعات مبهم با برچسب «نیازمند تأیید» بماند.</p><div class="road-foot">خروجی: کاتالوگ قابل اعتماد برای فروش و AI</div></article>
+      </div>
+      <div class="panel" style="margin-top:14px"><div class="status-top"><h3>چارچوب نمونهٔ پایلوت هوش مصنوعی · ۴ هفته</h3><span class="tag plan">پیشنهادی، نیازمند تصویب</span></div><div class="timeline" style="margin-top:12px">
+        <article class="milestone" style="--accent:#62e2e5"><i class="dot"></i><div class="date">هفتهٔ ۱</div><h3>شناخت و خط مبنا</h3><p>نقشهٔ فرایند، تعداد اسناد، زمان متوسط، استثناها و مالک داده ثبت شود.</p></article>
+        <article class="milestone" style="--accent:#59d6a0"><i class="dot"></i><div class="date">هفتهٔ ۲</div><h3>آزمایش خواندنی</h3><p>نمونهٔ محدود و کم‌خطر؛ پیشنهاد استخراج داده، بدون ثبت یا ارسال خودکار.</p></article>
+        <article class="milestone" style="--accent:#ffcb69"><i class="dot"></i><div class="date">هفتهٔ ۳</div><h3>تأیید انسانی در حلقه</h3><p>پیش‌نویس فاکتور/پاسخ ساخته شود؛ مسئول مجاز آن را تأیید یا اصلاح کند.</p></article>
+        <article class="milestone" style="--accent:#ff6677"><i class="dot"></i><div class="date">هفتهٔ ۴</div><h3>تصمیم بر اساس داده</h3><p>زمان ذخیره‌شده، دقت، نرخ اصلاح، استثنا و هزینه بررسی شود؛ سپس توقف یا توسعه.</p></article>
+      </div><div class="pill-row" style="margin-top:15px"><span class="pill">دقیقه به‌ازای هر سند</span><span class="pill">دقت ورود داده</span><span class="pill">نرخ اصلاح دستی</span><span class="pill">تحویل موفق</span><span class="pill">هزینهٔ ماهانه</span></div></div>
+    </section>
+
+    <section class="wrap section reveal" id="ai">
+      <div class="section-head"><div><div class="kicker">AI OPPORTUNITY MAP</div><h2>فرصت‌های هوش مصنوعی برای سهند لیزر</h2></div><p class="section-intro">هدف، کم‌کردن ورود تکراری داده و تأخیر است؛ نه حذف نظارت مالی، فنی یا انسانی.</p></div>
+      <div class="ai-grid">
+        <article class="ai-card"><div class="ai-icon">⛓</div><h3>لایهٔ اتصال امن با MCP</h3><p>یک دستیار با مجوزهای محدود به کاتالوگ، موجودی، CRM و اسناد وصل شود. شروع از خواندن؛ نوشتن و ارسال فقط پس از تأیید صریح، همراه ثبت رخداد.</p><div class="impact">ارزش: یک نقطهٔ دسترسی کنترل‌شده به داده‌های پراکنده</div><div class="safety">MCP ابزار دسترسی است؛ کنترل دسترسی، رضایت، کمترین مجوز و ثبت رویداد باید در طراحی سامانه پیاده شود.</div></article>
+        <article class="ai-card"><div class="ai-icon">✉</div><h3>پیش‌فاکتور و ارسال فاکتور</h3><p>از پیشنهاد تأییدشده پیش‌نویس فاکتور ساخته شود؛ بعد از تأیید فروش/مالی، به مشتری ارسال و رسید تحویل و خطا پیگیری شود. اطلاعات مالیاتی از اتصال مجاز و تنظیمات حسابدار پیروی کند.</p><div class="impact">ارزش: کاهش کپی‌کاری، خطای ورود و زمان پیگیری</div><div class="safety">ارسال خودکار فقط برای سند نهاییِ تأییدشده؛ مبلغ، تخفیف و مالیات بدون تأیید تغییر نکنند.</div></article>
+        <article class="ai-card"><div class="ai-icon">▤</div><h3>دستیار حسابداری و تطبیق</h3><p>OCR اسناد، پیشنهاد سرفصل، تطبیق فاکتور/پرداخت و ساخت گزارش مدیریت. دفتر رسمی و گزارش مدیریتی از دادهٔ مرجع واحد تغذیه شوند؛ گزارش مدیریتی جای دفاتر رسمی یا حسابرسی نیست.</p><div class="impact">ارزش: بستن سریع‌تر مغایرت‌ها و آماده‌شدن گزارش ماهانه</div><div class="safety">سامانهٔ پنهان یا دو دفتر ناسازگار طراحی نمی‌شود؛ ثبت نهایی و گزارش قانونی با تأیید حسابدار مسئول.</div></article>
+        <article class="ai-card"><div class="ai-icon">⇄</div><h3>پروندهٔ واردات و ترخیص</h3><p>اسناد حمل/فاکتور/OCR در یک پرونده جمع شوند؛ مغایرت نام، تعداد، ارزش و سررسید مجوز هشدار بگیرد؛ برای کد تعرفه فقط پیشنهاد مستند ارائه شود.</p><div class="impact">ارزش: کاهش رفت‌وبرگشت برای یافتن سند و پیگیری دستی وضعیت</div><div class="safety">اظهارنامه، ارزش‌گذاری، مجوزها و ارسال نهایی با کارشناس/حق‌العمل‌کار تأیید شود.</div></article>
+        <article class="ai-card"><div class="ai-icon">◈</div><h3>دستیار فروش و دانش محصول</h3><p>پاسخ فارسی/انگلیسی به پرسش‌های متداول، پیشنهاد محصول بر اساس نیاز مشتری، جست‌وجو در کاتالوگ و پیش‌نویس پاسخ فروش؛ ارجاع سریع مورد نامطمئن به کارشناس.</p><div class="impact">ارزش: پاسخ سریع‌تر، حفظ دانش فنی و پیگیری یکنواخت سرنخ‌ها</div><div class="safety">ادعای توان یا مشخصات فقط از محتوای تأییدشدهٔ محصول تولید شود.</div></article>
+        <article class="ai-card"><div class="ai-icon">⌁</div><h3>پیش‌بینی موجودی و خدمات</h3><p>مصرف قطعات، زمان تأمین و سوابق تعمیر برای هشدار کمبود یا اولویت‌بندی سرویس تحلیل شوند؛ خروجی ابتدا پیشنهاد خرید/برنامه‌ریزی باشد.</p><div class="impact">ارزش: کاهش خرید اضطراری و خواب دستگاه مشتری</div><div class="safety">تصمیم خرید و تعهد زمان تحویل نزد مسئول مربوط باقی می‌ماند.</div></article>
+      </div>
+      <div class="callout" style="margin-top:14px">ترتیب پیشنهادی: ابتدا پاک‌سازی داده و گردش پیش‌فاکتور؛ سپس یک پایلوت حسابداری/فاکتور با دادهٔ واقعیِ محدود؛ پس از سنجش خطا و صرفه‌جویی، اتصال‌های نوشتنی یا فرآیندهای ترخیص بررسی شوند.</div>
+    </section>
+
+    <section class="wrap section reveal" id="savings">
+      <div class="section-head"><div><div class="kicker">CAPACITY & ROI</div><h2>صرفه‌جویی را با دادهٔ خود شرکت بسنجیم</h2></div><p class="section-intro">ماشین‌حساب زیر سناریو می‌سازد؛ نتیجه، وعده یا اندازه‌گیری واقعی شرکت نیست.</p></div>
+      <div class="calc">
+        <article class="panel"><div class="status-top"><h3>برآورد ظرفیت آزادشده از پردازش فاکتور</h3><span class="tag plan">سناریوی قابل‌ویرایش</span></div><p>تعداد فاکتور و زمان رسیدگی را از دادهٔ واقعی ماهانه جایگزین کنید. اگر دقت فرایند پایین باشد، زمان بازبینی انسانی را هم در «زمان پس از اتوماسیون» حساب کنید.</p>
+          <div class="calc-form">
+            <div class="field"><label for="vol">تعداد فاکتور در ماه</label><input id="vol" type="number" min="0" value="300" inputmode="numeric"></div>
+            <div class="field"><label for="before">دقیقهٔ رسیدگی فعلی به هر فاکتور</label><input id="before" type="number" min="0" step="0.5" value="5" inputmode="decimal"></div>
+            <div class="field"><label for="after">دقیقهٔ بازبینی پس از اتوماسیون</label><input id="after" type="number" min="0" step="0.5" value="1" inputmode="decimal"></div>
+            <div class="field"><label for="rate">هزینهٔ بارگذاری‌شدهٔ یک ساعت کار (تومان)</label><input id="rate" type="number" min="0" value="1000000" inputmode="numeric"></div>
+          </div>
+        </article>
+        <article class="panel"><div class="status-top"><h3>نتیجهٔ نمونه</h3><span class="tag">ماهانه</span></div><div class="calc-results" style="margin-top:15px"><div class="result"><strong id="hours">۲۰</strong><span>ساعت ظرفیت آزادشده</span></div><div class="result"><strong id="money">۲۰٬۰۰۰٬۰۰۰</strong><span>ارزش ظرفیت با نرخ ورودی (تومان)</span></div></div><p class="calc-note">مثال اولیه: ۳۰۰ فاکتور × ۴ دقیقه صرفه‌جویی = ۲۰ ساعت در ماه. ارزش پولی با نرخ ۱,۰۰۰,۰۰۰ تومان برای هر ساعت صرفاً ورودی آزمایشی است؛ هزینهٔ نرم‌افزار، کنترل خطا و زمان راه‌اندازی از آن کم نشده است.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap section reveal" id="decisions">
+      <div class="section-head"><div><div class="kicker">MANAGEMENT INPUT</div><h2>برای شروع پایلوت چه تصمیمی لازم است؟</h2></div><p class="section-intro">تصمیم‌ها کوچک و مرحله‌ای‌اند تا هزینه و ریسک قبل از توسعهٔ کامل دیده شوند.</p></div>
+      <div class="decision">
+        <div class="decision-item"><b>۱. تأیید معیار تصاویر جوش</b><span>رندر واقعی هر ۱۳ محصول، حفظ مدل، قاب هم‌اندازه، زمینهٔ سفید، نشان بالا-چپ و نبود متن اضافی.</span></div>
+        <div class="decision-item"><b>۲. انتخاب یک فرایند پرتکرار برای پایلوت</b><span>پیشنهاد شروع: دریافت سفارش تا پیش‌فاکتور؛ داده و زمان پایه قبل از اتوماسیون ثبت شود.</span></div>
+        <div class="decision-item"><b>۳. تعیین مرجع هر نوع داده</b><span>کاتالوگ فنی، موجودی، قیمت، حسابداری و اسناد واردات؛ تعیین مالک و مسئول تأیید هرکدام.</span></div>
+        <div class="decision-item"><b>۴. معرفی تأییدکنندگان انسانی</b><span>مسئول فروش/مالی برای فاکتور، حسابدار برای ثبت رسمی، و کارشناس مجاز برای اسناد گمرکی.</span></div>
+      </div>
+    </section>
+
+    <section class="wrap section reveal" id="sources">
+      <div class="section-head"><div><div class="kicker">TRACEABLE SOURCES</div><h2>مبنای گزارش</h2></div><p class="section-intro">پیوندها برای پیگیری‌اند؛ مقررات و اتصال‌ها پیش از اجرا با مسئول مالی/حقوقی شرکت تطبیق داده شوند.</p></div>
+      <div class="source-list">
+        <a href="AI-HANDOFF.md">گزارش تحویل و سوابق Preview 19</a>
+        <a href="product-revision/SITE-AUDIT-PLAN.md">برنامه و نتایج ممیزی سایت</a>
+        <a href="product-revision/CATEGORY-IMAGE-ROLLBACK.json">سوابق و بازگشت تصاویر</a>
+        <a href="https://modelcontextprotocol.io/specification/2026-07-28" target="_blank" rel="noopener">مشخصات رسمی MCP</a>
+        <a href="https://media.defense.gov/2026/Jun/02/2003943289/-1/-1/0/CSI_MCP_SECURITY.PDF" target="_blank" rel="noopener">راهنمای امنیتی MCP از NSA</a>
+        <a href="https://tp.tax.gov.ir/" target="_blank" rel="noopener">درگاه سامانهٔ مؤدیان</a>
+        <a href="https://epl.irica.ir/" target="_blank" rel="noopener">پنجرهٔ واحد تجارت فرامرزی گمرک</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap foot"><span>گزارش مدیریتی Preview 19 · سهند لیزر · آخرین یادداشت اجرایی منبع: ۵ دسامبر ۲۰۲۶</span><span>این صفحه عمومی است؛ اطلاعات مشتری، مبلغ واقعی، رمز یا اطلاعات محرمانه در آن درج نشده.</span></footer>
+  <script>
+    const fa = new Intl.NumberFormat('fa-IR');
+    const ids = ['vol','before','after','rate'];
+    function calc(){
+      const [v,b,a,r] = ids.map(id => Math.max(0,Number(document.getElementById(id).value)||0));
+      const hrs = v*Math.max(0,b-a)/60;
+      document.getElementById('hours').textContent = fa.format(Math.round(hrs*10)/10);
+      document.getElementById('money').textContent = fa.format(Math.round(hrs*r));
+    }
+    ids.forEach(id => document.getElementById(id).addEventListener('input',calc)); calc();
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.08});
+    document.querySelectorAll('.reveal').forEach(node => observer.observe(node));
+  </script>
+</body>
+</html>
