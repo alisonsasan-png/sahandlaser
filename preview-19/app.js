@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   'use strict';
   document.head.insertAdjacentHTML('beforeend', '<style id="related-family-image-size">.product-information + section.section.shell > .product-grid > .product-card > .product-picture{height:260px;min-height:260px;overflow:hidden;background:#fff;padding:12px;display:flex;align-items:center;justify-content:center}.product-information + section.section.shell > .product-grid > .product-card > .product-picture > .image-frame{width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center;background:#fff}.product-information + section.section.shell > .product-grid > .product-card > .product-picture img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center}</style>');
   const externalKnowledge = [
@@ -25,21 +25,21 @@
     'CN013': 'assets/repaired/parts-clean/CN013-clean.svg',
     'CT-004': 'assets/repaired/parts-clean/CT-004-clean.png',
     'CT-010': 'assets/repaired/parts-clean/CT-010-clean.png',
-    'WL-001': 'assets/repaired/preview12-welding-clean/WL-001-clean.png',
-    'WL-002': 'assets/repaired/preview12-welding-clean/WL-002-clean.png',
-    'WL-003': 'assets/repaired/preview12-welding-clean/WL-003-clean.png',
-    'WL-004': 'assets/repaired/preview12-welding-clean/WL-004-clean.png',
-    'WL-005': 'assets/repaired/preview12-welding-clean/WL-005-clean.png',
+    'WL-001': 'assets/welding-products/WL-001-main.png',
+    'WL-002': 'assets/welding-products/WL-002-main.png',
+    'WL-003': 'assets/welding-products/WL-003-main.png',
+    'WL-004': 'assets/welding-products/WL-004-main.png',
+    'WL-005': 'assets/welding-products/WL-005-main.png',
     'ML-004': 'assets/repaired/ML-004-catalog-logo-position.svg',
     'ML-007': 'assets/repaired/ML-007-clean.svg',
-    'WL-006': 'assets/repaired/preview12-welding-clean/WL-006-clean.png',
-    'WL-007': 'assets/repaired/preview12-welding-clean/WL-007-clean.png',
-    'WL-008': 'assets/repaired/preview12-welding-clean/WL-008-clean.png',
-    'WL-009': 'assets/repaired/preview12-welding-clean/WL-009-clean.png',
-    'WL-010': 'assets/repaired/preview12-welding-clean/WL-010-clean.png',
-    'WELD-1500': 'assets/repaired/preview12-welding-clean/WELD-1500-clean.png',
-    'WELD-2000': 'assets/repaired/preview12-welding-clean/WELD-2000-clean.png',
-    'WELD-3000': 'assets/repaired/preview12-welding-clean/WELD-3000-clean.png'
+    'WL-006': 'assets/welding-products/WL-006-main.png',
+    'WL-007': 'assets/welding-products/WL-007-main.png',
+    'WL-008': 'assets/welding-products/WL-008-main.png',
+    'WL-009': 'assets/welding-products/WL-009-main.png',
+    'WL-010': 'assets/welding-products/WL-010-main.png',
+    'WELD-1500': 'assets/welding-products/WELD-1500-main.png',
+    'WELD-2000': 'assets/welding-products/WELD-2000-main.png',
+    'WELD-3000': 'assets/welding-products/WELD-3000-main.png'
   };
   for (const product of window.SAHAND_DATA.products) {
     if (imageOverrides[product.code]) product.image = imageOverrides[product.code];
@@ -375,4 +375,3 @@
     document.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;sub='all';apply();}const s=e.target.closest('[data-sub]');if(s){sub=s.dataset.sub;apply();}if(e.target.closest('[data-reset]')){cat='all';sub='all';search.value='';apply();}if(e.target.closest('#view-toggle')){listView=!listView;document.getElementById('view-toggle').setAttribute('aria-pressed',String(listView));apply();}});
     search.addEventListener('input',apply);sort.addEventListener('change',apply);apply();
   }})();
-
