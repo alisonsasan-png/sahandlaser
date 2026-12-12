@@ -2346,7 +2346,7 @@
         "publicDirectAssetScreenshot": "preview-19/product-revision/downloads/CN013-public-asset-direct-qa-2026-12-12.png",
         "publicDirectAssetScreenshotSha256": "EB2D17EB4357C0872ACF8FB430D2FF824BD96910663C0114D941CD9464316521"
       },
-      "publication": "Corrected v2 is local and not yet published; verify its public rendering after the next Pages deployment.",
+      "publication": "Published in commit 4e0d07785a2b62d17f8b551c5a984da86b44434a; Pages action 49006867994 completed successfully. Public product/category HTML returns HTTP 200 and contains the 20261212am cache token and v2 mapping. Public v2 SVG returns HTTP 200 and its downloaded SHA-256 exactly matches local (495AA23675A0B9B7BE572FF048709E48DAF9900255D8EDA1B04D3C0041AB8D81). Browser navigation for public visual QA failed with Chrome bridge Page.navigate timeout and landed on chrome-error; therefore public visual approval remains pending. Public asset copy preserved at product-revision/downloads/CN013-public-v2-asset-qa-2026-12-12.svg.",
       "rollback": "Remove only the CN013 imageOverrides entry in preview-19/app.js and bump the app cache token; the unchanged data.js path restores the original poster. Preserve the source poster, previous candidate files, new SVG, and screenshots."
     }
   }
