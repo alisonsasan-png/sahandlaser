@@ -2580,7 +2580,7 @@
     "scope": ["CL-001", "CL-002", "CL-003", "CL-004", "CLEAN-GENERIC"],
     "method": "Read-only review of current Preview 19 records, previously downloaded public catalog images/drawings, and web search for exact official model/power matches.",
     "findings": {
-      "CL-001": "Record names portable 200 W. Current source is a 1536x1024 catalog poster marked 200 W and 600x350x600 mm; exact model and dimensions remain unverified. Source SHA-256 91B9B2142336F64E6592E40D0B190AA498EC1DE098FD0AA9ADB465F9D53D204F.",
+      "CL-001": "Record names portable 200 W. Current source is a 1536x1024 catalog poster marked 200 W and 600x350x600 mm; exact model and dimensions remain unverified. Visual recheck confirms an old Sahand logo is baked onto the machine body as well as in the poster. A simple crop would leave the body mark; no retouched candidate was activated. Source SHA-256 91B9B2142336F64E6592E40D0B190AA498EC1DE098FD0AA9ADB465F9D53D204F.",
       "CL-002": "Record says pulsed 500 W; active catalog poster is explicitly CLEAN-300W. Its separate drawing shows 1050x650x1100 mm but is not confirmed for this record. Main source SHA-256 DFC4FA977E65678D313ABAD4A0E3D9457CECA6EC5DD4BE32FC59181032991B62; drawing SHA-256 235D49B32486958F7799297B8A4F068E1C9FCF4F8072860AE2040F366E639BC4.",
       "CL-003": "Record says pulsed 1000 W; active generic cleaner image SHA-256 6BD83AB6DB4B4BF14F0B3698A70BAE372DA12DFC4CE61CF11EDA61D782DF3F5B is identical to CLEAN-GENERIC.",
       "CL-004": "Record says continuous 1500 W; active catalog poster says CLEAN-2000W. Both drawing files are byte-identical and describe the 2000 W source. Main source SHA-256 11FD992A048B7C221EBE7883C171BC3976A9D0E32D42AFAA75B014A97EE82A0E; each drawing SHA-256 FC1A7C96EF87D1F30038128ABFF0F5B2591DDEBB2C70E82FDBE30F27751F2009.",
@@ -2597,5 +2597,36 @@
     "decision": "No generic capability or power value was assigned to an exact SKU. The audit did not change product data or images.",
     "nextStep": "Obtain the manufacturer's/owner's SKU-to-model mapping and technical datasheets for the listed codes, then add only explicitly supported fields.",
     "rollback": "No rollback required; read-only source review."
+  },
+  "cleaningAndCuttingIdentitySearch2026-12-13": {
+    "scope": ["CL-001", "CL-002", "CL-003", "CL-004", "CLEAN-GENERIC", "CT-008", "CT-009", "CT-010", "CT-013"],
+    "officialSources": ["https://sahandlaser.com/services/", "https://sahandlaser.com/", "https://sahandlaser.com/product-test/"],
+    "findings": "An official-source search was attempted, but the search returned no inspectable page contents and direct page opening failed in the research tool. Therefore no new technical claim is confirmed by this attempt. The SKU conflicts documented in cleaningIdentityReview2026-12-13 and CT identity review entries remain unresolved.",
+    "decision": "No image, drawing, model, or power override was changed. Treat this attempt as inconclusive, not as manufacturer verification.",
+    "nextStep": "Retry the official pages through the connected Chrome browser if reachable; otherwise request owner/manufacturer mapping and model-specific datasheets or original product photos. Preserve current assets until identity is confirmed.",
+    "rollback": "No rollback required; read-only source-access attempt."
+  },
+  "WL002004CatalogDimensions2026-12-13": {
+    "scope": ["WL-002", "WL-004"],
+    "catalogSources": {
+      "WL-002": {"file":"assets/images/catalog/WL-002_0057.jpg","sha256":"019C2F4E61F80F81EAB44F04A52D8474431E2E2EDA7D0617FA34C7EFC30B48BF","catalogDimensions":"1000 x 600 x 1450 mm","activeCleanImage":"preview-19/assets/repaired/category-logo-refresh/WL-002-clean-v2.svg","activeCleanImageSha256":"47847AD561E8C5FD5D0093B3B84A9667BBBEB57C670798CA6A1B189E741203CE"},
+      "WL-004": {"file":"assets/images/catalog/WL-004_0060.jpg","sha256":"792EE35B4CE805DA66EE3A9F481AAFF0F2A190816D485246FE75C2280F131859","catalogDimensions":"600 x 350 x 600 mm","activeCleanImage":"preview-19/assets/repaired/category-logo-refresh/WL-004-clean-v2.svg","activeCleanImageSha256":"02371ED57C3E5150FE0C8A96711E975D5F4D705CABDAE727B83535C45A8D16A1"}
+    },
+    "classification": "Catalog-reported dimensions only; not independently confirmed by the manufacturer. Values are displayed in source order as overall dimensions, with a note to confirm before ordering.",
+    "change": "Added one source-qualified overall-dimensions row to each product's Preview 19 specOverrides. Images, catalog source images, separate drawing overrides, source data.js, and other product versions were not changed. Cache token bumped to 19-image-corrections-20261213d across 127 references in 147 HTML files.",
+    "localVisualQa": {
+      "WL-002": {"screenshot":"preview-19/product-revision/downloads/WL-002-local-page-qa-2026-12-13.png","sha256":"D1DCEC6DAEE5497987788301DE5B6C5144E4EEB5D9D2EF475872A59BC6134735","bytes":106984,"finding":"Chrome local screenshot shows correct product title/code, clean image with small logo on white, catalog-reported dimensions with confirmation note, and separate drawing section."},
+      "WL-004": {"screenshot":"preview-19/product-revision/downloads/WL-004-local-page-qa-2026-12-13.png","sha256":"09A5EEB6C3772735C8E6EB39874FE2D8A6E4227217B0FC5D5F7543C514C7229C","bytes":107901,"finding":"Chrome local screenshot shows correct product title/code, clean image with small logo on white, catalog-reported dimensions with confirmation note, and separate drawing section."}
+    },
+    "rollback": "Remove only the WL-002 and WL-004 entries added under specOverrides in preview-19/app.js, then issue a fresh app cache token with bump-app-cache.mjs. This restores their prior no-structured-spec display; no original files need to be removed or overwritten."
+  },
+  "WL001CatalogDimensionAndDrawing2026-12-13": {
+    "scope": ["WL-001"],
+    "catalogSource": {"file":"assets/images/catalog/WL-001_0055.jpg","sha256":"640D85DDE92201A045B616C17281384F7CF7BA2BA46C418E35D170B26ACF6F71","bytes":310078,"finding":"Same-code catalog composite labels overall dimensions L=700, W=350, H=650 mm. Catalog-reported only; confirm before ordering."},
+    "drawingRetained": {"file":"assets/images/catalog/WL-001_0056.png","sha256":"6A5359E38A0C3C43747D65C1B100A780EB92D4B4867D40649E385E277DDEF252","dimensions":"1536x1024","finding":"Full dimension drawing; visually loaded in product gallery."},
+    "change": "Added a catalog-reported dimensions row with a confirmation warning to Preview 19 only. Suppressed the promotional composite WL-001_0055.jpg from the displayed drawing gallery; retained the separate full drawing WL-001_0056.png. No source catalog asset or data.js record was edited or deleted. App cache token is 19-image-corrections-20261213f.",
+    "activeCleanImage": {"file":"preview-19/assets/repaired/category-logo-refresh/WL-001-clean-v2-embedded.svg","sha256":"56B530B9BBBB2DCCC84F0877DF5C725CD9A011A28812B0C55B7D0A56820C11A7","embeddedPngSha256":"EE0588E6264E3714F7A872878AB8539E4092699556FB98B2CE470CCF02C4A909"},
+    "localVisualQa": {"screenshot":"preview-19/product-revision/downloads/WL-001-local-page-qa-2026-12-13.png","sha256":"A9664A46BFECD3E0321136EED30FCCF4C924698448940FD5A86397D441676B68","bytes":97483,"finding":"Local Chrome showed the WL-001 product image on white with small upper-left logo, the catalog-reported dimensions row and confirmation note, and the retained full 0056 drawing. The 0055 promotional composite was not shown in the drawing gallery."},
+    "rollback": "Remove only the WL-001 specOverrides entry and WL-001 drawingOverrides entry added in preview-19/app.js, restore the previous gallery mapping from git if desired, and issue a fresh app cache token. Keep both catalog source files, the active image files, data.js, and QA screenshot."
   }
 }

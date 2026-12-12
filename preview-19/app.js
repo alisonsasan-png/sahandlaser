@@ -123,6 +123,7 @@
   const drawingOverrides = {
     'MK-FIBER-GENERIC': ['assets/repaired/MK-FIBER-GENERIC-dimensions-embedded-v1.svg'],
     'ML-005': ['assets/repaired/ML-005-dimensions-embedded-v2.svg'],
+    'WL-001': ['../assets/images/catalog/WL-001_0056.png'],
     'WL-002': ['assets/repaired/welding-dimensions/WL-002.svg'],
     'WL-004': ['assets/repaired/welding-dimensions/WL-004.svg'],
     'WL-005': ['assets/repaired/welding-dimensions/WL-005.svg'],
@@ -183,6 +184,15 @@
       ['پیکربندی', 'استاندارد، دو میز همراه با روتاری'],
       ['گارانتی', '۱۲ ماه'],
       ['خدمات پس از فروش', '۱۰ سال']
+    ],
+    'WL-001': [
+      ['ابعاد کلی گزارش‌شده در کاتالوگ، نیازمند تأیید پیش از سفارش', '۷۰۰ × ۳۵۰ × ۶۵۰ میلی‌متر']
+    ],
+    'WL-002': [
+      ['ابعاد کلی گزارش‌شده در کاتالوگ، نیازمند تأیید پیش از سفارش', '۱۰۰۰ × ۶۰۰ × ۱۴۵۰ میلی‌متر']
+    ],
+    'WL-004': [
+      ['ابعاد کلی گزارش‌شده در کاتالوگ، نیازمند تأیید پیش از سفارش', '۶۰۰ × ۳۵۰ × ۶۰۰ میلی‌متر']
     ],
     'CT-001': [
       ['طول بدنهٔ میز، طبق نقشهٔ مرجع CT-001', '۴۲۶۰ میلی‌متر'],
