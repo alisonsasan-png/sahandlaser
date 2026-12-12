@@ -2376,6 +2376,7 @@
     },
     "interpretation": "Power values are clearly labeled as selectable source options; the selected build for either site record is not known. The page-listed laser head and motion specs were not copied because they are configuration-dependent.",
     "change": "Added five source-backed rows per product to Preview 19 app.js specOverrides only. data.js and original assets are unchanged.",
+    "publication": "Commit d9a4716115a7dbedadfaa0690d0e7ba98d8de7a8; Pages action 49015849831 succeeded. Public cutting page and app.js return HTTP 200; HTML includes cache token 19-image-corrections-20261212ao. Public app.js has CT-004/005 override rows and its normalized SHA-256 matches local: 311290AF915CDF0D4D49583793646685C903A1B1A5957C34629C228949FAAA24. Public visual QA for detail pages remains pending because the browser connection times out.",
     "rollback": "Remove only CT-004 and CT-005 entries from Preview 19 specOverrides, then bump the app cache token."
   },
   "ct002003OfficialSpecs2026-12-12": {
