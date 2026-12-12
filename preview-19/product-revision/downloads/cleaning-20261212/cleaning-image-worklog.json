@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-12",
+  "scope": "Preview 19 cleaning-category product images",
+  "requestedStandard": {
+    "background": "white",
+    "logo": "small official Sahand Laser mark at upper-left",
+    "consistentSize": true,
+    "highQuality": true,
+    "overlayText": "logo only",
+    "drawings": "match existing dimension-drawing style; derive only from confirmed dimensions"
+  },
+  "downloadManifest": "download-manifest.json",
+  "visualInspection": "All downloaded main images and dimension source images were viewed locally. Source images contain posters/captions or an unverified generic product image; exact product and spec matches are not established for all records.",
+  "products": {
+    "CL-001": {
+      "previousImage": "../../../assets/images/catalog/CL-001_0001.jpg",
+      "downloadedSource": "CL-001-main.jpg",
+      "sourceSha256": "91B9B2142336F64E6592E40D0B190AA498EC1DE098FD0AA9ADB465F9D53D204F",
+      "sourceDimensions": "1536x1024",
+      "findings": "Poster states 200 W and 600x350x600 mm; site record says portable 200 W, but exact model/dimensions are not independently confirmed. Product body carries old logo. Prior crop and generated edits were rejected for text/detail/geometry issues.",
+      "activeChange": false,
+      "rollback": "Not applicable; existing mapping and original remain active and untouched."
+    },
+    "CL-002": {
+      "previousImage": "../../../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%D8%A7%D9%84%D8%B3%DB%8C%20300%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-300W.jpg",
+      "downloadedSource": "CL-002-main.jpg",
+      "sourceSha256": "DFC4FA977E65678D313ABAD4A0E3D9457CECA6EC5DD4BE32FC59181032991B62",
+      "sourceDimensions": "800x1260",
+      "drawingSource": "CL-002-drawing-CL-002_0002.jpg",
+      "drawingDimensions": "1536x1024",
+      "findings": "Main photo explicitly shows CLEAN-300W while site record says pulsed 500 W. Separate drawing depicts another cabinet and gives 1050x650x1100 mm without reconciling it to this image or record.",
+      "activeChange": false,
+      "rollback": "Not applicable; existing mapping and drawing remain active and untouched."
+    },
+    "CL-003": {
+      "previousImage": "../../../assets/repaired/ef4eb6a8fbe2cf1a90.jpg",
+      "downloadedSource": "CL-003-main.jpg",
+      "sourceSha256": "6BD83AB6DB4B4BF14F0B3698A70BAE372DA12DFC4CE61CF11EDA61D782DF3F5B",
+      "sourceDimensions": "1094x734",
+      "findings": "Image is a generic cleaner with baked catalog disclaimer; its model, 1000 W rating, and dimensions are unverified. This exact image is duplicated by CLEAN-GENERIC.",
+      "activeChange": false,
+      "rollback": "Not applicable; existing mapping remains active and untouched."
+    },
+    "CL-004": {
+      "previousImage": "../../../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%DB%8C%D9%88%D8%B3%D8%AA%D9%87%202000%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-2000W.jpg",
+      "downloadedSource": "CL-004-main.jpg",
+      "sourceSha256": "11FD992A048B7C221EBE7883C171BC3976A9D0E32D42AFAA75B014A97EE82A0E",
+      "sourceDimensions": "800x1260",
+      "drawingSources": ["CL-004-drawing-CL-004_0003.jpg", "CL-004-drawing-CL-004_0004.jpg"],
+      "drawingDimensions": "1536x1024",
+      "findings": "Main poster states CLEAN-2000W and shows LASER WELDING on the cabinet; site record says continuous 1500 W. Both downloaded drawing files are byte-identical and depict the 2000 W source, so dimensions cannot be assigned to the 1500 W product.",
+      "activeChange": false,
+      "rollback": "Not applicable; existing mapping and drawings remain active and untouched."
+    },
+    "CLEAN-GENERIC": {
+      "previousImage": "../../../assets/repaired/7c12759858e2bc6d98.jpg",
+      "downloadedSource": "CLEAN-GENERIC-main.jpg",
+      "sourceSha256": "6BD83AB6DB4B4BF14F0B3698A70BAE372DA12DFC4CE61CF11EDA61D782DF3F5B",
+      "sourceDimensions": "1094x734",
+      "findings": "Byte-identical to CL-003 image; generic model identity and dimensions unverified.",
+      "activeChange": false,
+      "rollback": "Not applicable; existing mapping remains active and untouched."
+    }
+  },
+  "validation": {
+    "downloadedFiles": 8,
+    "sha256": "download-manifest.json and image-verification.json",
+    "visual": "Source images visually inspected; exact/model claims and typography noted above.",
+    "deployment": "No site assets or mappings changed; nothing from this worklog was published."
+  },
+  "nextStep": "Obtain owner/manufacturer-confirmed clean main photos and model-specific dimensional drawings/specs for each code. Then create versioned derivatives, verify visually, update app mapping and rollback manifest, and publish only after review."
+}

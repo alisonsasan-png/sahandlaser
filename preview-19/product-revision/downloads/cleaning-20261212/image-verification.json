@@ -1,0 +1,50 @@
+﻿[
+    {
+        "file":  "CL-001-main.jpg",
+        "dimensions":  "1536x1024",
+        "bytes":  311120,
+        "sha256":  "91B9B2142336F64E6592E40D0B190AA498EC1DE098FD0AA9ADB465F9D53D204F"
+    },
+    {
+        "file":  "CL-002-drawing-CL-002_0002.jpg",
+        "dimensions":  "1536x1024",
+        "bytes":  299899,
+        "sha256":  "235D49B32486958F7799297B8A4F068E1C9FCF4F8072860AE2040F366E639BC4"
+    },
+    {
+        "file":  "CL-002-main.jpg",
+        "dimensions":  "800x1260",
+        "bytes":  91370,
+        "sha256":  "DFC4FA977E65678D313ABAD4A0E3D9457CECA6EC5DD4BE32FC59181032991B62"
+    },
+    {
+        "file":  "CL-003-main.jpg",
+        "dimensions":  "1094x734",
+        "bytes":  45897,
+        "sha256":  "6BD83AB6DB4B4BF14F0B3698A70BAE372DA12DFC4CE61CF11EDA61D782DF3F5B"
+    },
+    {
+        "file":  "CL-004-drawing-CL-004_0003.jpg",
+        "dimensions":  "1536x1024",
+        "bytes":  299713,
+        "sha256":  "FC1A7C96EF87D1F30038128ABFF0F5B2591DDEBB2C70E82FDBE30F27751F2009"
+    },
+    {
+        "file":  "CL-004-drawing-CL-004_0004.jpg",
+        "dimensions":  "1536x1024",
+        "bytes":  299713,
+        "sha256":  "FC1A7C96EF87D1F30038128ABFF0F5B2591DDEBB2C70E82FDBE30F27751F2009"
+    },
+    {
+        "file":  "CL-004-main.jpg",
+        "dimensions":  "800x1260",
+        "bytes":  87789,
+        "sha256":  "11FD992A048B7C221EBE7883C171BC3976A9D0E32D42AFAA75B014A97EE82A0E"
+    },
+    {
+        "file":  "CLEAN-GENERIC-main.jpg",
+        "dimensions":  "1094x734",
+        "bytes":  45897,
+        "sha256":  "6BD83AB6DB4B4BF14F0B3698A70BAE372DA12DFC4CE61CF11EDA61D782DF3F5B"
+    }
+]

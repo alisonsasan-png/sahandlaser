@@ -1,0 +1,90 @@
+﻿[
+    {
+        "code":  "CL-001",
+        "kind":  "main",
+        "file":  "CL-001-main.jpg",
+        "status":  "downloaded",
+        "bytes":  311120,
+        "sha256":  "91B9B2142336F64E6592E40D0B190AA498EC1DE098FD0AA9ADB465F9D53D204F",
+        "source":  "https://alisonsasan-png.github.io/sahandlaser/assets/images/catalog/CL-001_0001.jpg",
+        "dimensions":  "1536x1024",
+        "verifiedHash":  true
+    },
+    {
+        "code":  "CL-002",
+        "kind":  "main",
+        "file":  "CL-002-main.jpg",
+        "status":  "downloaded",
+        "bytes":  91370,
+        "sha256":  "DFC4FA977E65678D313ABAD4A0E3D9457CECA6EC5DD4BE32FC59181032991B62",
+        "source":  "https://alisonsasan-png.github.io/sahandlaser/assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%D8%A7%D9%84%D8%B3%DB%8C%20300%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-300W.jpg",
+        "dimensions":  "800x1260",
+        "verifiedHash":  true
+    },
+    {
+        "code":  "CL-002",
+        "kind":  "drawing",
+        "file":  "CL-002-drawing-CL-002_0002.jpg",
+        "status":  "downloaded",
+        "bytes":  299899,
+        "sha256":  "235D49B32486958F7799297B8A4F068E1C9FCF4F8072860AE2040F366E639BC4",
+        "source":  "https://alisonsasan-png.github.io/sahandlaser/assets/images/catalog/CL-002_0002.jpg",
+        "dimensions":  "1536x1024",
+        "verifiedHash":  true
+    },
+    {
+        "code":  "CL-003",
+        "kind":  "main",
+        "file":  "CL-003-main.jpg",
+        "status":  "downloaded",
+        "bytes":  45897,
+        "sha256":  "6BD83AB6DB4B4BF14F0B3698A70BAE372DA12DFC4CE61CF11EDA61D782DF3F5B",
+        "source":  "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/ef4eb6a8fbe2cf1a90.jpg",
+        "dimensions":  "1094x734",
+        "verifiedHash":  true
+    },
+    {
+        "code":  "CL-004",
+        "kind":  "main",
+        "file":  "CL-004-main.jpg",
+        "status":  "downloaded",
+        "bytes":  87789,
+        "sha256":  "11FD992A048B7C221EBE7883C171BC3976A9D0E32D42AFAA75B014A97EE82A0E",
+        "source":  "https://alisonsasan-png.github.io/sahandlaser/assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%DB%8C%D9%88%D8%B3%D8%AA%D9%87%202000%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-2000W.jpg",
+        "dimensions":  "800x1260",
+        "verifiedHash":  true
+    },
+    {
+        "code":  "CL-004",
+        "kind":  "drawing",
+        "file":  "CL-004-drawing-CL-004_0003.jpg",
+        "status":  "downloaded",
+        "bytes":  299713,
+        "sha256":  "FC1A7C96EF87D1F30038128ABFF0F5B2591DDEBB2C70E82FDBE30F27751F2009",
+        "source":  "https://alisonsasan-png.github.io/sahandlaser/assets/images/catalog/CL-004_0003.jpg",
+        "dimensions":  "1536x1024",
+        "verifiedHash":  true
+    },
+    {
+        "code":  "CL-004",
+        "kind":  "drawing",
+        "file":  "CL-004-drawing-CL-004_0004.jpg",
+        "status":  "downloaded",
+        "bytes":  299713,
+        "sha256":  "FC1A7C96EF87D1F30038128ABFF0F5B2591DDEBB2C70E82FDBE30F27751F2009",
+        "source":  "https://alisonsasan-png.github.io/sahandlaser/assets/images/catalog/CL-004_0004.jpg",
+        "dimensions":  "1536x1024",
+        "verifiedHash":  true
+    },
+    {
+        "code":  "CLEAN-GENERIC",
+        "kind":  "main",
+        "file":  "CLEAN-GENERIC-main.jpg",
+        "status":  "downloaded",
+        "bytes":  45897,
+        "sha256":  "6BD83AB6DB4B4BF14F0B3698A70BAE372DA12DFC4CE61CF11EDA61D782DF3F5B",
+        "source":  "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/7c12759858e2bc6d98.jpg",
+        "dimensions":  "1094x734",
+        "verifiedHash":  true
+    }
+]
