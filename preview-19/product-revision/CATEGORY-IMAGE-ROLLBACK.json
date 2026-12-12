@@ -2349,5 +2349,21 @@
       "publication": "Published in commit 4e0d07785a2b62d17f8b551c5a984da86b44434a; Pages action 49006867994 completed successfully. Public product/category HTML returns HTTP 200 and contains the 20261212am cache token and v2 mapping. Public v2 SVG returns HTTP 200 and its downloaded SHA-256 exactly matches local (495AA23675A0B9B7BE572FF048709E48DAF9900255D8EDA1B04D3C0041AB8D81). Browser navigation for public visual QA failed with Chrome bridge Page.navigate timeout and landed on chrome-error; therefore public visual approval remains pending. Public asset copy preserved at product-revision/downloads/CN013-public-v2-asset-qa-2026-12-12.svg.",
       "rollback": "Remove only the CN013 imageOverrides entry in preview-19/app.js and bump the app cache token; the unchanged data.js path restores the original poster. Preserve the source poster, previous candidate files, new SVG, and screenshots."
     }
+  },
+  "cleaningDuplicateImageRecheck2026-12-12": {
+    "scope": ["CL-003", "CLEAN-GENERIC"],
+    "finding": "Both active product records resolve to the same exact JPEG bytes despite distinct product records. The CL-003 and CLEAN-GENERIC active assets, and their preserved Base64-decoded catalog candidates, all have SHA-256 6BD83AB6DB4B4BF14F0B3698A70BAE372DA12DFC4CE61CF11EDA61D782DF3F5B. Direct visual inspection confirms the same gray/red cabinet and laser head in both. This proves a duplicate image, not that the image accurately identifies either code.",
+    "evidence": [
+      {"path": "preview-19/assets/repaired/ef4eb6a8fbe2cf1a90.jpg", "sha256": "6BD83AB6DB4B4BF14F0B3698A70BAE372DA12DFC4CE61CF11EDA61D782DF3F5B"},
+      {"path": "preview-19/assets/repaired/7c12759858e2bc6d98.jpg", "sha256": "6BD83AB6DB4B4BF14F0B3698A70BAE372DA12DFC4CE61CF11EDA61D782DF3F5B"},
+      {"path": "preview-19/assets/repaired/quarantine/base64-decoded/CL-003-decoded-candidate.jpg", "sha256": "6BD83AB6DB4B4BF14F0B3698A70BAE372DA12DFC4CE61CF11EDA61D782DF3F5B"},
+      {"path": "preview-19/assets/repaired/quarantine/base64-decoded/CLEAN-GENERIC-decoded-candidate.jpg", "sha256": "6BD83AB6DB4B4BF14F0B3698A70BAE372DA12DFC4CE61CF11EDA61D782DF3F5B"}
+    ],
+    "visualReview": [
+      {"path": "preview-19/product-revision/downloads/local-cleaning-review-20261212/cl-003-1000-cd665548.png", "sha256": "68C8A3C6D05854CF4C13C154E20D36CB6DBFC2B1C18B759426BA5D7504D6E506"},
+      {"path": "preview-19/product-revision/downloads/local-cleaning-review-20261212/cl-001-200-5ee497d6.png", "sha256": "196BE112D2C50C6AD36353BBF614CB8127FC38F4C62CAD680E0BA58B95B43B22"}
+    ],
+    "decision": "Do not fabricate a distinct machine image or assign this one by inference. Request exact model/source photos for CL-003 and CLEAN-GENERIC; maintain the existing mapping until a code-matched source is confirmed.",
+    "rollback": "No active file or mapping changed in this review. Preserve both active files and decoded candidates."
   }
 }
