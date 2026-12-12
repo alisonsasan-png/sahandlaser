@@ -2088,5 +2088,24 @@
     "externalSource": "https://hantencnc.com/product/new-backpack-type-200w-pulse-laser-cleaning-machine-small-laser-paint-remover",
     "decision": "Do not substitute the different HANTENCNC product. Keep the existing image mapping and rejected crop/generated candidates unchanged; find the exact original supplier/model or an owner-provided clean photo before editing.",
     "rollback": "No active mapping or source asset changed. Preserve the original poster and existing rejected candidates."
+  },
+  "middleMenuLogoDuplicateAudit2026-12-12": {
+    "page": "products.html?cat=consumables",
+    "reportedIssue": "Product thumbnails show a second oversized Sahand logo above the actual consumable part, making the product appear too small.",
+    "cause": "Several imageOverrides resolve to SVG frames that place the official logo as an independent 170x46 or 220x59 image, and the underlying raster itself also contains a large Sahand logo. CN003-clean-v2.svg overlays the raster's upper-left and adds a second mark; CN002-TRA-clean-v2.svg composes the logo and a RayTools family collage. Other logo-standardized lens assets also add a large logo. The public screenshot matches this class of issue.",
+    "decision": "No mapping changed during this review. Removing the app.js overlay alone is insufficient because the source raster already contains the large logo. Available CN002 decoded candidate visibly contains the prohibited CATALOG VISUAL / NO X-RAY GENERATED notice. Candidate swap or app-only rollback would either retain logos/text, show an unverified generic/watermarked image, or lose exact code-specific identity. Preserve current product/source images until each card can use a verified exact-model product-only source and the report owner approves a faithful text removal.",
+    "reviewedAssets": {
+      "CN002-decoded-candidate.jpg": "Visually inspected; exact copper nozzle is visible, but a baked CATALOG VISUAL / NO X-RAY GENERATED warning remains.",
+      "CN003-clean.png": "Visually inspected; product views retained, but an oversized official Sahand logo is baked into its top-left.",
+      "CN004-clean.png": "Visually inspected; nozzle and oversized Sahand logo are both baked into raster.",
+      "CN006-clean.png": "Visually inspected; product is present and a large Sahand logo is baked into raster.",
+      "CN007-clean.png": "Visually inspected; product is present and a large Sahand logo is baked into raster.",
+      "CN008-clean.png": "Visually inspected; product is present and a large Sahand logo is baked into raster.",
+      "CN009-clean.png": "Visually inspected; product is present and a large Sahand logo is baked into raster.",
+      "CN011-clean.png": "Visually inspected; product is present and a large Sahand logo is baked into raster.",
+      "CN012-clean.png": "Visually inspected; product is present and a large Sahand logo is baked into raster."
+    },
+    "rollback": "No active mapping or source changed. Existing mappings remain in preview-19/app.js; retain every source, raster, wrapper, and QA image.",
+    "publication": "This audit and the local app.js experiment are not published. Prior GitHub push attempts did not update origin/main; verify GitHub is reachable before publishing."
   }
 }
