@@ -2246,8 +2246,32 @@
   "CT010ModelIdentityConflict2026-12-12": {
     "currentPreviewRecord": "CT-010 is named a professional single-table 3015 cutter; its page image CT-010.png is a generic laser-cutter illustration with a large old logo and no explicit SH model marking.",
     "archivedLocalEvidence": "Downloads project archive assets/products/CT-010/research-fa.md identifies the submitted reference as SH4020; states 4000 × 2000 mm nominal work area while estimated outside dimensions are not fit-for-installation measurements.",
-    "decision": "Identity conflicts with the live Preview 19 CT-010 3015 record. Do not copy SH4020 specs/dimensions or use the generic illustration as exact product imagery until product identity is confirmed.",
-    "change": "No product mapping or specs changed. Existing assets preserved.",
-    "rollback": "No rollback needed; no active record changed."
+    "masterRecordEvidence": {
+      "file": "C:/Users/Sharif/Downloads/پروژه‌ها و سایت/sahandlaser-site-download/sahandlaser-site/docs/catalog-completion/master-records.json",
+      "sha256": "06B122507A7A4B51CDB6DDC2B43BD7D44E89528BDF05C67A98AA4B89B06981BC",
+      "CT-010": "Model is blank; identity separate_record_model_pending; commercial model awaiting confirmation; specs pending.",
+      "SH4020": "Separate provisional ID P3D-4020-STD, canonical database ID pending; not mapped to CT-010."
+    },
+    "sourceHashes": {
+      "CT010ResearchMarkdown": "E412C1AD425616EA2E3B89456A2AC99773FDB7620D184631210E6E576C1B2944",
+      "activeRootIllustrationCT010.png": "6F03645FED9A61082531708932A200FD5887C854D78B0DF26A1BD852C3A360A2"
+    },
+    "decision": "The archive master record says CT-010 model is pending; SH4020 is a separate provisional product ID. Do not force either 3015 or SH4020 onto CT-010, copy dimensions, or present the generic illustration as exact product imagery until canonical identity is confirmed.",
+    "previousActiveImage": "assets/repaired/parts-clean/CT-010-clean.png",
+    "previousActiveImageSha256": "B9F703D18797A5AD53ED74798C1B0A7681E57022D92621C4903F0C9C30C97B11",
+    "imageChange": {
+      "activeImage": "assets/repaired/CT-010-pending-model-logo-small-v1.svg",
+      "generatedFromOfficialSource": "assets/repaired/parts-clean/CT-010-official-source.png",
+      "officialSourceUrl": "https://sahandlaser.com/wp-content/uploads/2025/06/Professional-single-table-laser-cutting-machine-3015.png",
+      "sourceSha256": "1FC741B08000F3B467B3549C7458E93A4E9AF4C46753BF789B60BC590B3BD3BB",
+      "newImageSha256": "E3E7EE12AB49B15F06911F976C459024F0ED8F3DC2D278C4BB8B21B0147EDA80",
+      "method": "Retain official source pixels; compose on a 1200x1200 white canvas and place the official logo small at upper-left. No inferred dimensions or model label are added.",
+      "localVisualQaScreenshot": "preview-19/product-revision/downloads/CT-010-pending-model-qa-2026-12-12.png",
+      "localVisualQaScreenshotSha256": "FD9B083FF57711E55CE6E8808695A725B77D5306945DC70460C3499EB0A14D94",
+      "result": "Local mobile detail page visually shows white square canvas, small upper-left logo, centered cutter image, and pending-model wording. Public deployment and visual QA pending."
+    },
+    "metadataChange": "In Preview 19 app.js only, replace the unconfirmed 3015 title with a model-pending title and ask customers to verify configuration; do not imply 3015 or SH4020 is confirmed.",
+    "change": "CT-010 image mapping and product display metadata changed in Preview 19 only. Source, previous active image, and user files preserved.",
+    "rollback": "In preview-19/app.js restore CT-010 image mapping to assets/repaired/parts-clean/CT-010-clean.png and remove the CT-010 metadataOverrides entry; bump the app cache token. Keep both image files and the QA evidence."
   }
 }

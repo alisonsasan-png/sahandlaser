@@ -94,7 +94,7 @@
     'CH-HANLI-6000': 'assets/repaired/logo-standardized/CH-HANLI-6000-v3.svg',
     'CH-HANLI-12000': 'assets/repaired/logo-standardized/CH-HANLI-12000-v3.svg',
     'CT-004': 'assets/repaired/parts-clean/CT-004-clean.png',
-    'CT-010': 'assets/repaired/parts-clean/CT-010-clean.png',
+    'CT-010': 'assets/repaired/CT-010-pending-model-logo-small-v1.svg',
     'ML-001': 'assets/repaired/ML-001-catalog-logo-small-v2.png',
     'ML-002': 'assets/repaired/ML-002-catalog-logo-small-v2.png',
     'ML-003': 'assets/repaired/ML-003-catalog-logo-small-v2.png',
@@ -144,11 +144,19 @@
       ['ابعاد کلی دستگاه، شامل ستون و سر لیزر', '۹۰ × ۷۵ × ۸۸ سانتی‌متر']
     ]
   };
+  const metadataOverrides = {
+    'CT-010': {
+      name: 'دستگاه برش لیزر فایبر تک‌میز، مدل در انتظار تأیید',
+      summary: 'مدل تجاری و پیکربندی نهایی این محصول هنوز در حال تأیید است؛ برای مشخصات دقیق پیش از سفارش استعلام بگیرید.',
+      detailDescription: 'تا زمان تأیید مدل، توان سورس، محدودهٔ برش، ابعاد و تجهیزات نصب‌شده برای این رکورد قطعی نیستند. پیکربندی را پیش از انتخاب با واحد فنی یا فروش تطبیق دهید.'
+    }
+  };
   for (const product of window.SAHAND_DATA.products) {
     if (imageOverrides[product.code]) product.image = imageOverrides[product.code];
     if (drawingOverrides[product.code]) product.drawings = drawingOverrides[product.code];
     if (categoryOverrides[product.code]) product.cat = categoryOverrides[product.code];
     if (specOverrides[product.code]) product.specs = specOverrides[product.code];
+    if (metadataOverrides[product.code]) Object.assign(product, metadataOverrides[product.code]);
   }
   const D = window.SAHAND_DATA, C = window.SAHAND_CONFIG;
   const cats = [
