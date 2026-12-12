@@ -2214,7 +2214,39 @@
     "excluded": "Approximate overall height to cable loop (~1350 mm) is explicitly not a confirmed exact dimension; working area is not specified and was not inferred from model number.",
     "implementation": "Preview 19 app.js specOverrides only; Persian unit formatting avoids RTL ambiguity; base data.js left untouched. Cache token 19-image-corrections-20261212af.",
     "validation": "node --check passes for app.js and verifier; verify-image-assets.mjs now reports CT-001 among products with structured specs, leaving 25 other products without structured specs. Local mobile visual QA confirms all three labels and values. GitHub Pages action 48990622914 succeeded for commit 5fdfa563e79be5b3d0521dcaa59f5a386ede3020; public HTML has the af cache token and public app.js SHA-256 equals local 7931703211D677156BF5E6BD26CEA94E5C0A3017842C486E6AF1FEC4E17952B1. Public browser visual QA timed out and is not claimed.",
+    "localQaScreenshot": "preview-19/product-revision/downloads/dimension-spec-qa-2026-12-12/CT-001-dimension-layout.png",
+    "localQaScreenshotSha256": "882E36C83C2CABF1E56A8FC86F07008A38D0B2BC0D497B4500E19EC34530663A",
     "publication": "Published 2026-12-12 to Preview 19 in commit 5fdfa563e79be5b3d0521dcaa59f5a386ede3020; Pages action 48990622914 succeeded.",
     "rollback": "Remove only the CT-001 entry from specOverrides in preview-19/app.js, then issue a new cache token. Keep the copied PDF and rendered evidence for audit."
+  },
+  "userConfirmedMarkerDimensionsSpecs2026-12-12": {
+    "products": {
+      "ML-005": {
+        "source": "preview-19/product-revision/product-dimensions-reference.md; values supplied directly by user on 2026-12-02.",
+        "previousSpecs": [],
+        "addedSpec": ["Overall device dimensions, as supplied", "60 × 50 × 70 cm"],
+        "modelAssociation": "Portable fiber laser marker; do not transfer to MK-FIBER-GENERIC. Axis ordering was not specified, so value remains unlabeled as L×W×H."
+      },
+      "MK-FIBER-GENERIC": {
+        "source": "preview-19/product-revision/product-dimensions-reference.md; values supplied directly by user and confirmed as including full column and laser head.",
+        "previousSpecs": [["Brand", "Sahand Laser"]],
+        "addedSpec": ["Overall device dimensions, including column and laser head", "90 × 75 × 88 cm"],
+        "modelAssociation": "Tabletop fiber marker; dimensions are distinct from ML-005. Axis ordering was not specified, so value remains unlabeled as L×W×H."
+      }
+    },
+    "implementation": "Preview 19 app.js specOverrides only; dimension values remain overall measurements because axes were not specified. Dimension dd values render with dir=ltr. data.js and drawings unchanged. Cache token 19-image-corrections-20261212ah.",
+    "validation": "node --check passes for app.js and verifier. verify-image-assets.mjs reports 24 products missing structured specs (down from 26: CT-001 and ML-005 now have structured specs; MK-FIBER-GENERIC's existing brand row remains alongside its dimension row). Local mobile visual QA on ML-005 and MK-FIBER-GENERIC confirms correct model values and left-to-right dimension order; CT-001 dimensions also remain legible with the direction fix.",
+    "localQaScreenshots": [
+      {"productCode":"ML-005","path":"preview-19/product-revision/downloads/dimension-spec-qa-2026-12-12/ML-005-dimension-layout.png","sha256":"09296521BCDBD52DEE3DC0B167093047256210592A3615FB245173815736B1CA"},
+      {"productCode":"MK-FIBER-GENERIC","path":"preview-19/product-revision/downloads/dimension-spec-qa-2026-12-12/MK-FIBER-GENERIC-dimension-layout.png","sha256":"8F753A179F378FA8F5C12B42E58A980737D7640C0EEA2C20D991ADF3F424E73A"}
+    ],
+    "rollback": "Remove only the ML-005 and MK-FIBER-GENERIC entries from specOverrides in preview-19/app.js and bump the cache token."
+  },
+  "CT010ModelIdentityConflict2026-12-12": {
+    "currentPreviewRecord": "CT-010 is named a professional single-table 3015 cutter; its page image CT-010.png is a generic laser-cutter illustration with a large old logo and no explicit SH model marking.",
+    "archivedLocalEvidence": "Downloads project archive assets/products/CT-010/research-fa.md identifies the submitted reference as SH4020; states 4000 × 2000 mm nominal work area while estimated outside dimensions are not fit-for-installation measurements.",
+    "decision": "Identity conflicts with the live Preview 19 CT-010 3015 record. Do not copy SH4020 specs/dimensions or use the generic illustration as exact product imagery until product identity is confirmed.",
+    "change": "No product mapping or specs changed. Existing assets preserved.",
+    "rollback": "No rollback needed; no active record changed."
   }
 }
