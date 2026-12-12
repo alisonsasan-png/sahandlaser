@@ -2268,9 +2268,10 @@
       "method": "Retain official source pixels; compose on a 1200x1200 white canvas and place the official logo small at upper-left. No inferred dimensions or model label are added.",
       "localVisualQaScreenshot": "preview-19/product-revision/downloads/CT-010-pending-model-qa-2026-12-12.png",
       "localVisualQaScreenshotSha256": "FD9B083FF57711E55CE6E8808695A725B77D5306945DC70460C3499EB0A14D94",
-      "result": "Local mobile detail page visually shows white square canvas, small upper-left logo, centered cutter image, and pending-model wording. Public deployment and visual QA pending."
+      "result": "Local mobile detail page visually shows white square canvas, small upper-left logo, centered cutter image, and pending-model wording. After publication, public product HTML, app.js, and SVG each returned HTTP 200; public HTML contains the ak token and public app.js contains the CT-010 mapping and pending-model metadata. Public browser navigation timed out, so public visual QA is not claimed."
     },
     "metadataChange": "In Preview 19 app.js only, replace the unconfirmed 3015 title with a model-pending title and ask customers to verify configuration; do not imply 3015 or SH4020 is confirmed.",
+    "publication": "Published in commit a6bc625848d9ab70cee8c4383b057a1c381a507f; GitHub Pages action 48997508199 succeeded on 2026-12-12. Product HTML, app.js, and the new SVG returned HTTP 200; public HTML has token 19-image-corrections-20261212ak. Public SVG SHA-256 E3E7EE12AB49B15F06911F976C459024F0ED8F3DC2D278C4BB8B21B0147EDA80 matches the local file. Browser navigation timed out, so no public visual confirmation is claimed.",
     "change": "CT-010 image mapping and product display metadata changed in Preview 19 only. Source, previous active image, and user files preserved.",
     "rollback": "In preview-19/app.js restore CT-010 image mapping to assets/repaired/parts-clean/CT-010-clean.png and remove the CT-010 metadataOverrides entry; bump the app cache token. Keep both image files and the QA evidence."
   }
