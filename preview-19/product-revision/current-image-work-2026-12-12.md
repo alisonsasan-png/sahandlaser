@@ -57,7 +57,7 @@
 
 تابع `versionedImageUrl` در `app.js` اکنون برای همهٔ دارایی‌های هم‌مبدأ token جاری را با `URL.searchParams.set` درج/جایگزین می‌کند، query و fragment را سالم نگه می‌دارد و URL دامنه‌های بیرونی را دست‌نخورده می‌گذارد. تصویر بزرگ‌شدهٔ raster نیز از همان helper استفاده می‌کند. token برنامه و ۱۲۷ ارجاع HTML به `19-image-corrections-20261212ab` ارتقا یافت. مسیر برگشت در `preview19AssetCacheBustFix2026-12-12` مانیفست ثبت است.
 
-اعتبارسنجی: `node --check preview-19/app.js` موفق؛ `verify-image-assets.mjs` برای ۹۷ محصول هیچ مسیر مؤثر تصویر یا نقشهٔ مفقودی نیافت. تست رفتاری تابع برای SVG، تصویر raster، query قبلی، fragment و دامنهٔ خارجی پاس شد. در رندر محلی صفحهٔ consumables، URLهای هر ۱۶ کارت token جدید `19-image-corrections-20261212ab` داشتند. تأیید hash دارایی عمومی پس از انتشار انجام می‌شود؛ این اصلاح مکانیزم cache را تست می‌کند و جای QA دیداریِ محتوای تک‌تک محصولات را نمی‌گیرد.
+اعتبارسنجی: `node --check preview-19/app.js` موفق؛ `verify-image-assets.mjs` برای ۹۷ محصول هیچ مسیر مؤثر تصویر یا نقشهٔ مفقودی نیافت. تست رفتاری تابع برای SVG، تصویر raster، query قبلی، fragment و دامنهٔ خارجی پاس شد. در رندر محلی صفحهٔ consumables، URLهای هر ۱۶ کارت token جدید `19-image-corrections-20261212ab` داشتند. Commit `d431e33a3ea9ff87bf908f8f01d70f2efd7c0dff` با GitHub Pages action `48971159542` منتشر شد. صفحهٔ محصولات، `app.js` و فایل‌های CN003 SVG/PNG عمومی با token تازه پاسخ 200 می‌دهند؛ این آزمون دسترسی را ثابت می‌کند، نه صحت بصری همهٔ تصاویر. مرورگر عمومی در این نوبت `ERR_CONNECTION_RESET` داد، پس QA دیداری عمومی ثبت نشده است.
 
 ## پرامپت آماده برای ادامه
 
