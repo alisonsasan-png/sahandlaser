@@ -103,7 +103,7 @@
     'WL-005': 'assets/repaired/category-logo-refresh/WL-005-clean-v2.svg',
     'WL-001': 'assets/repaired/category-logo-refresh/WL-001-clean-v2-embedded.svg',
     'WL-003': 'assets/repaired/category-logo-refresh/WL-003-clean-v2-embedded.svg',
-    'ML-004': 'assets/repaired/ML-004-catalog-logo-small-v3.svg',
+    'ML-004': 'assets/repaired/ML-004-catalog-logo-small-v4.svg',
     'ML-005': 'assets/repaired/ML-005-catalog-logo-small-v2.png',
     'ML-006': 'assets/repaired/ML-006-clean.svg',
     'ML-007': 'assets/repaired/ML-007-clean-v2.svg',

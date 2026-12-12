@@ -2181,5 +2181,21 @@
     "rollback": "Remove only the CH005 entry from imageOverrides in preview-19/app.js. The original image, generated raster and SVG wrapper remain preserved.",
     "cacheToken": "19-image-corrections-20261212ad",
     "publication": "Commit f606a50f1219add95d5019737b0d422c5ad887e9 on main; GitHub Pages action 48975870369 completed successfully. Public app.js contains the 19-image-corrections-20261212ad token and CH005 override. Public app.js SHA-256 after LF normalization is BA62BF72B2AE9D3AA7E6BEEE096EA5901DAE3443877D0C99BE8E300BCF26E5CB. Public raster SHA-256 4BAFCAE763FD4E9FDEE61A65D76F521AC9B060BBE4112862FCC1F603892CA166 and SVG SHA-256 8234C91C98E6276BCA4884BE949C1856D589D082A94C5D51C127A8F2A8E8AF4E exactly match local assets. Public browser screenshot could not be obtained (blank/timeout); local mobile screenshot was visually checked."
+  },
+  "ML004SingleLogoCorrection2026-12-12": {
+    "code": "ML-004",
+    "previousImageOverride": "assets/repaired/ML-004-catalog-logo-small-v3.svg",
+    "previousOverrideSha256": "61DAED319AA61873855CDC64B43F85EBAC260514CA39C5BEFFC7C4017CA00380",
+    "sourceRaster": "assets/repaired/ML-004-catalog.png",
+    "sourceRasterSha256": "77EB4614BA9052027477A2A23AA041190936BF2A5B957C31B3DA92730189E049",
+    "newImageOverride": "assets/repaired/ML-004-catalog-logo-small-v4.svg",
+    "newOverrideSha256": "5C8AFDE257A0C6F7E47F374899BF8A8FAE9291339054CAFDFB8A92C5377155B2",
+    "preservedRejectedCandidate": "assets/repaired/ML-004-no-embedded-logo-v1.png",
+    "rejectedCandidateSha256": "64B3965D4701D85EBBB493E15F3F907CE736EA5FCE5DAE4272BD50B474AEDAE1",
+    "change": "The source raster had a large Sahand logo at the upper-right; the previous wrapper also added the official logo at the upper-left. The accepted v4 SVG keeps the exact source raster, covers only the isolated upper-right mark with a white rectangle, then places one small official logo at upper-left. An AI-generated alternative changed product geometry and was rejected; it remains preserved and is not mapped.",
+    "validation": "Local mobile screenshot after cache token 19-image-corrections-20261212ae shows the exact product composition and only one small logo at upper-left. No other writing is visible in the main product image. Static path/hash validation and public deployment verification are pending.",
+    "rollback": "Restore the ML-004 imageOverrides path in preview-19/app.js to assets/repaired/ML-004-catalog-logo-small-v3.svg and issue a fresh app cache token. Preserve source raster, both wrappers, and rejected generated candidate.",
+    "cacheToken": "19-image-corrections-20261212ae",
+    "publication": "Not yet published; pending validation and push."
   }
 }
