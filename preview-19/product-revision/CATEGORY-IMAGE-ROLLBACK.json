@@ -2366,6 +2366,21 @@
     "decision": "Do not fabricate a distinct machine image or assign this one by inference. Request exact model/source photos for CL-003 and CLEAN-GENERIC; maintain the existing mapping until a code-matched source is confirmed.",
     "rollback": "No active file or mapping changed in this review. Preserve both active files and decoded candidates."
   },
+  "ct002003OfficialSpecs2026-12-12": {
+    "scope": ["CT-002", "CT-003"],
+    "sources": [
+      "https://sahandlaser.com/دستگاه-برش-لیزر-فایبر-دومیز-3015-استاندارد/",
+      "https://sahandlaser.com/دستگاه-برش-لیزر-دومیز-فایبر-3015-با-روتاری/"
+    ],
+    "sourceType": "Official Sahand Laser product pages",
+    "verifiedFields": {
+      "CT-002": {"model": "SH3015 (page heading)", "brand": "DZ LASER", "configuration": "standard, two tables", "warranty": "12 months", "afterSales": "10 years"},
+      "CT-003": {"model": "SH3015R (page heading)", "brand": "DZ LASER", "configuration": "standard, two tables with rotary", "warranty": "12 months", "afterSales": "10 years"}
+    },
+    "excludedFields": "Did not copy family-level laser wattage, multiple processing-area options, machine weight, or speed/acceleration ranges into these specific product records because the pages list configurable ranges rather than a selected build.",
+    "change": "Added only the five source-backed specification rows per product to Preview 19 app.js specOverrides; data.js and root assets remain untouched.",
+    "rollback": "Remove only CT-002 and CT-003 entries from Preview 19 specOverrides, then bump the app cache token."
+  },
   "cn013PublicBrowserRetry2026-12-12": {
     "target": "https://alisonsasan-png.github.io/sahandlaser/preview-19/products.html?cat=consumables&qa=1fc385f",
     "attempts": [
