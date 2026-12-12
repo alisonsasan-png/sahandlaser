@@ -15,8 +15,12 @@ function readObjectOverrides(name) {
 }
 const overrides = readObjectOverrides('imageOverrides');
 const categoryOverrides = readObjectOverrides('categoryOverrides');
+const drawingOverrides = readObjectOverrides('drawingOverrides');
+const metadataOverrides = readObjectOverrides('metadataOverrides');
 for (const product of data.products) {
   if (categoryOverrides[product.code]) product.cat = categoryOverrides[product.code];
+  if (drawingOverrides[product.code]) product.drawings = drawingOverrides[product.code];
+  if (metadataOverrides[product.code]) Object.assign(product, metadataOverrides[product.code]);
 }
 const categories = process.argv.slice(2);
 const selected = categories.length ? categories : [...new Set(data.products.map(product => product.cat))];
