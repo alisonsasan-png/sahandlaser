@@ -44,6 +44,12 @@
     "details": "See preview-19/product-revision/current-image-work-2026-12-12.md. Obtain owner/manufacturer-confirmed exact model photos and dimensions before creating clean derivatives.",
     "rollback": "No cleaning-image rollback is needed because no active image or drawing mapping changed. Preserve all downloaded sources and originals."
   },
+  "preview19AssetCacheBustFix2026-12-12": {
+    "cause": "HTML app.js references were bumped while versionedImageUrl retained the 2026-12-07 token and only versioned SVGs. Updated local SVG assets could therefore remain stale in browser/CDN cache; PNG/JPEG refreshes were also not versioned in the app.",
+    "change": "versionedImageUrl now adds/replaces the current token on all same-origin product image URLs, preserves URL query/hash syntax, and leaves third-party origins unchanged. Full-size zoom now uses the same helper for raster images. App script cache token and 127 HTML references were bumped to 19-image-corrections-20261212ab.",
+    "validation": "node --check preview-19/app.js and verify-image-assets.mjs pass; 97 products have zero missing effective image/drawing paths. Runtime URL cases passed for SVG, raster, existing query, fragment, and external origin. Local browser showed all 16 consumables card image URLs using 19-image-corrections-20261212ab. Public asset hash verification is pending deployment.",
+    "rollback": "Restore the prior versionedImageUrl function and raster zoom src assignment in preview-19/app.js, then run bump-app-cache.mjs with a fresh token; do not remove image files."
+  },
   "scope": "Preview 19 category image refresh; first phase welding",
   "standard": {
     "canvas": "1200x1200",
