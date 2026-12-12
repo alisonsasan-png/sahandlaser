@@ -2274,5 +2274,72 @@
     "publication": "Published in commit a6bc625848d9ab70cee8c4383b057a1c381a507f; GitHub Pages action 48997508199 succeeded on 2026-12-12. Product HTML, app.js, and the new SVG returned HTTP 200; public HTML has token 19-image-corrections-20261212ak. Public SVG SHA-256 E3E7EE12AB49B15F06911F976C459024F0ED8F3DC2D278C4BB8B21B0147EDA80 matches the local file. Browser navigation timed out, so no public visual confirmation is claimed.",
     "change": "CT-010 image mapping and product display metadata changed in Preview 19 only. Source, previous active image, and user files preserved.",
     "rollback": "In preview-19/app.js restore CT-010 image mapping to assets/repaired/parts-clean/CT-010-clean.png and remove the CT-010 metadataOverrides entry; bump the app cache token. Keep both image files and the QA evidence."
+  },
+  "consumablesPartsVisualAudit2026-12-12": {
+    "scope": {
+      "consumables": 16,
+      "partsAndChillers": 13,
+      "browser": "Local Preview 19 at 363x907 mobile viewport; every card was scrolled into the viewport and captured separately.",
+      "evidenceDirectories": [
+        "preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/",
+        "preview-19/product-revision/downloads/parts-card-audit-2026-12-12/"
+      ]
+    },
+    "consumablesScreenshots": [
+      {"code":"CN001","path":"preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/CN001.png","sha256":"d29854a5a22c2858f361e3ec6112f7c87f6ae1a03ab538ac9f6d8a2011956081"},
+      {"code":"CN002","path":"preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/CN002.png","sha256":"2321686c93da8f8635009260f0d53ab40aa8298169ea676b768da0b3a862eb7a"},
+      {"code":"CN003","path":"preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/CN003.png","sha256":"66d60c6eb459c818519d743da265784e354d8e16a8d582a139d42498dccc1e12"},
+      {"code":"CN004","path":"preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/CN004.png","sha256":"e0094d065a9a03d22784345d3f40305d4f97a9fa86956ceb0c0a794213f5d527"},
+      {"code":"CN006","path":"preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/CN006.png","sha256":"a49d25e915462891f48dc903d59310127e198e6e9ae199f3fe54c9ca0728e07c"},
+      {"code":"CN007","path":"preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/CN007.png","sha256":"0c2c35636be6eafc562d92121fb788dbb435b17e85daf27c9abfbaedf96aa3e3"},
+      {"code":"CN008","path":"preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/CN008.png","sha256":"842f0d1caaa800a75eb5c58a461423912de17c6379613133d6b80a02505d1dc4"},
+      {"code":"CN009","path":"preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/CN009.png","sha256":"ce3d7b259b0cca34e4b806d75052c4ae172f02ff6ce6bb72e8e9d14654206f24"},
+      {"code":"CN010","path":"preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/CN010.png","sha256":"07c29eb4b64f79603f6750d0a5a4f95b6cb752325b1a3e0c3eba82def3073410"},
+      {"code":"CN011","path":"preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/CN011.png","sha256":"c250649c1014b89f8f58af5a6d87b04f4dc88ab3f32a92e23793fa63513153a7"},
+      {"code":"CN012","path":"preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/CN012.png","sha256":"60cb1f485f10bbc7d7a34cf9f33e18141507939786c128ccb92d9464a65185ab"},
+      {"code":"CN013-before-change","path":"preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/CN013.png","sha256":"3160e40ad495053db35518b95b4d12423914147f0ab7b7105ca125b4c1f224c2"},
+      {"code":"CP-CERAMIC","path":"preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/CP-CERAMIC.png","sha256":"a87e1ab2de833fa29f11a1007eac2ba5baa9352ae43b7e7354668f0f6295cbef"},
+      {"code":"CP-LENS-BLT","path":"preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/CP-LENS-BLT.png","sha256":"37a49b2c445f5fc23407db27c8c2f0294e6cf50c280fcc1f514085b993671644"},
+      {"code":"CP-LENS-RAY","path":"preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/CP-LENS-RAY.png","sha256":"0228142bc8e7e055cd62504134d220b096a31a24e983cc130e7622ac7cc51564"},
+      {"code":"CP-LENS-WSX","path":"preview-19/product-revision/downloads/consumables-card-audit-2026-12-12/CP-LENS-WSX.png","sha256":"7e3d6d7636d7fcdad767bd8d4b418edaa0e54a7c0af802f72f52a54e88577df2"}
+    ],
+    "partsAndChillersScreenshots": [
+      {"code":"CC001","path":"preview-19/product-revision/downloads/parts-card-audit-2026-12-12/CC001.png","sha256":"aa18099603f8b99c3d5d09207f10971488b39f9d4954c2fd6febd14a64bf6505"},
+      {"code":"CC002","path":"preview-19/product-revision/downloads/parts-card-audit-2026-12-12/CC002.png","sha256":"b9308d0c3fd14d66daeaa25f162b6627f3d9d4d84a14b5755b1049c5ba367596"},
+      {"code":"CC003","path":"preview-19/product-revision/downloads/parts-card-audit-2026-12-12/CC003.png","sha256":"57cab237885997f603b778f532f99f286b9b60bb2170c0359c5bcd8ed2e8c19c"},
+      {"code":"CC004","path":"preview-19/product-revision/downloads/parts-card-audit-2026-12-12/CC004.png","sha256":"5f0e19f1ba0bf282d1175d09dd4162ffd5bbcbbde93dd26cc48f4a99d4b61dbc"},
+      {"code":"CC005","path":"preview-19/product-revision/downloads/parts-card-audit-2026-12-12/CC005.png","sha256":"8d58f4ce132ebf0c9f55a4ef685b38743f4bc02ac0952d3fceab078fea856480"},
+      {"code":"CC006","path":"preview-19/product-revision/downloads/parts-card-audit-2026-12-12/CC006.png","sha256":"e85ceab4c3fd06c8545b2139bd7a6d5f09815185a10d2a614a5d5f794457d51d"},
+      {"code":"CP-SMC-ITV1050","path":"preview-19/product-revision/downloads/parts-card-audit-2026-12-12/CP-SMC-ITV1050.png","sha256":"b46edfd02da785acf41ddc7876123eb15b36ec98c9b75862a15125d20e375f4c"},
+      {"code":"CP-SMC-ITV2050","path":"preview-19/product-revision/downloads/parts-card-audit-2026-12-12/CP-SMC-ITV2050.png","sha256":"d6640cc76d1feda5eba7aa18de6c3e13416f08c7fb4d34e9ee4e746f45854f5b"},
+      {"code":"CH-S&A-6000","path":"preview-19/product-revision/downloads/parts-card-audit-2026-12-12/CH-S&A-6000.png","sha256":"35afa20a9114f710633f2c0e1bd24a0e1e55dccaa38204a85219cb428b385d87"},
+      {"code":"CH-S&A-12000","path":"preview-19/product-revision/downloads/parts-card-audit-2026-12-12/CH-S&A-12000.png","sha256":"371b24099b051d4ae9c96c32f762c361be71b32390584c9420d1a62eeddac74c"},
+      {"code":"CH-S&A-20000","path":"preview-19/product-revision/downloads/parts-card-audit-2026-12-12/CH-S&A-20000.png","sha256":"c293af908dbd3fc827b46e707261365c13e691babed4ad62a3b1b5a63294bf48"},
+      {"code":"CH-HANLI-6000","path":"preview-19/product-revision/downloads/parts-card-audit-2026-12-12/CH-HANLI-6000.png","sha256":"f34dcaa3e3cb0bc4a6d4ef1279e7958c445917a95e1fd865917fddb6ac420608"},
+      {"code":"CH-HANLI-12000","path":"preview-19/product-revision/downloads/parts-card-audit-2026-12-12/CH-HANLI-12000.png","sha256":"ff904b8ae903cebda22fbfab6e61aca44dad452b7382d5688178e65c39b1bdab"}
+    ],
+    "findings": [
+      "All 29 cards have visible product imagery on a white background in the local mobile viewport; the reviewed frames use a consistent height and a small Sahand logo in the upper-left.",
+      "CN002 is a collage of several TRA assemblies, while the catalog title does not name a precise assembly; do not replace it with one guessed model.",
+      "CN006 and CN007 look near-identical in the screenshots despite different high-speed/full-power descriptions; their distinct model fit needs a source check.",
+      "CN013 was an old-logo/text poster. A product-only crop of its catalog image was created and locally reviewed; the source visibly names CN013, FL200 and FL1501 and shows the matching TRA component family. A prior standardized candidate was rejected because it left a large black mark in-frame."
+    ],
+    "CN013Change": {
+      "previousActivePath": "../assets/images/catalog/نازل RayTools TRA برای FL200-FL1501 - CN013.jpg",
+      "previousSourceSha256": "EA57689E9F3CEF4EBB9A011428E5A88805213264436494545E81241077DDFC92",
+      "newActivePath": "assets/repaired/parts-clean/CN013-product-only-v1.svg",
+      "newImageSha256": "756BD23D6022388F66347C671D144F9F28DB87DDC65F81FA678FB850805D0B03",
+      "builder": "preview-19/product-revision/build-cn013-product-image.mjs",
+      "builderSha256": "6BCACB6E9D7E429A37009314E3FFFDF4880CF580DBD36DAE0F86D0A7B3E17946",
+      "method": "Embed and preserve the original 1200x1260 catalog poster pixels; show only the product-family area (source viewBox y=260..910) on white and place the current Sahand logo at 210x58 in the upper-left. No source files were modified or removed.",
+      "localQaScreenshot": "preview-19/product-revision/downloads/CN013-product-only-local-qa-2026-12-12.png",
+      "localQaScreenshotSha256": "0FC8A8BDEA5DEBD354240999B55346E22DC7DDE6D01D82A65D4F8139E2CA5317",
+      "beforeScreenshot": "preview-19/product-revision/downloads/CN013-original-poster-qa-2026-12-12.png",
+      "beforeScreenshotSha256": "338DF4F4622329927550061A05379691D7E937D79AE62BF010036E1ACC53FC85",
+      "rejectedCandidateScreenshot": "preview-19/product-revision/downloads/CN013-logo-standardized-candidate-qa-2026-12-12.png",
+      "rejectedCandidateSha256": "B95C05F057D230A62D11D839FF99542832444052B4852894556995058FA676EC",
+      "publication": "Not yet published at this audit checkpoint.",
+      "rollback": "Remove only the CN013 imageOverrides entry in preview-19/app.js and bump the app cache token; the unchanged data.js path restores the original poster. Preserve the source poster, previous candidate files, new SVG, and screenshots."
+    }
   }
 }
