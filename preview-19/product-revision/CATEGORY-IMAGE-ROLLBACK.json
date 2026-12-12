@@ -2365,5 +2365,16 @@
     ],
     "decision": "Do not fabricate a distinct machine image or assign this one by inference. Request exact model/source photos for CL-003 and CLEAN-GENERIC; maintain the existing mapping until a code-matched source is confirmed.",
     "rollback": "No active file or mapping changed in this review. Preserve both active files and decoded candidates."
+  },
+  "cn013PublicBrowserRetry2026-12-12": {
+    "target": "https://alisonsasan-png.github.io/sahandlaser/preview-19/products.html?cat=consumables&qa=1fc385f",
+    "attempts": [
+      "Fresh public tab navigation timed out after 12 seconds.",
+      "Reading visible DOM/current URL timed out while retrieving the frame tree.",
+      "Capturing a viewport screenshot timed out while retrieving layout metrics. No screenshot was produced."
+    ],
+    "browserGuidanceFollowed": "Kept the selected in-app browser, created a fresh tab, and tried the documented page navigation, DOM, and screenshot APIs; did not switch to an unrelated browser-control mechanism.",
+    "result": "Public asset and report checks still pass, but actual rendered page appearance remains unverified. Do not mark CN013 visual QA complete until the page can be rendered and inspected.",
+    "rollback": "No files or site mappings changed in these read-only attempts."
   }
 }
