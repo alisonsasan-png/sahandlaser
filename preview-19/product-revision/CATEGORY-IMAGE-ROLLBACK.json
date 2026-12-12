@@ -2180,6 +2180,6 @@
     "validation": "Raster and SVG visually inspected; local CH005 detail-page render at mobile viewport confirms a white field, small official logo at upper-left, no poster/text, and recognizable full-frame BM115 cutting head. This is an AI-edited derivative and fine hardware details may differ from the source; not an independently verified manufacturer photograph. Public deployment QA remains pending.",
     "rollback": "Remove only the CH005 entry from imageOverrides in preview-19/app.js. The original image, generated raster and SVG wrapper remain preserved.",
     "cacheToken": "19-image-corrections-20261212ad",
-    "publication": "Not yet published; pending static validation and public deployment verification."
+    "publication": "Commit f606a50f1219add95d5019737b0d422c5ad887e9 on main; GitHub Pages action 48975870369 completed successfully. Public app.js contains the 19-image-corrections-20261212ad token and CH005 override. Public app.js SHA-256 after LF normalization is BA62BF72B2AE9D3AA7E6BEEE096EA5901DAE3443877D0C99BE8E300BCF26E5CB. Public raster SHA-256 4BAFCAE763FD4E9FDEE61A65D76F521AC9B060BBE4112862FCC1F603892CA166 and SVG SHA-256 8234C91C98E6276BCA4884BE949C1856D589D082A94C5D51C127A8F2A8E8AF4E exactly match local assets. Public browser screenshot could not be obtained (blank/timeout); local mobile screenshot was visually checked."
   }
 }
