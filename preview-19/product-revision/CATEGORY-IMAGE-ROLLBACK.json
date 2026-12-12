@@ -34,7 +34,7 @@
     "currentImage": "assets/hero-laser-welding-v1.png",
     "currentSha256": "97A381C80AE6DAC4BD40783F882751FCDAE4CD3846EC7DE9D3CD7AA25E1969ED",
     "reason": "The previous hero showed conventional arc welding rather than laser welding.",
-    "validation": "Generated as an illustrative industrial hero, not a photo of a specific Sahand product. Local visual asset inspected; page render and public deployment are pending.",
+    "validation": "Generated as an illustrative industrial hero, not a photo of a specific Sahand product. Local page render inspected. Published with commit def0dd32a63c43c3655b08606e156e4d1dfad1f3; Pages deployment action 48967171529 succeeded. Public index and app.js return 200 and reference this asset. Public PNG SHA-256 97A381C80AE6DAC4BD40783F882751FCDAE4CD3846EC7DE9D3CD7AA25E1969ED matches local bytes.",
     "cacheVersion": "19-image-corrections-20261212aa",
     "rollback": "Restore the previous image path in preview-19/app.js and issue a fresh app cache token; preserve both image files."
   },
