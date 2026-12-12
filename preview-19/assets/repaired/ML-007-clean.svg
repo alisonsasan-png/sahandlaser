@@ -2,7 +2,7 @@
   <title id="title">دستگاه مارکینگ فایبر رومیزی ML-007</title>
   <rect width="1200" height="1200" fill="#fff"/>
   <svg x="105" y="105" width="990" height="1080" viewBox="35 65 590 1015" preserveAspectRatio="xMidYMid meet" overflow="hidden">
-    <image href="../../../assets/images/catalog/%D9%85%D8%A7%D8%B1%DA%A9%DB%8C%D9%86%DA%AF%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%20%D8%B1%D9%88%D9%85%DB%8C%D8%B2%DB%8C%20-%20MARK-DESKTOP-FIBER.jpg" x="0" y="0" width="800" height="1200"/>
+    <image href="ML-007-source-original.jpg" x="0" y="0" width="800" height="1200"/>
     <rect x="347" y="165" width="19" height="575" fill="#ededed"/>
     <rect x="200" y="357" width="124" height="37" fill="#ededed"/>
     <rect x="196" y="410" width="116" height="74" fill="#f5f5f5"/>
@@ -12,5 +12,5 @@
     <rect x="395" y="925" width="46" height="18" fill="#0758cd"/>
     <rect x="395" y="978" width="46" height="18" fill="#0758cd"/>
   </svg>
-  <image href="../logo-sahand-red.jpg" x="38" y="28" width="220" height="59" preserveAspectRatio="xMinYMid meet"/>
+  <image href="brand/sahand-laser-official-2026.jpg" x="38" y="28" width="170" height="46" preserveAspectRatio="xMinYMid meet"/>
 </svg>

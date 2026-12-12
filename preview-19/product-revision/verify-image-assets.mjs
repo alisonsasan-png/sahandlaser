@@ -19,9 +19,17 @@ if (!Array.isArray(products)) throw new Error('Could not read products from prev
 const overrideBlock = applicationSource.match(/const imageOverrides\s*=\s*\{([\s\S]*?)\n\s*\};/);
 if (!overrideBlock) throw new Error('Could not find imageOverrides in preview-19/app.js');
 
+const categoryOverrideBlock = applicationSource.match(/const categoryOverrides\s*=\s*\{([\s\S]*?)\n\s*\};/);
+if (!categoryOverrideBlock) throw new Error('Could not find categoryOverrides in preview-19/app.js');
+
 const imageOverrides = Object.fromEntries(
   Array.from(overrideBlock[1].matchAll(/['"]([^'"]+)['"]\s*:\s*['"]([^'"]+)['"]/g),
     ([, code, assetPath]) => [code, assetPath]),
+);
+
+const categoryOverrides = Object.fromEntries(
+  Array.from(categoryOverrideBlock[1].matchAll(/['"]([^'"]+)['"]\s*:\s*['"]([^'"]+)['"]/g),
+    ([, code, category]) => [code, category]),
 );
 
 function assetPathFromUrl(assetUrl, baseDirectory = previewDirectory) {
@@ -38,7 +46,16 @@ function fileIssue(assetPath) {
 
   const extension = assetPath.split('.').pop().toLowerCase();
   if (extension === 'png' && bytes.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') return 'invalid-png';
-  if (['jpg', 'jpeg'].includes(extension) && !(bytes[0] === 0xff && bytes[1] === 0xd8)) return 'invalid-jpeg';
+  if (['jpg', 'jpeg'].includes(extension) && !(bytes[0] === 0xff && bytes[1] === 0xd8)) {
+    const encoded = bytes.toString('ascii').trim();
+    if (/^[A-Za-z0-9+/\s]*={0,2}$/.test(encoded)) {
+      const decoded = Buffer.from(encoded.replace(/\s/g, ''), 'base64');
+      if (decoded[0] === 0xff && decoded[1] === 0xd8 && decoded.at(-2) === 0xff && decoded.at(-1) === 0xd9) {
+        return 'base64-encoded-jpeg-with-wrong-extension';
+      }
+    }
+    return 'invalid-jpeg';
+  }
   if (extension === 'webp' && bytes.toString('ascii', 8, 12) !== 'WEBP') return 'invalid-webp';
   if (extension === 'svg' && !/<svg\b/i.test(bytes.toString('utf8', 0, Math.min(bytes.length, 4096)))) return 'invalid-svg';
   return null;
@@ -54,7 +71,8 @@ const categoryCounts = {};
 const missingSpecs = [];
 
 for (const product of products) {
-  categoryCounts[product.cat] = (categoryCounts[product.cat] ?? 0) + 1;
+  const effectiveCategory = categoryOverrides[product.code] ?? product.cat;
+  categoryCounts[effectiveCategory] = (categoryCounts[effectiveCategory] ?? 0) + 1;
   if (!Array.isArray(product.specs) || product.specs.length === 0) missingSpecs.push(product.code);
 
   const imageUrl = imageOverrides[product.code] ?? product.image;
@@ -95,7 +113,6 @@ const invalidCatalogImages = readdirSync(catalogDirectory, { withFileTypes: true
     const assetPath = join(catalogDirectory, entry.name);
     return { file: entry.name, issue: fileIssue(assetPath) };
   })
-  .filter(entry => entry.issue);
 
 const publicAssetResults = [];
 if (process.argv.includes('--public')) {
@@ -138,7 +155,7 @@ const report = {
   drawingsWithIssues: drawingIssues,
   nestedSvgAssetsWithIssues: nestedSvgIssues,
   duplicateEffectiveImages,
-  invalidCatalogImages,
+  invalidCatalogImages: invalidCatalogImages.filter(entry => entry.issue),
   productsMissingStructuredSpecs: missingSpecs,
   imageOverrideCount: Object.keys(imageOverrides).length,
   publicAssetUrlsChecked: process.argv.includes('--public') ? publicAssetResults.length : null,

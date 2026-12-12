@@ -1,131 +1,251 @@
 {
-  "generatedAt": "2026-11-28T10:40:27.556Z",
+  "generatedAt": "2026-12-07T14:39:41.237Z",
   "preview": "preview-19",
   "categories": {
-    "cutting": "برش لیزر",
+    "cutting": "برش لیزر فایبر",
     "welding": "جوش لیزر",
     "marking": "حکاکی و مارکینگ",
     "cleaning": "تمیزکاری لیزری",
-    "consumables": "مواد مصرفی",
-    "parts": "قطعات و تجهیزات جانبی",
     "source": "سورس لیزر",
-    "head": "هد و کنترلر"
+    "head": "هد و کنترلر",
+    "parts": "چیلر و قطعات",
+    "consumables": "نازل و مواد مصرفی"
   },
   "products": [
     {
       "code": "CT-001",
       "name": "دستگاه برش لیزر فایبر تک‌میز SH3015",
       "category": "cutting",
-      "categoryFa": "برش لیزر",
-      "image": "../assets/images/catalog/%D8%AA%DA%A9%E2%80%8C%D9%85%DB%8C%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%D8%AF%203015%20-%20CUT-3015-STD.jpg",
+      "categoryFa": "برش لیزر فایبر",
+      "image": "../CT-001.png",
       "drawings": [
         "../assets/images/catalog/CUT-3015-1_0008.jpg",
         "../assets/images/catalog/CUT-3015-1_0010.jpg"
       ],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../CT-001.png",
+      "baselineImage": "../assets/images/catalog/%D8%AA%DA%A9%E2%80%8C%D9%85%DB%8C%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%D8%AF%203015%20-%20CUT-3015-STD.jpg",
+      "dataImage": "../CT-001.png",
+      "baselineDrawings": [
+        "../assets/images/catalog/CUT-3015-1_0008.jpg",
+        "../assets/images/catalog/CUT-3015-1_0010.jpg"
+      ],
+      "baselineCategory": "cutting",
+      "dataDrawings": [
+        "../assets/images/catalog/CUT-3015-1_0008.jpg",
+        "../assets/images/catalog/CUT-3015-1_0010.jpg"
+      ],
+      "effectiveDrawings": [
+        "../assets/images/catalog/CUT-3015-1_0008.jpg",
+        "../assets/images/catalog/CUT-3015-1_0010.jpg"
+      ],
+      "dataCategory": "cutting"
     },
     {
       "code": "CT-002",
       "name": "دستگاه برش لیزر دو میز فایبر SH3015",
       "category": "cutting",
-      "categoryFa": "برش لیزر",
-      "image": "../assets/images/catalog/DZ3015H%20-%20CUT-3015-2.jpg",
+      "categoryFa": "برش لیزر فایبر",
+      "image": "../CT-002.png",
       "drawings": [
         "../assets/images/catalog/CUT-3015-2_0012.jpg"
       ],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../CT-002.png",
+      "baselineImage": "../assets/images/catalog/DZ3015H%20-%20CUT-3015-2.jpg",
+      "dataImage": "../CT-002.png",
+      "baselineDrawings": [
+        "../assets/images/catalog/CUT-3015-2_0012.jpg"
+      ],
+      "baselineCategory": "cutting",
+      "dataDrawings": [
+        "../assets/images/catalog/CUT-3015-2_0012.jpg"
+      ],
+      "effectiveDrawings": [
+        "../assets/images/catalog/CUT-3015-2_0012.jpg"
+      ],
+      "dataCategory": "cutting"
     },
     {
       "code": "CT-003",
       "name": "دستگاه برش لیزر دومیز فایبر با روتاری SH3015R",
       "category": "cutting",
-      "categoryFa": "برش لیزر",
-      "image": "../assets/images/catalog/%D8%AF%D9%88%D9%85%DB%8C%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%D8%AF%203015%20%D8%A8%D8%A7%20%D8%B1%D9%88%D8%AA%D8%A7%D8%B1%DB%8C%20-%20CUT-3015-STD-DOUBLE-ROTARY.jpg",
+      "categoryFa": "برش لیزر فایبر",
+      "image": "../CT-003.png",
       "drawings": [
         "../assets/images/catalog/CUT-3015-3_0013.jpg"
       ],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../CT-003.png",
+      "baselineImage": "../assets/images/catalog/%D8%AF%D9%88%D9%85%DB%8C%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%D8%AF%203015%20%D8%A8%D8%A7%20%D8%B1%D9%88%D8%AA%D8%A7%D8%B1%DB%8C%20-%20CUT-3015-STD-DOUBLE-ROTARY.jpg",
+      "dataImage": "../CT-003.png",
+      "baselineDrawings": [
+        "../assets/images/catalog/CUT-3015-3_0013.jpg"
+      ],
+      "baselineCategory": "cutting",
+      "dataDrawings": [
+        "../assets/images/catalog/CUT-3015-3_0013.jpg"
+      ],
+      "effectiveDrawings": [
+        "../assets/images/catalog/CUT-3015-3_0013.jpg"
+      ],
+      "dataCategory": "cutting"
     },
     {
       "code": "CT-004",
       "name": "دستگاه برش لیزر تک‌میز فایبر حرفه‌ای SH6020",
       "category": "cutting",
-      "categoryFa": "برش لیزر",
-      "image": "../assets/images/catalog/%D8%AA%DA%A9%E2%80%8C%D9%85%DB%8C%D8%B2%20%D8%AD%D8%B1%D9%81%D9%87%E2%80%8C%D8%A7%DB%8C%203015%20-%20CUT-3015-PRO.jpg",
+      "categoryFa": "برش لیزر فایبر",
+      "image": "../CT-004.png",
       "drawings": [],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CT-004-clean.png",
+      "baselineImage": "../assets/images/catalog/%D8%AA%DA%A9%E2%80%8C%D9%85%DB%8C%D8%B2%20%D8%AD%D8%B1%D9%81%D9%87%E2%80%8C%D8%A7%DB%8C%203015%20-%20CUT-3015-PRO.jpg",
+      "dataImage": "../CT-004.png",
+      "baselineDrawings": [],
+      "baselineCategory": "cutting",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "cutting"
     },
     {
       "code": "CT-005",
       "name": "دستگاه برش لیزر فایبر تک‌میز استاندارد SH6020",
       "category": "cutting",
-      "categoryFa": "برش لیزر",
-      "image": "../assets/images/catalog/%D8%AA%DA%A9%E2%80%8C%D9%85%DB%8C%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%D8%AF%206020%20-%20CUT-6020-STD.jpg",
+      "categoryFa": "برش لیزر فایبر",
+      "image": "../CT-005.png",
       "drawings": [
         "../assets/images/catalog/CUT-6020-1_0018.jpg"
       ],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../CT-005.png",
+      "baselineImage": "../assets/images/catalog/%D8%AA%DA%A9%E2%80%8C%D9%85%DB%8C%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%D8%AF%206020%20-%20CUT-6020-STD.jpg",
+      "dataImage": "../CT-005.png",
+      "baselineDrawings": [
+        "../assets/images/catalog/CUT-6020-1_0018.jpg"
+      ],
+      "baselineCategory": "cutting",
+      "dataDrawings": [
+        "../assets/images/catalog/CUT-6020-1_0018.jpg"
+      ],
+      "effectiveDrawings": [
+        "../assets/images/catalog/CUT-6020-1_0018.jpg"
+      ],
+      "dataCategory": "cutting"
     },
     {
       "code": "CT-006",
       "name": "دستگاه برش لیزر دو میز فایبر با روتاری SH6020R",
       "category": "cutting",
-      "categoryFa": "برش لیزر",
-      "image": "../assets/images/catalog/%D8%AF%D9%88%D9%85%DB%8C%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%D8%AF%206020%20-%20CUT-6020-STD-DOUBLE.jpg",
+      "categoryFa": "برش لیزر فایبر",
+      "image": "../CT-006.png",
       "drawings": [
         "../assets/images/catalog/CUT-6020-3_0020.jpg"
       ],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../CT-006.png",
+      "baselineImage": "../assets/images/catalog/%D8%AF%D9%88%D9%85%DB%8C%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%D8%AF%206020%20-%20CUT-6020-STD-DOUBLE.jpg",
+      "dataImage": "../CT-006.png",
+      "baselineDrawings": [
+        "../assets/images/catalog/CUT-6020-3_0020.jpg"
+      ],
+      "baselineCategory": "cutting",
+      "dataDrawings": [
+        "../assets/images/catalog/CUT-6020-3_0020.jpg"
+      ],
+      "effectiveDrawings": [
+        "../assets/images/catalog/CUT-6020-3_0020.jpg"
+      ],
+      "dataCategory": "cutting"
     },
     {
       "code": "CT-007",
       "name": "دستگاه برش لیزر تک‌میز فایبر با روتاری SH6020R",
       "category": "cutting",
-      "categoryFa": "برش لیزر",
-      "image": "../assets/images/catalog/%D8%AA%DA%A9%E2%80%8C%D9%85%DB%8C%D8%B2%20%D8%AD%D8%B1%D9%81%D9%87%E2%80%8C%D8%A7%DB%8C%206020%20-%20CUT-6020-PRO.jpg",
+      "categoryFa": "برش لیزر فایبر",
+      "image": "../CT-007.png",
       "drawings": [
         "../assets/images/catalog/CUT-6020-6_0021.jpg",
         "../assets/images/catalog/%D8%AA%DA%A9%E2%80%8C%D9%85%DB%8C%D8%B2%20%D8%AD%D8%B1%D9%81%D9%87%E2%80%8C%D8%A7%DB%8C%206020%20-%20CUT-6020-PRO.jpg"
       ],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../CT-007.png",
+      "baselineImage": "../assets/images/catalog/%D8%AA%DA%A9%E2%80%8C%D9%85%DB%8C%D8%B2%20%D8%AD%D8%B1%D9%81%D9%87%E2%80%8C%D8%A7%DB%8C%206020%20-%20CUT-6020-PRO.jpg",
+      "dataImage": "../CT-007.png",
+      "baselineDrawings": [
+        "../assets/images/catalog/CUT-6020-6_0021.jpg",
+        "../assets/images/catalog/%D8%AA%DA%A9%E2%80%8C%D9%85%DB%8C%D8%B2%20%D8%AD%D8%B1%D9%81%D9%87%E2%80%8C%D8%A7%DB%8C%206020%20-%20CUT-6020-PRO.jpg"
+      ],
+      "baselineCategory": "cutting",
+      "dataDrawings": [
+        "../assets/images/catalog/CUT-6020-6_0021.jpg",
+        "../assets/images/catalog/%D8%AA%DA%A9%E2%80%8C%D9%85%DB%8C%D8%B2%20%D8%AD%D8%B1%D9%81%D9%87%E2%80%8C%D8%A7%DB%8C%206020%20-%20CUT-6020-PRO.jpg"
+      ],
+      "effectiveDrawings": [
+        "../assets/images/catalog/CUT-6020-6_0021.jpg",
+        "../assets/images/catalog/%D8%AA%DA%A9%E2%80%8C%D9%85%DB%8C%D8%B2%20%D8%AD%D8%B1%D9%81%D9%87%E2%80%8C%D8%A7%DB%8C%206020%20-%20CUT-6020-PRO.jpg"
+      ],
+      "dataCategory": "cutting"
     },
     {
       "code": "CT-008",
       "name": "دستگاه برش لیزر فایبر کابین‌دار SH6020C",
       "category": "cutting",
-      "categoryFa": "برش لیزر",
-      "image": "../assets/images/catalog/%DA%A9%D8%A7%D8%A8%DB%8C%D9%86%E2%80%8C%D8%AF%D8%A7%D8%B1%20%D8%AD%D8%B1%D9%81%D9%87%E2%80%8C%D8%A7%DB%8C%203015%20%D8%A8%D8%A7%20%D8%B1%D9%88%D8%AA%D8%A7%D8%B1%DB%8C%20-%20CUT-3015-CABIN-PRO-ROTARY.jpg",
+      "categoryFa": "برش لیزر فایبر",
+      "image": "../CT-008.png",
       "drawings": [],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../CT-008.png",
+      "baselineImage": "../assets/images/catalog/%DA%A9%D8%A7%D8%A8%DB%8C%D9%86%E2%80%8C%D8%AF%D8%A7%D8%B1%20%D8%AD%D8%B1%D9%81%D9%87%E2%80%8C%D8%A7%DB%8C%203015%20%D8%A8%D8%A7%20%D8%B1%D9%88%D8%AA%D8%A7%D8%B1%DB%8C%20-%20CUT-3015-CABIN-PRO-ROTARY.jpg",
+      "dataImage": "../CT-008.png",
+      "baselineDrawings": [],
+      "baselineCategory": "cutting",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "cutting"
     },
     {
       "code": "CT-009",
       "name": "دستگاه برش لیزری لوله افقی سری استاندارد QG-6024DZ",
       "category": "cutting",
-      "categoryFa": "برش لیزر",
-      "image": "../assets/images/catalog/DZT6020T%20(%DA%A9%D8%AF%20%D9%85%D8%AF%D9%84)%20-%20DZT6020T.jpg",
+      "categoryFa": "برش لیزر فایبر",
+      "image": "../CT-009.png",
       "drawings": [
         "../assets/images/catalog/CUT-tube_0024.jpg"
       ],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../CT-009.png",
+      "baselineImage": "../assets/images/catalog/DZT6020T%20(%DA%A9%D8%AF%20%D9%85%D8%AF%D9%84)%20-%20DZT6020T.jpg",
+      "dataImage": "../CT-009.png",
+      "baselineDrawings": [
+        "../assets/images/catalog/CUT-tube_0024.jpg"
+      ],
+      "baselineCategory": "cutting",
+      "dataDrawings": [
+        "../assets/images/catalog/CUT-tube_0024.jpg"
+      ],
+      "effectiveDrawings": [
+        "../assets/images/catalog/CUT-tube_0024.jpg"
+      ],
+      "dataCategory": "cutting"
     },
     {
       "code": "WL-001",
@@ -139,18 +259,49 @@
       ],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/WL-001-clean-v2-embedded.svg",
+      "baselineImage": "../assets/images/catalog/WL-001_0055-white.png?v=wl001-final-20261121",
+      "dataImage": "../assets/images/catalog/WL-001_0055-white.png?v=wl001-final-20261121",
+      "baselineDrawings": [
+        "../assets/images/catalog/WL-001_0055.jpg",
+        "../assets/images/catalog/WL-001_0056.png"
+      ],
+      "baselineCategory": "welding",
+      "dataDrawings": [
+        "../assets/images/catalog/WL-001_0055.jpg",
+        "../assets/images/catalog/WL-001_0056.png"
+      ],
+      "effectiveDrawings": [
+        "../assets/images/catalog/WL-001_0055.jpg",
+        "../assets/images/catalog/WL-001_0056.png"
+      ],
+      "dataCategory": "welding"
     },
     {
       "code": "WL-002",
       "name": "دستگاه جوش لیزر Medium Series / Handheld",
       "category": "welding",
       "categoryFa": "جوش لیزر",
-      "image": "../assets/images/catalog/WL-002_0057.jpg",
-      "drawings": [],
+      "image": "assets/product-main/WL-002-main.jpg",
+      "drawings": [
+        "assets/repaired/welding-dimensions/WL-002.svg"
+      ],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/WL-002-clean-v2.svg",
+      "baselineImage": "../assets/images/catalog/WL-002_0057.jpg",
+      "dataImage": "assets/product-main/WL-002-main.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "welding",
+      "dataDrawings": [
+        "../assets/images/catalog/WL-002_0057.jpg"
+      ],
+      "effectiveDrawings": [
+        "assets/repaired/welding-dimensions/WL-002.svg"
+      ],
+      "dataCategory": "welding"
     },
     {
       "code": "WL-003",
@@ -164,31 +315,77 @@
       ],
       "specCount": 2,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/WL-003-clean-v2-embedded.svg",
+      "baselineImage": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%84%DB%8C%D8%B2%D8%B1%20Air-Cooled%20-%20WL-003.jpg",
+      "dataImage": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%84%DB%8C%D8%B2%D8%B1%20Air-Cooled%20-%20WL-003.jpg",
+      "baselineDrawings": [
+        "../assets/images/catalog/WL-003_0058.jpg",
+        "../assets/images/catalog/WL-003_0059.png"
+      ],
+      "baselineCategory": "welding",
+      "dataDrawings": [
+        "../assets/images/catalog/WL-003_0058.jpg",
+        "../assets/images/catalog/WL-003_0059.png"
+      ],
+      "effectiveDrawings": [
+        "../assets/images/catalog/WL-003_0058.jpg",
+        "../assets/images/catalog/WL-003_0059.png"
+      ],
+      "dataCategory": "welding"
     },
     {
       "code": "WL-004",
       "name": "دستگاه جوش لیزر Air Cooling Portable",
       "category": "welding",
       "categoryFa": "جوش لیزر",
-      "image": "../assets/images/catalog/WL-004_0060.jpg",
-      "drawings": [],
+      "image": "assets/product-main/WL-004-main.jpg",
+      "drawings": [
+        "assets/repaired/welding-dimensions/WL-004.svg"
+      ],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/WL-004-clean-v2.svg",
+      "baselineImage": "../assets/images/catalog/WL-004_0060.jpg",
+      "dataImage": "assets/product-main/WL-004-main.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "welding",
+      "dataDrawings": [
+        "../assets/images/catalog/WL-004_0060.jpg"
+      ],
+      "effectiveDrawings": [
+        "assets/repaired/welding-dimensions/WL-004.svg"
+      ],
+      "dataCategory": "welding"
     },
     {
       "code": "WL-005",
       "name": "دستگاه جوش لیزر QCW Laser Spot Welding",
       "category": "welding",
       "categoryFa": "جوش لیزر",
-      "image": "../assets/images/catalog/WL-005_0062.jpg",
+      "image": "assets/product-main/WL-005-main.jpg",
       "drawings": [
-        "../assets/images/catalog/WL-005_0061.png"
+        "assets/repaired/welding-dimensions/WL-005.svg"
       ],
       "specCount": 2,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/WL-005-clean-v2.svg",
+      "baselineImage": "../assets/images/catalog/WL-005_0062.jpg",
+      "dataImage": "assets/product-main/WL-005-main.jpg",
+      "baselineDrawings": [
+        "../assets/images/catalog/WL-005_0061.png"
+      ],
+      "baselineCategory": "welding",
+      "dataDrawings": [
+        "../assets/images/catalog/WL-005_0062.jpg",
+        "../assets/images/catalog/WL-005_0061.png"
+      ],
+      "effectiveDrawings": [
+        "assets/repaired/welding-dimensions/WL-005.svg"
+      ],
+      "dataCategory": "welding"
     },
     {
       "code": "WL-006",
@@ -199,7 +396,15 @@
       "drawings": [],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/WL-006-crop-v2.svg",
+      "baselineImage": "assets/repaired/35b9f919ed3f06b250.jpg",
+      "dataImage": "assets/repaired/35b9f919ed3f06b250.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "welding",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "welding"
     },
     {
       "code": "WL-007",
@@ -210,7 +415,15 @@
       "drawings": [],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/WL-007.svg",
+      "baselineImage": "assets/repaired/37383e5ee5a8e9e10c.jpg",
+      "dataImage": "assets/repaired/37383e5ee5a8e9e10c.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "welding",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "welding"
     },
     {
       "code": "WL-008",
@@ -221,7 +434,15 @@
       "drawings": [],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/WL-008.svg",
+      "baselineImage": "assets/repaired/9e8b1e7c0c4cbbdf59.jpg",
+      "dataImage": "assets/repaired/9e8b1e7c0c4cbbdf59.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "welding",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "welding"
     },
     {
       "code": "WL-009",
@@ -232,7 +453,15 @@
       "drawings": [],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/WL-009-crop-v2.svg",
+      "baselineImage": "assets/repaired/039e4e48ad91fb958f.jpg",
+      "dataImage": "assets/repaired/039e4e48ad91fb958f.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "welding",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "welding"
     },
     {
       "code": "WL-010",
@@ -243,65 +472,119 @@
       "drawings": [],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/WL-010-crop-v2.svg",
+      "baselineImage": "assets/repaired/0774cc14b441acdb9c.jpg",
+      "dataImage": "assets/repaired/0774cc14b441acdb9c.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "welding",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "welding"
     },
     {
       "code": "ML-001",
       "name": "دستگاه فایبر مارکینگ 30 وات",
       "category": "marking",
       "categoryFa": "حکاکی و مارکینگ",
-      "image": "../assets/images/catalog/%D9%85%D8%A7%D8%B1%DA%A9%DB%8C%D9%86%DA%AF%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%20%D8%B1%D9%88%D9%85%DB%8C%D8%B2%DB%8C%20-%20MARK-DESKTOP-FIBER.jpg",
+      "image": "assets/repaired/ML-001-catalog.png",
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/ML-001-catalog-logo-small-v2.png",
+      "baselineImage": "../assets/images/catalog/%D9%85%D8%A7%D8%B1%DA%A9%DB%8C%D9%86%DA%AF%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%20%D8%B1%D9%88%D9%85%DB%8C%D8%B2%DB%8C%20-%20MARK-DESKTOP-FIBER.jpg",
+      "dataImage": "assets/repaired/ML-001-catalog.png",
+      "baselineDrawings": [],
+      "baselineCategory": "marking",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "marking"
     },
     {
       "code": "ML-002",
       "name": "دستگاه فایبر مارکینگ 50 وات",
       "category": "marking",
       "categoryFa": "حکاکی و مارکینگ",
-      "image": "../%D9%85%D8%A7%D8%B1%DA%A9%DB%8C%D9%86%DA%AF%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%20%D9%85%DB%8C%D8%B2%D8%AF%D8%A7%D8%B1%20-%20MARK-TABLE-FIBER.jpg",
+      "image": "assets/repaired/ML-002-catalog.png",
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/ML-002-catalog-logo-small-v2.png",
+      "baselineImage": "../%D9%85%D8%A7%D8%B1%DA%A9%DB%8C%D9%86%DA%AF%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%20%D9%85%DB%8C%D8%B2%D8%AF%D8%A7%D8%B1%20-%20MARK-TABLE-FIBER.jpg",
+      "dataImage": "assets/repaired/ML-002-catalog.png",
+      "baselineDrawings": [],
+      "baselineCategory": "marking",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "marking"
     },
     {
       "code": "ML-003",
       "name": "دستگاه فایبر مارکینگ 100 وات",
       "category": "marking",
       "categoryFa": "حکاکی و مارکینگ",
-      "image": "assets/repaired/02985074d3428e83aa.jpg",
+      "image": "assets/repaired/ML-003-catalog.png",
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/ML-003-catalog-logo-small-v2.png",
+      "baselineImage": "assets/repaired/02985074d3428e83aa.jpg",
+      "dataImage": "assets/repaired/ML-003-catalog.png",
+      "baselineDrawings": [],
+      "baselineCategory": "marking",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "marking"
     },
     {
       "code": "ML-004",
       "name": "دستگاه حکاکی لیزر UV",
       "category": "marking",
       "categoryFa": "حکاکی و مارکینگ",
-      "image": "../assets/images/catalog/%D9%85%D8%A7%D8%B1%DA%A9%DB%8C%D9%86%DA%AF%20UV%20%D9%85%DB%8C%D8%B2%D8%AF%D8%A7%D8%B1%20-%20ML-004.jpg",
+      "image": "assets/repaired/ML-004-catalog.png",
       "drawings": [],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/ML-004-catalog-logo-small-v3.svg",
+      "baselineImage": "../assets/images/catalog/%D9%85%D8%A7%D8%B1%DA%A9%DB%8C%D9%86%DA%AF%20UV%20%D9%85%DB%8C%D8%B2%D8%AF%D8%A7%D8%B1%20-%20ML-004.jpg",
+      "dataImage": "assets/repaired/ML-004-catalog.png",
+      "baselineDrawings": [],
+      "baselineCategory": "marking",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "marking"
     },
     {
       "code": "ML-005",
       "name": "دستگاه حکاکی لیزر پرتابل",
       "category": "marking",
       "categoryFa": "حکاکی و مارکینگ",
-      "image": "../assets/images/catalog/%D9%85%D8%A7%D8%B1%DA%A9%DB%8C%D9%86%DA%AF%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%20%D9%BE%D8%B1%D8%AA%D8%A7%D8%A8%D9%84%20%D8%A2%D8%A8%DB%8C%20-%20MARK-PORTABLE-BLUE.jpg",
+      "image": "assets/repaired/ML-005-catalog.png",
       "drawings": [
-        "../assets/images/catalog/ML-005_0036.png",
-        "../assets/images/catalog/ML-005_0037.png"
+        "assets/repaired/ML-005-dimensions-embedded-v2.svg"
       ],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/ML-005-catalog-logo-small-v2.png",
+      "baselineImage": "../assets/images/catalog/%D9%85%D8%A7%D8%B1%DA%A9%DB%8C%D9%86%DA%AF%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%20%D9%BE%D8%B1%D8%AA%D8%A7%D8%A8%D9%84%20%D8%A2%D8%A8%DB%8C%20-%20MARK-PORTABLE-BLUE.jpg",
+      "dataImage": "assets/repaired/ML-005-catalog.png",
+      "baselineDrawings": [
+        "../assets/images/catalog/ML-005_0036.png",
+        "../assets/images/catalog/ML-005_0037.png"
+      ],
+      "baselineCategory": "marking",
+      "dataDrawings": [
+        "assets/product-main/ML-005-dimensions.svg"
+      ],
+      "effectiveDrawings": [
+        "assets/repaired/ML-005-dimensions-embedded-v2.svg"
+      ],
+      "dataCategory": "marking"
     },
     {
       "code": "ML-006",
@@ -314,7 +597,21 @@
       ],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/ML-006-clean.svg",
+      "baselineImage": "../assets/images/catalog/ML-006_0038.png",
+      "dataImage": "../assets/images/catalog/ML-006_0038.png",
+      "baselineDrawings": [
+        "../assets/images/catalog/ML-006_0039.png"
+      ],
+      "baselineCategory": "marking",
+      "dataDrawings": [
+        "../assets/images/catalog/ML-006_0039.png"
+      ],
+      "effectiveDrawings": [
+        "../assets/images/catalog/ML-006_0039.png"
+      ],
+      "dataCategory": "marking"
     },
     {
       "code": "ML-007",
@@ -328,7 +625,24 @@
       ],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/ML-007-clean-v2.svg",
+      "baselineImage": "../assets/images/catalog/MARK-DESKTOP-FIBER_0032.jpg",
+      "dataImage": "../assets/images/catalog/MARK-DESKTOP-FIBER_0032.jpg",
+      "baselineDrawings": [
+        "../assets/images/catalog/ML-007_0040.png",
+        "../assets/images/catalog/ML-007_0041.png"
+      ],
+      "baselineCategory": "marking",
+      "dataDrawings": [
+        "../assets/images/catalog/ML-007_0040.png",
+        "../assets/images/catalog/ML-007_0041.png"
+      ],
+      "effectiveDrawings": [
+        "../assets/images/catalog/ML-007_0040.png",
+        "../assets/images/catalog/ML-007_0041.png"
+      ],
+      "dataCategory": "marking"
     },
     {
       "code": "ML-008",
@@ -339,7 +653,15 @@
       "drawings": [],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/ML-008-generated-product-v1.png",
+      "baselineImage": "../assets/images/catalog/مارکینگ فایبر پرتابل آبی - MARK-PORTABLE-BLUE.jpg",
+      "dataImage": "../assets/images/catalog/مارکینگ فایبر پرتابل آبی - MARK-PORTABLE-BLUE.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "marking",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "marking"
     },
     {
       "code": "CL-001",
@@ -350,7 +672,15 @@
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../assets/images/catalog/CL-001_0001.jpg",
+      "baselineImage": "../assets/images/catalog/CL-001_0001.jpg",
+      "dataImage": "../assets/images/catalog/CL-001_0001.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "cleaning",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "cleaning"
     },
     {
       "code": "CL-002",
@@ -363,7 +693,21 @@
       ],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%D8%A7%D9%84%D8%B3%DB%8C%20300%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-300W.jpg",
+      "baselineImage": "../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%D8%A7%D9%84%D8%B3%DB%8C%20300%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-300W.jpg",
+      "dataImage": "../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%D8%A7%D9%84%D8%B3%DB%8C%20300%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-300W.jpg",
+      "baselineDrawings": [
+        "../assets/images/catalog/CL-002_0002.jpg"
+      ],
+      "baselineCategory": "cleaning",
+      "dataDrawings": [
+        "../assets/images/catalog/CL-002_0002.jpg"
+      ],
+      "effectiveDrawings": [
+        "../assets/images/catalog/CL-002_0002.jpg"
+      ],
+      "dataCategory": "cleaning"
     },
     {
       "code": "CL-003",
@@ -374,7 +718,15 @@
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/ef4eb6a8fbe2cf1a90.jpg",
+      "baselineImage": "assets/repaired/ef4eb6a8fbe2cf1a90.jpg",
+      "dataImage": "assets/repaired/ef4eb6a8fbe2cf1a90.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "cleaning",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "cleaning"
     },
     {
       "code": "CL-004",
@@ -388,205 +740,366 @@
       ],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%DB%8C%D9%88%D8%B3%D8%AA%D9%87%202000%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-2000W.jpg",
+      "baselineImage": "../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%DB%8C%D9%88%D8%B3%D8%AA%D9%87%202000%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-2000W.jpg",
+      "dataImage": "../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%DB%8C%D9%88%D8%B3%D8%AA%D9%87%202000%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-2000W.jpg",
+      "baselineDrawings": [
+        "../assets/images/catalog/CL-004_0003.jpg",
+        "../assets/images/catalog/CL-004_0004.jpg"
+      ],
+      "baselineCategory": "cleaning",
+      "dataDrawings": [
+        "../assets/images/catalog/CL-004_0003.jpg",
+        "../assets/images/catalog/CL-004_0004.jpg"
+      ],
+      "effectiveDrawings": [
+        "../assets/images/catalog/CL-004_0003.jpg",
+        "../assets/images/catalog/CL-004_0004.jpg"
+      ],
+      "dataCategory": "cleaning"
     },
     {
       "code": "CN001",
       "name": "نازل هد برش لیزر اورجینال دو لایه برند Raytools",
       "category": "consumables",
-      "categoryFa": "مواد مصرفی",
+      "categoryFa": "نازل و مواد مصرفی",
       "image": "assets/repaired/7bf2277b1dce6b8989.jpg",
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CN001-clean-v2.svg",
+      "baselineImage": "assets/repaired/7bf2277b1dce6b8989.jpg",
+      "dataImage": "assets/repaired/7bf2277b1dce6b8989.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "consumables",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "consumables"
     },
     {
       "code": "CN002",
       "name": "نازل اورجینال هد برش لیزر TRA برند Raytools",
       "category": "consumables",
-      "categoryFa": "مواد مصرفی",
+      "categoryFa": "نازل و مواد مصرفی",
       "image": "assets/repaired/7bf2277b1dce6b8989.jpg",
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CN002-TRA-clean-v2.svg",
+      "baselineImage": "assets/repaired/7bf2277b1dce6b8989.jpg",
+      "dataImage": "assets/repaired/7bf2277b1dce6b8989.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "consumables",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "consumables"
     },
     {
       "code": "CN003",
       "name": "نازل هد برش لیزر اورجینال تک لایه برند Raytools",
       "category": "consumables",
-      "categoryFa": "مواد مصرفی",
+      "categoryFa": "نازل و مواد مصرفی",
       "image": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AA%DA%A9%E2%80%8C%D9%84%D8%A7%DB%8C%D9%87%20-%20CN003.jpg",
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CN003-clean-v2.svg",
+      "baselineImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AA%DA%A9%E2%80%8C%D9%84%D8%A7%DB%8C%D9%87%20-%20CN003.jpg",
+      "dataImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AA%DA%A9%E2%80%8C%D9%84%D8%A7%DB%8C%D9%87%20-%20CN003.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "consumables",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "consumables"
     },
     {
       "code": "CN004",
       "name": "نازل هد برش لیزر اورجینال تک لایه برند Raytools",
       "category": "consumables",
-      "categoryFa": "مواد مصرفی",
+      "categoryFa": "نازل و مواد مصرفی",
       "image": "assets/repaired/e6e9f3e0f513d98b49.jpg",
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CN004-clean-v2.svg",
+      "baselineImage": "assets/repaired/e6e9f3e0f513d98b49.jpg",
+      "dataImage": "assets/repaired/e6e9f3e0f513d98b49.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "consumables",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "consumables"
     },
     {
       "code": "CN006",
       "name": "نازل هد برش لیزر اورجینال دو لایه پر سرعت برند Raytools",
       "category": "consumables",
-      "categoryFa": "مواد مصرفی",
+      "categoryFa": "نازل و مواد مصرفی",
       "image": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20%D9%BE%D8%B1%D8%B3%D8%B1%D8%B9%D8%AA%20-%20CN006.jpg",
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CN006-clean-v2.svg",
+      "baselineImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20%D9%BE%D8%B1%D8%B3%D8%B1%D8%B9%D8%AA%20-%20CN006.jpg",
+      "dataImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20%D9%BE%D8%B1%D8%B3%D8%B1%D8%B9%D8%AA%20-%20CN006.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "consumables",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "consumables"
     },
     {
       "code": "CN007",
       "name": "نازل هد برش لیزر اورجینال دو لایه فول پاور برند Raytools",
       "category": "consumables",
-      "categoryFa": "مواد مصرفی",
+      "categoryFa": "نازل و مواد مصرفی",
       "image": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20%D9%81%D9%88%D9%84%E2%80%8C%D9%BE%D8%A7%D9%88%D8%B1%20-%20CN007.jpg",
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CN007-clean-v2.svg",
+      "baselineImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20%D9%81%D9%88%D9%84%E2%80%8C%D9%BE%D8%A7%D9%88%D8%B1%20-%20CN007.jpg",
+      "dataImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20%D9%81%D9%88%D9%84%E2%80%8C%D9%BE%D8%A7%D9%88%D8%B1%20-%20CN007.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "consumables",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "consumables"
     },
     {
       "code": "CN008",
       "name": "نازل هد برش لیزر اورجینال تک لایه برند Raytools برای هد برش BT210/BT210S",
       "category": "consumables",
-      "categoryFa": "مواد مصرفی",
+      "categoryFa": "نازل و مواد مصرفی",
       "image": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AA%DA%A9%E2%80%8C%D9%84%D8%A7%DB%8C%D9%87%20BT210-BT210S%20-%20CN008.jpg",
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CN008-clean-v2.svg",
+      "baselineImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AA%DA%A9%E2%80%8C%D9%84%D8%A7%DB%8C%D9%87%20BT210-BT210S%20-%20CN008.jpg",
+      "dataImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AA%DA%A9%E2%80%8C%D9%84%D8%A7%DB%8C%D9%87%20BT210-BT210S%20-%20CN008.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "consumables",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "consumables"
     },
     {
       "code": "CN009",
       "name": "نازل هد برش لیزر اورجینال TRA مناسب برای هد برش BM111",
       "category": "consumables",
-      "categoryFa": "مواد مصرفی",
+      "categoryFa": "نازل و مواد مصرفی",
       "image": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20TRA%20%D8%A8%D8%B1%D8%A7%DB%8C%20BM111%20-%20CN009.jpg",
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CN009-clean-v2.svg",
+      "baselineImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20TRA%20%D8%A8%D8%B1%D8%A7%DB%8C%20BM111%20-%20CN009.jpg",
+      "dataImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20TRA%20%D8%A8%D8%B1%D8%A7%DB%8C%20BM111%20-%20CN009.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "consumables",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "consumables"
     },
     {
       "code": "CN010",
       "name": "نازل هد برش لیزر اورجینال TRA مناسب برای هد برش BM114S",
       "category": "consumables",
-      "categoryFa": "مواد مصرفی",
+      "categoryFa": "نازل و مواد مصرفی",
       "image": "assets/repaired/ee441ecf25eac070c7.jpg",
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CN010-BM114S-clean-v2.svg",
+      "baselineImage": "assets/repaired/ee441ecf25eac070c7.jpg",
+      "dataImage": "assets/repaired/ee441ecf25eac070c7.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "consumables",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "consumables"
     },
     {
       "code": "CN011",
       "name": "نازل هد برش لیزر اورجینال دو لایه Raytools",
       "category": "consumables",
-      "categoryFa": "مواد مصرفی",
+      "categoryFa": "نازل و مواد مصرفی",
       "image": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20-%20CN011.jpg",
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CN011-clean-v2.svg",
+      "baselineImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20-%20CN011.jpg",
+      "dataImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20-%20CN011.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "consumables",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "consumables"
     },
     {
       "code": "CN012",
       "name": "نازل هد برش لیزر اورجینال دو لایه Full Power برند Raytools",
       "category": "consumables",
-      "categoryFa": "مواد مصرفی",
+      "categoryFa": "نازل و مواد مصرفی",
       "image": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20Full%20Power%20-%20CN012.jpg",
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/logo-standardized/CN012.svg",
+      "baselineImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20Full%20Power%20-%20CN012.jpg",
+      "dataImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20Full%20Power%20-%20CN012.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "consumables",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "consumables"
     },
     {
       "code": "CN013",
       "name": "نازل هد برش لیزر اورجینال TRA مدل FL200 و FL1501 برند Raytools",
       "category": "consumables",
-      "categoryFa": "مواد مصرفی",
+      "categoryFa": "نازل و مواد مصرفی",
       "image": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20TRA%20%D8%A8%D8%B1%D8%A7%DB%8C%20FL200-FL1501%20-%20CN013.jpg",
       "drawings": [],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20TRA%20%D8%A8%D8%B1%D8%A7%DB%8C%20FL200-FL1501%20-%20CN013.jpg",
+      "baselineImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20TRA%20%D8%A8%D8%B1%D8%A7%DB%8C%20FL200-FL1501%20-%20CN013.jpg",
+      "dataImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20TRA%20%D8%A8%D8%B1%D8%A7%DB%8C%20FL200-FL1501%20-%20CN013.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "consumables",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "consumables"
     },
     {
       "code": "CC001",
       "name": "چیلر فایبر S&A CWFL-1500",
       "category": "parts",
-      "categoryFa": "قطعات و تجهیزات جانبی",
-      "image": "../assets/images/catalog/S&A%20CWFL-1500%20-%20CC001.jpg",
+      "categoryFa": "چیلر و قطعات",
+      "image": "assets/repaired/parts-clean/CC001-clean.png",
       "drawings": [],
       "specCount": 6,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CC001-clean-v3.svg",
+      "baselineImage": "../assets/images/catalog/S&A%20CWFL-1500%20-%20CC001.jpg",
+      "dataImage": "assets/repaired/parts-clean/CC001-clean.png",
+      "baselineDrawings": [],
+      "baselineCategory": "parts",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "parts"
     },
     {
       "code": "CC002",
       "name": "چیلر فایبر S&A CWFL-2000",
       "category": "parts",
-      "categoryFa": "قطعات و تجهیزات جانبی",
-      "image": "../assets/images/catalog/S&A%20CWFL-2000%20-%20CC002.jpg",
+      "categoryFa": "چیلر و قطعات",
+      "image": "assets/repaired/parts-clean/CC002-clean.png",
       "drawings": [],
       "specCount": 7,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CC002-clean-v3.svg",
+      "baselineImage": "../assets/images/catalog/S&A%20CWFL-2000%20-%20CC002.jpg",
+      "dataImage": "assets/repaired/parts-clean/CC002-clean.png",
+      "baselineDrawings": [],
+      "baselineCategory": "parts",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "parts"
     },
     {
       "code": "CC003",
       "name": "چیلر فایبر S&A CWFL-3000",
       "category": "parts",
-      "categoryFa": "قطعات و تجهیزات جانبی",
-      "image": "../assets/images/catalog/S&A%20CWFL-3000%20-%20CC003.jpg",
+      "categoryFa": "چیلر و قطعات",
+      "image": "assets/repaired/parts-clean/CC003-clean.png",
       "drawings": [],
       "specCount": 3,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CC003-clean-v2.svg",
+      "baselineImage": "../assets/images/catalog/S&A%20CWFL-3000%20-%20CC003.jpg",
+      "dataImage": "assets/repaired/parts-clean/CC003-clean.png",
+      "baselineDrawings": [],
+      "baselineCategory": "parts",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "parts"
     },
     {
       "code": "CC004",
       "name": "چیلر فایبر Hanli HL-1500",
       "category": "parts",
-      "categoryFa": "قطعات و تجهیزات جانبی",
-      "image": "../assets/images/catalog/Hanli%20HL-1500%20-%20CC004.jpg",
+      "categoryFa": "چیلر و قطعات",
+      "image": "assets/repaired/parts-clean/CC004-clean.png",
       "drawings": [],
       "specCount": 7,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CC004-textfree-v2-embedded.svg",
+      "baselineImage": "../assets/images/catalog/Hanli%20HL-1500%20-%20CC004.jpg",
+      "dataImage": "assets/repaired/parts-clean/CC004-clean.png",
+      "baselineDrawings": [],
+      "baselineCategory": "parts",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "parts"
     },
     {
       "code": "CC005",
       "name": "چیلر فایبر Hanli HL-2000",
       "category": "parts",
-      "categoryFa": "قطعات و تجهیزات جانبی",
-      "image": "../assets/images/catalog/Hanli%20HL-2000%20-%20CC005.jpg",
+      "categoryFa": "چیلر و قطعات",
+      "image": "assets/repaired/parts-clean/CC005-clean.png",
       "drawings": [],
       "specCount": 7,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CC005-clean-v2.svg",
+      "baselineImage": "../assets/images/catalog/Hanli%20HL-2000%20-%20CC005.jpg",
+      "dataImage": "assets/repaired/parts-clean/CC005-clean.png",
+      "baselineDrawings": [],
+      "baselineCategory": "parts",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "parts"
     },
     {
       "code": "CC006",
       "name": "چیلر فایبر Hanli HL-3000",
       "category": "parts",
-      "categoryFa": "قطعات و تجهیزات جانبی",
-      "image": "../assets/images/catalog/Hanli%20HL-3000%20-%20CC006.jpg",
+      "categoryFa": "چیلر و قطعات",
+      "image": "assets/repaired/parts-clean/CC006-clean.png",
       "drawings": [],
       "specCount": 7,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CC006-clean-v2.svg",
+      "baselineImage": "../assets/images/catalog/Hanli%20HL-3000%20-%20CC006.jpg",
+      "dataImage": "assets/repaired/parts-clean/CC006-clean.png",
+      "baselineDrawings": [],
+      "baselineCategory": "parts",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "parts"
     },
     {
       "code": "FS001",
@@ -597,7 +1110,15 @@
       "drawings": [],
       "specCount": 8,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/FS001-RFL-P30QS-official-composite-v1.png",
+      "baselineImage": "assets/repaired/8b4523bfbcf366fd0b.jpg",
+      "dataImage": "assets/repaired/8b4523bfbcf366fd0b.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "source",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "source"
     },
     {
       "code": "FS002",
@@ -608,7 +1129,15 @@
       "drawings": [],
       "specCount": 14,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/FS002-RFL-P50QB-official-composite-v1.png",
+      "baselineImage": "../assets/images/catalog/%D8%B3%D9%88%D8%B1%D8%B3%20%D9%84%DB%8C%D8%B2%D8%B1%2050%20%D9%88%D8%A7%D8%AA%20%D9%BE%D8%A7%D9%84%D8%B3%DB%8C%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%20Q-Switched%20-%20FS002.jpg",
+      "dataImage": "../assets/images/catalog/%D8%B3%D9%88%D8%B1%D8%B3%20%D9%84%DB%8C%D8%B2%D8%B1%2050%20%D9%88%D8%A7%D8%AA%20%D9%BE%D8%A7%D9%84%D8%B3%DB%8C%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%20Q-Switched%20-%20FS002.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "source",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "source"
     },
     {
       "code": "FS003",
@@ -619,7 +1148,15 @@
       "drawings": [],
       "specCount": 9,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/FS003-catalog-clean-v2.png",
+      "baselineImage": "../assets/images/catalog/Raycus%20RFL-C1000%20-%20FS003.jpg",
+      "dataImage": "../assets/images/catalog/Raycus%20RFL-C1000%20-%20FS003.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "source",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "source"
     },
     {
       "code": "FS004",
@@ -630,7 +1167,15 @@
       "drawings": [],
       "specCount": 10,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/FS004-catalog-clean-v2.png",
+      "baselineImage": "../assets/images/catalog/Raycus%20RFL-C1500%20-%20FS004.jpg",
+      "dataImage": "../assets/images/catalog/Raycus%20RFL-C1500%20-%20FS004.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "source",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "source"
     },
     {
       "code": "FS005",
@@ -641,7 +1186,15 @@
       "drawings": [],
       "specCount": 14,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/FS005-catalog-clean-v2.png",
+      "baselineImage": "../assets/images/catalog/%D8%B3%D9%88%D8%B1%D8%B3%20%D9%84%DB%8C%D8%B2%D8%B1%20Raycus%20RFL-C2000%20-%20FS005.jpg",
+      "dataImage": "../assets/images/catalog/%D8%B3%D9%88%D8%B1%D8%B3%20%D9%84%DB%8C%D8%B2%D8%B1%20Raycus%20RFL-C2000%20-%20FS005.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "source",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "source"
     },
     {
       "code": "FS006",
@@ -652,7 +1205,15 @@
       "drawings": [],
       "specCount": 14,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../assets/images/catalog/Raycus%203000%20%D9%88%D8%A7%D8%AA%20-%20FS006.jpg",
+      "baselineImage": "../assets/images/catalog/Raycus%203000%20%D9%88%D8%A7%D8%AA%20-%20FS006.jpg",
+      "dataImage": "../assets/images/catalog/Raycus%203000%20%D9%88%D8%A7%D8%AA%20-%20FS006.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "source",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "source"
     },
     {
       "code": "FS007",
@@ -663,7 +1224,15 @@
       "drawings": [],
       "specCount": 13,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/FS007-RFL-C4000S-CE-official-composite-v1.png",
+      "baselineImage": "../assets/images/catalog/Raycus%204000%20%D9%88%D8%A7%D8%AA%20-%20FS007.jpg",
+      "dataImage": "../assets/images/catalog/Raycus%204000%20%D9%88%D8%A7%D8%AA%20-%20FS007.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "source",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "source"
     },
     {
       "code": "FS008",
@@ -674,7 +1243,15 @@
       "drawings": [],
       "specCount": 13,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/FS008-RFL-C6000S-HP-official-composite-v1.png",
+      "baselineImage": "../assets/images/catalog/Raycus%206000%20%D9%88%D8%A7%D8%AA%20-%20FS008.jpg",
+      "dataImage": "../assets/images/catalog/Raycus%206000%20%D9%88%D8%A7%D8%AA%20-%20FS008.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "source",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "source"
     },
     {
       "code": "CH001",
@@ -685,7 +1262,15 @@
       "drawings": [],
       "specCount": 8,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/CH001-BT240S-clean-v1.png",
+      "baselineImage": "../assets/images/catalog/RayTools%20BT240S%20-%20CH001.jpg",
+      "dataImage": "../assets/images/catalog/RayTools%20BT240S%20-%20CH001.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "CH002",
@@ -696,7 +1281,15 @@
       "drawings": [],
       "specCount": 7,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/CH002-BM109-raytools-catalog-v1.svg",
+      "baselineImage": "../assets/images/catalog/RayTools%20BM109%20-%20CH002.jpg",
+      "dataImage": "../assets/images/catalog/RayTools%20BM109%20-%20CH002.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "CH003",
@@ -707,7 +1300,15 @@
       "drawings": [],
       "specCount": 9,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/CH003-BM111-RayTools-official-composite-20261207.png",
+      "baselineImage": "../assets/images/catalog/RayTools%20BM111%20-%20CH003.jpg",
+      "dataImage": "../assets/images/catalog/RayTools%20BM111%20-%20CH003.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "CH004",
@@ -718,7 +1319,15 @@
       "drawings": [],
       "specCount": 8,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/CH004-BM114-raytools-catalog-v1.svg",
+      "baselineImage": "../assets/images/catalog/RayTools%20BM114%20-%20CH004.jpg",
+      "dataImage": "../assets/images/catalog/RayTools%20BM114%20-%20CH004.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "CH005",
@@ -729,29 +1338,53 @@
       "drawings": [],
       "specCount": 8,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../assets/images/catalog/RayTools%20BM115%20-%20CH005.jpg",
+      "baselineImage": "../assets/images/catalog/RayTools%20BM115%20-%20CH005.jpg",
+      "dataImage": "../assets/images/catalog/RayTools%20BM115%20-%20CH005.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "CP-SMC-ITV1050",
       "name": "رگولاتور الکتروپنوماتیک SMC ITV1050",
       "category": "parts",
-      "categoryFa": "قطعات و تجهیزات جانبی",
-      "image": "../CP-SMC-ITV1050.png",
+      "categoryFa": "چیلر و قطعات",
+      "image": "assets/repaired/parts-clean/CP-SMC-ITV1050.svg",
       "drawings": [],
       "specCount": 4,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CP-SMC-ITV1050-fixed.svg",
+      "baselineImage": "../CP-SMC-ITV1050.png",
+      "dataImage": "assets/repaired/parts-clean/CP-SMC-ITV1050.svg",
+      "baselineDrawings": [],
+      "baselineCategory": "parts",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "parts"
     },
     {
       "code": "CP-SMC-ITV2050",
       "name": "رگولاتور الکتروپنوماتیک SMC ITV2050",
       "category": "parts",
-      "categoryFa": "قطعات و تجهیزات جانبی",
-      "image": "../CP-SMC-ITV2050.png",
+      "categoryFa": "چیلر و قطعات",
+      "image": "assets/repaired/parts-clean/CP-SMC-ITV2050.svg",
       "drawings": [],
       "specCount": 4,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CP-SMC-ITV2050-fixed.svg",
+      "baselineImage": "../CP-SMC-ITV2050.png",
+      "dataImage": "assets/repaired/parts-clean/CP-SMC-ITV2050.svg",
+      "baselineDrawings": [],
+      "baselineCategory": "parts",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "parts"
     },
     {
       "code": "CP-RAY-BM110",
@@ -762,7 +1395,15 @@
       "drawings": [],
       "specCount": 11,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/CP-RAY-BM110-clean-v1.png",
+      "baselineImage": "../CP-RAY-BM110.png",
+      "dataImage": "../CP-RAY-BM110.png",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "CP-TRA",
@@ -773,51 +1414,91 @@
       "drawings": [],
       "specCount": 4,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../CP-TRA.png",
+      "baselineImage": "../CP-TRA.png",
+      "dataImage": "../CP-TRA.png",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "CP-CERAMIC",
       "name": "سرامیک هد برش لیزر فایبر",
-      "category": "head",
-      "categoryFa": "هد و کنترلر",
+      "category": "consumables",
+      "categoryFa": "نازل و مواد مصرفی",
       "image": "../assets/images/catalog/%D8%B3%D8%B1%D8%A7%D9%85%DB%8C%DA%A9%20%D9%87%D8%AF%20%D8%A8%D8%B1%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%20-%20CP-CERAMIC.jpg",
       "drawings": [],
       "specCount": 3,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CP-CERAMIC-clean-v1.png",
+      "baselineImage": "../assets/images/catalog/%D8%B3%D8%B1%D8%A7%D9%85%DB%8C%DA%A9%20%D9%87%D8%AF%20%D8%A8%D8%B1%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%20-%20CP-CERAMIC.jpg",
+      "dataImage": "../assets/images/catalog/%D8%B3%D8%B1%D8%A7%D9%85%DB%8C%DA%A9%20%D9%87%D8%AF%20%D8%A8%D8%B1%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%20-%20CP-CERAMIC.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "CP-LENS-BLT",
       "name": "محافظ لنز سری BLT",
       "category": "consumables",
-      "categoryFa": "مواد مصرفی",
+      "categoryFa": "نازل و مواد مصرفی",
       "image": "../CP-LENS-BLT.png",
       "drawings": [],
       "specCount": 4,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/logo-standardized/CP-LENS-BLT.svg",
+      "baselineImage": "../CP-LENS-BLT.png",
+      "dataImage": "../CP-LENS-BLT.png",
+      "baselineDrawings": [],
+      "baselineCategory": "consumables",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "consumables"
     },
     {
       "code": "CP-LENS-RAY",
       "name": "محافظ لنز RayTools",
       "category": "consumables",
-      "categoryFa": "مواد مصرفی",
+      "categoryFa": "نازل و مواد مصرفی",
       "image": "assets/repaired/cd1f9832ed2830fe06.jpg",
       "drawings": [],
       "specCount": 4,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/logo-standardized/CP-LENS-RAY.svg",
+      "baselineImage": "assets/repaired/cd1f9832ed2830fe06.jpg",
+      "dataImage": "assets/repaired/cd1f9832ed2830fe06.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "consumables",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "consumables"
     },
     {
       "code": "CP-LENS-WSX",
       "name": "محافظ لنز WSX",
       "category": "consumables",
-      "categoryFa": "مواد مصرفی",
+      "categoryFa": "نازل و مواد مصرفی",
       "image": "assets/repaired/971c02ba38fe41e2ee.jpg",
       "drawings": [],
       "specCount": 3,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/logo-standardized/CP-LENS-WSX.svg",
+      "baselineImage": "assets/repaired/971c02ba38fe41e2ee.jpg",
+      "dataImage": "assets/repaired/971c02ba38fe41e2ee.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "consumables",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "consumables"
     },
     {
       "code": "CTRL-FSCUT2000C",
@@ -828,7 +1509,15 @@
       "drawings": [],
       "specCount": 8,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/CTRL-FSCUT2000C-clean-v1.png",
+      "baselineImage": "../CTRL-FSCUT2000C.png",
+      "dataImage": "../CTRL-FSCUT2000C.png",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "CTRL-FSCUT2000E",
@@ -839,7 +1528,15 @@
       "drawings": [],
       "specCount": 5,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/CTRL-FSCUT2000E-clean-v2.png",
+      "baselineImage": "../CTRL-FSCUT2000E.png",
+      "dataImage": "../CTRL-FSCUT2000E.png",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "CTRL-FSCUT4000E",
@@ -850,7 +1547,15 @@
       "drawings": [],
       "specCount": 7,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/CTRL-FSCUT4000E-clean-v2.png",
+      "baselineImage": "../CTRL-FSCUT4000E.png",
+      "dataImage": "../CTRL-FSCUT4000E.png",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "SRC-RAY-C3000S",
@@ -861,7 +1566,15 @@
       "drawings": [],
       "specCount": 9,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/FS006-RFL-C3000S-HP-clean-v1.png",
+      "baselineImage": "../SRC-RAY-C3000S.png",
+      "dataImage": "../SRC-RAY-C3000S.png",
+      "baselineDrawings": [],
+      "baselineCategory": "source",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "source"
     },
     {
       "code": "SRC-RAY-C6000S",
@@ -872,73 +1585,135 @@
       "drawings": [],
       "specCount": 9,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/SRC-RAY-C6000S-clean-v1.png",
+      "baselineImage": "../SRC-RAY-C6000S.png",
+      "dataImage": "../SRC-RAY-C6000S.png",
+      "baselineDrawings": [],
+      "baselineCategory": "source",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "source"
     },
     {
       "code": "CH-S&A-6000",
       "name": "چیلر فایبر S&A CWFL-6000",
       "category": "parts",
-      "categoryFa": "قطعات و تجهیزات جانبی",
-      "image": "../CH-S&A-6000.png",
+      "categoryFa": "چیلر و قطعات",
+      "image": "assets/repaired/parts-clean/CH-S&A-6000-clean.png",
       "drawings": [],
       "specCount": 8,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/logo-standardized/CH-S&A-6000.svg",
+      "baselineImage": "../CH-S&A-6000.png",
+      "dataImage": "assets/repaired/parts-clean/CH-S&A-6000-clean.png",
+      "baselineDrawings": [],
+      "baselineCategory": "parts",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "parts"
     },
     {
       "code": "CH-S&A-12000",
       "name": "چیلر فایبر S&A CWFL-12000",
       "category": "parts",
-      "categoryFa": "قطعات و تجهیزات جانبی",
-      "image": "../CH-S&A-12000.png",
+      "categoryFa": "چیلر و قطعات",
+      "image": "assets/repaired/parts-clean/CH-S&A-12000-clean.png",
       "drawings": [],
       "specCount": 8,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/logo-standardized/CH-S&A-12000.svg",
+      "baselineImage": "../CH-S&A-12000.png",
+      "dataImage": "assets/repaired/parts-clean/CH-S&A-12000-clean.png",
+      "baselineDrawings": [],
+      "baselineCategory": "parts",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "parts"
     },
     {
       "code": "CH-S&A-20000",
       "name": "چیلر فایبر S&A CWFL-20000",
       "category": "parts",
-      "categoryFa": "قطعات و تجهیزات جانبی",
-      "image": "../CH-S&A-20000.png",
+      "categoryFa": "چیلر و قطعات",
+      "image": "assets/repaired/parts-clean/CH-S&A-20000-clean.png",
       "drawings": [],
       "specCount": 8,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/logo-standardized/CH-S&A-20000.svg",
+      "baselineImage": "../CH-S&A-20000.png",
+      "dataImage": "assets/repaired/parts-clean/CH-S&A-20000-clean.png",
+      "baselineDrawings": [],
+      "baselineCategory": "parts",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "parts"
     },
     {
       "code": "CH-HANLI-6000",
       "name": "چیلر فایبر Hanli HL-6000",
       "category": "parts",
-      "categoryFa": "قطعات و تجهیزات جانبی",
-      "image": "../assets/images/catalog/Hanli%20HL-6000%20-%20CH-HANLI-6000.jpg",
+      "categoryFa": "چیلر و قطعات",
+      "image": "assets/repaired/parts-clean/CH-HANLI-6000-clean.png",
       "drawings": [],
       "specCount": 7,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/logo-standardized/CH-HANLI-6000-v3.svg",
+      "baselineImage": "../assets/images/catalog/Hanli%20HL-6000%20-%20CH-HANLI-6000.jpg",
+      "dataImage": "assets/repaired/parts-clean/CH-HANLI-6000-clean.png",
+      "baselineDrawings": [],
+      "baselineCategory": "parts",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "parts"
     },
     {
       "code": "CH-HANLI-12000",
       "name": "چیلر فایبر Hanli HL-12000",
       "category": "parts",
-      "categoryFa": "قطعات و تجهیزات جانبی",
-      "image": "../assets/images/catalog/Hanli%20HL-12000%20-%20CH-HANLI-12000.jpg",
+      "categoryFa": "چیلر و قطعات",
+      "image": "assets/repaired/parts-clean/CH-HANLI-12000-clean.png",
       "drawings": [],
       "specCount": 7,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/logo-standardized/CH-HANLI-12000-v3.svg",
+      "baselineImage": "../assets/images/catalog/Hanli%20HL-12000%20-%20CH-HANLI-12000.jpg",
+      "dataImage": "assets/repaired/parts-clean/CH-HANLI-12000-clean.png",
+      "baselineDrawings": [],
+      "baselineCategory": "parts",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "parts"
     },
     {
       "code": "MK-FIBER-GENERIC",
       "name": "دستگاه حکاکی فایبر سهند لیزر",
       "category": "marking",
       "categoryFa": "حکاکی و مارکینگ",
-      "image": "../assets/images/catalog/MARK-PORTABLE-BLUE_0034.png",
-      "drawings": [],
+      "image": "assets/product-main/MK-FIBER-GENERIC-main.jpg",
+      "drawings": [
+        "assets/repaired/MK-FIBER-GENERIC-dimensions-embedded-v1.svg"
+      ],
       "specCount": 1,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/product-main/MK-FIBER-GENERIC-main.jpg",
+      "baselineImage": "../assets/images/catalog/MARK-PORTABLE-BLUE_0034.png",
+      "dataImage": "assets/product-main/MK-FIBER-GENERIC-main.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "marking",
+      "dataDrawings": [
+        "assets/product-main/MK-FIBER-GENERIC-dimensions.svg?v=19-marking-fiber-dimensions-4"
+      ],
+      "effectiveDrawings": [
+        "assets/repaired/MK-FIBER-GENERIC-dimensions-embedded-v1.svg"
+      ],
+      "dataCategory": "marking"
     },
     {
       "code": "WELD-1500",
@@ -952,7 +1727,24 @@
       ],
       "specCount": 3,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/WELD-1500-clean-v2.svg",
+      "baselineImage": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%201500%20%D9%88%D8%A7%D8%AA%20-%20WELD-1500.jpg",
+      "dataImage": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%201500%20%D9%88%D8%A7%D8%AA%20-%20WELD-1500.jpg",
+      "baselineDrawings": [
+        "../assets/images/catalog/WELD-1500_0051.jpg",
+        "../assets/images/catalog/WELD-1500_0052.jpg"
+      ],
+      "baselineCategory": "welding",
+      "dataDrawings": [
+        "../assets/images/catalog/WELD-1500_0051.jpg",
+        "../assets/images/catalog/WELD-1500_0052.jpg"
+      ],
+      "effectiveDrawings": [
+        "../assets/images/catalog/WELD-1500_0051.jpg",
+        "../assets/images/catalog/WELD-1500_0052.jpg"
+      ],
+      "dataCategory": "welding"
     },
     {
       "code": "WELD-2000",
@@ -965,7 +1757,21 @@
       ],
       "specCount": 3,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/WELD-2000-clean-v2.svg",
+      "baselineImage": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%202000%20%D9%88%D8%A7%D8%AA%20-%20WELD-2000.jpg",
+      "dataImage": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%202000%20%D9%88%D8%A7%D8%AA%20-%20WELD-2000.jpg",
+      "baselineDrawings": [
+        "../assets/images/catalog/WELD-2000_0053.png"
+      ],
+      "baselineCategory": "welding",
+      "dataDrawings": [
+        "../assets/images/catalog/WELD-2000_0053.png"
+      ],
+      "effectiveDrawings": [
+        "../assets/images/catalog/WELD-2000_0053.png"
+      ],
+      "dataCategory": "welding"
     },
     {
       "code": "WELD-3000",
@@ -978,7 +1784,21 @@
       ],
       "specCount": 3,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/WELD-3000-clean-v3.svg",
+      "baselineImage": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%203000%20%D9%88%D8%A7%D8%AA%20-%20WELD-3000.jpg",
+      "dataImage": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%203000%20%D9%88%D8%A7%D8%AA%20-%20WELD-3000.jpg",
+      "baselineDrawings": [
+        "../assets/images/catalog/WELD-3000_0054.png"
+      ],
+      "baselineCategory": "welding",
+      "dataDrawings": [
+        "../assets/images/catalog/WELD-3000_0054.png"
+      ],
+      "effectiveDrawings": [
+        "../assets/images/catalog/WELD-3000_0054.png"
+      ],
+      "dataCategory": "welding"
     },
     {
       "code": "CLEAN-GENERIC",
@@ -989,7 +1809,15 @@
       "drawings": [],
       "specCount": 4,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/7c12759858e2bc6d98.jpg",
+      "baselineImage": "assets/repaired/7c12759858e2bc6d98.jpg",
+      "dataImage": "assets/repaired/7c12759858e2bc6d98.jpg",
+      "baselineDrawings": [],
+      "baselineCategory": "cleaning",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "cleaning"
     },
     {
       "code": "CP-RAY-BM114E",
@@ -1000,7 +1828,15 @@
       "drawings": [],
       "specCount": 4,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/CP-RAY-BM114E-clean-v1.png",
+      "baselineImage": "../CP-RAY-BM114E.png",
+      "dataImage": "../CP-RAY-BM114E.png",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "CP-RAY-BM115",
@@ -1011,7 +1847,15 @@
       "drawings": [],
       "specCount": 9,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/CP-RAY-BM115-clean-v1.png",
+      "baselineImage": "../CP-RAY-BM115.png",
+      "dataImage": "../CP-RAY-BM115.png",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "CP-RAY-BM115E",
@@ -1022,7 +1866,15 @@
       "drawings": [],
       "specCount": 4,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../CP-RAY-BM115E.png",
+      "baselineImage": "../CP-RAY-BM115E.png",
+      "dataImage": "../CP-RAY-BM115E.png",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "CP-RAY-BM116E",
@@ -1033,7 +1885,15 @@
       "drawings": [],
       "specCount": 5,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../CP-RAY-BM116E.png",
+      "baselineImage": "../CP-RAY-BM116E.png",
+      "dataImage": "../CP-RAY-BM116E.png",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "CP-RAY-BT220",
@@ -1044,7 +1904,15 @@
       "drawings": [],
       "specCount": 13,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../CP-RAY-BT220.png",
+      "baselineImage": "../CP-RAY-BT220.png",
+      "dataImage": "../CP-RAY-BT220.png",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "CP-RAY-BT240",
@@ -1055,7 +1923,15 @@
       "drawings": [],
       "specCount": 3,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../CP-RAY-BT240.png",
+      "baselineImage": "../CP-RAY-BT240.png",
+      "dataImage": "../CP-RAY-BT240.png",
+      "baselineDrawings": [],
+      "baselineCategory": "head",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "head"
     },
     {
       "code": "SRC-RAY-C4000S",
@@ -1066,7 +1942,15 @@
       "drawings": [],
       "specCount": 9,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/FS-C4000S-HP-clean-v1.svg",
+      "baselineImage": "../SRC-RAY-C4000S.png",
+      "dataImage": "../SRC-RAY-C4000S.png",
+      "baselineDrawings": [],
+      "baselineCategory": "source",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "source"
     },
     {
       "code": "SRC-RAY-QCW150",
@@ -1077,51 +1961,93 @@
       "drawings": [],
       "specCount": 15,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/category-logo-refresh/SRC-RAY-QCW150-clean-v1.png",
+      "baselineImage": "../SRC-RAY-QCW150.png",
+      "dataImage": "../SRC-RAY-QCW150.png",
+      "baselineDrawings": [],
+      "baselineCategory": "source",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "source"
     },
     {
       "code": "CT-010",
       "name": "دستگاه برش لیزر تک‌میز حرفه‌ای 3015",
       "category": "cutting",
-      "categoryFa": "برش لیزر",
-      "image": "https://sahandlaser.com/wp-content/uploads/2025/06/Professional-single-table-laser-cutting-machine-3015.png",
+      "categoryFa": "برش لیزر فایبر",
+      "image": "../CT-010.png",
       "drawings": [],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CT-010-clean.png",
+      "baselineImage": "https://sahandlaser.com/wp-content/uploads/2025/06/Professional-single-table-laser-cutting-machine-3015.png",
+      "dataImage": "../CT-010.png",
+      "baselineDrawings": [],
+      "baselineCategory": "cutting",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "cutting"
     },
     {
       "code": "CT-011",
       "name": "دستگاه برش لیزر دومیز 3015 استاندارد با روتاری",
       "category": "cutting",
-      "categoryFa": "برش لیزر",
-      "image": "https://sahandlaser.com/wp-content/uploads/2025/06/Standard-3015-double-table-laser-cutting-machine-with-rotary.png",
+      "categoryFa": "برش لیزر فایبر",
+      "image": "../CT-011.png",
       "drawings": [],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../CT-011.png",
+      "baselineImage": "https://sahandlaser.com/wp-content/uploads/2025/06/Standard-3015-double-table-laser-cutting-machine-with-rotary.png",
+      "dataImage": "../CT-011.png",
+      "baselineDrawings": [],
+      "baselineCategory": "cutting",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "cutting"
     },
     {
       "code": "CT-012",
       "name": "دستگاه برش لیزر کابین‌دار 3015 حرفه‌ای",
       "category": "cutting",
-      "categoryFa": "برش لیزر",
-      "image": "https://sahandlaser.com/wp-content/uploads/2025/06/Professional-3015-cabin-laser-cutting-machine-3.png",
+      "categoryFa": "برش لیزر فایبر",
+      "image": "../CT-012.png",
       "drawings": [],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "../CT-012.png",
+      "baselineImage": "https://sahandlaser.com/wp-content/uploads/2025/06/Professional-3015-cabin-laser-cutting-machine-3.png",
+      "dataImage": "../CT-012.png",
+      "baselineDrawings": [],
+      "baselineCategory": "cutting",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "cutting"
     },
     {
       "code": "CT-013",
       "name": "دستگاه برش لیزری لوله‌بر استاندارد",
       "category": "cutting",
-      "categoryFa": "برش لیزر",
-      "image": "https://sahandlaser.com/wp-content/uploads/2025/06/Fiber-laser-cutting-machine-with-second-table-and-cover-1.png",
+      "categoryFa": "برش لیزر فایبر",
+      "image": "../CT-013.png",
       "drawings": [],
       "specCount": 0,
       "hasDescription": true,
-      "hasApplications": true
+      "hasApplications": true,
+      "effectiveImage": "assets/repaired/parts-clean/CT-013-clean.svg",
+      "baselineImage": "https://sahandlaser.com/wp-content/uploads/2025/06/Fiber-laser-cutting-machine-with-second-table-and-cover-1.png",
+      "dataImage": "../CT-013.png",
+      "baselineDrawings": [],
+      "baselineCategory": "cutting",
+      "dataDrawings": [],
+      "effectiveDrawings": [],
+      "dataCategory": "cutting"
     }
-  ]
+  ],
+  "effectiveImageCacheVersion": "19-image-corrections-20261207ao",
+  "baselineGeneratedAt": "2026-11-28T10:40:27.556Z"
 }

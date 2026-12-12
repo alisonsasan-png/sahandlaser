@@ -1,41 +1,221 @@
 {
-  "scope": "Preview 19 image corrections",
-  "policy": "Original assets are retained. Restore data.js-linked products by reverting their image value; restore app.js overrides by removing that product code from imageOverrides.",
-  "source": {
-    "CN009-original.jpg": "assets/products/CN009.jpg",
-    "CN002-TRA-family-source.png": "https://www.raytools-de.com/product/raytools-tra-nozzle-connector-assembly/ (source image: RayTools-TRA-Connecor-1000x1000-1.png)",
-    "CN001-source.jpg": "local Downloads/کار و محتوای سهند/پوشه‌های موجود/نازل/61DMkFQE-FL.jpg",
-    "SMC-ITV1000-3000-official.jpg": "https://3sapi.smcworld.com/ProductImg/L/ITV1000-3000.jpg",
-    "CT-010-official-source.png": "https://sahandlaser.com/wp-content/uploads/2025/06/Professional-single-table-laser-cutting-machine-3015.png",
-    "CT-004-official-source.webp": "https://sahandlaser.com/wp-content/uploads/2025/09/Professional-single-table-laser-cutting-machine-6020-1-scaled.webp"
-  },
-  "products": {
-    "CN002": { "previous": "assets/repaired/7bf2277b1dce6b8989.jpg", "current": "assets/repaired/parts-clean/CN002-TRA-clean.svg", "note": "Official RayTools TRA connector family image on a white background with the Sahand logo; restore by removing the CN002 app.js override." },
-    "CT-013": { "previous": "../CT-013.png", "current": "assets/repaired/parts-clean/CT-013-clean.svg", "source": "https://sahandlaser.com/wp-content/uploads/2025/06/Fiber-laser-cutting-machine-with-second-table-and-cover-1.png", "note": "Official Sahand Laser image referenced by CT-013 inventory; restore by removing the CT-013 override from app.js." },
-    "CN013": { "previous": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20TRA%20%D8%A8%D8%B1%D8%A7%DB%8C%20FL200-FL1501%20-%20CN013.jpg", "current": "assets/repaired/parts-clean/CN013-clean.svg", "note": "SVG crop of the exact local FL200/FL1501 catalog photograph; revert the CN013 app.js override to restore the original poster." },
-    "CN009": { "previous": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20TRA%20%D8%A8%D8%B1%D8%A7%DB%8C%20BM111%20-%20CN009.jpg", "current": "assets/repaired/parts-clean/CN009-clean.png", "note": "Clean derivative of the local CN009 BM111 nozzle image; restore by removing this code from app.js imageOverrides." },
-    "CN001": { "previous": "assets/repaired/7bf2277b1dce6b8989.jpg", "current": "assets/repaired/parts-clean/CN001-clean.svg", "note": "Three-angle nozzle photo found in the local Downloads nozzle folder; restore by removing this code from app.js imageOverrides." },
-    "CN003": { "previous": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AA%DA%A9%E2%80%8C%D9%84%D8%A7%DB%8C%D9%87%20-%20CN003.jpg", "current": "assets/repaired/parts-clean/CN003-clean.png", "note": "Clean derivative of the existing catalog photo; restore by removing this code from app.js imageOverrides." },
-    "CN007": { "previous": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20%D9%81%D9%88%D9%84%E2%80%8C%D9%BE%D8%A7%D9%88%D8%B1%20-%20CN007.jpg", "current": "assets/repaired/parts-clean/CN007-clean.png", "note": "Clean derivative of the existing catalog photo; restore by removing this code from app.js imageOverrides." },
-    "CN008": { "previous": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AA%DA%A9%E2%80%8C%D9%84%D8%A7%DB%8C%D9%87%20BT210-BT210S%20-%20CN008.jpg", "current": "assets/repaired/parts-clean/CN008-clean.png", "note": "Clean derivative of the existing BT210/BT210S catalog photo; restore by removing this code from app.js imageOverrides." },
-    "CN011": { "previous": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20-%20CN011.jpg", "current": "assets/repaired/parts-clean/CN011-clean.png", "note": "Clean derivative of the existing catalog photo; restore by removing this code from app.js imageOverrides." },
-    "CN012": { "previous": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20Full%20Power%20-%20CN012.jpg", "current": "assets/repaired/parts-clean/CN012-clean.png", "note": "Clean derivative of the existing Full Power catalog photo; restore by removing this code from app.js imageOverrides." },
-    "CT-004": { "previous": "../CT-004.png", "current": "assets/repaired/parts-clean/CT-004-clean.png", "note": "White-background rendering based on the official Sahand Laser 6020 source; restore by removing this code from app.js imageOverrides." },
-    "CT-010": { "previous": "../CT-010.png", "current": "assets/repaired/parts-clean/CT-010-clean.png", "note": "White-background rendering based on the official Sahand Laser 3015 source; restore by removing this code from app.js imageOverrides." },
-    "CN004": { "previous": "assets/repaired/e6e9f3e0f513d98b49.jpg", "current": "assets/repaired/parts-clean/CN004-clean.png", "note": "Clean derivative of the existing single-nozzle photo; restore by removing this code from app.js imageOverrides." },
-    "CN006": { "previous": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20%D9%BE%D8%B1%D8%B3%D8%B1%D8%B9%D8%AA%20-%20CN006.jpg", "current": "assets/repaired/parts-clean/CN006-clean.png", "note": "Clean derivative of the existing catalog photo; restore by removing this code from app.js imageOverrides." },
-    "CC001": { "previous": "../assets/images/catalog/S&A%20CWFL-1500%20-%20CC001.jpg", "current": "assets/repaired/parts-clean/CC001-clean.png" },
-    "CC002": { "previous": "../assets/images/catalog/S&A%20CWFL-2000%20-%20CC002.jpg", "current": "assets/repaired/parts-clean/CC002-clean.png" },
-    "CC003": { "previous": "../assets/images/catalog/S&A%20CWFL-3000%20-%20CC003.jpg", "current": "assets/repaired/parts-clean/CC003-clean.png" },
-    "CC004": { "previous": "../assets/images/catalog/Hanli%20HL-1500%20-%20CC004.jpg", "current": "assets/repaired/parts-clean/CC004-clean.png" },
-    "CC005": { "previous": "../assets/images/catalog/Hanli%20HL-2000%20-%20CC005.jpg", "current": "assets/repaired/parts-clean/CC005-clean.png" },
-    "CC006": { "previous": "../assets/images/catalog/Hanli%20HL-3000%20-%20CC006.jpg", "current": "assets/repaired/parts-clean/CC006-clean.png" },
-    "CP-SMC-ITV1050": { "previous": "../CP-SMC-ITV1050.png", "current": "assets/repaired/parts-clean/CP-SMC-ITV1050.svg" },
-    "CP-SMC-ITV2050": { "previous": "../CP-SMC-ITV2050.png", "current": "assets/repaired/parts-clean/CP-SMC-ITV2050.svg" },
-    "CH-S&A-6000": { "previous": "../CH-S&A-6000.png", "current": "assets/repaired/parts-clean/CH-S&A-6000-clean.png" },
-    "CH-S&A-12000": { "previous": "../CH-S&A-12000.png", "current": "assets/repaired/parts-clean/CH-S&A-12000-clean.png" },
-    "CH-S&A-20000": { "previous": "../CH-S&A-20000.png", "current": "assets/repaired/parts-clean/CH-S&A-20000-clean.png" },
-    "CH-HANLI-6000": { "previous": "../assets/images/catalog/Hanli%20HL-6000%20-%20CH-HANLI-6000.jpg", "current": "assets/repaired/parts-clean/CH-HANLI-6000-clean.png" },
-    "CH-HANLI-12000": { "previous": "../assets/images/catalog/Hanli%20HL-12000%20-%20CH-HANLI-12000.jpg", "current": "assets/repaired/parts-clean/CH-HANLI-12000-clean.png" }
-  }
+    "scope":  "Preview 19 image corrections",
+    "policy":  "Original assets are retained. Restore data.js-linked products by reverting their image value; restore app.js overrides by removing that product code from imageOverrides. The canonical company logo for Preview 19 is assets/repaired/brand/sahand-laser-official-2026.jpg; legacy-named assets/logo-sahand-red.jpg is byte-identical (SHA-256 2BC7DFCD2F0BDEFE6ACF07B833BBC8EC6F60039C59E442A56F2F44F12236FABB).",
+    "globalBrandingAudit2026-12-07":  {
+                                          "canonicalLogo":  "assets/repaired/brand/sahand-laser-official-2026.jpg",
+                                          "legacyAlias":  "assets/logo-sahand-red.jpg",
+                                          "aliasSha256":  "2BC7DFCD2F0BDEFE6ACF07B833BBC8EC6F60039C59E442A56F2F44F12236FABB",
+                                          "finding":  "The legacy-named alias is byte-identical to the official logo. app.js image headers already use the canonical logo. Added a shared style for .identity header/footer variants so the former alternate icon plus visible brand text displays the one official logo instead.",
+                                          "cache":  "19-image-corrections-20261207w; after the responsive logo style update, the app cache script scanned 146 HTML files and updated 127 production references.",
+                                          "rollback":  "Remove officialBrandLogoUrl/officialBrandStyle injection near the top of app.js, restore the prior logo markup, and set cache from w back to v; run bump-app-cache.mjs with 19-image-corrections-20261207v for the 127 production HTML references. Preserve all logo files.",
+                                          "qa":  "Static audit only: 50 mapped SVGs, five legacy-named logo references (same bytes as canonical), 41 non-quarantine SVG files total with that reference. Browser render remains unverified; product-raster decal inventory is incomplete."
+                                      },
+    "source":  {
+                   "CN009-original.jpg":  "assets/products/CN009.jpg",
+                   "CN002-TRA-family-source.png":  "https://www.raytools-de.com/product/raytools-tra-nozzle-connector-assembly/ (source image: RayTools-TRA-Connecor-1000x1000-1.png)",
+                   "CN001-source.jpg":  "local Downloads/ع©ط§ط± ظˆ ظ…ط­طھظˆط§غŒ ط³ظ‡ظ†ط¯/ظ¾ظˆط´ظ‡â€Œظ‡ط§غŒ ظ…ظˆط¬ظˆط¯/ظ†ط§ط²ظ„/61DMkFQE-FL.jpg",
+                   "SMC-ITV1000-3000-official.jpg":  "https://3sapi.smcworld.com/ProductImg/L/ITV1000-3000.jpg",
+                   "CT-010-official-source.png":  "https://sahandlaser.com/wp-content/uploads/2025/06/Professional-single-table-laser-cutting-machine-3015.png",
+                   "CT-004-official-source.webp":  "https://sahandlaser.com/wp-content/uploads/2025/09/Professional-single-table-laser-cutting-machine-6020-1-scaled.webp"
+               },
+    "products":  {
+                     "CN002":  {
+                                   "previous":  "assets/repaired/7bf2277b1dce6b8989.jpg",
+                                   "current":  "assets/repaired/parts-clean/CN002-TRA-clean.svg",
+                                   "note":  "Official RayTools TRA connector family image on a white background with the Sahand logo; restore by removing the CN002 app.js override."
+                               },
+                     "CT-013":  {
+                                    "previous":  "../CT-013.png",
+                                    "current":  "assets/repaired/parts-clean/CT-013-clean.svg",
+                                    "source":  "https://sahandlaser.com/wp-content/uploads/2025/06/Fiber-laser-cutting-machine-with-second-table-and-cover-1.png",
+                                    "note":  "Official Sahand Laser image referenced by CT-013 inventory; restore by removing the CT-013 override from app.js."
+                                },
+                     "CN013":  {
+                                   "previous":  "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20TRA%20%D8%A8%D8%B1%D8%A7%DB%8C%20FL200-FL1501%20-%20CN013.jpg",
+                                   "previousSha256":  "EA57689E9F3CEF4EBB9A011428E5A88805213264436494545E81241077DDFC92",
+                                   "current":  "original data.js path; no override active",
+                                   "candidate":  "assets/repaired/quarantine/CN013-exact-source-candidate-embedded.svg",
+                                   "candidateSha256":  "CE6868D9E3C4C78CED61D1C98E04C5F4807C4B9BCFD1C493E4E1D0DB05A25738",
+                                   "source":  "../../../../assets/images/catalog/ظ†ط§ط²ظ„ RayTools TRA ط¨ط±ط§غŒ FL200-FL1501 - CN013.jpg (visibly labeled exact product/code)",
+                                   "note":  "The source confirms the TRA FL200/FL1501 family but depicts multiple component variants in one poster. Fresh Edge headless screenshot test of the candidate showed the nested SVG used the wrong coordinate system: old logo fragments and promotional captions remained. A separate pixel crop test likewise left old-logo residue and poster text; neither candidate is acceptable or active. Keep the original mapping until a faithful crop is produced and fully reviewed. Preserve all sources and candidates.",
+                                   "candidateRenderEvidence":  "Rendered candidate preview at C:/Users/Sharif/.gapcode/tmp/cn013-candidate.png; rejected on direct visual inspection. Temporary preview is outside repository; no deployment or map change.",
+                                   "rollback":  "No image override is active; restore/keep the original data.js path above. No files deleted."
+                               },
+                     "CN009":  {
+                                   "previous":  "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20TRA%20%D8%A8%D8%B1%D8%A7%DB%8C%20BM111%20-%20CN009.jpg",
+                                   "current":  "assets/repaired/parts-clean/CN009-clean.png",
+                                   "currentSha256":  "4EBE3F85F1602561AFE22B986CBDE9280DF710D204EAFFEBCCBA05427769B165",
+                                   "visualQa":  "Rechecked the local product-detail screenshot: BM111 nozzle matches the code-specific source; the product photo has a white background, a small official logo at upper-left, and no readable promotional text on the product image. Evidence: assets/repaired/quarantine/CN009-detail-local-visual-qa.png.",
+                                   "note":  "Clean derivative of the local CN009 BM111 nozzle image; restore by removing this code from app.js imageOverrides. Original source and previous mapping are preserved."
+                               },
+                     "CN001":  {
+                                   "previous":  "assets/repaired/7bf2277b1dce6b8989.jpg",
+                                   "current":  "assets/repaired/parts-clean/CN001-clean.svg",
+                                   "note":  "Three-angle nozzle photo found in the local Downloads nozzle folder; restore by removing this code from app.js imageOverrides."
+                               },
+                     "CN003":  {
+                                   "previous":  "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AA%DA%A9%E2%80%8C%D9%84%D8%A7%DB%8C%D9%87%20-%20CN003.jpg",
+                                   "current":  "assets/repaired/parts-clean/CN003-clean.png",
+                                   "note":  "Clean derivative of the existing catalog photo; restore by removing this code from app.js imageOverrides."
+                               },
+                     "CN007":  {
+                                   "previous":  "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20%D9%81%D9%88%D9%84%E2%80%8C%D9%BE%D8%A7%D9%88%D8%B1%20-%20CN007.jpg",
+                                   "current":  "assets/repaired/parts-clean/CN007-clean.png",
+                                   "note":  "Clean derivative of the existing catalog photo; restore by removing this code from app.js imageOverrides."
+                               },
+                     "CN008":  {
+                                   "previous":  "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AA%DA%A9%E2%80%8C%D9%84%D8%A7%DB%8C%D9%87%20BT210-BT210S%20-%20CN008.jpg",
+                                   "current":  "assets/repaired/parts-clean/CN008-clean.png",
+                                   "note":  "Clean derivative of the existing BT210/BT210S catalog photo; restore by removing this code from app.js imageOverrides."
+                               },
+                     "CN011":  {
+                                   "previous":  "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20-%20CN011.jpg",
+                                   "current":  "assets/repaired/parts-clean/CN011-clean.png",
+                                   "note":  "Clean derivative of the existing catalog photo; restore by removing this code from app.js imageOverrides."
+                               },
+                     "CN012":  {
+                                   "previous":  "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20Full%20Power%20-%20CN012.jpg",
+                                   "current":  "assets/repaired/parts-clean/CN012-clean.png",
+                                   "note":  "Clean derivative of the existing Full Power catalog photo; restore by removing this code from app.js imageOverrides."
+                               },
+                     "CT-004":  {
+                                    "previous":  "../CT-004.png",
+                                    "current":  "assets/repaired/parts-clean/CT-004-clean.png",
+                                    "note":  "White-background rendering based on the official Sahand Laser 6020 source; restore by removing this code from app.js imageOverrides."
+                                },
+                     "CT-010":  {
+                                    "previous":  "../CT-010.png",
+                                    "current":  "assets/repaired/parts-clean/CT-010-clean.png",
+                                    "note":  "White-background rendering based on the official Sahand Laser 3015 source; restore by removing this code from app.js imageOverrides."
+                                },
+                     "CN004":  {
+                                   "previous":  "assets/repaired/e6e9f3e0f513d98b49.jpg",
+                                   "current":  "assets/repaired/parts-clean/CN004-clean.png",
+                                   "note":  "Clean derivative of the existing single-nozzle photo; restore by removing this code from app.js imageOverrides."
+                               },
+                     "CN006":  {
+                                   "previous":  "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20%D8%AF%D9%88%D9%84%D8%A7%DB%8C%D9%87%20%D9%BE%D8%B1%D8%B3%D8%B1%D8%B9%D8%AA%20-%20CN006.jpg",
+                                   "current":  "assets/repaired/parts-clean/CN006-clean.png",
+                                   "note":  "Clean derivative of the existing catalog photo; restore by removing this code from app.js imageOverrides."
+                               },
+                     "CC001":  {
+                                   "previous":  "assets/repaired/parts-clean/CC001-clean-v2.svg",
+                                   "source":  "../assets/images/catalog/S\u0026A%20CWFL-1500%20-%20CC001.jpg",
+                                   "current":  "assets/repaired/parts-clean/CC001-clean-v3.svg",
+                                   "currentSha256":  "522FC3BE449E9C2240EA5BE2CD418698AE6BE421B5213B828F6E21C229BA734B",
+                                   "note":  "Two-stage edited derivative from exact local CC001 source; product text/legacy decal and caption removed, controller digits blanked, official small logo overlaid at upper-left. Restore the app.js override to CC001-clean-v2.svg; preserve all originals and candidates. Page browser QA remains pending."
+                               },
+                     "CC002":  {
+                                   "previous":  "assets/repaired/parts-clean/CC002-clean-v2.svg",
+                                   "source":  "../assets/images/catalog/S\u0026A%20CWFL-2000%20-%20CC002.jpg",
+                                   "current":  "assets/repaired/parts-clean/CC002-clean-v3.svg",
+                                   "currentSha256":  "F4E44498D4289BFBC19683D023F432192E593B6F2BBEB9B4480EE45531698C1F",
+                                   "note":  "Edited derivative of exact local CC002 source: labels and legacy brand removed, displays blanked, official small logo overlaid upper-left. Cache r applied to 127 production HTML files. Restore app.js override to CC002-clean-v2.svg and HTML cache r to q; original source and candidate retained. Page browser QA pending."
+                               },
+                     "CC003":  {
+                                   "previous":  "../assets/images/catalog/S\u0026A%20CWFL-3000%20-%20CC003.jpg",
+                                   "current":  "assets/repaired/parts-clean/CC003-clean-v2.svg",
+                                   "currentSha256":  "88F71611FF86F1C195547A3CB02C430F75200961CA8962BF6401EAC47AF75182",
+                                   "note":  "Exact CC003 CWFL-3000 product photo derivative; preserves single controller, lifting eyes, grille and red casters; visible labels/old logo removed, official logo overlaid. Saved card QA screenshot: assets/repaired/quarantine/parts-category-CC003-local-qa-20261206.png (SHA-256 5F42611A3A036344F59CC42ED31EC7AF23C0909FB755ADC5C1F2789024585CFC); historical only, current browser QA pending. Roll back by removing CC003 override or restoring prior catalog path."
+                               },
+                     "CC004":  {
+                                   "previous":  "assets/repaired/logo-standardized/CC004.svg",
+                                   "current":  "assets/repaired/parts-clean/CC004-textfree-v2-embedded.svg",
+                                   "sourceImage":  "assets/repaired/parts-clean/CC004-textfree-v2.png",
+                                   "sourceImageSha256":  "94BCF15015B9E9000AB354D010130E88A08539DB6292C710042E1046148A5A78",
+                                   "embeddedWrapperSha256":  "E57268E954C48812949DF6D6042C4002E9B68AF1BB53D223CCB5B318027BE30F",
+                                   "visualQa":  "Local Chrome product-detail page shows full Hanli 1500 chiller on white, official Sahand logo small upper-left, with brand/model labels removed. Generated derivative preserved cabinet, fan, stripe, controls, and casters; display is blank. Evidence: assets/repaired/quarantine/CC004-product-qa-20261207-v2.png (SHA-256 ca0e376832b41a2e6ab02de2da3c8258c8b20a28ce02077518b4731834639a2d). Locally verified only; not publicly published.",
+                                   "rollback":  "Restore app.js imageOverrides.CC004 to assets/repaired/logo-standardized/CC004.svg; preserve all candidate and original files."
+                               },
+                     "CC005":  {
+                                   "previous":  "assets/repaired/logo-standardized/CC005.svg",
+                                   "source":  "../assets/images/catalog/Hanli%20HL-2000%20-%20CC005.jpg",
+                                   "current":  "assets/repaired/parts-clean/CC005-clean-v2.svg",
+                                   "currentSha256":  "3BD55BCB8164FFC54583E2593622B0CD8355A2734CBE0D53EE760B1FE7335119",
+                                   "note":  "Text-free derivative of exact Hanli HL-2000 source; retains top fan, twin slotted side grilles, blue stripe, front switch/controller and caster configuration. Official small logo composited at upper-left. Rollback: restore app.js override to logo-standardized/CC005.svg and cache s to r; preserve all original and candidate assets. Browser page QA pending."
+                               },
+                     "CC006":  {
+                                   "previous":  "assets/repaired/logo-standardized/CC006.svg",
+                                   "source":  "../assets/images/catalog/Hanli%20HL-3000%20-%20CC006.jpg",
+                                   "current":  "assets/repaired/parts-clean/CC006-clean-v2.svg",
+                                   "currentSha256":  "8FEDAB7206BB6D875C4FCABD36E8A825A476BDF7FF72401226838E62493A07EA",
+                                   "note":  "Edited derivative of the exact Hanli HL-3000 source; old decals/captions removed, controller screen blanked, twin side grilles, large fan, blue stripe, breaker and casters retained. Official logo overlaid separately upper-left. Cache t applied to 127 production HTML files. Restore app.js to logo-standardized/CC006.svg and cache t to s; preserve all sources/candidates. Browser QA pending."
+                               },
+                     "CP-SMC-ITV1050":  {
+                                            "previous":  "../CP-SMC-ITV1050.png",
+                                            "current":  "assets/repaired/parts-clean/CP-SMC-ITV1050-fixed.svg",
+                                            "note":  "Self-contained crop from the local SMC ITV family photo; analog unit crop. The active image is a temporary fallback and does not meet the no-writing-on-product requirement. Original assets preserved. Roll back by removing this code from app.js imageOverrides.",
+                                            "audit2026-12-06":  "Local Chrome visual inspection confirmed the ITV1050 analog unit and small official logo on white, but manufacturer markings on the body remain. A text-cover candidate in quarantine hid the screen and damaged product appearance, so it was rejected and is not active. Active path restored to the prior fixed SVG. Exact-text-free replacement remains open; local screenshot recorded at assets/repaired/quarantine/CP-SMC-ITV1050-product-source-audit.jpg (source evidence), visual QA needs a cleaner source/photo. Candidate: assets/repaired/quarantine/CP-SMC-ITV1050-text-free-v1.svg. Candidate rollback: no override to quarantine asset; current map points to the prior fixed SVG. Public publication not performed."
+                                        },
+                     "CP-SMC-ITV2050":  {
+                                            "previous":  "../CP-SMC-ITV2050.png",
+                                            "current":  "assets/repaired/parts-clean/CP-SMC-ITV2050-fixed.svg",
+                                            "note":  "Self-contained crop from the local SMC ITV family photo; digital unit crop. It is an active fallback, not a final text-free image. Original assets preserved. Roll back by removing this code from app.js imageOverrides.",
+                                            "audit2026-12-06":  "Local Chrome visual review confirms the digital regulator matches ITV2050 and the white-square crop has the small official logo upper-left; readable SMC/model/control-panel markings remain on the product. Current image therefore fails the strict no-writing requirement. Text-covering candidates are rejected because they hide/alter the actual display or labels; no false-clean replacement activated. Public publication not performed. Exact photo retouch or clean source image remains required."
+                                        },
+                     "CH-S\u0026A-6000":  {
+                                              "previous":  "../CH-S\u0026A-6000.png",
+                                              "staleManifestCurrent":  "assets/repaired/parts-clean/CH-S\u0026A-6000-clean.png",
+                                              "current":  "assets/repaired/logo-standardized/CH-S\u0026A-6000.svg",
+                                              "currentSha256":  "1CEF0CF38F0B71BD14F0EC180BD8F36A6A91E672FD3A3D55957F29609BFA3E3F",
+                                              "rollback":  "Restore the product.imageOverrides entry to its previous data.js image; retain both source and SVG."
+                                          },
+                     "CH-S\u0026A-12000":  {
+                                               "previous":  "../CH-S\u0026A-12000.png",
+                                               "staleManifestCurrent":  "assets/repaired/parts-clean/CH-S\u0026A-12000-clean.png",
+                                               "current":  "assets/repaired/logo-standardized/CH-S\u0026A-12000.svg",
+                                               "currentSha256":  "9759B253F73CDD0454DAA4D2AB3E3D12AA16DCA46DE0A7AF924ECE529EE2ADAB",
+                                               "rollback":  "Restore the product.imageOverrides entry to its previous data.js image; retain both source and SVG."
+                                           },
+                     "CH-S\u0026A-20000":  {
+                                               "previous":  "../CH-S\u0026A-20000.png",
+                                               "staleManifestCurrent":  "assets/repaired/parts-clean/CH-S\u0026A-20000-clean.png",
+                                               "current":  "assets/repaired/logo-standardized/CH-S\u0026A-20000.svg",
+                                               "currentSha256":  "F48ED514D2EDFB44ABF8FB528CDFB0527C47F1DE1A90B70BCA930BF405B04A44",
+                                               "rollback":  "Restore the product.imageOverrides entry to its previous data.js image; retain both source and SVG."
+                                           },
+                     "CH-HANLI-6000":  {
+                                           "previous":  "../assets/images/catalog/Hanli%20HL-6000%20-%20CH-HANLI-6000.jpg",
+                                           "staleManifestCurrent":  "assets/repaired/parts-clean/CH-HANLI-6000-clean.png",
+                                           "qaImage":  "assets/repaired/quarantine/CH-HANLI-6000-v2-composite-qa.png",
+                                           "qaImageSha256":  "C925344637FE49D9BA16581949EADAC36D71C474191C5B45AF855C2DF7B96C5A",
+                                           "brandAudit2026-12-07":  {
+                                                                        "finding":  "Active v2 composition overlays current official logo, but underlying CH-HANLI-6000-clean.png still visibly contains oversized old black Sahand cabinet decal and invented 88.8 display digits. Not compliant with the unique-logo-only request.",
+                                                                        "active":  "assets/repaired/logo-standardized/CH-HANLI-6000-v2.svg",
+                                                                        "source":  "assets/repaired/parts-clean/CH-HANLI-6000-clean.png",
+                                                                        "decision":  "Do not claim fixed. Preserve active/source pending exact cleaned replacement; verify display and model details before activating a derivative.",
+                                                                        "rollback":  "Restore app.js imageOverrides.CH-HANLI-6000 to the previous manifest mapping assets/repaired/logo-standardized/CH-HANLI-6000.svg; retain every image and wrapper."
+                                                                    },
+                                           "previousActive":  "assets/repaired/logo-standardized/CH-HANLI-6000-v2.svg",
+                                           "current":  "assets/repaired/logo-standardized/CH-HANLI-6000-v3.svg",
+                                           "currentSha256":  "2943F4F6F850CF7852A43E0C8E13C692E23E6CC832C6A73D0E0C35CA58B08F33",
+                                           "cleanBase":  "assets/repaired/parts-clean/CH-HANLI-6000-clean-v2.png",
+                                           "cleanBaseSha256":  "5CC3ABCAB7F05A98B3EBDA720F60D3712D55FFD31F8688ED0FA149AB2CB9C4CC",
+                                           "visualQa":  "Edge headless full-resolution local render reviewed. The black cabinet Sahand decal and placeholder digits are absent; blank controller display, Hanli blue stripe, breaker panel, fan, feet and cabinet are retained; small official logo at top-left on white with no visible rectangle. This AI-cleaned review source removes the printed 6000 model label, so model recognition comes from exact source mapping/product record and not from text on the image. Public rendering not yet checked.",
+                                           "rollback":  "Restore app.js imageOverrides.CH-HANLI-6000 to assets/repaired/logo-standardized/CH-HANLI-6000-v2.svg and cache al to ak; preserve all source/candidates."
+                                       },
+                     "CH-HANLI-12000":  {
+                                            "previous":  "../assets/images/catalog/Hanli%20HL-12000%20-%20CH-HANLI-12000.jpg",
+                                            "staleManifestCurrent":  "assets/repaired/parts-clean/CH-HANLI-12000-clean.png",
+                                            "previousActive":  "assets/repaired/logo-standardized/CH-HANLI-12000.svg",
+                                            "previousActiveSha256":  "6E2C0A2DF17FD5A5044906DF631D5424E9C7CA8844BBBA363EE5FC0D71C8ACE7",
+                                            "current":  "assets/repaired/logo-standardized/CH-HANLI-12000-v3.svg",
+                                            "currentSha256":  "785CCD8558D2F5D57110F1E5CF4800012DFF22A024C302A76AEB2EDB73483209",
+                                            "newRaster":  "assets/repaired/parts-clean/CH-HANLI-12000-clean-v3.png",
+                                            "newRasterSha256":  "BB667C9C8FC2A8AC136F57E97A53C54DB549FDA9F2BD18248941722C11166E69",
+                                            "visualQa":  "Edge headless full-resolution local render inspected: Hanli HL-12000 model preserved; old center Sahand decal removed; official logo appears small at upper-left without a visible rectangular background; product retains white background. Public deployment not checked.",
+                                            "rollback":  "Restore app.js imageOverrides.CH-HANLI-12000 to assets/repaired/logo-standardized/CH-HANLI-12000.svg and restore the prior app cache token; keep v3 SVG/raster and all source files."
+                                        }
+                 },
+    "cn013RaytoolsCatalogCrosscheck2026-12-07":  {
+                                                     "code":  "CN013",
+                                                     "activeImage":  "../assets/images/catalog/CN013.jpg",
+                                                     "finding":  "The local source is a multi-assembly collage with old Sahand branding, captions and code text. RayTools references distinguish TRA assembly variants by head and focal length, but do not resolve the site\u0027s combined FL200 and FL1501 wording to a single pictured assembly.",
+                                                     "sources":  [
+                                                                     "https://raytools.astron-japan.co.jp/spareparts/images/Raytools-Parts-Catalog-2022.10.pdf#page=13",
+                                                                     "https://www.raytools-de.com/product/raytools-tra-nozzle-connector-assembly/"
+                                                                 ],
+                                                     "decision":  "Do not crop one assembly or assign a generic third-party image. Keep current mapping pending exact assembly identity.",
+                                                     "rollback":  "No active mapping changed."
+                                                 }
 }

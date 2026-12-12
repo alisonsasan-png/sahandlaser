@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title">
+  <title id="title">دستگاه جوش فایبر ۲۰۰۰ وات WELD-2000</title>
+  <rect width="1200" height="1200" fill="#fff"/>
+  <svg x="16" y="150" width="1167" height="900" viewBox="0 0 1200 925" preserveAspectRatio="xMidYMid meet">
+    <image href="../quarantine/WELD-2000-clean-v1-product-embedded.jpg" x="0" y="0" width="1200" height="1200" preserveAspectRatio="none"/>
+    <defs>
+      <clipPath id="body-logo-mask"><rect x="710" y="390" width="200" height="100"/></clipPath>
+    </defs>
+    <image href="../quarantine/WELD-2000-clean-v1-product-embedded.jpg" x="0" y="-110" width="1200" height="1200" preserveAspectRatio="none" clip-path="url(#body-logo-mask)"/>
+  </svg>
+  <image href="../brand/sahand-laser-official-2026.jpg" x="36" y="28" width="170" height="46" preserveAspectRatio="xMinYMin meet"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title">
+<title id="title">رگولاتور الکتروپنوماتیک SMC ITV2050</title>
+<defs><clipPath id="product"><rect x="350" y="200" width="472" height="890"/></clipPath></defs>
+<rect width="1200" height="1200" fill="#fff"/>
+<image href="../../logo-sahand-red.jpg" x="38" y="28" width="220" height="64" preserveAspectRatio="xMinYMid meet"/>
+<image href="SMC-ITV1000-3000-official.jpg" x="-226" y="103" width="1035" height="1035" preserveAspectRatio="none" clip-path="url(#product)"/>
+</svg>

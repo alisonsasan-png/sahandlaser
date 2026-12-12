@@ -1,5 +1,35 @@
 (() => {
   'use strict';
+  const officialBrandLogo = 'assets/repaired/brand/sahand-laser-official-2026.jpg';
+  const officialBrandLogoUrl = new URL(officialBrandLogo, new URL('.', document.currentScript.src)).href;
+  const officialBrandStyle = document.createElement('style');
+  officialBrandStyle.textContent = `.identity>.brand-mark{display:inline-block!important;position:relative!important;width:132px!important;height:40px!important;flex:0 0 132px!important;background:transparent!important;border-radius:0!important}.identity>.brand-mark svg{display:none!important}.identity>.brand-mark::before{content:""!important;position:absolute;inset:0;background:url("${officialBrandLogoUrl}") center/contain no-repeat!important}.identity>span:not(.brand-mark){position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}@media(max-width:680px){.identity>.brand-mark{width:108px!important;height:32px!important;flex-basis:108px!important}}`;
+  document.head.append(officialBrandStyle);
+  const syncOfficialBrand = () => {
+    document.querySelectorAll('img[src="assets/logo.png"]').forEach(image => image.setAttribute('src', officialBrandLogo));
+    document.querySelectorAll('link[rel~="icon"]').forEach(iconLink => iconLink.setAttribute('href', officialBrandLogo));
+    document.querySelectorAll('meta[property="og:image"]').forEach(meta => {
+      const content = meta.getAttribute('content') || '';
+      if (/(?:^|\/)assets\/logo\.png(?:[?#].*)?$/.test(content)) meta.setAttribute('content', officialBrandLogo);
+    });
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(script => {
+      try {
+        const data = JSON.parse(script.textContent);
+        const updateLogo = value => {
+          if (Array.isArray(value)) value.forEach(updateLogo);
+          else if (value && typeof value === 'object') Object.entries(value).forEach(([key, child]) => {
+            if (key === 'logo' && typeof child === 'string' && /\/preview-\d+\/assets\/logo\.png$/.test(child)) value[key] = new URL(officialBrandLogo, document.baseURI).href;
+            else updateLogo(child);
+          });
+        };
+        updateLogo(data);
+        const serialized = JSON.stringify(data);
+        if (script.textContent !== serialized) script.textContent = serialized;
+      } catch {}
+    });
+  };
+  syncOfficialBrand();
+  new MutationObserver(syncOfficialBrand).observe(document.documentElement, {childList:true, subtree:true});
   document.head.insertAdjacentHTML('beforeend', '<style id="related-family-image-size">.product-information + section.section.shell > .product-grid > .product-card > .product-picture{height:260px;min-height:260px;overflow:hidden;background:#fff;padding:12px;display:flex;align-items:center;justify-content:center}.product-information + section.section.shell > .product-grid > .product-card > .product-picture > .image-frame{width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center;background:#fff}.product-information + section.section.shell > .product-grid > .product-card > .product-picture img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center}</style>');
   const externalKnowledge = [
     {id:'fiber-cutting-principles',title:'راهنمای فنی انتخاب برش فایبر',kicker:'FIBER LASER CUTTING',lead:'کیفیت برش فقط به توان لیزر وابسته نیست؛ هماهنگی اپتیک، فوکوس، نازل، گاز کمکی و حرکت دستگاه نتیجه را تعیین می‌کند.',body:['برش فایبر برای ورق‌های فولادی، استنلس استیل، آلومینیوم، مس و برنج استفاده می‌شود. هنگام مقایسهٔ دستگاه‌ها، جنس و ضخامت قطعه، ابعاد میز، تیراژ و نیاز به برش لوله یا پروفیل را هم‌زمان بررسی کنید.','مزیت عملی این فرایند، نبودِ سایش ابزار و امکان رسیدن به برش تمیز با ناحیهٔ حرارتی محدود است؛ با این حال، پارامترهای واقعی باید با نمونهٔ قطعه و گاز مناسب تنظیم شوند.','برای خط تولید، میز تعویضی می‌تواند زمان جابه‌جایی ورق را کاهش دهد و در مدل‌های دارای روتاری، امکان پردازش مقاطع و قطعات استوانه‌ای به ساختار دستگاه وابسته است.']},
@@ -11,55 +41,96 @@
   document.head.insertAdjacentHTML('beforeend',"<style id=\"product-knowledge-style\">.product-knowledge{margin:1.35rem 0;padding:1.25rem 1.4rem;border:1px solid var(--line,#d8e0eb);border-radius:18px;background:linear-gradient(145deg,rgba(12,36,64,.045),rgba(0,179,210,.045))}.product-knowledge h3{margin:1rem 0 .45rem;font-size:1.05rem}.product-knowledge h3:first-child{margin-top:0}.product-knowledge p{margin:.35rem 0;line-height:1.95}.product-knowledge ul{margin:.25rem 0;padding-inline-start:1.25rem;display:grid;gap:.35rem}.knowledge-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}.knowledge-tag{font-size:.78rem;padding:.28rem .65rem;border-radius:999px;background:rgba(34,111,255,.1);color:var(--accent,#226fff)}</style>");
   document.head.insertAdjacentHTML('beforeend',"<style id=\"product-row-layout\">.grouped-product-results{display:flex;flex-direction:column;gap:1.25rem}.product-row-section{border-top:1px solid rgba(90,150,180,.38);padding-top:1rem}.product-row-heading{display:flex;align-items:center;gap:1rem;border-bottom:1px solid rgba(90,150,180,.38);padding:0 0 .7rem;margin-bottom:1rem}.product-row-heading h2{margin:0;color:var(--text,#eef6ff);font-size:1.05rem}.product-row-heading span{font-size:.8rem;color:var(--muted,#9eb1c2)}.product-row-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;align-items:stretch}.product-row-grid .product-card{min-width:0}.grouped-product-results .product-row-grid .product-card>.product-picture{height:260px!important;min-height:260px!important;aspect-ratio:auto!important;overflow:hidden!important;display:block!important;position:relative;background:#fff;padding:14px!important}.grouped-product-results .product-row-grid .product-card>.product-picture>.image-frame{display:flex!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;overflow:hidden!important;align-items:center;justify-content:center;background:#fff}.grouped-product-results .product-row-grid .product-card>.product-picture>.image-frame>img{display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important;padding:0!important}.grouped-product-results .product-row-grid .product-card>.product-picture .image-cta{z-index:2}.product-row-grid .product-card{height:100%;display:flex;flex-direction:column}.product-row-grid .product-content{flex:1;display:flex;flex-direction:column}.product-row-grid .product-actions{margin-top:auto}@media(max-width:1100px){.product-row-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.product-row-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.product-row-section>summary{font-size:.95rem}}@media(max-width:480px){.product-row-grid{grid-template-columns:1fr}.product-row-grid .product-picture{min-height:190px}}</style>");
   const imageOverrides = {
-    'CN001': 'assets/repaired/logo-standardized/CN001.svg',
-    'CN002': 'assets/repaired/logo-standardized/CN002.svg',
+    'CN001': 'assets/repaired/parts-clean/CN001-clean-v2.svg',
+    // TODO: Restore only after a code-specific catalog source verifies each model.
     'CT-013': 'assets/repaired/parts-clean/CT-013-clean.svg',
-    'CN004': 'assets/repaired/logo-standardized/CN004.svg',
-    'CN006': 'assets/repaired/logo-standardized/CN006.svg',
-    'CN003': 'assets/repaired/logo-standardized/CN003.svg',
-    'CN009': 'assets/repaired/logo-standardized/CN009.svg',
-    'CN007': 'assets/repaired/logo-standardized/CN007.svg',
-    'CN008': 'assets/repaired/logo-standardized/CN008.svg',
-    'CN011': 'assets/repaired/logo-standardized/CN011.svg',
+    'CN006': 'assets/repaired/parts-clean/CN006-clean-v2.svg',
+    'CN007': 'assets/repaired/parts-clean/CN007-clean-v2.svg',
+    // CN013 candidate remains quarantined pending exact model and visual verification.
+    'CN009': 'assets/repaired/parts-clean/CN009-clean-v2.svg',
+    'CN008': 'assets/repaired/parts-clean/CN008-clean-v2.svg',
+    'CN011': 'assets/repaired/parts-clean/CN011-clean-v2.svg',
     'CN012': 'assets/repaired/logo-standardized/CN012.svg',
-    'CN013': 'assets/repaired/logo-standardized/CN013.svg',
+    'CN010': 'assets/repaired/parts-clean/CN010-BM114S-clean-v2.svg',
+    'CN003': 'assets/repaired/parts-clean/CN003-clean-v2.svg',
+    'CN002': 'assets/repaired/parts-clean/CN002-TRA-clean-v2.svg',
+    'CN004': 'assets/repaired/parts-clean/CN004-clean-v2.svg',
     'CP-LENS-BLT': 'assets/repaired/logo-standardized/CP-LENS-BLT.svg',
     'CP-LENS-RAY': 'assets/repaired/logo-standardized/CP-LENS-RAY.svg',
     'CP-LENS-WSX': 'assets/repaired/logo-standardized/CP-LENS-WSX.svg',
-    'CC001': 'assets/repaired/logo-standardized/CC001.svg',
-    'CC002': 'assets/repaired/logo-standardized/CC002.svg',
-    'CC003': 'assets/repaired/logo-standardized/CC003.svg',
-    'CC004': 'assets/repaired/logo-standardized/CC004.svg',
-    'CC005': 'assets/repaired/logo-standardized/CC005.svg',
-    'CC006': 'assets/repaired/logo-standardized/CC006.svg',
-    'CP-SMC-ITV1050': 'assets/repaired/logo-standardized/CP-SMC-ITV1050.svg',
-    'CP-SMC-ITV2050': 'assets/repaired/logo-standardized/CP-SMC-ITV2050.svg',
+    'CP-CERAMIC': 'assets/repaired/parts-clean/CP-CERAMIC-clean-v1.png',
+    'CP-RAY-BM110': 'assets/repaired/category-logo-refresh/CP-RAY-BM110-clean-v1.png',
+    'CP-RAY-BM114E': 'assets/repaired/category-logo-refresh/CP-RAY-BM114E-clean-v1.png',
+    'CP-RAY-BM115': 'assets/repaired/category-logo-refresh/CP-RAY-BM115-clean-v1.png',
+    'CTRL-FSCUT2000C': 'assets/repaired/category-logo-refresh/CTRL-FSCUT2000C-clean-v1.png',
+    'CTRL-FSCUT2000E': 'assets/repaired/category-logo-refresh/CTRL-FSCUT2000E-clean-v2.png',
+    'CTRL-FSCUT4000E': 'assets/repaired/category-logo-refresh/CTRL-FSCUT4000E-clean-v2.png',
+    'CH003': 'assets/repaired/category-logo-refresh/CH003-BM111-RayTools-official-composite-20261207.png',
+    'CH004': 'assets/repaired/category-logo-refresh/CH004-BM114-raytools-catalog-v1.svg',
+    'CH001': 'assets/repaired/category-logo-refresh/CH001-BT240S-clean-v1.png',
+    'CH002': 'assets/repaired/category-logo-refresh/CH002-BM109-raytools-catalog-v1.svg',
+    'FS001': 'assets/repaired/category-logo-refresh/FS001-RFL-P30QS-official-composite-v1.png',
+    'FS002': 'assets/repaired/category-logo-refresh/FS002-RFL-P50QB-official-composite-v1.png',
+    'FS003': 'assets/repaired/category-logo-refresh/FS003-catalog-clean-v2.png',
+    'FS004': 'assets/repaired/category-logo-refresh/FS004-catalog-clean-v2.png',
+    'FS005': 'assets/repaired/category-logo-refresh/FS005-catalog-clean-v2.png',
+    'FS007': 'assets/repaired/category-logo-refresh/FS007-RFL-C4000S-CE-official-composite-v1.png',
+    'FS008': 'assets/repaired/category-logo-refresh/FS008-RFL-C6000S-HP-official-composite-v1.png',
+    'SRC-RAY-C3000S': 'assets/repaired/category-logo-refresh/FS006-RFL-C3000S-HP-clean-v1.png',
+    'SRC-RAY-C6000S': 'assets/repaired/category-logo-refresh/SRC-RAY-C6000S-clean-v1.png',
+    'SRC-RAY-QCW150': 'assets/repaired/category-logo-refresh/SRC-RAY-QCW150-clean-v1.png',
+    'CC001': 'assets/repaired/parts-clean/CC001-clean-v3.svg',
+    'CC002': 'assets/repaired/parts-clean/CC002-clean-v3.svg',
+    'CC003': 'assets/repaired/parts-clean/CC003-clean-v2.svg',
+    'CC004': 'assets/repaired/parts-clean/CC004-textfree-v2-embedded.svg',
+    'CC005': 'assets/repaired/parts-clean/CC005-clean-v2.svg',
+    'CC006': 'assets/repaired/parts-clean/CC006-clean-v2.svg',
+    'CP-SMC-ITV1050': 'assets/repaired/parts-clean/CP-SMC-ITV1050-fixed.svg',
+    'CP-SMC-ITV2050': 'assets/repaired/parts-clean/CP-SMC-ITV2050-fixed.svg',
     'CH-S&A-6000': 'assets/repaired/logo-standardized/CH-S&A-6000.svg',
     'CH-S&A-12000': 'assets/repaired/logo-standardized/CH-S&A-12000.svg',
     'CH-S&A-20000': 'assets/repaired/logo-standardized/CH-S&A-20000.svg',
-    'CH-HANLI-6000': 'assets/repaired/logo-standardized/CH-HANLI-6000.svg',
-    'CH-HANLI-12000': 'assets/repaired/logo-standardized/CH-HANLI-12000.svg',
+    'CH-HANLI-6000': 'assets/repaired/logo-standardized/CH-HANLI-6000-v3.svg',
+    'CH-HANLI-12000': 'assets/repaired/logo-standardized/CH-HANLI-12000-v3.svg',
     'CT-004': 'assets/repaired/parts-clean/CT-004-clean.png',
     'CT-010': 'assets/repaired/parts-clean/CT-010-clean.png',
-    'WL-001': 'assets/repaired/category-logo-refresh/WL-001.svg',
-    'WL-002': 'assets/repaired/category-logo-refresh/WL-002.svg',
-    'WL-003': 'assets/repaired/category-logo-refresh/WL-003.svg',
-    'WL-004': 'assets/repaired/category-logo-refresh/WL-004.svg',
-    'WL-005': 'assets/repaired/category-logo-refresh/WL-005.svg',
-    'ML-004': 'assets/repaired/ML-004-catalog-logo-position.svg',
+    'ML-001': 'assets/repaired/ML-001-catalog-logo-small-v2.png',
+    'ML-002': 'assets/repaired/ML-002-catalog-logo-small-v2.png',
+    'ML-003': 'assets/repaired/ML-003-catalog-logo-small-v2.png',
+    'WL-002': 'assets/repaired/category-logo-refresh/WL-002-clean-v2.svg',
+    'WL-004': 'assets/repaired/category-logo-refresh/WL-004-clean-v2.svg',
+    'WL-005': 'assets/repaired/category-logo-refresh/WL-005-clean-v2.svg',
+    'WL-001': 'assets/repaired/category-logo-refresh/WL-001-clean-v2-embedded.svg',
+    'WL-003': 'assets/repaired/category-logo-refresh/WL-003-clean-v2-embedded.svg',
+    'ML-004': 'assets/repaired/ML-004-catalog-logo-small-v3.svg',
+    'ML-005': 'assets/repaired/ML-005-catalog-logo-small-v2.png',
     'ML-006': 'assets/repaired/ML-006-clean.svg',
-    'ML-007': 'assets/repaired/ML-007-clean.svg',
-    'WL-006': 'assets/repaired/category-logo-refresh/WL-006.svg',
+    'ML-007': 'assets/repaired/ML-007-clean-v2.svg',
+    'ML-008': 'assets/repaired/ML-008-generated-product-v1.png',
+    'WL-006': 'assets/repaired/category-logo-refresh/WL-006-crop-v2.svg',
     'WL-007': 'assets/repaired/category-logo-refresh/WL-007.svg',
     'WL-008': 'assets/repaired/category-logo-refresh/WL-008.svg',
-    'WL-009': 'assets/repaired/category-logo-refresh/WL-009.svg',
-    'WL-010': 'assets/repaired/category-logo-refresh/WL-010.svg',
-    'WELD-1500': 'assets/repaired/category-logo-refresh/WELD-1500.svg',
-    'WELD-2000': 'assets/repaired/category-logo-refresh/WELD-2000.svg',
-    'WELD-3000': 'assets/repaired/category-logo-refresh/WELD-3000.svg'
+    'WL-009': 'assets/repaired/category-logo-refresh/WL-009-crop-v2.svg',
+    'WL-010': 'assets/repaired/category-logo-refresh/WL-010-crop-v2.svg',
+    'WELD-1500': 'assets/repaired/category-logo-refresh/WELD-1500-clean-v2.svg',
+    'WELD-2000': 'assets/repaired/category-logo-refresh/WELD-2000-clean-v2.svg',
+    'WELD-3000': 'assets/repaired/category-logo-refresh/WELD-3000-clean-v3.svg',
+    'SRC-RAY-C4000S': 'assets/repaired/FS-C4000S-HP-clean-v1.svg'
+  };
+  const drawingOverrides = {
+    'MK-FIBER-GENERIC': ['assets/repaired/MK-FIBER-GENERIC-dimensions-embedded-v1.svg'],
+    'ML-005': ['assets/repaired/ML-005-dimensions-embedded-v2.svg'],
+    'WL-002': ['assets/repaired/welding-dimensions/WL-002.svg'],
+    'WL-004': ['assets/repaired/welding-dimensions/WL-004.svg'],
+    'WL-005': ['assets/repaired/welding-dimensions/WL-005.svg']
+  };
+  const categoryOverrides = {
+    'CP-CERAMIC': 'consumables'
   };
   for (const product of window.SAHAND_DATA.products) {
     if (imageOverrides[product.code]) product.image = imageOverrides[product.code];
+    if (drawingOverrides[product.code]) product.drawings = drawingOverrides[product.code];
+    if (categoryOverrides[product.code]) product.cat = categoryOverrides[product.code];
   }
   const D = window.SAHAND_DATA, C = window.SAHAND_CONFIG;
   const cats = [
@@ -119,7 +190,10 @@
     layers:'m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 5 9 5 9-5'
   };
   const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${iconPaths[name]||iconPaths.layers}"/></svg>`;
-  function inheritedImage(p, cls='', eager=false){return `<div class="${cls} image-frame"><img src="${E(p.image)}" alt="${E(p.imageIsFamily?'نمونهٔ هم‌خانوادهٔ '+p.name:p.name)}" loading="${eager?'eager':'lazy'}" ${eager?'fetchpriority="high"':''} decoding="async">${p.imageIsFamily?'<span class="family-note">تصویر نمونه از خانوادهٔ محصول</span>':''}</div>`;}
+  function versionedImageUrl(src){if(!/\.svg(?:[?#]|$)/i.test(src))return src;return src+(src.includes('?')?'&':'?')+'v=19-image-corrections-20261207an';}
+  function imageAsset(src,alt,eager=false){const url=versionedImageUrl(src);if(/\.svg(?:[?#]|$)/i.test(src)){const attribute=eager?'data':'data-src';return `<object class="product-art" ${attribute}="${E(url)}" type="image/svg+xml" role="img" aria-label="${E(alt)}" tabindex="-1"></object>`;}return `<img class="product-art" src="${E(url)}" alt="${E(alt)}" loading="${eager?'eager':'lazy'}" ${eager?'fetchpriority="high"':''} decoding="async">`;}
+  document.head.insertAdjacentHTML('beforeend','<style id="preview-svg-object-layout">.image-frame>.product-art{display:block;flex:1 1 auto;align-self:stretch;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:#fff;pointer-events:none}.image-frame>object.product-art{border:0}#image-dialog>object{display:block;width:100%;height:85vh;max-height:85vh;object-fit:contain;padding:35px;border:0;background:#fff}</style>');
+  function inheritedImage(p, cls='', eager=false){return `<div class="${cls} image-frame">${imageAsset(p.image,p.imageIsFamily?'نمونهٔ هم‌خانوادهٔ '+p.name:p.name,eager)}${p.imageIsFamily?'<span class="family-note">تصویر نمونه از خانوادهٔ محصول</span>':''}</div>`;}
   let selected=[];
   try {selected=JSON.parse(sessionStorage.getItem(`sahand-${C.number}-compare`)||'[]').filter(x=>D.products.some(p=>p.code===x)).slice(0,3);}catch{}
   function inheritedHeader(){return `<div class="utility"><div class="shell"><span>${E(C.signature)}</span><a href="tel:+983131320012" dir="ltr">+98 31 3132 0012</a></div></div><header class="site-header"><div class="shell topline"><a class="identity" href="index.html" aria-label="سهند لیزر؛ صفحهٔ اصلی"><span class="brand-mark">${icon('head')}</span><span>سهند لیزر<small lang="en">SAHAND LASER</small></span></a><button class="mobile-toggle icon-button" aria-label="باز کردن منو" aria-controls="main-nav" aria-expanded="false">${icon('menu')}</button><nav id="main-nav" aria-label="ناوبری اصلی"><a ${route==='index'?'aria-current="page"':''} href="index.html">خانه</a><details class="mega"><summary>محصولات</summary><div class="mega-panel"><div class="mega-intro"><span class="eyebrow">PRODUCT COLLECTION</span><h2>از کاربرد شروع کنید.</h2><p>دستگاه و قطعهٔ متناسب با کارتان را در کاتالوگ پیدا کنید.</p><a href="products.html">همهٔ محصولات</a></div><div class="mega-links">${cats.map(c=>`<a href="products.html?cat=${c[0]}">${icon(c[3])}<span>${c[1]}<small>${c[2]}</small></span><b>${num(counts[c[0]])}</b></a>`).join('')}</div></div></details><a ${route.startsWith('service')?'aria-current="page"':''} href="services.html">خدمات</a><a ${route.startsWith('article')?'aria-current="page"':''} href="articles.html">دانش لیزر</a><a href="downloads.html">دانلود</a><a href="about.html">دربارهٔ ما</a><a href="contact.html">تماس</a></nav><button class="button primary header-quote" data-quote="">مشاورهٔ انتخاب</button></div></header>`;}
@@ -247,10 +321,10 @@
   }
 
   // Presentation adapted from the downloaded Industrial Services HTML template.
-  function header(){return `<div class="topbar"><div class="container topbar-inner"><p>مهندسی، تجهیزات و پشتیبانی لیزر صنعتی</p><div class="visible-flags">${[["fa","فارسی"],["en","English"],["ar","العربية"],["tr","Türkçe"]].map(([k,v])=>`<button data-language="${k}" aria-label="${v}" title="${v}"><img src="assets/flag-${k}.svg" alt="${v}"></button>`).join("")}</div><a href="tel:+983131320012" dir="ltr">031 3132 0012</a></div></div><header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html" aria-label="خانه سهند لیزر"><img src="assets/logo.png" alt="سهند لیزر"><span class="brand-text">سهند لیزر<small>SAHAND LASER</small></span></a><button class="mobile-toggle icon-button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="main-nav">${icon('menu')}</button><nav id="main-nav" class="nav-links" aria-label="منوی اصلی"><a href="index.html">خانه</a><details class="mega"><summary>محصولات</summary><div class="mega-panel"><div class="mega-intro"><span class="eyebrow">LASER SYSTEMS</span><h2>تجهیزات برای خط تولید شما</h2><a href="products.html">همهٔ محصولات</a><a href="chooser.html">راهنمای انتخاب</a></div><div class="mega-links">${cats.map(c=>`<a href="products.html?cat=${c[0]}">${icon(c[3])}<span>${c[1]}<small>${c[2]}</small></span><b>${num(counts[c[0]])}</b></a>`).join('')}</div></div></details><a href="services.html">خدمات</a><a href="showroom.html">نمایشگاه</a><a href="gallery.html">نمونه‌کارها</a><a href="articles.html">دانش لیزر</a><a href="about.html">درباره ما</a><a href="contact.html">تماس</a></nav><div class="header-tools"><a class="basket-link icon-button" href="basket.html" aria-label="سبد استعلام">${bagIcon9()}<b data-basket-count>${num(basketCount9())}</b></a><button class="icon-button" id="theme-switch" aria-label="تغییر تم روز و شب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/></svg></button><details class="language-tools"><summary class="icon-button" aria-label="انتخاب زبان"><img id="active-flag" src="assets/flag-fa.svg" alt="فارسی"></summary><div class="flag-options">${[['fa','فارسی'],['en','English'],['ar','العربية'],['tr','Türkçe']].map(([k,v])=>`<button data-language="${k}" aria-label="${v}" title="${v}"><img src="assets/flag-${k}.svg" alt="${v}"></button>`).join('')}</div></details></div></div></header>`;}
-  function footer(){return `<section class="contact-band"><div class="shell"><div><span class="eyebrow">ENGINEERING YOUR NEXT STEP</span><h2>دستگاه مناسب، از شناخت کار شما شروع می‌شود.</h2><p>جنس قطعه، ابعاد و مسیر تولیدتان را با ما در میان بگذارید.</p></div><button class="button primary" data-quote="">درخواست مشاوره</button></div></section><footer class="site-footer"><div class="shell footer-grid"><div><a class="brand" href="index.html"><img src="assets/logo.png" alt="سهند لیزر"></a><p>تجهیزات و خدمات لیزر صنعتی؛<br>از انتخاب فناوری تا پشتیبانی تولید.</p><a href="tel:+983131320012" dir="ltr">031 3132 0012</a><a href="tel:+989125855548" dir="ltr">0912 585 5548</a></div><div><h3>تجهیزات و انتخاب</h3><a href="products.html">محصولات</a><a href="chooser.html">راهنمای انتخاب</a><a href="compare.html">مقایسه محصولات</a><a href="basket.html">سبد استعلام</a><a href="atlas.html">اطلس فنی</a></div><div><h3>تجربه و پشتیبانی</h3><a href="services.html">خدمات</a><a href="articles.html">مقالات</a><a href="downloads.html">دانلودها</a><a href="films.html">فیلم‌ها</a><a href="brands.html">برندها و مشتریان</a></div><div><h3>ارتباط با سهند</h3><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/CjU1bXyjebqk1hFw8">اصفهان، خیابان خیام، خیابان عطاءالملک، بلوک ۲۴، پلاک ۳۳</a><a href="contact.html">تماس و مسیر دسترسی</a><div class="footer-social">${[['whatsapp','https://wa.me/989125855548','واتساپ'],['eitaa','https://eitaa.com/sahandlaser_sale','ایتا'],['bale','https://ble.ir/sahandlaser_sale','بله']].map(([k,u,t])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${t}">${brandIcon(k)}</a>`).join('')}</div></div></div><div class="shell footer-bottom"><span>© سهند لیزر — تمام حقوق محفوظ است.</span><span lang="en">SAHAND LASER / INDUSTRIAL ENGINEERING</span></div></footer><div id="compare-tray" class="compare-tray" hidden></div><dialog id="quote-dialog" aria-labelledby="quote-heading"><button class="dialog-close icon-button" aria-label="بستن فرم">${icon('close')}</button><div id="quote-content"></div></dialog><dialog id="image-dialog" aria-label="تصویر کامل"><button class="dialog-close icon-button" aria-label="بستن تصویر">${icon('close')}</button><img alt=""></dialog><div id="toast" class="toast" role="status" hidden></div>`;}
+  function header(){return `<div class="topbar"><div class="container topbar-inner"><p>مهندسی، تجهیزات و پشتیبانی لیزر صنعتی</p><div class="visible-flags">${[["fa","فارسی"],["en","English"],["ar","العربية"],["tr","Türkçe"]].map(([k,v])=>`<button data-language="${k}" aria-label="${v}" title="${v}"><img src="assets/flag-${k}.svg" alt="${v}"></button>`).join("")}</div><a href="tel:+983131320012" dir="ltr">031 3132 0012</a></div></div><header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html" aria-label="خانه سهند لیزر"><img src="assets/repaired/brand/sahand-laser-official-2026.jpg" alt="سهند لیزر"><span class="brand-text">سهند لیزر<small>SAHAND LASER</small></span></a><button class="mobile-toggle icon-button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="main-nav">${icon('menu')}</button><nav id="main-nav" class="nav-links" aria-label="منوی اصلی"><a href="index.html">خانه</a><details class="mega"><summary>محصولات</summary><div class="mega-panel"><div class="mega-intro"><span class="eyebrow">LASER SYSTEMS</span><h2>تجهیزات برای خط تولید شما</h2><a href="products.html">همهٔ محصولات</a><a href="chooser.html">راهنمای انتخاب</a></div><div class="mega-links">${cats.map(c=>`<a href="products.html?cat=${c[0]}">${icon(c[3])}<span>${c[1]}<small>${c[2]}</small></span><b>${num(counts[c[0]])}</b></a>`).join('')}</div></div></details><a href="services.html">خدمات</a><a href="showroom.html">نمایشگاه</a><a href="gallery.html">نمونه‌کارها</a><a href="articles.html">دانش لیزر</a><a href="about.html">درباره ما</a><a href="contact.html">تماس</a></nav><div class="header-tools"><a class="basket-link icon-button" href="basket.html" aria-label="سبد استعلام">${bagIcon9()}<b data-basket-count>${num(basketCount9())}</b></a><button class="icon-button" id="theme-switch" aria-label="تغییر تم روز و شب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/></svg></button><details class="language-tools"><summary class="icon-button" aria-label="انتخاب زبان"><img id="active-flag" src="assets/flag-fa.svg" alt="فارسی"></summary><div class="flag-options">${[['fa','فارسی'],['en','English'],['ar','العربية'],['tr','Türkçe']].map(([k,v])=>`<button data-language="${k}" aria-label="${v}" title="${v}"><img src="assets/flag-${k}.svg" alt="${v}"></button>`).join('')}</div></details></div></div></header>`;}
+  function footer(){return `<section class="contact-band"><div class="shell"><div><span class="eyebrow">ENGINEERING YOUR NEXT STEP</span><h2>دستگاه مناسب، از شناخت کار شما شروع می‌شود.</h2><p>جنس قطعه، ابعاد و مسیر تولیدتان را با ما در میان بگذارید.</p></div><button class="button primary" data-quote="">درخواست مشاوره</button></div></section><footer class="site-footer"><div class="shell footer-grid"><div><a class="brand" href="index.html"><img src="assets/repaired/brand/sahand-laser-official-2026.jpg" alt="سهند لیزر"></a><p>تجهیزات و خدمات لیزر صنعتی؛<br>از انتخاب فناوری تا پشتیبانی تولید.</p><a href="tel:+983131320012" dir="ltr">031 3132 0012</a><a href="tel:+989125855548" dir="ltr">0912 585 5548</a></div><div><h3>تجهیزات و انتخاب</h3><a href="products.html">محصولات</a><a href="chooser.html">راهنمای انتخاب</a><a href="compare.html">مقایسه محصولات</a><a href="basket.html">سبد استعلام</a><a href="atlas.html">اطلس فنی</a></div><div><h3>تجربه و پشتیبانی</h3><a href="services.html">خدمات</a><a href="articles.html">مقالات</a><a href="downloads.html">دانلودها</a><a href="films.html">فیلم‌ها</a><a href="brands.html">برندها و مشتریان</a></div><div><h3>ارتباط با سهند</h3><a target="_blank" rel="noopener" href="https://maps.app.goo.gl/CjU1bXyjebqk1hFw8">اصفهان، خیابان خیام، خیابان عطاءالملک، بلوک ۲۴، پلاک ۳۳</a><a href="contact.html">تماس و مسیر دسترسی</a><div class="footer-social">${[['whatsapp','https://wa.me/989125855548','واتساپ'],['eitaa','https://eitaa.com/sahandlaser_sale','ایتا'],['bale','https://ble.ir/sahandlaser_sale','بله']].map(([k,u,t])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${t}">${brandIcon(k)}</a>`).join('')}</div></div></div><div class="shell footer-bottom"><span>© سهند لیزر — تمام حقوق محفوظ است.</span><span lang="en">SAHAND LASER / INDUSTRIAL ENGINEERING</span></div></footer><div id="compare-tray" class="compare-tray" hidden></div><dialog id="quote-dialog" aria-labelledby="quote-heading"><button class="dialog-close icon-button" aria-label="بستن فرم">${icon('close')}</button><div id="quote-content"></div></dialog><dialog id="image-dialog" aria-label="تصویر کامل"><button class="dialog-close icon-button" aria-label="بستن تصویر">${icon('close')}</button><img alt=""></dialog><div id="toast" class="toast" role="status" hidden></div>`;}
   function brandIcon(name){if(name==='whatsapp')return inheritedBrandIcon(name);return `<img class="messenger-icon" src="assets/${name==='eitaa'?'eitaa.ico':'bale.ico'}" alt="" width="24" height="24">`;}
-  function image(p,cls='',eager=false){if(!p)return '';return `<div class="image-frame ${cls}"><img src="${E(p.image)}" alt="${E(p.name)}" loading="${eager?'eager':'lazy'}" decoding="async" ${eager?'fetchpriority="high"':''}></div>`;}
+  function image(p,cls='',eager=false){if(!p)return '';return `<div class="image-frame ${cls}">${imageAsset(p.image,p.name,eager)}</div>`;}
   function home12(){return `<section class="hero portfolio-hero" id="hero"><div class="hero__bg"><img src="assets/portfolio-welding.jpg" alt="کار صنعتی و اتصال فلزات" loading="eager" fetchpriority="high"></div><div class="hero__overlay"></div><div class="container hero__content"><span class="hero__tag">SAHAND LASER / INDUSTRIAL SOLUTIONS</span><h1 class="hero__title">دقت در فناوری.<br><span class="accent">قدرت در تولید.</span></h1><p class="hero__desc">از برش ورق تا جوش دقیق و نشان‌گذاری قطعه؛ دستگاه، اجزا و خدمات را متناسب با مسیر تولیدتان انتخاب کنید.</p><div class="hero__actions"><a class="btn btn--primary btn--lg" href="products.html">مشاهده تجهیزات</a><a class="btn btn--outline btn--lg" href="chooser.html">راهنمای انتخاب دستگاه</a></div><div class="portfolio-hero-links"><a href="products.html?cat=cutting">برش فایبر</a><a href="products.html?cat=welding">جوش لیزر</a><a href="products.html?cat=marking">حکاکی و مارکینگ</a></div></div><div class="hero__scroll"><span>کاوش در تجهیزات</span><span class="hero__scroll-line"></span></div><div class="hero__accent"></div></section><section class="section section--dark"><div class="container"><div class="section-header"><span class="section-label">THE LASER COLLECTION</span><h2 class="section-title">فناوری لیزر، برای کار واقعی شما.</h2><p class="section-subtitle">از دستگاه کامل تا اجزای تخصصی؛ تجهیزات را با شناخت کاربردتان انتخاب کنید.</p></div><div class="portfolio-category-grid">${cats.map(c=>{const p=D.products.find(p=>p.cat===c[0]);return `<a class="portfolio-category" href="products.html?cat=${c[0]}"><div class="portfolio-category__image">${image(p)}</div><div class="portfolio-category__text"><span>${icon(c[3])}</span><h3>${c[1]}</h3><p>${c[2]}</p><small>${num(counts[c[0]])} محصول</small></div></a>`}).join('')}</div></div></section><section class="section section--darker"><div class="container"><div class="section-header"><span class="section-label">ENGINEERING & SUPPORT</span><h2 class="section-title">همراه دستگاه، خدمات مهندسی.</h2></div><div class="services-grid">${services.slice(0,6).map(s=>`<a class="service-card" href="service.html?id=${s.id}"><div class="service-card__icon">${icon(cats.find(c=>c[0]===s.cat)?.[3])}</div><h3 class="service-card__title">${s.name}</h3><p class="service-card__text">${s.text}</p><span class="service-card__link">آشنایی با این خدمت</span></a>`).join('')}</div></div></section><section class="section section--dark"><div class="container">${heading('THE LASER JOURNAL','دانش پشت فناوری.','','articles.html')}${articleCards(3)}</div></section><section class="section section--darker"><div class="container"><div class="section-header"><span class="section-label">TECHNOLOGY PARTNERS</span><h2 class="section-title">برندهای قابل عرضه</h2></div>${logoGrid11(D.brands)}<div class="section-footer"><a class="btn btn--outline" href="brands.html">مشتریان و برندهای همکار</a></div></div></section>`;}
 
   function productKnowledge(p){
@@ -276,7 +350,7 @@
   function setup11(){document.querySelector('#theme-switch').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('sahand11-theme',t)}catch{}});
     document.querySelectorAll('.nav-links>a').forEach(a=>{if(new URL(a.href).pathname===location.pathname)a.setAttribute('aria-current','page')});
     // Public metadata is generated with exact product identity, without invented prices.
-    if(route==='product'){const p=D.products.find(p=>p.code===params.get('code'));if(p){const script=document.createElement('script');script.type='application/ld+json';script.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,sku:p.code,image:p.image,description:p.summary,brand:{'@type':'Brand',name:'Sahand Laser'}});document.head.append(script)}}
+    if(route==='product'){const p=D.products.find(p=>p.code===params.get('code'));if(p){const imageMeta=document.querySelector('meta[property="og:image"]');if(imageMeta)imageMeta.setAttribute('content',new URL(versionedImageUrl(p.image),document.baseURI).href);const script=document.createElement('script');script.type='application/ld+json';script.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,sku:p.code,image:p.image,description:p.summary,brand:{'@type':'Brand',name:'Sahand Laser'}});document.head.append(script)}}
     if(route==='about'){const s=document.createElement('section');s.className='section shell';s.innerHTML='<h2>برندهای قابل عرضه</h2>'+logoGrid11(D.brands)+'<a class="button secondary" href="brands.html">مشتریان و برندهای همکار</a>';document.querySelector('main').append(s)}
   }
 
@@ -345,7 +419,7 @@
   document.addEventListener('click',e=>{
     const quote=e.target.closest('[data-quote]');if(quote){lastFocus=quote;const d=document.querySelector('#quote-dialog');document.querySelector('#quote-content').innerHTML=quoteForm(quote.dataset.quote);d.showModal();return;}
     if(e.target.closest('.dialog-close')){e.target.closest('dialog').close();return;}
-    const zoom=e.target.closest('[data-zoom]');if(zoom){lastFocus=zoom;const d=document.querySelector('#image-dialog');d.querySelector('img').src=zoom.dataset.zoom;d.querySelector('img').alt=zoom.dataset.alt;d.showModal();return;}
+    const zoom=e.target.closest('[data-zoom]');if(zoom){lastFocus=zoom;const d=document.querySelector('#image-dialog'),img=d.querySelector('img');if(/\.svg(?:[?#]|$)/i.test(zoom.dataset.zoom)){img.hidden=true;let obj=d.querySelector('object');if(!obj){obj=document.createElement('object');obj.type='image/svg+xml';obj.setAttribute('role','img');d.append(obj);}obj.data=versionedImageUrl(zoom.dataset.zoom);obj.setAttribute('aria-label',zoom.dataset.alt);obj.hidden=false;}else{const obj=d.querySelector('object');if(obj)obj.hidden=true;img.hidden=false;img.src=zoom.dataset.zoom;img.alt=zoom.dataset.alt;}d.showModal();return;}
     if(e.target.closest('[data-clear-compare]')){selected=[];syncTray();}
     const mobile=e.target.closest('.mobile-toggle');if(mobile){const on=mobile.getAttribute('aria-expanded')!=='true';mobile.setAttribute('aria-expanded',String(on));document.querySelector('#main-nav').classList.toggle('is-open',on);}
     const tab=e.target.closest('[data-tab]');if(tab){document.querySelectorAll('[data-tab]').forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.dataset.tab+'-panel').hidden=!on;});}
@@ -391,4 +465,12 @@
     }
     document.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;sub='all';apply();}const s=e.target.closest('[data-sub]');if(s){sub=s.dataset.sub;apply();}if(e.target.closest('[data-reset]')){cat='all';sub='all';search.value='';apply();}if(e.target.closest('#view-toggle')){listView=!listView;document.getElementById('view-toggle').setAttribute('aria-pressed',String(listView));apply();}});
     search.addEventListener('input',apply);sort.addEventListener('change',apply);apply();
-  }})();
+  }
+  const lazySvgRoot=document.getElementById('site');
+  if(lazySvgRoot){
+    const lazySvgObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const object=entry.target;object.data=object.dataset.src;delete object.dataset.src;lazySvgObserver.unobserve(object);}}),{rootMargin:'350px'}):null;
+    const watchLazySvg=node=>{if(node.nodeType!==1)return;const objects=[];if(node.matches?.('object[data-src]'))objects.push(node);objects.push(...(node.querySelectorAll?.('object[data-src]')||[]));objects.forEach(object=>{if(lazySvgObserver)lazySvgObserver.observe(object);else{object.data=object.dataset.src;delete object.dataset.src;}});};
+    watchLazySvg(lazySvgRoot);
+    new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(watchLazySvg))).observe(lazySvgRoot,{childList:true,subtree:true});
+  }
+  })();

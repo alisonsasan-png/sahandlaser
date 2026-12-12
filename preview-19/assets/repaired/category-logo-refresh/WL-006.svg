@@ -2,8 +2,10 @@
   <title id="title">WL-006 جوش لیزر</title>
   <desc id="description">تصویر محصول با پس‌زمینهٔ سفید و نشان رسمی کوچک سهند لیزر در بالا-چپ.</desc>
   <rect width="1200" height="1200" fill="#fff"/>
-  <image href="../../logo-sahand-red.jpg" x="44" y="30" width="220" height="64" preserveAspectRatio="xMinYMid meet"/>
-  <svg x="32" y="118" width="1136" height="1050" viewBox="280 35 560 620" preserveAspectRatio="xMidYMid meet">
+  <image href="../brand/sahand-laser-official-2026.jpg" x="44" y="30" width="220" height="64" preserveAspectRatio="xMinYMid meet"/>
+  <svg x="32" y="118" width="1136" height="1050" viewBox="330 35 530 620" preserveAspectRatio="xMidYMid meet">
     <image href="../35b9f919ed3f06b250.jpg" x="0" y="0" width="1094" height="734"/>
   </svg>
+  <rect x="90" y="100" width="135" height="120" fill="#fff"/>
+  <image href="../brand/sahand-laser-official-2026.jpg" x="44" y="30" width="220" height="64" preserveAspectRatio="xMinYMid meet"/>
 </svg>

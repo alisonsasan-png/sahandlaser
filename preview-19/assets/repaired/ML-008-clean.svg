@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title">
+  <title id="title">دستگاه حکاکی لیزر فایبر MOPA مدل پرتابل آبی</title>
+  <rect width="1200" height="1200" fill="#fff"/>
+  <svg x="0" y="0" width="1200" height="1200" viewBox="0 250 610 650" preserveAspectRatio="xMidYMid meet" overflow="hidden">
+    <defs>
+      <linearGradient id="panel-top" x1="0" y1="390" x2="0" y2="442" gradientUnits="userSpaceOnUse"><stop stop-color="#2072db"/><stop offset="1" stop-color="#1a6bd7"/></linearGradient>
+      <linearGradient id="panel-mid" x1="0" y1="515" x2="0" y2="650" gradientUnits="userSpaceOnUse"><stop stop-color="#1163d1"/><stop offset="1" stop-color="#0d5dcc"/></linearGradient>
+      <linearGradient id="panel-low" x1="0" y1="680" x2="0" y2="810" gradientUnits="userSpaceOnUse"><stop stop-color="#0a5cca"/><stop offset="1" stop-color="#0555c4"/></linearGradient>
+      <linearGradient id="metal" x1="0" y1="470" x2="0" y2="545" gradientUnits="userSpaceOnUse"><stop stop-color="#c2c3c8"/><stop offset=".5" stop-color="#d0d1d5"/><stop offset="1" stop-color="#bfc0c5"/></linearGradient>
+    </defs>
+    <image href="ML-008-source-original.jpg" x="0" y="0" width="800" height="1200"/>
+    <rect x="448" y="408" width="121" height="28" fill="url(#panel-top)"/>
+    <rect x="421" y="500" width="34" height="205" fill="url(#panel-mid)"/>
+    <rect x="518" y="600" width="42" height="16" fill="url(#panel-mid)"/>
+    <rect x="518" y="664" width="42" height="18" fill="url(#panel-mid)"/>
+    <rect x="498" y="700" width="62" height="108" fill="url(#panel-low)"/>
+    <rect x="183" y="498" width="26" height="40" fill="url(#metal)"/>
+    <rect x="239" y="464" width="50" height="18" fill="url(#metal)"/>
+  </svg>
+  <image href="brand/sahand-laser-official-2026.jpg" x="40" y="34" width="170" height="46" preserveAspectRatio="xMinYMid meet"/>
+</svg>
