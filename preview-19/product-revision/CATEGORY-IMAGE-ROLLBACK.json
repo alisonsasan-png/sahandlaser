@@ -2193,9 +2193,9 @@
     "preservedRejectedCandidate": "assets/repaired/ML-004-no-embedded-logo-v1.png",
     "rejectedCandidateSha256": "64B3965D4701D85EBBB493E15F3F907CE736EA5FCE5DAE4272BD50B474AEDAE1",
     "change": "The source raster had a large Sahand logo at the upper-right; the previous wrapper also added the official logo at the upper-left. The accepted v4 SVG keeps the exact source raster, covers only the isolated upper-right mark with a white rectangle, then places one small official logo at upper-left. An AI-generated alternative changed product geometry and was rejected; it remains preserved and is not mapped.",
-    "validation": "Local mobile screenshot after cache token 19-image-corrections-20261212ae shows the exact product composition and only one small logo at upper-left. No other writing is visible in the main product image. Static path/hash validation and public deployment verification are pending.",
+  "validation": "Local mobile screenshot after cache token 19-image-corrections-20261212ad shows the exact product composition and only one small logo at upper-left. No other writing is visible in the main product image. GitHub Pages action 48980537539 succeeded for commit 5ee144f5fcfdd3173616657767e1c81e4b814137. The public v4 SVG SHA-256 is 5C8AFDE257A0C6F7E47F374899BF8A8FAE9291339054CAFDFB8A92C5377155B2, matching local. Public app.js matches raw main after normalizing worktree CRLF to LF and maps ML-004 to v4; cache token is 19-image-corrections-20261212ad. Public visual QA was unavailable, so only local visual QA is claimed.",
     "rollback": "Restore the ML-004 imageOverrides path in preview-19/app.js to assets/repaired/ML-004-catalog-logo-small-v3.svg and issue a fresh app cache token. Preserve source raster, both wrappers, and rejected generated candidate.",
-    "cacheToken": "19-image-corrections-20261212ae",
-    "publication": "Not yet published; pending validation and push."
+  "cacheToken": "19-image-corrections-20261212ad",
+  "publication": "Published to Preview 19 on 2026-12-12 in commit 5ee144f5fcfdd3173616657767e1c81e4b814137; GitHub Pages action 48980537539 succeeded. Public SVG bytes match local."
   }
 }
