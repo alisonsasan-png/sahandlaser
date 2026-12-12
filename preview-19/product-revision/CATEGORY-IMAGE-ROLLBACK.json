@@ -2575,5 +2575,27 @@
     "finding": "Read-only public Chrome review: the image is square, clear, white-backed, and has a small upper-left Sahand logo. The machine is a long tube-capable system with a second table/cover appearance, while the Preview 19 record only identifies a standard tube cutter. Exact CT-013 model/configuration mapping remains unproven.",
     "change": "Read-only identity/visual audit; no image, product record, drawing, or specification mapping changed.",
     "rollback": "No rollback required. Preserve the active SVG, source PNG, logo, and root image. Do not replace the active CT-013 image or copy P-101 specs/dimensions until the owner confirms the intended model."
+  },
+  "cleaningIdentityReview2026-12-13": {
+    "scope": ["CL-001", "CL-002", "CL-003", "CL-004", "CLEAN-GENERIC"],
+    "method": "Read-only review of current Preview 19 records, previously downloaded public catalog images/drawings, and web search for exact official model/power matches.",
+    "findings": {
+      "CL-001": "Record names portable 200 W. Current source is a 1536x1024 catalog poster marked 200 W and 600x350x600 mm; exact model and dimensions remain unverified. Source SHA-256 91B9B2142336F64E6592E40D0B190AA498EC1DE098FD0AA9ADB465F9D53D204F.",
+      "CL-002": "Record says pulsed 500 W; active catalog poster is explicitly CLEAN-300W. Its separate drawing shows 1050x650x1100 mm but is not confirmed for this record. Main source SHA-256 DFC4FA977E65678D313ABAD4A0E3D9457CECA6EC5DD4BE32FC59181032991B62; drawing SHA-256 235D49B32486958F7799297B8A4F068E1C9FCF4F8072860AE2040F366E639BC4.",
+      "CL-003": "Record says pulsed 1000 W; active generic cleaner image SHA-256 6BD83AB6DB4B4BF14F0B3698A70BAE372DA12DFC4CE61CF11EDA61D782DF3F5B is identical to CLEAN-GENERIC.",
+      "CL-004": "Record says continuous 1500 W; active catalog poster says CLEAN-2000W. Both drawing files are byte-identical and describe the 2000 W source. Main source SHA-256 11FD992A048B7C221EBE7883C171BC3976A9D0E32D42AFAA75B014A97EE82A0E; each drawing SHA-256 FC1A7C96EF87D1F30038128ABFF0F5B2591DDEBB2C70E82FDBE30F27751F2009.",
+      "CLEAN-GENERIC": "Active image is byte-identical to CL-003; model and dimensions are unverified."
+    },
+    "officialSourceSearch": "Web searches for Sahand official pages matching the exact cleaning model/power labels did not return a verifiable model-specific source.",
+    "change": "No product image, drawing, data mapping, source file, or user file changed. Existing mappings remain active because replacing them with unverified generic products could misidentify the machines.",
+    "rollback": "No rollback required. All work was read-only. Preserve existing active mappings and downloaded audit sources; continue only after model-specific owner/manufacturer confirmation."
+  },
+  "remainingSpecsSourceSearch2026-12-13": {
+    "scope": ["ML-004", "WL-001", "WL-002", "WL-004", "WL-006", "WL-007", "WL-008", "WL-009", "WL-010", "CT-008"],
+    "source": "https://sahandlaser.com/fiber-laser-marking-machine-services/",
+    "sourceFinding": "The official Sahand Laser marking overview gives general common UV source powers of 5/10/20 W and general process guidance, but does not identify ML-004 or state which power/model is installed in that SKU. Searches for SH6020C and the generic WL series names did not yield a source tying exact technical values to the Preview 19 records.",
+    "decision": "No generic capability or power value was assigned to an exact SKU. The audit did not change product data or images.",
+    "nextStep": "Obtain the manufacturer's/owner's SKU-to-model mapping and technical datasheets for the listed codes, then add only explicitly supported fields.",
+    "rollback": "No rollback required; read-only source review."
   }
 }
