@@ -2322,23 +2322,31 @@
       "All 29 cards have visible product imagery on a white background in the local mobile viewport; the reviewed frames use a consistent height and a small Sahand logo in the upper-left.",
       "CN002 is a collage of several TRA assemblies, while the catalog title does not name a precise assembly; do not replace it with one guessed model.",
       "CN006 and CN007 look near-identical in the screenshots despite different high-speed/full-power descriptions; their distinct model fit needs a source check.",
-      "CN013 was an old-logo/text poster. A product-only crop of its catalog image was created and locally reviewed; the source visibly names CN013, FL200 and FL1501 and shows the matching TRA component family. A prior standardized candidate was rejected because it left a large black mark in-frame."
+      "CN013 was an old-logo/text poster. A product-only crop of its catalog image was created; the source visibly names CN013, FL200 and FL1501 and shows the matching TRA component family. Public QA found v1 still used the old black source logo; v2 now embeds the current red official Sahand logo and passes local card visual QA. Public v2 visual check is pending deployment. A separate earlier standardized candidate was rejected because it left a large black mark in-frame."
     ],
     "CN013Change": {
       "previousActivePath": "../assets/images/catalog/نازل RayTools TRA برای FL200-FL1501 - CN013.jpg",
       "previousSourceSha256": "EA57689E9F3CEF4EBB9A011428E5A88805213264436494545E81241077DDFC92",
-      "newActivePath": "assets/repaired/parts-clean/CN013-product-only-v1.svg",
-      "newImageSha256": "756BD23D6022388F66347C671D144F9F28DB87DDC65F81FA678FB850805D0B03",
+      "newActivePath": "assets/repaired/parts-clean/CN013-product-only-v2.svg",
+      "newImageSha256": "495AA23675A0B9B7BE572FF048709E48DAF9900255D8EDA1B04D3C0041AB8D81",
       "builder": "preview-19/product-revision/build-cn013-product-image.mjs",
-      "builderSha256": "6BCACB6E9D7E429A37009314E3FFFDF4880CF580DBD36DAE0F86D0A7B3E17946",
+      "builderSha256": "85734FE2AFCA338652A24E0653BDB3A76CCF48C1D6B84F4B7DF65550516E589E",
       "method": "Embed and preserve the original 1200x1260 catalog poster pixels; show only the product-family area (source viewBox y=260..910) on white and place the current Sahand logo at 210x58 in the upper-left. No source files were modified or removed.",
-      "localQaScreenshot": "preview-19/product-revision/downloads/CN013-product-only-local-qa-2026-12-12.png",
-      "localQaScreenshotSha256": "0FC8A8BDEA5DEBD354240999B55346E22DC7DDE6D01D82A65D4F8139E2CA5317",
+      "localQaScreenshot": "preview-19/product-revision/downloads/CN013-product-only-v2-local-qa-2026-12-12.png",
+      "localQaScreenshotSha256": "5447BAE487559E20F4474152071813E245449D0F7777C5D68825EF4731835018",
       "beforeScreenshot": "preview-19/product-revision/downloads/CN013-original-poster-qa-2026-12-12.png",
       "beforeScreenshotSha256": "338DF4F4622329927550061A05379691D7E937D79AE62BF010036E1ACC53FC85",
       "rejectedCandidateScreenshot": "preview-19/product-revision/downloads/CN013-logo-standardized-candidate-qa-2026-12-12.png",
       "rejectedCandidateSha256": "B95C05F057D230A62D11D839FF99542832444052B4852894556995058FA676EC",
-      "publication": "Not yet published at this audit checkpoint.",
+      "firstAttemptV1": {
+        "asset": "assets/repaired/parts-clean/CN013-product-only-v1.svg",
+        "sha256": "756BD23D6022388F66347C671D144F9F28DB87DDC65F81FA678FB850805D0B03",
+        "generatorSha256": "6BCACB6E9D7E429A37009314E3FFFDF4880CF580DBD36DAE0F86D0A7B3E17946",
+        "finding": "Public visual QA caught that v1 embedded the source poster in both image slots, leaving the old black logo instead of the current red official logo. This version was published in commit 8ffd232f4d41dbd143593c842069191ab00d3317; Pages action 49003735273 succeeded. It is no longer the active mapping and remains preserved as evidence.",
+        "publicDirectAssetScreenshot": "preview-19/product-revision/downloads/CN013-public-asset-direct-qa-2026-12-12.png",
+        "publicDirectAssetScreenshotSha256": "EB2D17EB4357C0872ACF8FB430D2FF824BD96910663C0114D941CD9464316521"
+      },
+      "publication": "Corrected v2 is local and not yet published; verify its public rendering after the next Pages deployment.",
       "rollback": "Remove only the CN013 imageOverrides entry in preview-19/app.js and bump the app cache token; the unchanged data.js path restores the original poster. Preserve the source poster, previous candidate files, new SVG, and screenshots."
     }
   }

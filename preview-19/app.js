@@ -46,7 +46,7 @@
     'CT-013': 'assets/repaired/parts-clean/CT-013-clean.svg',
     'CN006': 'assets/repaired/parts-clean/CN006-clean-v2.svg',
     'CN007': 'assets/repaired/parts-clean/CN007-clean-v2.svg',
-    'CN013': 'assets/repaired/parts-clean/CN013-product-only-v1.svg',
+    'CN013': 'assets/repaired/parts-clean/CN013-product-only-v2.svg',
     'CN009': 'assets/repaired/parts-clean/CN009-clean-v2.svg',
     'CN008': 'assets/repaired/parts-clean/CN008-clean-v2.svg',
     'CN011': 'assets/repaired/parts-clean/CN011-clean-v2.svg',
