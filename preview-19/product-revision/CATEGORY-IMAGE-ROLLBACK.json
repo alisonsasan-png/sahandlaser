@@ -2600,11 +2600,11 @@
   },
   "cleaningAndCuttingIdentitySearch2026-12-13": {
     "scope": ["CL-001", "CL-002", "CL-003", "CL-004", "CLEAN-GENERIC", "CT-008", "CT-009", "CT-010", "CT-013"],
-    "officialSources": ["https://sahandlaser.com/services/", "https://sahandlaser.com/", "https://sahandlaser.com/product-test/"],
-    "findings": "An official-source search was attempted, but the search returned no inspectable page contents and direct page opening failed in the research tool. Therefore no new technical claim is confirmed by this attempt. The SKU conflicts documented in cleaningIdentityReview2026-12-13 and CT identity review entries remain unresolved.",
+    "officialSources": ["https://sahandlaser.com/", "https://sahandlaser.com/laser-cutting-machine/", "https://sahandlaser.com/product-test/"],
+    "findings": "A follow-up official-site indexed search surfaced the manufacturer's general cleaning process description and a cutting-family page listing standard/professional 3015 and 6020 machine groups. The product-test page describes a configurable cutting machine but does not identify the disputed Preview 19 SKUs. Exact-code searches for SH6020C, DZT6020T, QG-6024DZ, and cleaning 300W/500W model pages returned no results. This does not resolve any current SKU conflict.",
     "browserRetry": {"date":"2026-12-13","result":"Chrome navigation to https://sahandlaser.com/ failed with net::ERR_HTTP_RESPONSE_CODE_FAILURE; manufacturer page contents were not available in this session."},
-    "decision": "No image, drawing, model, or power override was changed. Treat this attempt as inconclusive, not as manufacturer verification.",
-    "nextStep": "Request owner/manufacturer SKU-to-model mapping, model-specific datasheets, or original product photos; retry official site access in a session with working connectivity. Preserve current assets until identity is confirmed.",
+    "decision": "General family descriptions are not SKU-level proof. No image, drawing, model, or power override was changed. Exact-code search results were absent, so the conflicts remain unresolved.",
+    "nextStep": "Request owner/manufacturer SKU-to-model mapping, model-specific datasheets, or original product photos. Preserve current assets until identity is confirmed.",
     "rollback": "No rollback required; read-only source-access attempt."
   },
   "WL002004CatalogDimensions2026-12-13": {
