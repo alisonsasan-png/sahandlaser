@@ -2168,5 +2168,18 @@
     "validation": "Local and published browser DOM checks on product.html?code=CL-002 and CL-004 confirm zero drawing assets/headings and loaded primary images. Published screenshot inspection confirms CL-002 still displays a poster labeled CLEAN-300W despite the 500 W product record; this main-image mismatch remains unresolved.",
     "cacheToken": "19-image-corrections-20261212ac",
     "publication": "Commit bc6273cee7fc3fe69145412db09a0a9dd76bef5c on main; Pages action 48973324928 completed successfully. Public app.js uses cache token 19-image-corrections-20261212ac and SHA-256 5edb17de019c0362aacf6cfaf0f728a266e44d9e3e13e2152097ea5c50a595be, matching the committed bytes. Public browser DOM check confirms the CL-002 and CL-004 drawing sections are absent."
+  },
+  "CH005BM115CleanImage2026-12-12": {
+    "code": "CH005",
+    "previousImage": "assets/images/catalog/RayTools BM115 - CH005.jpg",
+    "previousImageSha256": "E68C6532FF3A4369E4B37EEBC0899CFEECBC905DA45E4265C18A98667DF61ACE",
+    "newRaster": "assets/repaired/category-logo-refresh/CH005-BM115-clean-v1.png",
+    "newRasterSha256": "4BAFCAE763FD4E9FDEE61A65D76F521AC9B060BBE4112862FCC1F603892CA166",
+    "activeWrapper": "assets/repaired/category-logo-refresh/CH005-BM115-clean-v1.svg",
+    "method": "Source-derived image-generation edit using the exact currently mapped BM115 product poster; removed the poster field and baked-in text/decals while retaining the cutting-head silhouette and mechanical arrangement. The official Sahand logo is composited separately at upper-left by the SVG wrapper.",
+    "validation": "Raster and SVG visually inspected; local CH005 detail-page render at mobile viewport confirms a white field, small official logo at upper-left, no poster/text, and recognizable full-frame BM115 cutting head. This is an AI-edited derivative and fine hardware details may differ from the source; not an independently verified manufacturer photograph. Public deployment QA remains pending.",
+    "rollback": "Remove only the CH005 entry from imageOverrides in preview-19/app.js. The original image, generated raster and SVG wrapper remain preserved.",
+    "cacheToken": "19-image-corrections-20261212ad",
+    "publication": "Not yet published; pending static validation and public deployment verification."
   }
 }
