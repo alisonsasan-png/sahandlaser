@@ -130,10 +130,18 @@
   const categoryOverrides = {
     'CP-CERAMIC': 'consumables'
   };
+  const specOverrides = {
+    'CT-001': [
+      ['طول بدنهٔ میز، طبق نقشهٔ مرجع CT-001', '۴۲۶۰ میلی‌متر'],
+      ['عرض بدنهٔ میز، طبق نقشهٔ مرجع CT-001', '۲۲۶۰ میلی‌متر'],
+      ['ارتفاع بدنهٔ میز بدون چرخ، طبق نقشهٔ مرجع CT-001', '۷۰۰ میلی‌متر']
+    ]
+  };
   for (const product of window.SAHAND_DATA.products) {
     if (imageOverrides[product.code]) product.image = imageOverrides[product.code];
     if (drawingOverrides[product.code]) product.drawings = drawingOverrides[product.code];
     if (categoryOverrides[product.code]) product.cat = categoryOverrides[product.code];
+    if (specOverrides[product.code]) product.specs = specOverrides[product.code];
   }
   const D = window.SAHAND_DATA, C = window.SAHAND_CONFIG;
   const cats = [

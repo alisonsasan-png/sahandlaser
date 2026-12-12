@@ -22,6 +22,9 @@ if (!overrideBlock) throw new Error('Could not find imageOverrides in preview-19
 const categoryOverrideBlock = applicationSource.match(/const categoryOverrides\s*=\s*\{([\s\S]*?)\n\s*\};/);
 if (!categoryOverrideBlock) throw new Error('Could not find categoryOverrides in preview-19/app.js');
 
+const specOverrideBlock = applicationSource.match(/const specOverrides\s*=\s*\{([\s\S]*?)\n\s*\};/);
+if (!specOverrideBlock) throw new Error('Could not find specOverrides in preview-19/app.js');
+
 const imageOverrides = Object.fromEntries(
   Array.from(overrideBlock[1].matchAll(/['"]([^'"]+)['"]\s*:\s*['"]([^'"]+)['"]/g),
     ([, code, assetPath]) => [code, assetPath]),
@@ -30,6 +33,11 @@ const imageOverrides = Object.fromEntries(
 const categoryOverrides = Object.fromEntries(
   Array.from(categoryOverrideBlock[1].matchAll(/['"]([^'"]+)['"]\s*:\s*['"]([^'"]+)['"]/g),
     ([, code, category]) => [code, category]),
+);
+
+const specOverrides = Object.fromEntries(
+  Array.from(specOverrideBlock[1].matchAll(/'([^']+)'\s*:\s*\[([\s\S]*?)\n\s*\]/g),
+    ([, code, entries]) => [code, Array.from(entries.matchAll(/\[\s*'([^']+)'\s*,\s*'([^']+)'\s*\]/g), ([, label, value]) => [label, value])]),
 );
 
 function assetPathFromUrl(assetUrl, baseDirectory = previewDirectory) {
@@ -73,7 +81,8 @@ const missingSpecs = [];
 for (const product of products) {
   const effectiveCategory = categoryOverrides[product.code] ?? product.cat;
   categoryCounts[effectiveCategory] = (categoryCounts[effectiveCategory] ?? 0) + 1;
-  if (!Array.isArray(product.specs) || product.specs.length === 0) missingSpecs.push(product.code);
+  const effectiveSpecs = specOverrides[product.code] ?? product.specs;
+  if (!Array.isArray(effectiveSpecs) || effectiveSpecs.length === 0) missingSpecs.push(product.code);
 
   const imageUrl = imageOverrides[product.code] ?? product.image;
   if (!imageUrl) {

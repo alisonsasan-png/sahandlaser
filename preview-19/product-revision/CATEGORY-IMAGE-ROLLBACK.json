@@ -2199,5 +2199,21 @@
     "findings": "CL-001.png and downloaded CL-001-main.jpg are posters containing logos/text and unverified dimensions; neither is a clean verified product photo. Desktop JPT laser-clean AVIF and downloaded Wattsan 4-in-1 cleaning-function images do not establish a match to the five catalog product codes. No exact verified source was found in these searched locations.",
     "decision": "No image/drawing mapping changed. Preserve all source files and candidate assets; do not infer product identity, model or dimensions from poster text.",
     "rollback": "No rollback needed because no active mapping or asset was modified."
+  },
+  "CT001VerifiedDimensions2026-12-12": {
+    "productCode": "CT-001",
+    "sourceOriginal": "C:/Users/Sharif/Downloads/پروژه‌ها و سایت/sahandlaser-site-download/sahandlaser-site/assets/products/CT-001/technical.pdf",
+    "preservedSourceCopy": "preview-19/product-revision/downloads/verified-spec-sources-20261212/CT-001-technical-reference.pdf",
+    "sourceSha256": "C401989609108F1741CCB3A1594EE3BBD329C99C6AA795849FA54EC91B467655",
+    "sourceDescription": "One-page Sahand Laser 3015 reference drawing filed under CT-001; dimension labels are legible in the preserved render preview-19/product-revision/downloads/CT001-tech-source-review-20261212/page-1.png.",
+    "verifiedSpecs": [
+      ["Length of table body, excluding other assemblies", "4260 mm"],
+      ["Width of table body", "2260 mm"],
+      ["Table body height without wheels", "700 mm"]
+    ],
+    "excluded": "Approximate overall height to cable loop (~1350 mm) is explicitly not a confirmed exact dimension; working area is not specified and was not inferred from model number.",
+    "implementation": "Preview 19 app.js specOverrides only; Persian unit formatting avoids RTL ambiguity; base data.js left untouched. Cache token 19-image-corrections-20261212af.",
+    "validation": "node --check passes for app.js and verifier; verify-image-assets.mjs now reports CT-001 among products with structured specs, leaving 25 other products without structured specs. No product visual or public browser QA is claimed.",
+    "rollback": "Remove only the CT-001 entry from specOverrides in preview-19/app.js, then issue a new cache token. Keep the copied PDF and rendered evidence for audit."
   }
 }
