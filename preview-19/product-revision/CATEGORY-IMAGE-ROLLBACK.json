@@ -2526,5 +2526,25 @@
     "limitation": "AI-generated illustrative product rendering based on a same-configuration catalog source, not a verified factory photograph. Exact SH6020R hardware geometry has not been independently confirmed. Treat as a reversible Preview 19 candidate pending owner visual approval.",
     "rollback": "Remove only CT-006 from preview-19/app.js imageOverrides and bump app cache token; the unchanged product data restores CT-006.png. Preserve the generated PNG, wrapper SVG, source catalog image, and previous CT-006.png.",
     "publication": "Published in commit f6db2d4d7240df56d8306cedd9d3be8d29b664f3 on main; Pages action 49029289027 succeeded. Public product page, app.js, SVG, PNG, and logo return HTTP 200. Public/local SHA-256 matches for the SVG (FF3C5F982C1E14D63526F7FA08639BB3B0EEAC42B5044FC264DA9052E7171846), PNG (7BF47ADADCC810EA48C4232127269AF37634440603642DF63576ADAA1A45E455), and logo (2BC7DFCD2F0BDEFE6ACF07B833BBC8EC6F60039C59E442A56F2F44F12236FABB). Public Chrome viewport QA passed for CT-006; exact factory-geometry/model validation remains pending owner review."
+  },
+  "CT012CleanImage2026-12-13": {
+    "scope": ["CT-012"],
+    "previousImage": "CT-012.png",
+    "previousImageSha256": "5227825B8307AF26FF2FC56DC0DFBAD5E1F5DA3D5C4EA502AEF31827DFBD10ED",
+    "currentImage": "preview-19/assets/repaired/CT-012-cabin-clean-v1.svg",
+    "currentImageSha256": "7D8DE28B2DCDD88BD22BFCF7CD03141EC7AA55EDAA92A7D6DE9177D648D8C482",
+    "sourceImage": "preview-19/assets/repaired/parts-clean/CT-012-official-source.png",
+    "sourceImageSha256": "F0B89921233AEA2A6DCEEEB61DAAD63BF79C08113DFD5341A86F91E0D220E1CF",
+    "sourceUrl": "https://sahandlaser.com/wp-content/uploads/2025/06/Professional-3015-cabin-laser-cutting-machine-3.png",
+    "sourceCheck": "Official Sahand Laser media URL returned HTTP 200 with image/png. The 667x375 transparent source depicts the enclosed-cabin 3015 machine matching the CT-012 product name and contains no promotional logo or poster captions.",
+    "logo": "preview-19/assets/logo-sahand-red.jpg",
+    "logoSha256": "2BC7DFCD2F0BDEFE6ACF07B833BBC8EC6F60039C59E442A56F2F44F12236FABB",
+    "localQaScreenshot": "preview-19/product-revision/downloads/CT-012-local-preview-qa-2026-12-13.png",
+    "localQaScreenshotSha256": "EF06A8164F1EC04F32D832190158ABFBA520877A6B6B6A09AB58F04C9A641FD1",
+    "method": "Preserved the official source unchanged and composed a 1200x1200 white SVG canvas. Cropped only its transparent margins with a nested SVG viewBox to make the machine fill the square consistently; placed the supplied Sahand logo small at upper-left. Activated only for CT-012 in Preview 19. Cache token advanced to 19-image-corrections-20261213c; 127 app.js references in 147 HTML files were updated by the existing cache-bump script.",
+    "localVisualQa": "The Preview 19 CT-012 page was rendered locally in Chrome. The official cabin machine is clear and fully visible on a white square panel, the small logo sits at upper-left, and the title/code match CT-012. The source raster remains unchanged; its controller display retains its physical screen markings.",
+    "change": "Preview 19 image override only. No product data, drawings, root-level image, or other preview version changed. Source and previous active image remain preserved.",
+    "publication": "Local QA passed; publication to main and public visual/hash verification are pending.",
+    "rollback": "Remove only the CT-012 entry from preview-19/app.js imageOverrides, run node preview-19/product-revision/bump-app-cache.mjs with a fresh token, and publish. The unchanged product record restores CT-012.png. Preserve the official source, wrapper SVG, and previous image."
   }
 }
