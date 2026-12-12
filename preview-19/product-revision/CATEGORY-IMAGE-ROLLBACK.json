@@ -2541,10 +2541,17 @@
     "logoSha256": "2BC7DFCD2F0BDEFE6ACF07B833BBC8EC6F60039C59E442A56F2F44F12236FABB",
     "localQaScreenshot": "preview-19/product-revision/downloads/CT-012-local-preview-qa-2026-12-13.png",
     "localQaScreenshotSha256": "EF06A8164F1EC04F32D832190158ABFBA520877A6B6B6A09AB58F04C9A641FD1",
+    "publicQaScreenshot": "preview-19/product-revision/downloads/CT-012-public-page-qa-2026-12-13.png",
+    "publicQaScreenshotSha256": "755303DD152C5715B7EDD9B04CD2D7D29544E19E1A9EBE61186FE368971DF029",
+    "publicSvgSha256": "7D8DE28B2DCDD88BD22BFCF7CD03141EC7AA55EDAA92A7D6DE9177D648D8C482",
+    "publicSourceSha256": "F0B89921233AEA2A6DCEEEB61DAAD63BF79C08113DFD5341A86F91E0D220E1CF",
+    "publicLogoSha256": "2BC7DFCD2F0BDEFE6ACF07B833BBC8EC6F60039C59E442A56F2F44F12236FABB",
+    "publicAppSha256Normalized": "50A099DA052233AFC64BCEEC4249DAB376E470E305244D4E87B2A1B9E7332059",
     "method": "Preserved the official source unchanged and composed a 1200x1200 white SVG canvas. Cropped only its transparent margins with a nested SVG viewBox to make the machine fill the square consistently; placed the supplied Sahand logo small at upper-left. Activated only for CT-012 in Preview 19. Cache token advanced to 19-image-corrections-20261213c; 127 app.js references in 147 HTML files were updated by the existing cache-bump script.",
     "localVisualQa": "The Preview 19 CT-012 page was rendered locally in Chrome. The official cabin machine is clear and fully visible on a white square panel, the small logo sits at upper-left, and the title/code match CT-012. The source raster remains unchanged; its controller display retains its physical screen markings.",
+    "publicVisualQa": "After deployment, opened the public CT-012 page in Chrome. The correct title/code and complete cabin machine on the white image panel with the small upper-left logo are visible. Product page, SVG, source PNG, logo, and app.js returned HTTP 200. Public SHA-256 matches local for SVG, source PNG, logo, and app.js after newline normalization. Screenshot is a public-page viewport capture.",
     "change": "Preview 19 image override only. No product data, drawings, root-level image, or other preview version changed. Source and previous active image remain preserved.",
-    "publication": "Local QA passed; publication to main and public visual/hash verification are pending.",
+    "publication": "Published on main in commit 8be41ee392d74291f5c2a9524ce16ee788a2c315; GitHub Pages action 49032838510 succeeded.",
     "rollback": "Remove only the CT-012 entry from preview-19/app.js imageOverrides, run node preview-19/product-revision/bump-app-cache.mjs with a fresh token, and publish. The unchanged product record restores CT-012.png. Preserve the official source, wrapper SVG, and previous image."
   }
 }
