@@ -2458,5 +2458,23 @@
     ],
     "limit": "HTTP success verifies resource availability only. It does not establish visual appearance, product identity, logo placement, or page rendering.",
     "rollback": "Read-only network verification; no rollback required."
+  },
+  "CT006OfficialSpecs2026-12-13": {
+    "scope": ["CT-006"],
+    "source": "https://sahandlaser.com/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D8%A8%D8%B1%D8%B4-%D9%84%DB%8C%D8%B2%D8%B1-%D9%81%D8%A7%DB%8C%D8%A8%D8%B1-%D8%AF%D9%88%D9%85%DB%8C%D8%B2-6020-%D8%AD%D8%B1%D9%81%D9%87-%D8%A7%DB%8C-%D8%A8%D8%A7/",
+    "sourceMatch": "Official page title is دستگاه برش لیزر دو میز فایبر با روتاری SH6020R, matching CT-006's catalog title and code description.",
+    "verifiedFields": {
+      "brand": "DZ LASER",
+      "model": "SH6020R",
+      "configuration": "two tables with rotary, professional series",
+      "laserSourceOptions": "3 kW to 30 kW; selected installed power for this product record is unknown",
+      "rotary": "6 m length and workpiece diameter up to 360 mm; larger options can be selected",
+      "xyPositioningAccuracy": "up to ±0.02 mm",
+      "warranty": "12 months",
+      "afterSales": "10 years"
+    },
+    "excludedFields": "Did not add source/head brand because the same page has conflicting Raytools and Boci references; did not choose a laser power or processing-area option for this product record.",
+    "change": "Added eight source-backed rows to Preview 19 app.js specOverrides only. Cache token bumped to 19-image-corrections-20261213a across 127 references in 147 HTML files.",
+    "rollback": "Remove only the CT-006 entry from Preview 19 app.js specOverrides and issue a fresh app cache token."
   }
 }
