@@ -2477,5 +2477,17 @@
     "change": "Added eight source-backed rows to Preview 19 app.js specOverrides only. Cache token bumped to 19-image-corrections-20261213a across 127 references in 147 HTML files.",
       "publication": "Published in commit be31de17a01ff16cb41f116de5ed04dbdda1dd0f on main; GitHub Pages action 49024087818 succeeded. Public product page, manager report, and app.js returned HTTP 200. Public app.js SHA-256 after newline normalization matches local: 15ED45BC7633D47E5B46D57FD5E3511A8D70ABCC3999628897B41CED233C9454. CT-006 page contains cache token 19-image-corrections-20261213a. Chrome public navigation timed out, so visual QA is pending; HTTP/hash do not establish visual correctness.",
     "rollback": "Remove only the CT-006 entry from Preview 19 app.js specOverrides and issue a fresh app cache token."
+  },
+  "CT009AssetIdentityReview2026-12-13": {
+    "scope": ["CT-009"],
+    "activeImage": "CT-009.png",
+    "activeImageSha256": "0451661E309E0ED50CB57847649BD7CC90477FE699B5A817063F25585D585804",
+    "previousCatalogImage": "assets/images/catalog/DZT6020T (کد مدل) - DZT6020T.jpg",
+    "previousCatalogImageSha256": "35B247C70F318051FA8ADCCFF911785D8B178D048C85CAAB1222E53B7A71D455",
+    "activeDrawing": "assets/images/catalog/CUT-tube_0024.jpg",
+    "activeDrawingSha256": "7AC7485342160D84578DE1F33F204F81B716D34EA2C75AEC5A7FDA62930D055F",
+    "finding": "Local visual review: active CT-009.png shows a tube laser with a very large Sahand logo. The retained prior catalog photo explicitly labels the model DZT6020T, while the Preview 19 record is QG-6024DZ. The active dimension graphic presents a tube-laser scene and claims overall dimensions 11000 x 1300 x 2400 mm, but no authoritative model-specific source was found to validate that it belongs to QG-6024DZ. Treat these as an unresolved identity/dimension conflict; do not reuse the old photo or drawing as verified QG-6024DZ specifications.",
+    "change": "Read-only review only. No product image, drawing, or specification mapping changed; no source files were deleted.",
+    "rollback": "No rollback required. Preserve all three files. If a future replacement is approved, add a code-specific override and retain these assets for immediate rollback."
   }
 }
