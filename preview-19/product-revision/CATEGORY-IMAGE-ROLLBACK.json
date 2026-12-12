@@ -2489,5 +2489,25 @@
     "finding": "Local visual review: active CT-009.png shows a tube laser with a very large Sahand logo. The retained prior catalog photo explicitly labels the model DZT6020T, while the Preview 19 record is QG-6024DZ. The active dimension graphic presents a tube-laser scene and claims overall dimensions 11000 x 1300 x 2400 mm, but no authoritative model-specific source was found to validate that it belongs to QG-6024DZ. Treat these as an unresolved identity/dimension conflict; do not reuse the old photo or drawing as verified QG-6024DZ specifications.",
     "change": "Read-only review only. No product image, drawing, or specification mapping changed; no source files were deleted.",
     "rollback": "No rollback required. Preserve all three files. If a future replacement is approved, add a code-specific override and retain these assets for immediate rollback."
+  },
+  "CT006CleanImage2026-12-13": {
+    "scope": ["CT-006"],
+    "previousImage": "CT-006.png",
+    "previousSha256": "E8A4B62345B210E0EE5F32BAA1C535775ABCF6A8E5C67C74D8ED01FDF2FAE05E",
+    "currentImage": "preview-19/assets/repaired/CT-006-6020-double-rotary-clean-v1.svg",
+    "currentImageSha256": "FF3C5F982C1E14D63526F7FA08639BB3B0EEAC42B5044FC264DA9052E7171846",
+    "generatedProductImage": "preview-19/assets/repaired/CT-006-6020-double-rotary-clean-v1.png",
+    "generatedProductImageSha256": "7BF47ADADCC810EA48C4232127269AF37634440603642DF63576ADAA1A45E455",
+    "sourceCatalogImage": "assets/images/catalog/دومیز حرفه‌ای 6020 با روتاری - CUT-6020-PRO-DOUBLE-ROTARY.jpg",
+    "sourceCatalogImageSha256": "4CB46C6C7C9B2E0225E839299B9B66812F1E4D7E8D9AC6AC054943A0BAE937D2",
+    "logoSource": "preview-19/logo-sahand-red.jpg",
+    "logoSourceSha256": "2BC7DFCD2F0BDEFE6ACF07B833BBC8EC6F60039C59E442A56F2F44F12236FABB",
+    "localVisualQaScreenshot": "preview-19/product-revision/downloads/CT-006-clean-candidate-local-qa-2026-12-13.png",
+    "localVisualQaScreenshotSha256": "3BF75CDEADB84C91D66434F72B8FB214AF4F6370325E6298FDC54F56B6352A8A",
+    "localVisualQa": "Direct Chrome render of the SVG candidate verified 1254x1254 output, white background, entire double-table/rotary machine visible, one small official logo at upper-left, and no catalog captions or extra text. The local CT-006 product DOM points to this SVG. Full product-page screenshot capture timed out; screenshot evidence is of the direct image asset, not the full page.",
+    "method": "Generated a square product-only rendering from the catalog image whose title specifies a professional 6020 double-table machine with rotary. SVG composition masks the generated large logo and overlays the supplied official Sahand logo at the upper-left. The candidate keeps the double-table/rotary configuration visible and has a white background; no other catalog text remains.",
+    "limitation": "AI-generated illustrative product rendering based on a same-configuration catalog source, not a verified factory photograph. Exact SH6020R hardware geometry has not been independently confirmed. Treat as a reversible Preview 19 candidate pending owner visual approval.",
+    "rollback": "Remove only CT-006 from preview-19/app.js imageOverrides and bump app cache token; the unchanged product data restores CT-006.png. Preserve the generated PNG, wrapper SVG, source catalog image, and previous CT-006.png.",
+    "publication": "Local candidate activated in Preview 19; publication and public asset checks pending."
   }
 }
