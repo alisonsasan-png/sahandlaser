@@ -54,7 +54,8 @@
         <article class="milestone" style="--accent:#ff6677"><i class="dot"></i><div class="date">مرحلهٔ ۴ · کنترل کیفیت</div><h3>تطبیق تصویرها و موارد باز</h3><p>برای ۱۶ کارت consumables و ۱۳ کارت parts/chiller تصویر ممیزی ذخیره شد؛ بررسی دیداری نمونه‌ای انجام شده و تأیید تک‌تک کارت‌ها هنوز باز است. ۱۴ فایل JPG در واقع متن Base64 دارند و CL-003 با CLEAN-GENERIC تصویر مؤثر مشترک دارد. منبع نامطمئن جایگزین نشد.</p><span class="micro">HTTP 200 به‌تنهایی QA دیداری نیست</span></article>
       </div>
       <div class="evidence"><a href="product-revision/current-image-work-2026-12-12.md">گزارش کامل امروز</a><a href="AI-HANDOFF.md">یادداشت تحویل عامل بعدی</a><a href="product-revision/CATEGORY-IMAGE-ROLLBACK.json">manifest بازگشت</a></div>
-      <div class="callout" style="margin-top:14px">انتشار این گزارش: commit <code>c435e17</code> · GitHub Pages action <code>49019036608</code> موفق · صفحهٔ عمومی و بخش گزارش امروز پاسخ HTTP 200 دارند. QA دیداری مرورگر همچنان باز است؛ پاسخ HTTP، تأیید ظاهر صفحه محسوب نمی‌شود.</div>
+      <div class="callout" style="margin-top:14px">انتشار گزارش: commit <code>c435e17</code> · GitHub Pages action <code>49019036608</code> موفق. بررسی عمومی ۱۲۲ مسیر مؤثر تصویر/نقشه هیچ HTTP غیر ۲۰۰ پیدا نکرد؛ ۱۴ timeout ابزار با درخواست مستقل همگی ۲۰۰ شدند. رندر دیداری صفحهٔ عمومی هنوز به‌علت timeout مرورگر تأیید نشده است.</div>
+      <div class="callout" style="margin-top:10px">پیگیری ۱۴ فایل کاتالوگ: هیچ‌کدام در ارجاع مؤثر محصول/نقشه استفاده نمی‌شوند. نسخه‌های decode‌شده فقط برای ممیزی نگه داشته شدند؛ گروه‌های تکراری CL-003/CLEAN-GENERIC، CN002/CN004/CN010 و WL-006/WL-007 شناسایی شد. تصاویر دارای watermark هستند و فعال نشدند.</div>
     </section>
 
     <section class="wrap section reveal" id="status">

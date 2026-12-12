@@ -19,6 +19,9 @@ if (!Array.isArray(products)) throw new Error('Could not read products from prev
 const overrideBlock = applicationSource.match(/const imageOverrides\s*=\s*\{([\s\S]*?)\n\s*\};/);
 if (!overrideBlock) throw new Error('Could not find imageOverrides in preview-19/app.js');
 
+const drawingOverrideBlock = applicationSource.match(/const drawingOverrides\s*=\s*\{([\s\S]*?)\n\s*\};/);
+if (!drawingOverrideBlock) throw new Error('Could not find drawingOverrides in preview-19/app.js');
+
 const categoryOverrideBlock = applicationSource.match(/const categoryOverrides\s*=\s*\{([\s\S]*?)\n\s*\};/);
 if (!categoryOverrideBlock) throw new Error('Could not find categoryOverrides in preview-19/app.js');
 
@@ -28,6 +31,11 @@ if (!specOverrideBlock) throw new Error('Could not find specOverrides in preview
 const imageOverrides = Object.fromEntries(
   Array.from(overrideBlock[1].matchAll(/['"]([^'"]+)['"]\s*:\s*['"]([^'"]+)['"]/g),
     ([, code, assetPath]) => [code, assetPath]),
+);
+
+const drawingOverrides = Object.fromEntries(
+  Array.from(drawingOverrideBlock[1].matchAll(/['"]([^'"]+)['"]\s*:\s*\[([\s\S]*?)\]/g),
+    ([, code, paths]) => [code, Array.from(paths.matchAll(/['"]([^'"]+)['"]/g), ([, assetPath]) => assetPath)]),
 );
 
 const categoryOverrides = Object.fromEntries(
@@ -77,6 +85,14 @@ const nestedSvgIssues = [];
 const hashesByProduct = new Map();
 const categoryCounts = {};
 const missingSpecs = [];
+const referencesByAssetPath = new Map();
+
+function recordReference(assetPath, code, role) {
+  const normalizedPath = resolve(assetPath);
+  const references = referencesByAssetPath.get(normalizedPath) ?? [];
+  references.push({ code, role });
+  referencesByAssetPath.set(normalizedPath, references);
+}
 
 for (const product of products) {
   const effectiveCategory = categoryOverrides[product.code] ?? product.cat;
@@ -89,6 +105,7 @@ for (const product of products) {
     imageIssues.push({ code: product.code, path: imageUrl ?? null, issue: 'empty-reference' });
   } else {
     const imagePath = assetPathFromUrl(imageUrl);
+    recordReference(imagePath, product.code, 'image');
     const issue = fileIssue(imagePath);
     if (issue) {
       imageIssues.push({ code: product.code, path: imageUrl, issue });
@@ -100,6 +117,7 @@ for (const product of products) {
         for (const [, href] of svgSource.matchAll(/<image\b[^>]*\bhref=["']([^"']+)["']/gi)) {
           if (/^(data:|https?:)/i.test(href)) continue;
           const nestedPath = assetPathFromUrl(href, dirname(imagePath));
+          recordReference(nestedPath, product.code, 'nested-svg-image');
           const nestedIssue = fileIssue(nestedPath);
           if (nestedIssue) nestedSvgIssues.push({ code: product.code, href, issue: nestedIssue });
         }
@@ -107,8 +125,9 @@ for (const product of products) {
     }
   }
 
-  for (const drawingUrl of product.drawings ?? []) {
+  for (const drawingUrl of drawingOverrides[product.code] ?? product.drawings ?? []) {
     const drawingPath = assetPathFromUrl(drawingUrl);
+    recordReference(drawingPath, product.code, 'drawing');
     const issue = fileIssue(drawingPath);
     if (issue) drawingIssues.push({ code: product.code, path: drawingUrl, issue });
   }
@@ -120,16 +139,20 @@ const invalidCatalogImages = readdirSync(catalogDirectory, { withFileTypes: true
   .filter(entry => entry.isFile() && /\.(jpe?g|png|webp|gif|svg)$/i.test(entry.name))
   .map(entry => {
     const assetPath = join(catalogDirectory, entry.name);
-    return { file: entry.name, issue: fileIssue(assetPath) };
+    return {
+      file: entry.name,
+      issue: fileIssue(assetPath),
+      effectiveReferences: referencesByAssetPath.get(resolve(assetPath)) ?? [],
+    };
   })
 
 const publicAssetResults = [];
 if (process.argv.includes('--public')) {
   const publicBase = 'https://alisonsasan-png.github.io/sahandlaser/preview-19/';
-  const publicUrls = Array.from(new Set(products
-    .map(product => imageOverrides[product.code] ?? product.image)
-    .filter(Boolean)
-    .map(assetUrl => new URL(assetUrl, publicBase).href)));
+  const publicUrls = Array.from(new Set(products.flatMap(product => [
+    imageOverrides[product.code] ?? product.image,
+    ...(drawingOverrides[product.code] ?? product.drawings ?? []),
+  ]).filter(Boolean).map(assetUrl => new URL(assetUrl, publicBase).href)));
   let nextUrlIndex = 0;
   const workerCount = Math.min(2, publicUrls.length);
   const workers = Array.from({ length: workerCount }, async () => {

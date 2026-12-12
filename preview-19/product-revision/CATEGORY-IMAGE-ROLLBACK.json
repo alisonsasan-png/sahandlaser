@@ -2420,5 +2420,43 @@
     "browserGuidanceFollowed": "Kept the selected in-app browser, created a fresh tab, and tried the documented page navigation, DOM, and screenshot APIs; did not switch to an unrelated browser-control mechanism.",
     "result": "Public asset and report checks still pass, but actual rendered page appearance remains unverified. Do not mark CN013 visual QA complete until the page can be rendered and inspected.",
     "rollback": "No files or site mappings changed in these read-only attempts."
+  },
+  "base64CatalogRecheck2026-12-12": {
+    "scope": "Non-destructive inspection of the 14 catalog files previously flagged as Base64 text stored under .jpg names.",
+    "verifierChange": "verify-image-assets.mjs now applies Preview 19 drawingOverrides, includes effective drawings in public URL checks, and lists effective product references for each invalid catalog asset.",
+    "activeUse": "All 14 entries report effectiveReferences: []. Current product data/app image overrides and drawing overrides do not consume these catalog files; do not rename or activate them based only on their filename.",
+    "decodedCandidates": "Decode-only copies are stored under preview-19/product-revision/downloads/catalog-base64-decoded-audit-2026-12-12/; source catalog files remain byte-for-byte unchanged.",
+    "duplicateGroups": [
+      {"files": ["CL-003.jpg", "CLEAN-GENERIC.jpg"], "sha256": "6BD83AB6DB4B4BF14F0B3698A70BAE372DA12DFC4CE61CF11EDA61D782DF3F5B"},
+      {"files": ["CN002.jpg", "CN004.jpg", "CN010.jpg"], "sha256": "42180C8BFF7CA4A8916630C0F360B421F9DD8959987F1E093378AAF267E0B9CF"},
+      {"files": ["WL-006.jpg", "WL-007.jpg"], "sha256": "4F54FAB341F11E18ED915018074F3162050113F5363ABD8DD819FCA2C6A88B50"}
+    ],
+    "visualFindings": "Reviewed the unique decoded candidates. All carry the baked-in caption CATALOG VISUAL - NO X-RAY GENERATED; several show distinct laser equipment/accessories, but the artwork is not an approved exact-model product source. The WSX lens case includes additional Chinese product text. The ML-003 candidate also has a legacy Sahand mark on the machine body. None was activated.",
+    "validation": "node --check and verify-image-assets.mjs pass for effective images, effective drawings, nested SVG assets, duplicate codes, and structured spec counts. The run still reports 97 products, 18 missing spec records, one active duplicate CL-003/CLEAN-GENERIC, and 14 invalid unreferenced catalog entries.",
+    "decision": "Keep all decoded candidates quarantined. For the 14 original catalog entries, make no active mapping or extension change until their provenance and intended role are established.",
+    "rollback": "No active site mapping or source changed. To remove the derived audit copies, remove only the named catalog-base64-decoded-audit-2026-12-12 folder; retain all assets/images/catalog originals."
+  },
+  "effectivePublicAssetAudit2026-12-12": {
+    "scope": "Public HEAD checks for 122 unique effective product-image and drawing URLs after applying imageOverrides and drawingOverrides.",
+    "firstRun": "The updated verifier returned no HTTP status failures, but Node fetch timed out on 14 requests. This is a transport-level timeout, not a 404 result.",
+    "independentRetry": "All 14 timeout URLs were retried: 8 returned HTTP 200 with Node fetch and the remaining 6 returned HTTP 200 with curl.exe. No 404 or other non-200 status was observed.",
+    "verifiedTimeoutPaths": [
+      "assets/images/catalog/CUT-3015-3_0013.jpg",
+      "CT-006.png",
+      "CT-007.png",
+      "assets/images/catalog/WL-001_0056.png",
+      "assets/images/catalog/تمیزکاری لیزری پالسی 300 وات - CLEAN-300W.jpg",
+      "preview-19/assets/repaired/parts-clean/CN011-clean-v2.svg",
+      "preview-19/assets/repaired/parts-clean/CC004-textfree-v2-embedded.svg",
+      "preview-19/assets/repaired/category-logo-refresh/FS008-RFL-C6000S-HP-official-composite-v1.png",
+      "preview-19/assets/repaired/category-logo-refresh/CH004-BM114-raytools-catalog-v1.svg",
+      "preview-19/assets/repaired/category-logo-refresh/CTRL-FSCUT2000C-clean-v1.png",
+      "preview-19/assets/repaired/logo-standardized/CH-S&A-12000.svg",
+      "preview-19/assets/repaired/7c12759858e2bc6d98.jpg",
+      "preview-19/assets/repaired/category-logo-refresh/CP-RAY-BM115-clean-v1.png",
+      "CT-011.png"
+    ],
+    "limit": "HTTP success verifies resource availability only. It does not establish visual appearance, product identity, logo placement, or page rendering.",
+    "rollback": "Read-only network verification; no rollback required."
   }
 }
