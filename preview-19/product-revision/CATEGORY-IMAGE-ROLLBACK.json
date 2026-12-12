@@ -2379,6 +2379,7 @@
     },
     "excludedFields": "Did not copy family-level laser wattage, multiple processing-area options, machine weight, or speed/acceleration ranges into these specific product records because the pages list configurable ranges rather than a selected build.",
     "change": "Added only the five source-backed specification rows per product to Preview 19 app.js specOverrides; data.js and root assets remain untouched.",
+    "publication": "Commit aad8fda6b8d73ce7b76d8760b2fef456c1c000f5; Pages action 49013258971 completed successfully. Public cutting page and app.js return HTTP 200; its HTML contains cache token 19-image-corrections-20261212an and public app.js contains SH3015/SH3015R rows. SHA-256 after normalizing public/local line endings matches: 178091F5066125B0CD9D03EBDFD5DDAF69CD7C159005DAE8576A6F413C298E45. Public visual page QA remains unavailable due the documented browser timeouts.",
     "rollback": "Remove only CT-002 and CT-003 entries from Preview 19 specOverrides, then bump the app cache token."
   },
   "cn013PublicBrowserRetry2026-12-12": {
