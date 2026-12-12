@@ -1,4 +1,49 @@
 {
+  "otherCategoryLocalSourceReview2026-12-12": {
+    "scope": ["WL-008", "CH005"],
+    "candidateFiles": {
+      "wl-008-robotic-laser-welding-b5ceed2f.png": "5018A9B25758931FA67173752D5D23309E117122ADD0530AC16EAD932F458C2E",
+      "ch005-bm115-ffc7df34.png": "E00100485E6BCEC4998A7432AFBA2ECE945CAAD728096985E288AD93375C4272",
+      "bm115-raytools-bm115-ccb91804.png": "70C580E113A78BBF86A35E3649071AB7A4F4970B37A3D2A4451CE49A189FB28E",
+      "bm115-e-raytools-bm115-e-95ccd768.png": "898C203B284B191BC6031FFC6C143D05A734BE0D03837601CABB15CCD97AF237",
+      "BM115-lite.png": "A878AB7F4372C7F3F730D5D70851C1384202F57CB97745E5C21BDD2892A1B783",
+      "bm115-details.png": "868709CE810A7178D469AFCC18C55EDA29F4AF901341A0C7FB45A4779A8F01E2"
+    },
+    "findings": "WL-008 local candidate is a generic TRUMPF robotic cell with catalog-draft disclaimer and no verified match to Sahand's product. CH005 candidates include draft BM115 sheets with disclaimer, a multi-model image, or a different orientation/design; exact active-model match was not established.",
+    "candidateDirectory": "product-revision/downloads/local-other-review-20261212/",
+    "decision": "No candidate activated; preserve current mappings until exact product source is confirmed.",
+    "rollback": "No active mapping changed."
+  },
+  "cleaningLocalSourceReview2026-12-12": {
+    "scope": ["CL-001", "CL-002", "CL-003", "CL-004", "CLEAN-GENERIC"],
+    "candidateFiles": {
+      "cl-001-200-5ee497d6.png": "196BE112D2C50C6AD36353BBF614CB8127FC38F4C62CAD680E0BA58B95B43B22",
+      "cl-002-500-c2bc3d2f.png": "977291EDA3D62D27ABF7435206E8F41D8F3CEE15F65784FDA411699A890ED96",
+      "cl-003-1000-cd665548.png": "68C8A3C6D05854CF4C13C154E20D36CB6DBFC2B1C18B759426BA5D7504D6E506",
+      "cl-004-1500-60822c3d.png": "BFCAFEDB32995A6E80FDD6E7FA6C1507C96F280FC85923F2417619E11951DE8E"
+    },
+    "findings": "All four local candidates are draft information sheets with old oversized branding and the visible disclaimer CATALOG VISUAL / NO X-RAY GENERATED. CL-001, CL-002 and CL-003 show the same generic cabinet. They are not verified product photos. Cleaning-Machine.jpg is a generic 1.5/2/3 kW poster with no exact code match. Extracted archive drawings did not render; archive-CL-001-1.png declares an IDAT chunk larger than its file and is incomplete.",
+    "candidateDirectory": "product-revision/downloads/local-cleaning-review-20261212/",
+    "decision": "No candidate or drawing was activated. Original files, source archive, and active mappings remain unchanged.",
+    "rollback": "No active mapping changed; preserve all candidate and archive-derived files for provenance."
+  },
+  "currentHeroImageUpdate2026-12-12": {
+    "page": "preview-19/index.html",
+    "previousImage": "assets/portfolio-welding.jpg",
+    "previousSha256": "CD4A3A413BFDA9BF3103120131DF74D091051026A91D945E82D36D0879ACD89C",
+    "currentImage": "assets/hero-laser-welding-v1.png",
+    "currentSha256": "97A381C80AE6DAC4BD40783F882751FCDAE4CD3846EC7DE9D3CD7AA25E1969ED",
+    "reason": "The previous hero showed conventional arc welding rather than laser welding.",
+    "validation": "Generated as an illustrative industrial hero, not a photo of a specific Sahand product. Local visual asset inspected; page render and public deployment are pending.",
+    "cacheVersion": "19-image-corrections-20261212aa",
+    "rollback": "Restore the previous image path in preview-19/app.js and issue a fresh app cache token; preserve both image files."
+  },
+  "cleaningImageIdentityAudit2026-12-12": {
+    "scope": ["CL-001", "CL-002", "CL-003", "CL-004", "CLEAN-GENERIC"],
+    "result": "All five active images require correction, but source review found model, wattage, disclaimer, or drawing conflicts. No product mapping or existing source was changed.",
+    "details": "See preview-19/product-revision/current-image-work-2026-12-12.md. Obtain owner/manufacturer-confirmed exact model photos and dimensions before creating clean derivatives.",
+    "rollback": "No cleaning-image rollback is needed because no active image or drawing mapping changed. Preserve all downloaded sources and originals."
+  },
   "scope": "Preview 19 category image refresh; first phase welding",
   "standard": {
     "canvas": "1200x1200",
