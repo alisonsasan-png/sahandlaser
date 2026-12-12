@@ -2235,11 +2235,12 @@
       }
     },
     "implementation": "Preview 19 app.js specOverrides only; dimension values remain overall measurements because axes were not specified. Dimension dd values render with dir=ltr. data.js and drawings unchanged. Cache token 19-image-corrections-20261212ah.",
-    "validation": "node --check passes for app.js and verifier. verify-image-assets.mjs reports 24 products missing structured specs (down from 26: CT-001 and ML-005 now have structured specs; MK-FIBER-GENERIC's existing brand row remains alongside its dimension row). Local mobile visual QA on ML-005 and MK-FIBER-GENERIC confirms correct model values and left-to-right dimension order; CT-001 dimensions also remain legible with the direction fix.",
+    "validation": "node --check passes for app.js and verifier. verify-image-assets.mjs reports 24 products missing structured specs (down from 26: CT-001 and ML-005 now have structured specs; MK-FIBER-GENERIC's existing brand row remains alongside its dimension row). Local mobile screenshots on ML-005, MK-FIBER-GENERIC and CT-001 confirm correct values and left-to-right dimension order; screenshot paths and hashes are recorded here. Public HTML cache token and public app.js SHA-256 match deployed commit.",
     "localQaScreenshots": [
       {"productCode":"ML-005","path":"preview-19/product-revision/downloads/dimension-spec-qa-2026-12-12/ML-005-dimension-layout.png","sha256":"09296521BCDBD52DEE3DC0B167093047256210592A3615FB245173815736B1CA"},
       {"productCode":"MK-FIBER-GENERIC","path":"preview-19/product-revision/downloads/dimension-spec-qa-2026-12-12/MK-FIBER-GENERIC-dimension-layout.png","sha256":"8F753A179F378FA8F5C12B42E58A980737D7640C0EEA2C20D991ADF3F424E73A"}
     ],
+    "publication": "Published 2026-12-12 in commit 816f833152229b402ba417b068d8d274f8ce5c9c; GitHub Pages action 48994098265 succeeded. Public app.js SHA-256 CFEFC9073BF51391ECA15B6135BE2604C1B735B106D654DD0A426DF1760FB3EA matches local; public HTML has cache token 19-image-corrections-20261212ah. Public browser visual render was not confirmed.",
     "rollback": "Remove only the ML-005 and MK-FIBER-GENERIC entries from specOverrides in preview-19/app.js and bump the cache token."
   },
   "CT010ModelIdentityConflict2026-12-12": {
