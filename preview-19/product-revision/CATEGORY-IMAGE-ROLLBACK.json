@@ -2475,6 +2475,7 @@
     },
     "excludedFields": "Did not add source/head brand because the same page has conflicting Raytools and Boci references; did not choose a laser power or processing-area option for this product record.",
     "change": "Added eight source-backed rows to Preview 19 app.js specOverrides only. Cache token bumped to 19-image-corrections-20261213a across 127 references in 147 HTML files.",
+      "publication": "Published in commit be31de17a01ff16cb41f116de5ed04dbdda1dd0f on main; GitHub Pages action 49024087818 succeeded. Public product page, manager report, and app.js returned HTTP 200. Public app.js SHA-256 after newline normalization matches local: 15ED45BC7633D47E5B46D57FD5E3511A8D70ABCC3999628897B41CED233C9454. CT-006 page contains cache token 19-image-corrections-20261213a. Chrome public navigation timed out, so visual QA is pending; HTTP/hash do not establish visual correctness.",
     "rollback": "Remove only the CT-006 entry from Preview 19 app.js specOverrides and issue a fresh app cache token."
   }
 }
