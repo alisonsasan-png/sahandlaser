@@ -2213,7 +2213,8 @@
     ],
     "excluded": "Approximate overall height to cable loop (~1350 mm) is explicitly not a confirmed exact dimension; working area is not specified and was not inferred from model number.",
     "implementation": "Preview 19 app.js specOverrides only; Persian unit formatting avoids RTL ambiguity; base data.js left untouched. Cache token 19-image-corrections-20261212af.",
-    "validation": "node --check passes for app.js and verifier; verify-image-assets.mjs now reports CT-001 among products with structured specs, leaving 25 other products without structured specs. No product visual or public browser QA is claimed.",
+    "validation": "node --check passes for app.js and verifier; verify-image-assets.mjs now reports CT-001 among products with structured specs, leaving 25 other products without structured specs. Local mobile visual QA confirms all three labels and values. GitHub Pages action 48990622914 succeeded for commit 5fdfa563e79be5b3d0521dcaa59f5a386ede3020; public HTML has the af cache token and public app.js SHA-256 equals local 7931703211D677156BF5E6BD26CEA94E5C0A3017842C486E6AF1FEC4E17952B1. Public browser visual QA timed out and is not claimed.",
+    "publication": "Published 2026-12-12 to Preview 19 in commit 5fdfa563e79be5b3d0521dcaa59f5a386ede3020; Pages action 48990622914 succeeded.",
     "rollback": "Remove only the CT-001 entry from specOverrides in preview-19/app.js, then issue a new cache token. Keep the copied PDF and rendered evidence for audit."
   }
 }
