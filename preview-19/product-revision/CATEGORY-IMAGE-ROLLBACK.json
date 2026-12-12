@@ -2165,8 +2165,8 @@
     "change": "Added empty drawing overrides in preview-19/app.js so the mismatched dimension graphics are not shown on these product details until exact model drawings are verified.",
     "preservedFiles": ["assets/images/catalog/CL-002_0002.jpg", "assets/images/catalog/CL-004_0003.jpg", "assets/images/catalog/CL-004_0004.jpg"],
     "rollback": "Remove the CL-002 and CL-004 empty entries from drawingOverrides in preview-19/app.js; original data.js references and all image files remain untouched.",
-    "validation": "Local browser DOM checks on product.html?code=CL-002 and CL-004 confirm zero drawing assets/headings and a loaded primary image. Screenshot inspection confirms CL-002 still displays a poster labeled CLEAN-300W despite the 500 W product record; this main-image mismatch remains unresolved. No public visual QA yet.",
+    "validation": "Local and published browser DOM checks on product.html?code=CL-002 and CL-004 confirm zero drawing assets/headings and loaded primary images. Published screenshot inspection confirms CL-002 still displays a poster labeled CLEAN-300W despite the 500 W product record; this main-image mismatch remains unresolved.",
     "cacheToken": "19-image-corrections-20261212ac",
-    "publication": "Not yet published."
+    "publication": "Commit bc6273cee7fc3fe69145412db09a0a9dd76bef5c on main; Pages action 48973324928 completed successfully. Public app.js uses cache token 19-image-corrections-20261212ac and SHA-256 5edb17de019c0362aacf6cfaf0f728a266e44d9e3e13e2152097ea5c50a595be, matching the committed bytes. Public browser DOM check confirms the CL-002 and CL-004 drawing sections are absent."
   }
 }
