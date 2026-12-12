@@ -2366,6 +2366,18 @@
     "decision": "Do not fabricate a distinct machine image or assign this one by inference. Request exact model/source photos for CL-003 and CLEAN-GENERIC; maintain the existing mapping until a code-matched source is confirmed.",
     "rollback": "No active file or mapping changed in this review. Preserve both active files and decoded candidates."
   },
+  "ct004005OfficialSpecs2026-12-12": {
+    "scope": ["CT-004", "CT-005"],
+    "sourceType": "Official Sahand Laser product pages on sahandlaser.com, listing the 6020 professional single-table and 6020 standard single-table product variants",
+    "sourceQueries": ["site:sahandlaser.com دستگاه برش لیزر فایبر تک میز 6020 حرفه ای", "site:sahandlaser.com دستگاه برش لیزر فایبر تک میز 6020 استاندارد"],
+    "verifiedFields": {
+      "CT-004": {"brand": "DZ LASER", "configuration": "professional, single table", "availableLaserPowerOptions": ["6000 W", "20000 W"], "warranty": "12 months", "afterSales": "10 years"},
+      "CT-005": {"brand": "DZ LASER", "configuration": "standard, single table", "availableLaserPowerOptions": ["3000 W", "6000 W"], "warranty": "12 months", "afterSales": "10 years"}
+    },
+    "interpretation": "Power values are clearly labeled as selectable source options; the selected build for either site record is not known. The page-listed laser head and motion specs were not copied because they are configuration-dependent.",
+    "change": "Added five source-backed rows per product to Preview 19 app.js specOverrides only. data.js and original assets are unchanged.",
+    "rollback": "Remove only CT-004 and CT-005 entries from Preview 19 specOverrides, then bump the app cache token."
+  },
   "ct002003OfficialSpecs2026-12-12": {
     "scope": ["CT-002", "CT-003"],
     "sources": [
