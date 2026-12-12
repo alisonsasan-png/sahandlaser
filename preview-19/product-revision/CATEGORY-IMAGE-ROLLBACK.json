@@ -2366,6 +2366,21 @@
     "decision": "Do not fabricate a distinct machine image or assign this one by inference. Request exact model/source photos for CL-003 and CLEAN-GENERIC; maintain the existing mapping until a code-matched source is confirmed.",
     "rollback": "No active file or mapping changed in this review. Preserve both active files and decoded candidates."
   },
+  "ct007011OfficialSpecs2026-12-12": {
+    "scope": ["CT-007", "CT-011"],
+    "sourceType": "Official Sahand Laser product/category pages on sahandlaser.com",
+    "sourceQueries": [
+      "site:sahandlaser.com دستگاه برش لیزر فایبر تک میز 6020 حرفه ای با روتاری",
+      "site:sahandlaser.com SH3015R دومیز استاندارد با روتاری"
+    ],
+    "verifiedFields": {
+      "CT-007": {"brand": "DZ LASER", "availableLaserPowerOptions": ["6000 W", "20000 W"], "warranty": "12 months", "afterSales": "10 years"},
+      "CT-011": {"brand": "DZ LASER", "model": "SH3015R", "configuration": "standard, two tables with rotary", "warranty": "12 months", "afterSales": "10 years"}
+    },
+    "interpretation": "For CT-007, the official 6020 professional single-table page provides base series options but does not document rotary-specific changes; no rotary-specific technical details were added. CT-003 and CT-011 both align with the official SH3015R standard two-table rotary configuration and may be duplicate catalog records; neither record was removed or merged.",
+    "change": "Added source-backed specification rows to Preview 19 app.js specOverrides only. CT-007 power rows explicitly state that the selected power is unknown.",
+    "rollback": "Remove only CT-007 and CT-011 entries from Preview 19 specOverrides, then bump the app cache token."
+  },
   "ct004005OfficialSpecs2026-12-12": {
     "scope": ["CT-004", "CT-005"],
     "sourceType": "Official Sahand Laser product pages on sahandlaser.com, listing the 6020 professional single-table and 6020 standard single-table product variants",
