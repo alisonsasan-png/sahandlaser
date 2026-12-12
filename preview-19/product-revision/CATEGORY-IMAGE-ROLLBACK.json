@@ -2602,8 +2602,9 @@
     "scope": ["CL-001", "CL-002", "CL-003", "CL-004", "CLEAN-GENERIC", "CT-008", "CT-009", "CT-010", "CT-013"],
     "officialSources": ["https://sahandlaser.com/services/", "https://sahandlaser.com/", "https://sahandlaser.com/product-test/"],
     "findings": "An official-source search was attempted, but the search returned no inspectable page contents and direct page opening failed in the research tool. Therefore no new technical claim is confirmed by this attempt. The SKU conflicts documented in cleaningIdentityReview2026-12-13 and CT identity review entries remain unresolved.",
+    "browserRetry": {"date":"2026-12-13","result":"Chrome navigation to https://sahandlaser.com/ failed with net::ERR_HTTP_RESPONSE_CODE_FAILURE; manufacturer page contents were not available in this session."},
     "decision": "No image, drawing, model, or power override was changed. Treat this attempt as inconclusive, not as manufacturer verification.",
-    "nextStep": "Retry the official pages through the connected Chrome browser if reachable; otherwise request owner/manufacturer mapping and model-specific datasheets or original product photos. Preserve current assets until identity is confirmed.",
+    "nextStep": "Request owner/manufacturer SKU-to-model mapping, model-specific datasheets, or original product photos; retry official site access in a session with working connectivity. Preserve current assets until identity is confirmed.",
     "rollback": "No rollback required; read-only source-access attempt."
   },
   "WL002004CatalogDimensions2026-12-13": {
