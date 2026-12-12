@@ -2490,6 +2490,20 @@
     "change": "Read-only review only. No product image, drawing, or specification mapping changed; no source files were deleted.",
     "rollback": "No rollback required. Preserve all three files. If a future replacement is approved, add a code-specific override and retain these assets for immediate rollback."
   },
+  "CT008AssetIdentityReview2026-12-13": {
+    "scope": ["CT-008"],
+    "productRecord": "دستگاه برش لیزر فایبر کابین‌دار SH6020C",
+    "activeImage": "CT-008.png",
+    "activeImageSha256": "67FF44AB8D539F07D89870A51841C0E1188E09C1B2880FB5441D433E1CB4F069",
+    "previousCatalogImage": "assets/images/catalog/کابین‌دار حرفه‌ای 3015 با روتاری - CUT-3015-CABIN-PRO-ROTARY.jpg",
+    "previousCatalogImageSha256": "744792E2A1943CAEF0C4723027952BD641F7239FC133F5A3E990AA200643982E",
+    "categorySource": "https://sahandlaser.com/laser-cutting-machine/",
+    "categorySourceFinding": "The official cutting-machine category lists separate enclosed-cabin 3015 professional and 6020 professional products. Its 6020 cabin detail link is not accessible through the current web fetch (HTTP 500/internal error), and the category listing does not identify SH6020C or expose technical specifications.",
+    "finding": "Local visual review: the archived catalog poster explicitly labels a 3015 professional enclosed-cabin fiber laser with rotary, while Preview 19 identifies CT-008 as SH6020C. The active CT-008.png shows a similar enclosed machine with a long rotary/tube setup and a large Sahand logo, but the image alone does not establish a 6020 model. These assets may represent different work-area/configuration variants.",
+    "sourceCheck": "The official cutting-machine category lists separate enclosed-cabin 3015 professional and 6020 professional products. Exact SH6020C model-specific documentation was not located; the 6020 detail endpoint returned HTTP 500/internal error and the category listing does not expose technical specifications. This is not evidence for exact model identity or specifications.",
+    "change": "Read-only visual/source audit only. No image, drawing, or specification mapping changed; source files remain intact.",
+    "rollback": "No rollback required. Preserve both images. Do not activate a replacement or add specs until Sahand/owner confirms the SH6020C image and configuration."
+  },
   "CT006CleanImage2026-12-13": {
     "scope": ["CT-006"],
     "previousImage": "CT-006.png",
