@@ -2553,5 +2553,27 @@
     "change": "Preview 19 image override only. No product data, drawings, root-level image, or other preview version changed. Source and previous active image remain preserved.",
     "publication": "Published on main in commit 8be41ee392d74291f5c2a9524ce16ee788a2c315; GitHub Pages action 49032838510 succeeded.",
     "rollback": "Remove only the CT-012 entry from preview-19/app.js imageOverrides, run node preview-19/product-revision/bump-app-cache.mjs with a fresh token, and publish. The unchanged product record restores CT-012.png. Preserve the official source, wrapper SVG, and previous image."
+  },
+  "CT013IdentityReview2026-12-13": {
+    "scope": ["CT-013"],
+    "productRecord": "دستگاه برش لیزری لوله‌بر استاندارد; model, drawings, and structured specs are not supplied.",
+    "activeImage": "preview-19/assets/repaired/parts-clean/CT-013-clean.svg",
+    "activeImageSha256": "FDE1EEED8A01042B44F0D4E5AF0D9E0B05470B272C84426C3FE917CBFA384249",
+    "sourceImage": "preview-19/assets/repaired/parts-clean/CT-013-official-source.png",
+    "sourceImageSha256": "55D622559202A4751E51DF54FE4A76D3B06CE19081A67ABE8768D3D0B2A3B460",
+    "sourceUrl": "https://sahandlaser.com/wp-content/uploads/2025/06/Fiber-laser-cutting-machine-with-second-table-and-cover-1.png",
+    "sourceCheck": "The official Sahand Laser media URL returned HTTP 200 image/png and matches the retained 84,890-byte local source. Its file title describes a fiber laser machine with second table and cover. The official cutting category separately lists a sheet-and-tube P-101 configuration with second table/rotary; this does not establish that it is the generic tube-cutter product CT-013.",
+    "officialCategory": "https://sahandlaser.com/laser-cutting-machine/",
+    "originalRootImage": "CT-013.png",
+    "originalRootImageSha256": "0451661E309E0ED50CB57847649BD7CC90477FE699B5A817063F25585D585804",
+    "duplicateRootImageFinding": "The unchanged root CT-013.png has the same SHA-256 as CT-009.png. CT-013 currently uses the distinct cleaned override above; do not restore the duplicated root image without confirming product identity.",
+    "logo": "preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
+    "logoSha256": "2BC7DFCD2F0BDEFE6ACF07B833BBC8EC6F60039C59E442A56F2F44F12236FABB",
+    "publicQaScreenshot": "preview-19/product-revision/downloads/CT-013-public-page-qa-2026-12-13.png",
+    "publicQaScreenshotSha256": "DE59F6F4C4787F99402FC840240BE1502040693CA2E9A8552C8EE1FC5807CA79",
+    "publicAssets": "The public product page and app.js, cleaned SVG, source PNG, and logo returned HTTP 200. Public SHA-256 matched local for SVG (FDE1EEED8A01042B44F0D4E5AF0D9E0B05470B272C84426C3FE917CBFA384249), PNG (55D622559202A4751E51DF54FE4A76D3B06CE19081A67ABE8768D3D0B2A3B460), and logo (2BC7DFCD2F0BDEFE6ACF07B833BBC8EC6F60039C59E442A56F2F44F12236FABB); app.js uses the 19-image-corrections-20261213c token and its normalized hash matches CT-012 verification.",
+    "finding": "Read-only public Chrome review: the image is square, clear, white-backed, and has a small upper-left Sahand logo. The machine is a long tube-capable system with a second table/cover appearance, while the Preview 19 record only identifies a standard tube cutter. Exact CT-013 model/configuration mapping remains unproven.",
+    "change": "Read-only identity/visual audit; no image, product record, drawing, or specification mapping changed.",
+    "rollback": "No rollback required. Preserve the active SVG, source PNG, logo, and root image. Do not replace the active CT-013 image or copy P-101 specs/dimensions until the owner confirms the intended model."
   }
 }
