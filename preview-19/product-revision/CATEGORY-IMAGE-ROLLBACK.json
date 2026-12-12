@@ -2158,5 +2158,15 @@
     },
     "rollback": "No active mapping or source changed. Existing mappings remain in preview-19/app.js; retain every source, raster, wrapper, and QA image.",
     "publication": "This audit and the local app.js experiment are not published. Prior GitHub push attempts did not update origin/main; verify GitHub is reachable before publishing."
+  },
+  "cleaningIncorrectDrawingSuppression2026-12-12": {
+    "scope": ["CL-002", "CL-004"],
+    "reason": "CL-002's current drawing is not reliably matched to its listed 500 W model. CL-004's two drawing paths resolve to byte-identical 2000 W source images while the site record says continuous 1500 W.",
+    "change": "Added empty drawing overrides in preview-19/app.js so the mismatched dimension graphics are not shown on these product details until exact model drawings are verified.",
+    "preservedFiles": ["assets/images/catalog/CL-002_0002.jpg", "assets/images/catalog/CL-004_0003.jpg", "assets/images/catalog/CL-004_0004.jpg"],
+    "rollback": "Remove the CL-002 and CL-004 empty entries from drawingOverrides in preview-19/app.js; original data.js references and all image files remain untouched.",
+    "validation": "Local browser DOM checks on product.html?code=CL-002 and CL-004 confirm zero drawing assets/headings and a loaded primary image. Screenshot inspection confirms CL-002 still displays a poster labeled CLEAN-300W despite the 500 W product record; this main-image mismatch remains unresolved. No public visual QA yet.",
+    "cacheToken": "19-image-corrections-20261212ac",
+    "publication": "Not yet published."
   }
 }
