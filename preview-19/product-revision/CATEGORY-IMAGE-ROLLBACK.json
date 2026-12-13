@@ -2678,6 +2678,21 @@
     "change": "Copied six owner-supplied reference images into Preview 19 audit downloads using new filenames. Desktop originals remain untouched. No product mappings or dimensions were changed by this record.",
     "rollback": "No rollback needed for site behavior; these are audit-only copies. Preserve originals and copies for future verification."
   },
+  "pagesDeploymentRetryFailure2026-12-14": {
+    "commit": "c69e37ea0bb1b7b3f7a72e85263a9db90593b065",
+    "workflowRun": "49159342450",
+    "attempts": [
+      {"attempt":1,"deploymentId":"8518835518","result":"failure"},
+      {"attempt":2,"deploymentId":"8518906812","result":"failure"},
+      {"attempt":3,"deploymentId":"8518970732","result":"failure"}
+    ],
+    "buildAndArtifact": "All three build jobs completed successfully and produced the github-pages artifact. Each deploy job created a Pages deployment, then returned the generic message 'Deployment failed, try again later.'",
+    "platformStatusAtCheck": "GitHub Status API reported All Systems Operational, with Actions and Pages listed operational; this did not explain the repository-specific deployment failures.",
+    "lastConfirmedLiveCommit": "fbe21c8d73e52912b3bc809961972cc33b72f211",
+    "notYetPublic": ["stage 59 contact/basket/SEO QA report", "commit c69e37ea0bb1b7b3f7a72e85263a9db90593b065 report updates"],
+    "nextStep": "Do not change site source to mask this platform-side status failure. Retry a fresh Pages workflow after a cooldown; only mark this release live after the new action succeeds and the public report content is refreshed.",
+    "rollback": "No source rollback. The last confirmed public release remains fbe21c8; preserve main at c69e37e and retry deployment rather than discarding report changes."
+  },
   "publicInquiryAndProductSeoQa2026-12-13": {
     "productUrl": "https://alisonsasan-png.github.io/sahandlaser/preview-19/product.html?code=CT-009",
     "productSeo": "The public CT-009 page has a product-specific title and og:title, og:image points to its active cleaned image, and JSON-LD contains Organization and Product nodes.",
