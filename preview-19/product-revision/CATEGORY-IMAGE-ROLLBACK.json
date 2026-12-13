@@ -2678,12 +2678,23 @@
     "change": "Copied six owner-supplied reference images into Preview 19 audit downloads using new filenames. Desktop originals remain untouched. No product mappings or dimensions were changed by this record.",
     "rollback": "No rollback needed for site behavior; these are audit-only copies. Preserve originals and copies for future verification."
   },
+  "publicInquiryAndProductSeoQa2026-12-13": {
+    "productUrl": "https://alisonsasan-png.github.io/sahandlaser/preview-19/product.html?code=CT-009",
+    "productSeo": "The public CT-009 page has a product-specific title and og:title, og:image points to its active cleaned image, and JSON-LD contains Organization and Product nodes.",
+    "basketUrl": "https://alisonsasan-png.github.io/sahandlaser/preview-19/basket.html",
+    "basket": "Public basket rendered the empty-state guidance and a catalog link; no item was added or removed.",
+    "contactUrl": "https://alisonsasan-png.github.io/sahandlaser/preview-19/contact.html",
+    "contact": "Public contact page rendered the inquiry form fields (name, phone, city, equipment type, address, message) and WhatsApp/Eitaa/Bale/copy actions. No personal data was entered and no form/action was submitted.",
+    "limitations": "Read-only UI/content QA at the connected narrow viewport. No desktop, successful outbound messaging, server-side inquiry delivery, or complete 97-page SEO audit is claimed.",
+    "rollback": "No rollback required; no site or browser data was changed."
+  },
   "weldingRelatedFamilyPublicQa2026-12-13": {
     "url": "https://alisonsasan-png.github.io/sahandlaser/preview-19/product.html?code=WL-006",
     "viewport": "Connected in-app browser narrow viewport; product detail scrolled to related-equipment family section.",
     "result": "After waiting for lazy-loaded media, the WL-001 through WL-004 related cards all displayed product artwork in equal 131x131 pixel media frames. An earlier immediate screenshot showed WL-002 white while its SVG was still loading; the delayed capture corrected that preliminary observation.",
     "screenshot": "preview-19/product-revision/downloads/welding-related-family-public-qa-2026-12-13.png",
     "sha256": "45B44CDA5D9323D7E39E6775810782EA064028347A81B85E201CFC0BCCCC2302",
+    "publication": {"commit":"fbe21c8d73e52912b3bc809961972cc33b72f211","pagesAction":"49157846943","result":"success","publicReportMarkersVerified":true,"screenshotPublicSha256MatchedLocal":true,"listedFilesReturnedHttp200":true},
     "limitations": "Narrow viewport only; presentation and lazy-load check, not technical identity or desktop QA. No product data or image mapping changed.",
     "rollback": "No rollback required; this is QA evidence only."
   },
