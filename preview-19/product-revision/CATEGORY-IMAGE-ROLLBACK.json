@@ -1,4 +1,28 @@
 {
+  "homepageHero2026-12-14": {
+    "previous": {
+      "asset": "assets/hero-laser-welding-v1.png",
+      "sha256": "97A381C80AE6DAC4BD40783F882751FCDAE4CD3846EC7DE9D3CD7AA25E1969ED"
+    },
+    "replacement": {
+      "asset": "assets/hero-laser-cutting-v2.webp",
+      "sha256": "13DF6B54300C9E6E0D78252475CFAC953AE071B54BB05B367AED1D4CCD6FA559",
+      "sizeBytes": 114152,
+      "dimensions": "1536x1024",
+      "origin": "AI-generated industrial homepage background; illustrative workshop scene, not a photograph of a listed Sahand SKU",
+      "display": "No text or logo embedded; text remains accessible HTML over the dark negative space"
+    },
+    "activeInPreview19": true,
+    "mobileLocalVisualQa": {
+      "viewportCssPixels": "363x907",
+      "imageLoaded": true,
+      "alt": "برش لیزری در محیط صنعتی",
+      "screenshot": "product-revision/downloads/homepage-hero-mobile-local-qa-2026-12-14.png",
+      "screenshotSha256": "9E6369B151081426B667E20C89FB3EC8FA2618205C50AD782227D92DE82509AB",
+      "result": "New image loaded at 1536x1024 and retained the subject behind the Persian hero copy; desktop/public visual QA remains pending."
+    },
+    "rollback": "In preview-19/app.js, change the renderers.index replacement path from assets/hero-laser-cutting-v2.webp to assets/hero-laser-welding-v1.png and restore the previous alt text. Keep both image files."
+  },
   "cleaningImageRefresh2026-12-13": {
     "scope": ["CL-001", "CL-002", "CL-003", "CL-004", "CLEAN-GENERIC"],
     "ownerConfirmedSourceBrand": "Raycus; exact source model and installed power not specified",
