@@ -2990,5 +2990,28 @@
     "publicVisualQa": "Not performed in this check; Chrome public navigation returned ERR_CONNECTION_RESET.",
     "codeChanged": false,
     "rollback": "No rollback needed; this entry records QA only. Keep both new screenshots and all existing product source files."
+  },
+  "ct008Cabin6020Image2026-12-13": {
+    "code": "CT-008",
+    "titleModel": "SH6020C",
+    "previousOverride": "assets/repaired/cutting-logo-refresh-20261213/CT-008-clean-v1.svg",
+    "previousOverrideSha256": "AB266946A2D1134465FF9BBD03E169474BB38DF80B615DFEB3623362BAAF951A",
+    "sourceCatalogFile": "../../../assets/images/catalog/کابین‌دار حرفه‌ای 6020 - CUT-6020-CABIN-DOUBLE.jpg",
+    "sourceCatalogSha256": "5F3AF770B7A387EFC9F7826736F563BD6AF9C85B8ADABD4BE3354C6DBC4D19FA",
+    "preservedPreview19SourceCopy": "assets/repaired/quarantine/CT-008-CUT-6020-CABIN-DOUBLE-source-20261213.jpg",
+    "sourceCopySha256": "5F3AF770B7A387EFC9F7826736F563BD6AF9C85B8ADABD4BE3354C6DBC4D19FA",
+    "logo": "assets/repaired/brand/sahand-laser-official-2026.jpg",
+    "logoSha256": "2BC7DFCD2F0BDEFE6ACF07B833BBC8EC6F60039C59E442A56F2F44F12236FABB",
+    "activeImageCandidate": "assets/repaired/category-logo-refresh-20261213/CT-008-CUT-6020-CABIN-DOUBLE-clean-v1.svg",
+    "activeImageCandidateSha256": "91A287E3B739A9E5C744799ECA339193BCBE2F6B196D25F80AEA5DB8966E8A1C",
+    "method": "Used the existing catalog image whose filename identifies an enclosed-cabin 6020 double-table machine. A 1200x1200 white SVG viewBox crops the descriptive poster text below the machine and places the official small logo at upper-left; product pixels and the original source are preserved. Changed only CT-008's Preview 19 image override and app cache token.",
+    "localVisualQa": "Local narrow viewport category card and product detail both show the full 6020 enclosed machine on white with the small upper-left logo. The card image has the expected long 6020-machine proportions. Dynamic og:image and Product JSON-LD use the new versioned SVG. Exact manufacturer SKU crosswalk SH6020C and double-table configuration are still not independently documented; this is a better 6020/cabin match than the previous 3015 rotary image, but do not assert the exact suffix without owner/manufacturer confirmation.",
+    "localCardScreenshot": "downloads/CT-008-6020-card-local-qa-2026-12-13.png",
+    "localCardScreenshotSha256": "BD4FF49341C6987D369D6C88796B15EEECFC50FBBF77A50EB15CCA23DF02BAA6",
+    "localDetailScreenshot": "downloads/CT-008-6020-detail-local-qa-2026-12-13.png",
+    "localDetailScreenshotSha256": "50EEF8339F8E51918228844304D4FC3F68292A487405DDD468E745F7E7D16247",
+    "cache": "19-image-corrections-20261213t; bump-app-cache.mjs scanned 147 HTML files and updated 127 app.js references.",
+    "rollback": "Remove only the CT-008 imageOverrides mapping and restore it to assets/repaired/cutting-logo-refresh-20261213/CT-008-clean-v1.svg; restore internal versionedImageUrl and 127 HTML app.js references from token ...13t to ...13s using bump-app-cache.mjs. Preserve the old SVG, CT-008.png, source catalog image, Preview 19 source copy, and new candidate.",
+    "status": "Applied locally; verifier, app.js syntax, manifest JSON, diff check, local category-card QA, product-detail QA, dynamic og:image, and Product JSON-LD pass. Public deployment and visual QA remain pending. Current verifier: 97 products, zero active image/card/drawing/nested-SVG issues, 13 products with empty structured specs; 44 malformed catalog files are unreferenced and preserved."
   }
 }
