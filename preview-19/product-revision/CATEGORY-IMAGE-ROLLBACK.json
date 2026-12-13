@@ -28,7 +28,7 @@
       "CT-009": {"source":"CT-009.png","sourceSha256":"0451661E309E0ED50CB57847649BD7CC90477FE699B5A817063F25585D585804","output":"assets/repaired/cutting-logo-refresh-20261213/CT-009-clean-v1.svg","outputSha256":"1E9E61B3B45157449EDFAF27D458B7B52B446B2325DF1135C64EF8F64630E9AD"},
       "CT-011": {"source":"CT-011.png","sourceSha256":"110FDA359B3E3B31F70903799E967F388A971E5FDDF4A8280E87F09CF4DBC520","output":"assets/repaired/cutting-logo-refresh-20261213/CT-011-clean-v1.svg","outputSha256":"474D2DCA0FB39F18F161CEEC469142D1870B07019ECB02BE104EBA0845F431F7"}
     },
-    "qa": "Original images visually reviewed; wrappers pass local asset-path audit. Browser rendering remains unverified because Chrome bridge is unavailable.",
+    "qa": "All eight public SVG wrappers return HTTP 200 and their downloaded SHA-256 hashes match local files. The public cutting category was visually sampled in-browser (CT-001, CT-005, CT-009 visible with white card backgrounds and small upper-left marks); not every overridden product page was individually reviewed and model fidelity remains unconfirmed.",
     "rollback": "Remove only the eight matching code entries from preview-19/app.js imageOverrides and bump the app cache. Keep all SVGs and original rasters."
   },
   "ownerConfirmation2026-12-13": {
