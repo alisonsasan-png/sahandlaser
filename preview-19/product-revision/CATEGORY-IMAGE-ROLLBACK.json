@@ -2894,6 +2894,15 @@
     "nextSteps": ["Obtain owner/manufacturer model-to-code mapping, exact photos, datasheets and dimensions.", "Resolve cleaning model/power conflicts; replace or label generated illustrations based on confirmed identity.", "Add only source-backed structured specs and dimension drawings.", "Run public desktop/mobile visual QA for category cards, product families, product drawings, cart/inquiry and SEO.", "If malformed unreferenced assets are repaired, write separate derivatives and preserve originals."],
     "preservation": "No source files or user files were deleted."
   },
+  "ml007CardRasterHotfix2026-12-13": {
+    "code": "ML-007",
+    "previousCardSource": "assets/repaired/ML-007-clean-v2.svg",
+    "newCardSource": "assets/repaired/ML-007-card-clean-v3.png",
+    "newCardSha256": "CA803110BCA6DE7BE1F4321E7B2A142EAA76667DBA78A45F9C34F0B5ABB6160E",
+    "scope": "Catalog card only; product detail hero and original sources unchanged",
+    "rollback": "Remove only the ML-007 productCardImageOverrides entry and restore products.html app.js URL plus versionedImageUrl token from 19-image-corrections-20261213p to 19-image-corrections-20261213o. Preserve the new derivative and all source files.",
+    "status": "Local patch pending validation and public visual QA"
+  },
   "catalogBase64Recovery2026-12-13": {
     "builder": "preview-19/product-revision/recover-base64-catalog-jpegs.mjs",
     "manifest": "preview-19/product-revision/catalog-jpeg-recovery-manifest-2026-12-13.json",
