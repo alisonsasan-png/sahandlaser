@@ -2853,6 +2853,11 @@
       "commit": "f092baf179d7be1ffaf06801538a9de0bf9db213",
       "pagesAction": "49098799738",
       "pagesConclusion": "success",
+      "productPageHttpStatus": 200,
+      "htmlCacheToken": "19-image-corrections-20261213n",
+      "normalizedPublicAppMatchesLocal": true,
+      "publishedImageMappingPresent": true,
+      "publishedDrawingMappingPresent": true,
       "publicVerifier": {"uniqueUrls":174,"httpFailures":0,"requestErrors":0,"products":97,"duplicateCodes":0,"activeImageIssues":0,"activeDrawingIssues":0,"nestedSvgIssues":0,"missingStructuredSpecs":13},
       "exactPublicHashes": {
         "preview-19/assets/repaired/MK-FIBER-GENERIC-main-clean-v1.png": "A55F8AFFC3C18540D1115412595D887CF5AC8E5C8DC46F4478A5E509F506C341",
