@@ -2894,6 +2894,17 @@
     "nextSteps": ["Obtain owner/manufacturer model-to-code mapping, exact photos, datasheets and dimensions.", "Resolve cleaning model/power conflicts; replace or label generated illustrations based on confirmed identity.", "Add only source-backed structured specs and dimension drawings.", "Run public desktop/mobile visual QA for category cards, product families, product drawings, cart/inquiry and SEO.", "If malformed unreferenced assets are repaired, write separate derivatives and preserve originals."],
     "preservation": "No source files or user files were deleted."
   },
+  "ct013CardRasterHotfix2026-12-13": {
+    "code": "CT-013",
+    "previousCardSource": "assets/repaired/parts-clean/CT-013-clean.svg",
+    "sourceRaster": "assets/repaired/parts-clean/CT-013-official-source.png",
+    "sourceRasterSha256": "55D622559202A4751E51DF54FE4A76D3B06CE19081A67ABE8768D3D0B2A3B460",
+    "newCardSource": "assets/repaired/parts-clean/CT-013-card-clean-v2.png",
+    "newCardSha256": "23EADEDED0451240C029CAC08AA211490FF7AC7D5F32C6F0D8D3A7D6B1E43986",
+    "scope": "CT-013 catalog card only; original and detail image preserved",
+    "rollback": "Remove only CT-013 productCardImageOverrides entry and restore the products.html app.js URL and internal versionedImageUrl token from 19-image-corrections-20261213q to 19-image-corrections-20261213p. Keep all original and new image files.",
+    "status": "Pending publish and public visual QA"
+  },
   "cleaningWeldingPublicVisualQa2026-12-13": {
     "routes": ["products.html?cat=cleaning", "products.html?cat=welding"],
     "cardsReviewed": {"cleaning": 5, "welding": 13},
