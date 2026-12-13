@@ -2894,6 +2894,17 @@
     "nextSteps": ["Obtain owner/manufacturer model-to-code mapping, exact photos, datasheets and dimensions.", "Resolve cleaning model/power conflicts; replace or label generated illustrations based on confirmed identity.", "Add only source-backed structured specs and dimension drawings.", "Run public desktop/mobile visual QA for category cards, product families, product drawings, cart/inquiry and SEO.", "If malformed unreferenced assets are repaired, write separate derivatives and preserve originals."],
     "preservation": "No source files or user files were deleted."
   },
+  "ct003CardRasterHotfix2026-12-13": {
+    "code": "CT-003",
+    "previousCardSource": "assets/repaired/cutting-logo-refresh-20261213/CT-003-clean-v1.svg",
+    "sourceRaster": "CT-003.png",
+    "sourceRasterSha256": "B163C714936E35CEAEBD45A2E4A7A0DE0E8D35E7C2D4A9BB8F40FFC18F44C5A5",
+    "newCardSource": "assets/repaired/parts-clean/CT-003-card-clean-v1.png",
+    "newCardSha256": "026EE76662E64F5D007D5565E7B76180241EC0653013EC8455FC1D8575E592CE",
+    "scope": "CT-003 catalog card only; root source and detail hero unchanged",
+    "rollback": "Remove only the CT-003 productCardImageOverrides entry and restore products.html app.js URL and internal versionedImageUrl token from 19-image-corrections-20261213r to 19-image-corrections-20261213q. Preserve source and derivative.",
+    "status": "Pending verifier, publish, and public visual QA"
+  },
   "ct013CardRasterHotfix2026-12-13": {
     "code": "CT-013",
     "previousCardSource": "assets/repaired/parts-clean/CT-013-clean.svg",
