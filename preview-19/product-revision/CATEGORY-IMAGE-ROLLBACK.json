@@ -2797,5 +2797,15 @@
     },
     "publication": {"commit":"5b42958aead81cc023a20c8ec03d2be19b0e0773","pagesAction":{"id":"49047500442","conclusion":"success"},"cacheToken":"19-image-corrections-20261213j","appJsNormalizedLfSha256":"B0DAAEC370F8F1CCE51222801F45D268061EBC50D8D02E1DAA2D9D88D37F6D93","publicLogoHashesMatchLocal":true,"publicDomQa":{"page":"preview-19/brands.html","status":200,"partnerLogosLoaded":4,"clientLogosLoaded":24,"brokenImages":0,"screenshot":"not captured; Chrome screenshot call timed out, so no public visual screenshot is claimed"}},
     "rollback": "Remove the four local-name mappings inside logoGrid11 in preview-19/app.js and bump app.js cache token. Keep all downloaded files and original data.js URLs."
+  },
+  "cleaningPublicVisualQa2026-12-13": {
+    "page": "https://alisonsasan-png.github.io/sahandlaser/preview-19/products.html?cat=cleaning",
+    "result": "All five cards were reviewed in the public page across viewport screenshots. Each uses a matching white image frame and a small mark at upper-left. This verifies page presentation only; it does not prove the generated or catalog product bodies match the delivered SKU, nor resolve CL-002/CL-004 power conflicts.",
+    "viewportScreenshots": {
+      "fourProductCards": {"file":"product-revision/downloads/cleaning-public-row-qa-2026-12-13.jpg","bytes":61055,"sha256":"1410a1d62cb7b699351ec1d8542a235e7d79b9277cb2404da1bde1e4a79a2416"},
+      "cleanGeneric": {"file":"product-revision/downloads/cleaning-public-generic-qa-2026-12-13.jpg","bytes":84222,"sha256":"e664d97e1e86e86fe16f14da0f5d5e160a038043b615123851a197dcdcce06df"}
+    },
+    "supplementalFullPageScreenshot": {"file":"product-revision/downloads/cleaning-public-visual-qa-2026-12-13.jpg","bytes":194151,"sha256":"ce95b373cb1077bec1d3f11bdd9e42fb44af8f0a7eac522ccbc4fca5a9895118","note":"Full-page capture shows sticky-header stitching overlap; use the two viewport screenshots for card layout review."},
+    "rollback": "No product mapping or image was changed during this read-only visual QA. Retain all screenshots as evidence."
   }
 }
