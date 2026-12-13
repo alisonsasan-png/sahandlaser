@@ -2831,5 +2831,24 @@
     "result": {"uniqueUrls":115,"httpFailures":0,"requestErrors":0,"products":97,"duplicateCodes":0,"activeImageIssues":0,"activeDrawingIssues":0,"nestedSvgIssues":0,"missingStructuredSpecs":13},
     "finding": "The direct Node fetch transport timed out because it bypassed the Windows proxy; this was a transport issue, not evidence of missing public files. The proxy-aware public audit passed. HEAD confirms reachability only, not byte-for-byte equality or visual correctness.",
     "rollback": "To restore the previous checker behavior, revert only the Windows-specific PowerShell branch and spawnSync import in preview-19/product-revision/verify-image-assets.mjs. No product mapping or source asset changed."
+  },
+  "mkGenericCleanPhotoAndDrawing2026-12-13": {
+    "productCode": "MK-FIBER-GENERIC",
+    "dimensions": "90 x 75 x 88 cm; existing manufacturer-confirmed panel-right model values retained unchanged.",
+    "previousImage": {"file":"preview-19/assets/product-main/MK-FIBER-GENERIC-main.jpg","sha256":"C696142692F2BF8F21E3F8E4CD4A999DAD0B4427E2837B960369A00CD7A975D6","bytes":96168,"dimensions":"630x1180"},
+    "newImage": {
+      "source": "Existing exact-code photo above; the active photo was edited, not replaced with a different model.",
+      "candidate": {"file":"preview-19/assets/repaired/MK-FIBER-GENERIC-main-clean-v1.png","sha256":"A55F8AFFC3C18540D1115412595D887CF5AC8E5C8DC46F4478A5E509F506C341","bytes":1123912,"dimensions":"916x1716"},
+      "wrapper": {"file":"preview-19/assets/repaired/MK-FIBER-GENERIC-main-clean-v1.svg","sha256":"C7DD0CB125E1A4E01ACC6622E8698792AB217FAC3D0B97136D5EC26B4E8CBC48","bytes":794},
+      "logo": {"file":"preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg","sha256":"2BC7DFCD2F0BDEFE6ACF07B833BBC8EC6F60039C59E442A56F2F44F12236FABB"},
+      "visualQa": "Source and selected output were viewed. The selected edit retains the tall portrait frame (source 630x1180; output 916x1716, aspect ratio preserved), machine silhouette/components and control layout; removes the old top-left mark, body wordmark, badge, warning label and visible lettering. The wrapper places the official logo small at top-left on white. This is asset-level visual review; current public browser rendering has not yet been confirmed. An alternate generated candidate was not activated."
+    },
+    "previousDrawing": {"file":"preview-19/assets/repaired/MK-FIBER-GENERIC-dimensions-embedded-v1.svg","sha256":"EF91C142D751B292BC5121089357A216A06DA8DCF19BD46FE70F2811EE4ED9D6","bytes":158550},
+    "newDrawing": {"file":"preview-19/assets/repaired/MK-FIBER-GENERIC-dimensions-embedded-v2.svg","sha256":"533D61BAC8092F4AE4AA3670D70E51EE20755A90C02C783A89746F9DC8F92604","bytes":1528877,"embeddedAssets":["new clean exact-code photo","official Sahand logo"],"dimensionSketchSource":"preview-19/assets/product-main/MK-FIBER-GENERIC-dimensions.svg","dimensionValuesChanged":false},
+    "reproducibleBuilder": "preview-19/product-revision/build-mk-dimensions-clean-v2.mjs",
+    "activeMappings": {"image":"assets/repaired/MK-FIBER-GENERIC-main-clean-v1.svg","drawing":"assets/repaired/MK-FIBER-GENERIC-dimensions-embedded-v2.svg"},
+    "cacheToken": "19-image-corrections-20261213n",
+    "localValidation": "verify-image-assets.mjs reports no active image/drawing issue, no nested-SVG issue and no duplicate effective image. Public run before publication correctly reports 404 for the two new files; rerun after Pages deployment and compare their public bytes/hashes.",
+    "rollback": "In preview-19/app.js, remove only the MK-FIBER-GENERIC image override to restore the prior data.js photo, restore its drawing override to assets/repaired/MK-FIBER-GENERIC-dimensions-embedded-v1.svg, then run bump-app-cache.mjs with a fresh token. Keep all old/new image and drawing files."
   }
 }

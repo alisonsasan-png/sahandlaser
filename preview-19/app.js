@@ -113,6 +113,7 @@
     'ML-001': 'assets/repaired/ML-001-catalog-logo-small-v2.png',
     'ML-002': 'assets/repaired/ML-002-catalog-logo-small-v2.png',
     'ML-003': 'assets/repaired/ML-003-catalog-logo-small-v2.png',
+    'MK-FIBER-GENERIC': 'assets/repaired/MK-FIBER-GENERIC-main-clean-v1.svg',
     'WL-002': 'assets/repaired/category-logo-refresh/WL-002-clean-v2.svg',
     'WL-004': 'assets/repaired/category-logo-refresh/WL-004-clean-v2.svg',
     'WL-005': 'assets/repaired/category-logo-refresh/WL-005-clean-v2.svg',
@@ -134,7 +135,7 @@
     'SRC-RAY-C4000S': 'assets/repaired/FS-C4000S-HP-clean-v1.svg'
   };
   const drawingOverrides = {
-    'MK-FIBER-GENERIC': ['assets/repaired/MK-FIBER-GENERIC-dimensions-embedded-v1.svg'],
+    'MK-FIBER-GENERIC': ['assets/repaired/MK-FIBER-GENERIC-dimensions-embedded-v2.svg'],
     'ML-005': ['assets/repaired/ML-005-dimensions-embedded-v2.svg'],
     'WL-001': ['assets/repaired/welding-dimensions/WL-001-catalog-crop-v1.svg'],
     'WL-002': ['assets/repaired/welding-dimensions/WL-002.svg'],

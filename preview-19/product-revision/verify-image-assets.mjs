@@ -175,11 +175,12 @@ const invalidCatalogImages = readdirSync(catalogDirectory, { withFileTypes: true
 
 const publicAssetResults = [];
 if (process.argv.includes('--public')) {
-  const publicBase = 'https://alisonsasan-png.github.io/sahandlaser/preview-19/';
-  const publicUrls = Array.from(new Set(products.flatMap(product => [
-    imageOverrides[product.code] ?? product.image,
-    ...(drawingOverrides[product.code] ?? product.drawings ?? []),
-  ]).filter(Boolean).map(assetUrl => new URL(assetUrl, publicBase).href)));
+  const publicBase = 'https://alisonsasan-png.github.io/sahandlaser/';
+  const publicUrls = Array.from(new Set(Array.from(referencesByAssetPath.keys(), assetPath => {
+    const relativePath = relative(repositoryRoot, assetPath).split(sep).join('/');
+    const encodedPath = relativePath.split('/').map(encodeURIComponent).join('/');
+    return new URL(encodedPath, publicBase).href;
+  })));
   if (process.platform === 'win32') {
     const powershellScript = `
 $urls = [Console]::In.ReadToEnd().Split([Environment]::NewLine, [StringSplitOptions]::RemoveEmptyEntries)
