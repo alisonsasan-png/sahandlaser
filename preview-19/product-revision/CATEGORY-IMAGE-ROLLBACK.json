@@ -2879,7 +2879,7 @@
     "cardImageMapping": "productCardImageOverrides in preview-19/app.js; imageOverrides remains unchanged for detail pages.",
     "cacheTokens": {"htmlAppScript":"19-image-corrections-20261213o","versionedAssets":"19-image-corrections-20261213o"},
     "localValidation": {"productCount":97,"cardImageOverrideCount":16,"activeCardImageIssues":0,"nestedCardSvgIssues":0,"activeProductImageIssues":0,"activeDrawingIssues":0},
-    "publication": "Pending deployment and exact public hash audit.",
+    "publication": "Commit 8ce9800ac580c485a3aed8e6f98c118a8ffafa0b; GitHub Pages action 49106997841 succeeded. Consumables route returned HTTP 200; SHA-256 matched for all 15 generated card assets. Browser visual QA remains pending.",
     "visualQa": "Underlying PNG/source assets were reviewed; generated SVGs are structurally exact logo-element removals. Browser-rendered category page remains unverified because the in-app browser preload failed in this session.",
     "rollback": "Remove only the productCardImageOverrides entries added for these codes in preview-19/app.js, then bump the HTML app.js cache token and the versionedImageUrl asset token. Keep all previous and new SVG files."
   }
