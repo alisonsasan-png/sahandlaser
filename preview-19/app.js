@@ -168,13 +168,31 @@
     'WELD-3000': [],
     'ML-006': [],
     'ML-007': [],
-    'CL-002': [],
-    'CL-004': []
+    'CL-001': ['assets/repaired/cleaning-dimensions/CL-001-dimensions-v1.svg'],
+    'CL-002': ['assets/repaired/cleaning-dimensions/CL-002-dimensions-v1.svg'],
+    'CL-003': ['assets/repaired/cleaning-dimensions/CL-002-dimensions-v1.svg'],
+    'CL-004': ['assets/repaired/cleaning-dimensions/CL-004-dimensions-v1.svg']
   };
   const categoryOverrides = {
     'CP-CERAMIC': 'consumables'
   };
   const specOverrides = {
+    'CL-001': [
+      ['نوع لیزر و خنک‌کاری', 'فایبر پالسی، خنک‌کاری هوا'],
+      ['ابعاد کلی دستگاه (طول × عرض × ارتفاع)', '600 × 350 × 600 mm']
+    ],
+    'CL-002': [
+      ['نوع لیزر و خنک‌کاری', 'فایبر پالسی، خنک‌کاری آب'],
+      ['ابعاد کلی دستگاه (طول × عرض × ارتفاع)', '1050 × 650 × 1100 mm']
+    ],
+    'CL-003': [
+      ['نوع لیزر و خنک‌کاری', 'فایبر پالسی، خنک‌کاری آب'],
+      ['ابعاد کلی دستگاه (طول × عرض × ارتفاع)', '1050 × 650 × 1100 mm']
+    ],
+    'CL-004': [
+      ['نوع لیزر', 'فایبر پیوسته'],
+      ['ابعاد کلی دستگاه (طول × عرض × ارتفاع)', '1000 × 600 × 1450 mm']
+    ],
     'CT-010': [
       ['مدل', '4020']
     ],
@@ -328,8 +346,9 @@
     layers:'m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 5 9 5 9-5'
   };
   const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${iconPaths[name]||iconPaths.layers}"/></svg>`;
-  function versionedImageUrl(src){const url=new URL(src,document.baseURI);if(url.origin!==location.origin)return src;url.searchParams.set('v','19-image-corrections-20261213t');return url.href;}
+  function versionedImageUrl(src){const url=new URL(src,document.baseURI);if(url.origin!==location.origin)return src;url.searchParams.set('v','19-image-corrections-20261214a');return url.href;}
   function imageAsset(src,alt,eager=false){const url=versionedImageUrl(src);if(/\.svg(?:[?#]|$)/i.test(src)){const attribute=eager?'data':'data-src';return `<object class="product-art" ${attribute}="${E(url)}" type="image/svg+xml" role="img" aria-label="${E(alt)}" tabindex="-1"></object>`;}return `<img class="product-art" src="${E(url)}" alt="${E(alt)}" loading="${eager?'eager':'lazy'}" ${eager?'fetchpriority="high"':''} decoding="async">`;}
+  document.head.insertAdjacentHTML('beforeend','<style id="drawing-svg-object-layout">.drawing-grid object{display:block;width:100%;height:auto;min-width:0;min-height:0;border:0;background:#fff}</style>');
   document.head.insertAdjacentHTML('beforeend','<style id="preview-svg-object-layout">.image-frame>.product-art{display:block;flex:1 1 auto;align-self:stretch;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:#fff;pointer-events:none}.image-frame>object.product-art{border:0}#image-dialog>object{display:block;width:100%;height:85vh;max-height:85vh;object-fit:contain;padding:35px;border:0;background:#fff}</style>');
   function inheritedImage(p, cls='', eager=false){return `<div class="${cls} image-frame">${imageAsset(p.image,p.imageIsFamily?'نمونهٔ هم‌خانوادهٔ '+p.name:p.name,eager)}${p.imageIsFamily?'<span class="family-note">تصویر نمونه از خانوادهٔ محصول</span>':''}</div>`;}
   let selected=[];
@@ -547,6 +566,7 @@
   const renderers={index:home,showroom:showroomPage8,atlas:atlasPage8,films:media11,media:media11,gallery:gallery11,brands:brands11,chooser:chooser9,applications:applications9,application:applicationDetail9,basket:basketPage9,products:catalog,product,services:()=>breadcrumb('خدمات')+pageIntro('ENGINEERING SERVICES','خدمات برای تمام مسیر کار.','از بررسی نیاز و نصب تا نگهداری و سفارش قطعه؛ هر درخواست از شناخت دستگاه شروع می‌شود.')+`<section class="section shell">${serviceCards()}</section>`,service:serviceDetail,articles:()=>breadcrumb('دانش لیزر')+pageIntro('LASER JOURNAL','دانش کاربردی، تصمیم آگاهانه.','مقاله‌ها و مطالب سهند لیزر دربارهٔ فناوری‌ها، کاربردها و خدمات.')+`<section class="section shell">${articleCards()}</section><section class="section shell">${externalKnowledgeSection()}</section>`,article:articleDetail,about,contact,downloads:downloadPage,compare:comparePage};
   document.body.className=`theme-${C.number} page-${route}`;
   document.querySelector('#site').innerHTML=header()+`<main id="main" tabindex="-1">${(renderers[route]||renderers.index)()}</main>`+footer();
+  if(route==='product')document.querySelectorAll('.drawing-grid img').forEach(img=>{if(!/\.svg(?:[?#]|$)/i.test(img.getAttribute('src')||''))return;const object=document.createElement('object');object.className='drawing-art';object.type='image/svg+xml';object.data=versionedImageUrl(img.getAttribute('src'));object.setAttribute('role','img');object.setAttribute('aria-label',img.alt);img.replaceWith(object);});
   function syncTray(){const tray=document.querySelector('#compare-tray');tray.hidden=!selected.length;if(selected.length)tray.innerHTML=`<span>${num(selected.length)} محصول برای مقایسه</span><a class="button primary" href="compare.html?codes=${encodeURIComponent(selected.join(','))}">مقایسهٔ محصولات</a><button class="icon-button" data-clear-compare aria-label="پاک کردن فهرست مقایسه">${icon('close')}</button>`;document.querySelectorAll('[data-compare]').forEach(x=>x.checked=selected.includes(x.dataset.compare));try{sessionStorage.setItem(`sahand-${C.number}-compare`,JSON.stringify(selected));}catch{}}
   syncTray();
   setupBuying9();

@@ -3089,6 +3089,25 @@
     "rollback": "Restore the two cutting-excluding CSS rules in sahand.css and return the products.html stylesheet token from 19-10 to 19-9. Keep both QA captures; do not delete originals or evidence.",
     "limitations": "The category audit verifies image loading and frame geometry, not exact manufacturer/model identity for each product. 13 structured spec records and the separately logged product/model conflicts remain open."
   },
+  "cleaningDimensionDrawings2026-12-14": {
+    "date": "2026-12-14",
+    "status": "locally implemented and visually checked; publication pending",
+    "ownerSource": {
+      "file": "product-revision/downloads/owner-reference-cleaning-2026-12-13.jfif",
+      "sha256": "42CE07681A66C5E780EE0DA793528F8B9F299C404AEB513DED4A750CB020F762",
+      "dimensionsConvention": "length × width × height; mm on web"
+    },
+    "products": [
+      {"code":"CL-001","dimensions":"600 × 350 × 600 mm","sourceDrawing":"assets/images/catalog/CL-001_0001.jpg","sourceSha256":"91B9B2142336F64E6592E40D0B190AA498EC1DE098FD0AA9ADB465F9D53D204F","output":"assets/repaired/cleaning-dimensions/CL-001-dimensions-v1.svg","outputSha256":"8A72412F514E652E70BA8CC6123A842019378949046DCEC8269A0C67C33C8D10","evidence":"product-revision/downloads/cleaning-dimension-CL-001-local-qa-2026-12-14.png","evidenceSha256":"C86857BE275AE058736C9CA5760FA4B905CFAAAF2417875ACE25C840272BA20E"},
+      {"code":"CL-002","dimensions":"1050 × 650 × 1100 mm","sourceDrawing":"assets/images/catalog/CL-002_0002.jpg","sourceSha256":"235D49B32486958F7799297B8A4F068E1C9FCF4F8072860AE2040F366E639BC4","output":"assets/repaired/cleaning-dimensions/CL-002-dimensions-v1.svg","outputSha256":"2692E240C9D2A62A10069501D847D157B8EEDBA2E14E9DE818C7FEF255B3E8C1","evidence":"product-revision/downloads/cleaning-dimension-CL-002-local-qa-2026-12-14.png","evidenceSha256":"C07CAF36CF541077C1480F5C490C07E4F309B7E03F1B67087E0388361AAB3F3C"},
+      {"code":"CL-003","dimensions":"1050 × 650 × 1100 mm","sourceDrawing":"CL-002 family drawing; shared water-cooled form factor","output":"assets/repaired/cleaning-dimensions/CL-002-dimensions-v1.svg","scopeNote":"Family-level drawing only; exact 1000W housing silhouette has not been independently verified."},
+      {"code":"CL-004","dimensions":"1000 × 600 × 1450 mm","sourceDrawing":"assets/images/catalog/CL-004_0003.jpg","sourceSha256":"FC1A7C96EF87D1F30038128ABFF0F5B2591DDEBB2C70E82FDBE30F27751F2009","output":"assets/repaired/cleaning-dimensions/CL-004-dimensions-v1.svg","outputSha256":"4C3C2568BF5EC7802B3020E0C6AFC5A25037A3E141722856DB8B2D2BB4577E6C","evidence":"product-revision/downloads/cleaning-dimension-CL-004-local-qa-2026-12-14.png","evidenceSha256":"30F1622C345FFAAA4F9A0C3EC1C95ADD07079E28B526AC7B86993C40A93448A6"}
+    ],
+    "renderingFix": "SVG drawings contain nested external image references; IMG rendering appeared blank. Product detail pages now replace SVG drawing IMG nodes with OBJECT and apply responsive drawing layout.",
+    "cacheToken": "19-image-corrections-20261214a",
+    "rollback": "In app.js restore previous drawingOverrides for CL-001..004, remove these four specOverrides and the SVG drawing IMG-to-OBJECT conversion/layout style; set the versioned asset token back to 19-image-corrections-20261213t and run node preview-19/product-revision/bump-app-cache.mjs 19-image-corrections-20261213t. Keep all source scans, SVG derivatives, and QA captures; delete nothing.",
+    "limitations": "Generated drawing crops preserve the verified source diagrams and their dimensions but do not establish exact manufacturer SKU/body identity beyond the notes above. Public deployment and live visual verification remain pending."
+  },
   "pagesDeploymentRecoveryAndFinalVerification2026-12-14": {
     "date": "2026-12-14",
     "commit": "520d400a02c3e906dd75c490c0743dc678f44633",
