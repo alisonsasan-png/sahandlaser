@@ -2657,13 +2657,35 @@
     "rollback": "No rollback required; read-only source-access attempt."
   },
   "remainingSpecAssetInventory2026-12-13": {
-    "scope": ["CT-008", "CT-009", "CT-010", "CT-012", "CT-013", "WL-006", "WL-007", "WL-008", "WL-009", "WL-010", "ML-004", "ML-006", "ML-007", "ML-008"],
+    "scope": ["CT-008", "CT-009", "CT-012", "CT-013", "WL-006", "WL-007", "WL-008", "WL-009", "WL-010", "ML-004", "ML-006", "ML-007", "ML-008"],
     "method": "Read-only inventory of each product record's structured specs and drawings arrays in preview-19/data.js; no source records or files changed.",
     "drawingsPresent": {"CT-009":"../assets/images/catalog/CUT-tube_0024.jpg","ML-006":"../assets/images/catalog/ML-006_0039.png","ML-007":["../assets/images/catalog/ML-007_0040.png","../assets/images/catalog/ML-007_0041.png"]},
-    "noDrawingCodes": ["CT-008", "CT-010", "CT-012", "CT-013", "WL-006", "WL-007", "WL-008", "WL-009", "WL-010", "ML-004", "ML-008"],
-    "finding": "All 14 listed records have empty structured specs. Eleven also have no drawing entry; only CT-009, ML-006, and ML-007 point to drawings. This is a data inventory, not visual validation of those three drawing assets.",
-    "nextStep": "Find exact model-specific dimension sources for the 14 codes. For the 11 without a drawing, obtain manufacturer drawings or owner-approved measurements before drafting; do not invent dimensions. Visually inspect the three existing drawing files separately.",
+    "noDrawingCodes": ["CT-008", "CT-012", "CT-013", "WL-006", "WL-007", "WL-008", "WL-009", "WL-010", "ML-004", "ML-008"],
+    "finding": "All 13 listed records have empty structured specs. Ten also have no drawing entry; CT-009, ML-006, and ML-007 point to drawing entries, but ML-006/ML-007 source PNGs are truncated and their displayed galleries are suppressed by Preview 19 overrides. CT-010 is excluded because its confirmed model and source-backed specs were added later. This inventory does not establish visual/model correctness of the remaining drawing.",
+    "nextStep": "Find exact model-specific dimension sources for the 13 codes. For the ten without a drawing, obtain manufacturer drawings or owner-approved measurements before drafting; do not invent dimensions. Visually inspect CT-009's active drawing and replace ML-006/ML-007 only after valid matching sources are found.",
     "rollback": "No rollback required; read-only inventory."
+  },
+  "ownerSuppliedReferenceImages2026-12-13": {
+    "scope": "Retained copies of owner-provided product reference sheets for future model matching and dimension work; desktop originals were not modified.",
+    "files": {
+      "preview-19/product-revision/downloads/owner-reference-welding-2026-12-13.jfif": {"source": "C:/Users/Sharif/Desktop/4cc7275a-42be-4aa8-8d0c-44321ed0a1d4.jfif", "sha256": "25736A04FF3C28EF0A3B8E0E4130598AE4F893C3C0E39A62DBC91B6387382311", "observation": "Welding family dimension sheet; model-to-code mapping must be confirmed against the active product image before assigning specs."},
+      "preview-19/product-revision/downloads/owner-reference-cleaning-2026-12-13.jfif": {"source": "C:/Users/Sharif/Desktop/5bae2795-92ee-45e4-a49d-67dbe51c12a7.jfif", "sha256": "42CE07681A66C5E780EE0DA793528F8B9F299C404AEB513DED4A750CB020F762", "observation": "Cleaning family sheet distinguishes continuous and pulsed product groups; shared ranges do not resolve every individual code."},
+      "preview-19/product-revision/downloads/owner-reference-welding-detail-2026-12-13.jfif": {"source": "C:/Users/Sharif/Desktop/cb87b834-1e77-414a-a9a2-3005316b82df.jfif", "sha256": "2314B1368B026FBCBDB76DE9E3289AFB0FDFD20E5C68865631FAB547EBD20F44", "observation": "Additional welding-family reference; preserve as source evidence, not standalone SKU proof."},
+      "preview-19/product-revision/downloads/owner-reference-cutting-2026-12-13.jfif": {"source": "C:/Users/Sharif/Desktop/photo_30699664652_x.jfif", "sha256": "0BDA33F206FEEF7203E53C6A7C3ED11AA71159B285C6D31B9DC30C04A01BBFE7", "observation": "Cutting-family size reference; model-to-code and axis order require source confirmation."},
+      "preview-19/product-revision/downloads/owner-reference-cutting-detail-2026-12-13.jfif": {"source": "C:/Users/Sharif/Desktop/photo_30699666689_x.jfif", "sha256": "F348BEB1A7C740FE57413CC2C8033759CEC8DE368729361BA0992899BE3D2A9C", "observation": "Additional cutting-family size reference; do not infer exact SKU association from family sheet alone."},
+      "preview-19/product-revision/downloads/owner-reference-marking-dimensions-2026-12-13.jfif": {"source": "C:/Users/Sharif/Desktop/حکاکی).jfif", "sha256": "76BE2DC0541E5AB901BBB5DC52FA1C4093AA04208FCD24BD37217E6CB2D94A8A", "observation": "Marking family shows four configurations, left-to-right 30×60×85, 60×50×70, 60×60×125, and 90×75×88 cm. Owner-confirmed exact mappings already recorded for ML-005 (60×50×70 cm) and MK-FIBER-GENERIC (90×75×88 cm); other associations remain provisional."}
+    },
+    "change": "Copied six owner-supplied reference images into Preview 19 audit downloads using new filenames. Desktop originals remain untouched. No product mappings or dimensions were changed by this record.",
+    "rollback": "No rollback needed for site behavior; these are audit-only copies. Preserve originals and copies for future verification."
+  },
+  "weldingRelatedFamilyPublicQa2026-12-13": {
+    "url": "https://alisonsasan-png.github.io/sahandlaser/preview-19/product.html?code=WL-006",
+    "viewport": "Connected in-app browser narrow viewport; product detail scrolled to related-equipment family section.",
+    "result": "After waiting for lazy-loaded media, the WL-001 through WL-004 related cards all displayed product artwork in equal 131x131 pixel media frames. An earlier immediate screenshot showed WL-002 white while its SVG was still loading; the delayed capture corrected that preliminary observation.",
+    "screenshot": "preview-19/product-revision/downloads/welding-related-family-public-qa-2026-12-13.png",
+    "sha256": "45B44CDA5D9323D7E39E6775810782EA064028347A81B85E201CFC0BCCCC2302",
+    "limitations": "Narrow viewport only; presentation and lazy-load check, not technical identity or desktop QA. No product data or image mapping changed.",
+    "rollback": "No rollback required; this is QA evidence only."
   },
   "invalidMarkingDrawings2026-12-13": {
     "scope": ["ML-006", "ML-007"],
