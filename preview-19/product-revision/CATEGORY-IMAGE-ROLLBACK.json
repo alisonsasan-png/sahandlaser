@@ -2901,7 +2901,9 @@
     "newCardSha256": "CA803110BCA6DE7BE1F4321E7B2A142EAA76667DBA78A45F9C34F0B5ABB6160E",
     "scope": "Catalog card only; product detail hero and original sources unchanged",
     "rollback": "Remove only the ML-007 productCardImageOverrides entry and restore products.html app.js URL plus versionedImageUrl token from 19-image-corrections-20261213p to 19-image-corrections-20261213o. Preserve the new derivative and all source files.",
-    "status": "Local patch pending validation and public visual QA"
+    "status": "Published in fbe9839705e95bc1d69278f009c326586d15b757; Pages action 49119068261 succeeded; public visual QA passed at 363x907 CSS px",
+    "visualEvidence": "downloads/marking-ML007-card-public-qa-2026-12-13.jpg",
+    "visualEvidenceSha256": "0FA0003284E0A0A461B079A2E4922CA684C84CBE1A29536E9F5BCCFE540391FC"
   },
   "catalogBase64Recovery2026-12-13": {
     "builder": "preview-19/product-revision/recover-base64-catalog-jpegs.mjs",
