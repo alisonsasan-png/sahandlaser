@@ -2894,6 +2894,17 @@
     "nextSteps": ["Obtain owner/manufacturer model-to-code mapping, exact photos, datasheets and dimensions.", "Resolve cleaning model/power conflicts; replace or label generated illustrations based on confirmed identity.", "Add only source-backed structured specs and dimension drawings.", "Run public desktop/mobile visual QA for category cards, product families, product drawings, cart/inquiry and SEO.", "If malformed unreferenced assets are repaired, write separate derivatives and preserve originals."],
     "preservation": "No source files or user files were deleted."
   },
+  "cleaningWeldingPublicVisualQa2026-12-13": {
+    "routes": ["products.html?cat=cleaning", "products.html?cat=welding"],
+    "cardsReviewed": {"cleaning": 5, "welding": 13},
+    "viewportCssPixels": "363x907",
+    "method": "Scrolled each product card into the real browser viewport to trigger lazy loading before full-page evidence capture.",
+    "visualResult": "All cards reviewed after scroll; white image backgrounds, consistent framing, and small upper-left logo observed. Does not certify exact model identity or specs.",
+    "evidence": {
+      "cleaning": {"file": "downloads/cleaning-category-public-visual-qa-2026-12-13.jpg", "sha256": "F862AB43F5AF4F9584E014E3AF75462BAA336A87D1D538E27492E8B3ACB655CD"},
+      "welding": {"file": "downloads/welding-category-public-visual-qa-2026-12-13.jpg", "sha256": "C009590CC2D1D83700F57EE225F999B953D81E634B228D1D3AC3F14E672156A1"}
+    }
+  },
   "consumablesPublicVisualQa2026-12-13": {
     "route": "products.html?cat=consumables",
     "cardsReviewed": 16,

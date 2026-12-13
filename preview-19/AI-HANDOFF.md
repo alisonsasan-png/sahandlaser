@@ -1034,6 +1034,10 @@ Consumables listing card images were corrected and published: 15 of 16 card asse
 
 ### Current remaining work — 2026-12-13
 
+### Cleaning + welding category public visual pass — 2026-12-13
+
+Revisited `products.html?cat=cleaning` and `products.html?cat=welding` at 363×907 CSS px with cache token `19-image-corrections-20261213p`. Scrolled through every card to trigger lazy loading before capturing full-page evidence. Cleaning: all 5 cards visibly loaded with white backgrounds and small upper-left marks. Welding: all 13 cards visibly loaded with white backgrounds, consistent image frames, and small upper-left marks. Evidence files: `product-revision/downloads/cleaning-category-public-visual-qa-2026-12-13.jpg` (SHA-256 `F862AB43F5AF4F9584E014E3AF75462BAA336A87D1D538E27492E8B3ACB655CD`) and `product-revision/downloads/welding-category-public-visual-qa-2026-12-13.jpg` (SHA-256 `C009590CC2D1D83700F57EE225F999B953D81E634B228D1D3AC3F14E672156A1`). This is a presentation check only; cleaning illustrations still have unresolved exact model/power conflicts, and welding model-to-image provenance is not fully certified. Desktop QA remains open.
+
 ### Consumables public visual audit — 2026-12-13
 
 After release `0532e89acc14ba7b489adec5a87ea295788cba08`, visually reviewed the complete public `products.html?cat=consumables` category at a 363×907 CSS-pixel mobile viewport. All 16 cards use matching 286×214.5-pixel image frames with white backgrounds and show the product itself without an extra Sahand logo overlay. Full-page evidence: `product-revision/downloads/consumables-public-full-qa-2026-12-13.jpg`, SHA-256 `716EBCBF591E2011921F5177E8E216C1679FCCE21EFD37D81A37D6635FD269BE`. This verifies card presentation and product-only crops, not vendor/model accuracy for every part. Desktop viewport QA remains open.
