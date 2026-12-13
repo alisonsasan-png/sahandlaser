@@ -2824,5 +2824,12 @@
     },
     "otherFolders": "Categorized local references also exist for BM110/BM111 cutting heads, TRA heads, BLT/RayTools/WSX lenses, and source families; exact SKU mapping and individual image review remain pending.",
     "rollback": "No website file or mapping changed; no rollback required."
+  },
+  "publicAssetAuditWindowsTransport2026-12-13": {
+    "scope": "Preview 19 effective product images and drawings",
+    "method": "verify-image-assets.mjs --public; on Windows, PowerShell Invoke-WebRequest HEAD is used so requests follow the configured Windows proxy.",
+    "result": {"uniqueUrls":115,"httpFailures":0,"requestErrors":0,"products":97,"duplicateCodes":0,"activeImageIssues":0,"activeDrawingIssues":0,"nestedSvgIssues":0,"missingStructuredSpecs":13},
+    "finding": "The direct Node fetch transport timed out because it bypassed the Windows proxy; this was a transport issue, not evidence of missing public files. The proxy-aware public audit passed. HEAD confirms reachability only, not byte-for-byte equality or visual correctness.",
+    "rollback": "To restore the previous checker behavior, revert only the Windows-specific PowerShell branch and spawnSync import in preview-19/product-revision/verify-image-assets.mjs. No product mapping or source asset changed."
   }
 }

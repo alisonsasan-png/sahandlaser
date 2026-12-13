@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -179,30 +180,60 @@ if (process.argv.includes('--public')) {
     imageOverrides[product.code] ?? product.image,
     ...(drawingOverrides[product.code] ?? product.drawings ?? []),
   ]).filter(Boolean).map(assetUrl => new URL(assetUrl, publicBase).href)));
-  let nextUrlIndex = 0;
-  const workerCount = Math.min(2, publicUrls.length);
-  const workers = Array.from({ length: workerCount }, async () => {
-    while (nextUrlIndex < publicUrls.length) {
-      const url = publicUrls[nextUrlIndex++];
-      let result;
-      for (let attempt = 0; attempt < 3; attempt++) {
-        try {
-          const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(10000) });
-          result = { url, status: response.status };
-          if (response.status >= 500 && attempt < 2) {
-            await new Promise(resolvePromise => setTimeout(resolvePromise, 500));
-            continue;
-          }
-          break;
-        } catch (error) {
-          result = { url, error: error.message };
-          if (attempt < 2) await new Promise(resolvePromise => setTimeout(resolvePromise, 500));
-        }
-      }
-      publicAssetResults.push(result);
+  if (process.platform === 'win32') {
+    const powershellScript = `
+$urls = [Console]::In.ReadToEnd().Split([Environment]::NewLine, [StringSplitOptions]::RemoveEmptyEntries)
+$results = foreach ($url in $urls) {
+  try {
+    $response = Invoke-WebRequest -Uri $url -Method Head -UseBasicParsing -TimeoutSec 15 -ErrorAction Stop
+    [pscustomobject]@{ url = $url; status = [int]$response.StatusCode }
+  } catch {
+    $status = $null
+    try { $status = [int]$_.Exception.Response.StatusCode } catch {}
+    if ($null -eq $status) {
+      [pscustomobject]@{ url = $url; error = $_.Exception.Message }
+    } else {
+      [pscustomobject]@{ url = $url; status = $status; error = $_.Exception.Message }
     }
-  });
-  await Promise.all(workers);
+  }
+}
+[pscustomobject]@{ results = @($results) } | ConvertTo-Json -Depth 4 -Compress
+`;
+    const response = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', powershellScript], {
+      input: publicUrls.join('\n'),
+      encoding: 'utf8',
+      maxBuffer: 16 * 1024 * 1024,
+      windowsHide: true,
+    });
+    if (response.error) throw response.error;
+    if (response.status !== 0) throw new Error(response.stderr || `PowerShell public asset check exited ${response.status}`);
+    publicAssetResults.push(...JSON.parse(response.stdout).results);
+  } else {
+    let nextUrlIndex = 0;
+    const workerCount = Math.min(2, publicUrls.length);
+    const workers = Array.from({ length: workerCount }, async () => {
+      while (nextUrlIndex < publicUrls.length) {
+        const url = publicUrls[nextUrlIndex++];
+        let result;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(10000) });
+            result = { url, status: response.status };
+            if (response.status >= 500 && attempt < 2) {
+              await new Promise(resolvePromise => setTimeout(resolvePromise, 500));
+              continue;
+            }
+            break;
+          } catch (error) {
+            result = { url, error: error.message };
+            if (attempt < 2) await new Promise(resolvePromise => setTimeout(resolvePromise, 500));
+          }
+        }
+        publicAssetResults.push(result);
+      }
+    });
+    await Promise.all(workers);
+  }
 }
 
 const report = {
