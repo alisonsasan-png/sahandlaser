@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-13",
+  "scope": "Preview 19 derivatives of malformed catalog JPG files; source files outside Preview 19 are read-only and unchanged.",
+  "count": 14,
+  "files": [
+    {
+      "source": "assets/images/catalog/CL-003.jpg",
+      "sourceSha256": "13C6AABFDBF68577AEA95AD6A0B8BD1BACF62744F9DCBFFBDDF3DF1068465251",
+      "output": "assets/repaired/catalog-recovery-20261213/CL-003-decoded-v1.jpg",
+      "outputSha256": "6BD83AB6DB4B4BF14F0B3698A70BAE372DA12DFC4CE61CF11EDA61D782DF3F5B",
+      "bytes": 45897,
+      "signature": "JPEG SOI/EOI validated",
+      "productMapping": "None; source retained for later visual and model identity review."
+    },
+    {
+      "source": "assets/images/catalog/CLEAN-GENERIC.jpg",
+      "sourceSha256": "13C6AABFDBF68577AEA95AD6A0B8BD1BACF62744F9DCBFFBDDF3DF1068465251",
+      "output": "assets/repaired/catalog-recovery-20261213/CLEAN-GENERIC-decoded-v1.jpg",
+      "outputSha256": "6BD83AB6DB4B4BF14F0B3698A70BAE372DA12DFC4CE61CF11EDA61D782DF3F5B",
+      "bytes": 45897,
+      "signature": "JPEG SOI/EOI validated",
+      "productMapping": "None; source retained for later visual and model identity review."
+    },
+    {
+      "source": "assets/images/catalog/CN002.jpg",
+      "sourceSha256": "4864AF052591BCCC245F25CAC426B39F182CB127FA332A60EEF6BC02E3E31F53",
+      "output": "assets/repaired/catalog-recovery-20261213/CN002-decoded-v1.jpg",
+      "outputSha256": "42180C8BFF7CA4A8916630C0F360B421F9DD8959987F1E093378AAF267E0B9CF",
+      "bytes": 36204,
+      "signature": "JPEG SOI/EOI validated",
+      "productMapping": "None; source retained for later visual and model identity review."
+    },
+    {
+      "source": "assets/images/catalog/CN004.jpg",
+      "sourceSha256": "4864AF052591BCCC245F25CAC426B39F182CB127FA332A60EEF6BC02E3E31F53",
+      "output": "assets/repaired/catalog-recovery-20261213/CN004-decoded-v1.jpg",
+      "outputSha256": "42180C8BFF7CA4A8916630C0F360B421F9DD8959987F1E093378AAF267E0B9CF",
+      "bytes": 36204,
+      "signature": "JPEG SOI/EOI validated",
+      "productMapping": "None; source retained for later visual and model identity review."
+    },
+    {
+      "source": "assets/images/catalog/CN010.jpg",
+      "sourceSha256": "4864AF052591BCCC245F25CAC426B39F182CB127FA332A60EEF6BC02E3E31F53",
+      "output": "assets/repaired/catalog-recovery-20261213/CN010-decoded-v1.jpg",
+      "outputSha256": "42180C8BFF7CA4A8916630C0F360B421F9DD8959987F1E093378AAF267E0B9CF",
+      "bytes": 36204,
+      "signature": "JPEG SOI/EOI validated",
+      "productMapping": "None; source retained for later visual and model identity review."
+    },
+    {
+      "source": "assets/images/catalog/CP-LENS-RAY.jpg",
+      "sourceSha256": "DBBCB77550861B335E95006DA3297FB2B431877F888826042C46EDEA18F0F9E2",
+      "output": "assets/repaired/catalog-recovery-20261213/CP-LENS-RAY-decoded-v1.jpg",
+      "outputSha256": "388AD610FEBDC095F29503798057FC1E8D97D674FFFB32DDBDE6F499C5A10F93",
+      "bytes": 31650,
+      "signature": "JPEG SOI/EOI validated",
+      "productMapping": "None; source retained for later visual and model identity review."
+    },
+    {
+      "source": "assets/images/catalog/CP-LENS-WSX.jpg",
+      "sourceSha256": "2FE2AC557D7A2DE3D94B6799B1C1A644F87CE0A0747F2455A66D71C865EF6BAE",
+      "output": "assets/repaired/catalog-recovery-20261213/CP-LENS-WSX-decoded-v1.jpg",
+      "outputSha256": "7E9AB642FA4DD836056B2D0D6F1EBF93744163B3FCA50E3D9C495CFAD4A4C1AE",
+      "bytes": 36032,
+      "signature": "JPEG SOI/EOI validated",
+      "productMapping": "None; source retained for later visual and model identity review."
+    },
+    {
+      "source": "assets/images/catalog/FS001.jpg",
+      "sourceSha256": "D9C8D1242BB89A4C1B450CB9F88A444CB18AF625C7A2AEE9E9CF27255D188F05",
+      "output": "assets/repaired/catalog-recovery-20261213/FS001-decoded-v1.jpg",
+      "outputSha256": "7B08C513F23B301390CEB4D5E7F1AD07700B67A5891048D5DF3A073604AA30F3",
+      "bytes": 38857,
+      "signature": "JPEG SOI/EOI validated",
+      "productMapping": "None; source retained for later visual and model identity review."
+    },
+    {
+      "source": "assets/images/catalog/ML-003.jpg",
+      "sourceSha256": "A58D102BA772F7934BAA31DBDB6288291246BA6025C3063A92977A7FB022E3C3",
+      "output": "assets/repaired/catalog-recovery-20261213/ML-003-decoded-v1.jpg",
+      "outputSha256": "E70E853C20E0537A4B6AB5824C49D3FB1C8715206022744C236E507EF129AE73",
+      "bytes": 42117,
+      "signature": "JPEG SOI/EOI validated",
+      "productMapping": "None; source retained for later visual and model identity review."
+    },
+    {
+      "source": "assets/images/catalog/WL-006.jpg",
+      "sourceSha256": "6AE72DD3CE44EA6AE7CCFDE7EEBBC380A24E3C4F89395384F9370E055FB89D97",
+      "output": "assets/repaired/catalog-recovery-20261213/WL-006-decoded-v1.jpg",
+      "outputSha256": "4F54FAB341F11E18ED915018074F3162050113F5363ABD8DD819FCA2C6A88B50",
+      "bytes": 55226,
+      "signature": "JPEG SOI/EOI validated",
+      "productMapping": "None; source retained for later visual and model identity review."
+    },
+    {
+      "source": "assets/images/catalog/WL-007.jpg",
+      "sourceSha256": "6AE72DD3CE44EA6AE7CCFDE7EEBBC380A24E3C4F89395384F9370E055FB89D97",
+      "output": "assets/repaired/catalog-recovery-20261213/WL-007-decoded-v1.jpg",
+      "outputSha256": "4F54FAB341F11E18ED915018074F3162050113F5363ABD8DD819FCA2C6A88B50",
+      "bytes": 55226,
+      "signature": "JPEG SOI/EOI validated",
+      "productMapping": "None; source retained for later visual and model identity review."
+    },
+    {
+      "source": "assets/images/catalog/WL-008.jpg",
+      "sourceSha256": "16D229C75ADDEC1EF06EB7B2D6F6518C9E41A8C6381CADF468AD797C8E37D7B5",
+      "output": "assets/repaired/catalog-recovery-20261213/WL-008-decoded-v1.jpg",
+      "outputSha256": "1619C8388960A1F968C1B4286A145749B5CE2EDC04DA4AD87E8D64E31FE544DD",
+      "bytes": 60032,
+      "signature": "JPEG SOI/EOI validated",
+      "productMapping": "None; source retained for later visual and model identity review."
+    },
+    {
+      "source": "assets/images/catalog/WL-009.jpg",
+      "sourceSha256": "C36767E40BE8D594A9FA0B2C8227A54C0516F358EC7E5217A66872B0E0576967",
+      "output": "assets/repaired/catalog-recovery-20261213/WL-009-decoded-v1.jpg",
+      "outputSha256": "390B93FE8B7438ED9CA2A3AF00B2C9EC9775D85B2583D60675EE3461CFC392A3",
+      "bytes": 52271,
+      "signature": "JPEG SOI/EOI validated",
+      "productMapping": "None; source retained for later visual and model identity review."
+    },
+    {
+      "source": "assets/images/catalog/WL-010.jpg",
+      "sourceSha256": "77BC7B4EAF2C705B4D8CF62E7EFE08ED1DC9D80E47199CACAEE0C59ECF8D7152",
+      "output": "assets/repaired/catalog-recovery-20261213/WL-010-decoded-v1.jpg",
+      "outputSha256": "E99964D1D684FC1316A66BFF8EE1DC9C855E6D3CC77584070BDE6740769496A0",
+      "bytes": 58131,
+      "signature": "JPEG SOI/EOI validated",
+      "productMapping": "None; source retained for later visual and model identity review."
+    }
+  ]
+}

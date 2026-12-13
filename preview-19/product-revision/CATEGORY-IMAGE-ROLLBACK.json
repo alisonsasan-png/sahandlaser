@@ -2882,5 +2882,24 @@
     "publication": "Commit 8ce9800ac580c485a3aed8e6f98c118a8ffafa0b; GitHub Pages action 49106997841 succeeded. Consumables route returned HTTP 200; SHA-256 matched for all 15 generated card assets. Browser visual QA remains pending.",
     "visualQa": "Underlying PNG/source assets were reviewed; generated SVGs are structurally exact logo-element removals. Browser-rendered category page remains unverified because the in-app browser preload failed in this session.",
     "rollback": "Remove only the productCardImageOverrides entries added for these codes in preview-19/app.js, then bump the HTML app.js cache token and the versionedImageUrl asset token. Keep all previous and new SVG files."
+  },
+  "remainingWorkAudit2026-12-13": {
+    "sourceOfTruth": "Current preview-19/app.js, verify-image-assets.mjs output, current-image-work-2026-12-13.md stage 44, and the active cleaningImageRefresh2026-12-13 record.",
+    "cleaningImages": "Five AI-generated illustrations are active in imageOverrides; they are not official photos and exact-model depiction is unverified. CL-002 source label 300 W conflicts with record 500 W; CL-004 source label 2000 W conflicts with record 1500 W; CL-003 and CLEAN-GENERIC share a source image. Do not create dimension drawings until exact model dimensions are confirmed.",
+    "productsMissingStructuredSpecs": ["CT-008", "CT-009", "CT-012", "CT-013", "WL-006", "WL-007", "WL-008", "WL-009", "WL-010", "ML-004", "ML-006", "ML-007", "ML-008"],
+    "drawingsWithoutValidSource": ["WELD-2000", "WELD-3000", "ML-006", "ML-007", "CL-001", "CL-002", "CL-003", "CL-004", "CLEAN-GENERIC"],
+    "unreferencedMalformedCatalogAssets": 44,
+    "validation": "97 products; zero active product/card/drawing/nested-SVG path issues. Public browser visual QA remains pending; HTTP 200 and hash equality are not visual QA.",
+    "nextSteps": ["Obtain owner/manufacturer model-to-code mapping, exact photos, datasheets and dimensions.", "Resolve cleaning model/power conflicts; replace or label generated illustrations based on confirmed identity.", "Add only source-backed structured specs and dimension drawings.", "Run public desktop/mobile visual QA for category cards, product families, product drawings, cart/inquiry and SEO.", "If malformed unreferenced assets are repaired, write separate derivatives and preserve originals."],
+    "preservation": "No source files or user files were deleted."
+  },
+  "catalogBase64Recovery2026-12-13": {
+    "builder": "preview-19/product-revision/recover-base64-catalog-jpegs.mjs",
+    "manifest": "preview-19/product-revision/catalog-jpeg-recovery-manifest-2026-12-13.json",
+    "count": 14,
+    "outputDirectory": "preview-19/assets/repaired/catalog-recovery-20261213/",
+    "sourceFiles": "Read-only under assets/images/catalog; no original was changed or removed.",
+    "validation": "All decoded files passed JPEG SOI/EOI signature checks; 14 inputs collapse to 9 unique byte hashes. Visual review found the text CATALOG VISUAL — NO X-RAY GENERATED; these candidate images were not activated.",
+    "rollback": "No active mapping changed. To revert this recovery, remove only the 14 newly generated Preview 19 JPEG derivatives, their sidecar manifest, and the builder; preserve all source catalog files."
   }
 }
