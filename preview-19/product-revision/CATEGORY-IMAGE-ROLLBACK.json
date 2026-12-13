@@ -2807,5 +2807,22 @@
     },
     "supplementalFullPageScreenshot": {"file":"product-revision/downloads/cleaning-public-visual-qa-2026-12-13.jpg","bytes":194151,"sha256":"ce95b373cb1077bec1d3f11bdd9e42fb44af8f0a7eac522ccbc4fca5a9895118","note":"Full-page capture shows sticky-header stitching overlap; use the two viewport screenshots for card layout review."},
     "rollback": "No product mapping or image was changed during this read-only visual QA. Retain all screenshots as evidence."
+  },
+  "localProductArchiveReview2026-12-13": {
+    "scope": "Read-only filename and visual review of categorized Desktop/Downloads product-image archives; no external user files copied or changed.",
+    "candidates": {
+      "cleaningPoster": {
+        "relativePath": "Downloads/کار و محتوای سهند/پوشه‌های موجود/عکس های معرفی محصول فشرده شده/cleaning Machine/Cleaning-Machine.jpg",
+        "sha256": "71662A56B0559859BD23329CEEC4B5D082AB7520A69426CBC90208FF29D7F6AF",
+        "finding": "Poster advertises 1.5/2/3 kW and shows a Hosto-marked cabinet; it also includes unrelated welding-speed text. It is not verified as a delivered Raycus CL-004 SKU and was not activated."
+      },
+      "raycusC1500Poster": {
+        "relativePath": "Downloads/کار و محتوای سهند/پوشه‌های موجود/عکس های معرفی محصول فشرده شده/Source/C1500.jpg",
+        "sha256": "3DAA15DF3F2692D870664A19665799363BECB8E8F46245241A8F273E3CDB9372",
+        "finding": "Poster identifies a Raycus RFL-C1500-CE source and lists 1500 W; it is a promotional layout, not a clean product image. The active FS004 already has a white, logo-standardized C1500 visual (SHA-256 62A8A46272211674683F89CF79380B66546DBD919BBC19BBACCE5362585E4B69). No mapping change was made."
+      }
+    },
+    "otherFolders": "Categorized local references also exist for BM110/BM111 cutting heads, TRA heads, BLT/RayTools/WSX lenses, and source families; exact SKU mapping and individual image review remain pending.",
+    "rollback": "No website file or mapping changed; no rollback required."
   }
 }
