@@ -2971,5 +2971,24 @@
     "sourceFiles": "Read-only under assets/images/catalog; no original was changed or removed.",
     "validation": "All decoded files passed JPEG SOI/EOI signature checks; 14 inputs collapse to 9 unique byte hashes. Visual review found the text CATALOG VISUAL — NO X-RAY GENERATED; these candidate images were not activated.",
     "rollback": "No active mapping changed. To revert this recovery, remove only the 14 newly generated Preview 19 JPEG derivatives, their sidecar manifest, and the builder; preserve all source catalog files."
+  },
+  "cuttingCabinCardLocalVisualQa2026-12-13": {
+    "route": "products.html?cat=cutting",
+    "viewport": "Narrow in-app browser viewport; local Preview 19 static server",
+    "products": {
+      "CT-008": {
+        "visualResult": "Complete cabin machine on white square card image with a small upper-left logo; presentation passes locally. Model identity does not pass: Preview 19 title says SH6020C while archived/catalog evidence points to a cabin 3015 rotary image. Do not claim exact-model match.",
+        "evidence": "downloads/cutting-CT008-card-local-qa-2026-12-13.png",
+        "evidenceSha256": "0E33040C8A48E64A714E1CF2D2D0B58BBB577F584D41D62E04CEC6360C275A55"
+      },
+      "CT-012": {
+        "visualResult": "Complete 3015 professional cabin machine on white square card image with a small upper-left logo; presentation passes locally. A prior public product-detail QA exists, but this category-card check was local only.",
+        "evidence": "downloads/cutting-CT012-card-local-qa-2026-12-13.png",
+        "evidenceSha256": "BA159184DC6EF85827F59A61B345A6254C4B70472A17CEF6CDBDFA5B1CF2CD71"
+      }
+    },
+    "publicVisualQa": "Not performed in this check; Chrome public navigation returned ERR_CONNECTION_RESET.",
+    "codeChanged": false,
+    "rollback": "No rollback needed; this entry records QA only. Keep both new screenshots and all existing product source files."
   }
 }
