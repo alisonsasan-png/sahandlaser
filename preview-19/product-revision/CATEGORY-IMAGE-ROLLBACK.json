@@ -21,7 +21,50 @@
       "screenshotSha256": "9E6369B151081426B667E20C89FB3EC8FA2618205C50AD782227D92DE82509AB",
       "result": "New image loaded at 1536x1024 and retained the subject behind the Persian hero copy; desktop/public visual QA remains pending."
     },
+    "publicMobileVisualQa": {
+      "pagesRun": "49174286857",
+      "commit": "52f75c2f66a71811bc6f3d6a331d298e6894a2b4",
+      "viewportCssPixels": "363x907",
+      "imageLoaded": true,
+      "screenshot": "product-revision/downloads/homepage-hero-mobile-public-qa-2026-12-14.png",
+      "screenshotSha256": "7D4FA4ECC30F3B3FCBE3B1236C170640B87F939BEDAE0CAED74DDE7D02A31A8B",
+      "publicAssetHttpStatus": 200,
+      "publicAssetBytes": 114152,
+      "publicAssetSha256": "13DF6B54300C9E6E0D78252475CFAC953AE071B54BB05B367AED1D4CCD6FA559",
+      "result": "Public page rendered the new image with the expected Persian alt text; downloaded public asset hash matches the repository asset. Desktop visual QA remains pending."
+    },
     "rollback": "In preview-19/app.js, change the renderers.index replacement path from assets/hero-laser-cutting-v2.webp to assets/hero-laser-welding-v1.png and restore the previous alt text. Keep both image files."
+  },
+  "ml007PhotoRefresh2026-12-14": {
+    "previous": {
+      "detail": "assets/repaired/ML-007-clean-v2.svg",
+      "card": "assets/repaired/ML-007-card-clean-v3.png"
+    },
+    "ownerArchiveSource": {
+      "asset": "product-revision/downloads/owner-reference-ML-007-photo-2026-12-14.jpg",
+      "sha256": "49E42E2BFF1E1A050F886E003733123B58755F39D2F3DC9B492813FEBDFEFDE0"
+    },
+    "replacement": {
+      "detailAndCard": "assets/repaired/ML-007-photo-clean-v1.svg",
+      "raster": "assets/repaired/ML-007-photo-clean-v1.webp",
+      "rasterSha256": "5946E7564115EEC6434F2672753408B012172B0D0F5D11D660B43F7B08FF8C3A",
+      "origin": "AI-assisted edit of the owner-archive ML-007 photograph; background changed to white and machine labels/text removed; generated result must remain identified as edited photography",
+      "display": "white background, official Sahand logo small at upper-left, no added text, same square 1254x1254 frame for card and detail"
+    },
+    "activeInPreview19": true,
+    "visualQa": {
+      "localMobileViewportCssPixels": "363x907",
+      "page": "product.html?code=ML-007",
+      "detailAndCardUseSameAsset": true,
+      "imageLoaded": true,
+      "consoleErrors": 0,
+      "screenshot": "product-revision/downloads/ML-007-photo-mobile-local-qa-2026-12-14.png",
+      "screenshotSha256": "95FFC6B4E84AF7D443E20D381C0903ED23BB11CF4E419682E26A2FBC9BBDFED8",
+      "familyCardScreenshot": "product-revision/downloads/ML-007-family-card-mobile-local-qa-2026-12-14.png",
+      "familyCardScreenshotSha256": "B6482314B07F08D589CFB2E71472C24298147FD0BF378B096C926F0A88A6FA5C",
+      "result": "Square image rendered with white background, small official mark in the upper-left, and the complete edited ML-007 photo; detail and family card point to the same wrapper. Public QA remains pending."
+    },
+    "rollback": "In preview-19/app.js, restore the ML-007 imageOverrides value to assets/repaired/ML-007-clean-v2.svg and the productCardImageOverrides value to assets/repaired/ML-007-card-clean-v3.png. Keep the archive photo and both replacement files."
   },
   "cleaningImageRefresh2026-12-13": {
     "scope": ["CL-001", "CL-002", "CL-003", "CL-004", "CLEAN-GENERIC"],

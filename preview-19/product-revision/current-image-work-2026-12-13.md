@@ -1,10 +1,17 @@
 # گزارش اجرایی Preview 19 — ۱۳ دسامبر ۲۰۲۶
 
+## تصویر ML-007 — ۱۴ دسامبر ۲۰۲۶
+
+- در آرشیو محلی عکس هم‌کد `assets/products/ML-007/_MG_4184.jpg` یافت شد؛ کپی مرجع در Preview 19 با SHA-256 `49E42E2BFF1E1A050F886E003733123B58755F39D2F3DC9B492813FEBDFEFDE0` نگهداری می‌شود و فایل مبدا تغییر نکرد.
+- مشتق تصویریِ مبتنی بر عکس واقعی به WebP تبدیل و در قاب SVG سفید ۱۲۵۴×۱۲۵۴ همراه نشان رسمی کوچک بالا-چپ قرار گرفت. چون پاک‌سازی پس‌زمینه/متن با image generation انجام شده، خروجی «عکس دست‌نخوردهٔ سازنده» معرفی نمی‌شود؛ تصویر مفهومی قبلی و همهٔ منابع حفظ شده‌اند. detail و family-card هر دو به یک asset واحد اشاره می‌کنند.
+- QA محلی در `product.html?code=ML-007` و کارت `products.html?cat=marking`، viewport ۳۶۳×۹۰۷: تصویر بارگذاری شد، نشان در بالا-چپ، زمینه سفید و کل دستگاه در قاب دیده شد؛ خطای console سایت صفر. capture جزئیات `downloads/ML-007-photo-mobile-local-qa-2026-12-14.png` با SHA-256 `95FFC6B4E84AF7D443E20D381C0903ED23BB11CF4E419682E26A2FBC9BBDFED8` و capture کارت `downloads/ML-007-family-card-mobile-local-qa-2026-12-14.png` با SHA-256 `B6482314B07F08D589CFB2E71472C24298147FD0BF378B096C926F0A88A6FA5C` ثبت شدند. QA عمومی/دسکتاپ هنوز انجام نشده.
+- rollback: فقط دو override کد ML-007 در `app.js` را به `assets/repaired/ML-007-clean-v2.svg` و `assets/repaired/ML-007-card-clean-v3.png` برگردان؛ فایل‌های جدید و مرجع را حذف نکن.
+
 ## تصویر صفحهٔ اصلی — ۱۴ دسامبر ۲۰۲۶
 
 - تصویر Hero به صحنهٔ صنعتی عمومیِ برش لیزر تغییر کرد؛ این artwork تصویر دقیق یک SKU نیست و به‌عنوان عکس محصول استفاده نمی‌شود. هیچ متن/لوگویی در bitmap قرار ندارد؛ متن عنوان و دکمه‌ها در HTML باقی‌اند.
 - خروجی WebP نسخه‌دار `assets/hero-laser-cutting-v2.webp` با ابعاد ۱۵۳۶×۱۰۲۴، حجم ۱۱۴٬۱۵۲ بایت و SHA-256 `13DF6B54300C9E6E0D78252475CFAC953AE071B54BB05B367AED1D4CCD6FA559` به Hero متصل شد. تصویر قبلی `assets/hero-laser-welding-v1.png` با SHA-256 `97A381C80AE6DAC4BD40783F882751FCDAE4CD3846EC7DE9D3CD7AA25E1969ED` دست‌نخورده و قابل‌بازگشت است.
-- QA محلی موبایل ۳۶۳×۹۰۷: تصویر کامل بارگذاری شد، alt «برش لیزری در محیط صنعتی» دارد و متن روی تصویر خوانا ماند. capture در `downloads/homepage-hero-mobile-local-qa-2026-12-14.png` با SHA-256 `9E6369B151081426B667E20C89FB3EC8FA2618205C50AD782227D92DE82509AB` است. QA دسکتاپ/عمومی بعد از انتشار باقی است.
+- QA محلی و عمومی موبایل ۳۶۳×۹۰۷: تصویر کامل بارگذاری شد، alt «برش لیزری در محیط صنعتی» دارد و متن روی تصویر خوانا ماند. capture محلی `downloads/homepage-hero-mobile-local-qa-2026-12-14.png` با SHA-256 `9E6369B151081426B667E20C89FB3EC8FA2618205C50AD782227D92DE82509AB` و capture عمومی `downloads/homepage-hero-mobile-public-qa-2026-12-14.png` با SHA-256 `7D4FA4ECC30F3B3FCBE3B1236C170640B87F939BEDAE0CAED74DDE7D02A31A8B` ثبت شدند. commit `52f75c2f66a71811bc6f3d6a331d298e6894a2b4` و Pages run `49174286857` موفق‌اند؛ hash فایل عمومی `13DF6B54300C9E6E0D78252475CFAC953AE071B54BB05B367AED1D4CCD6FA559` با فایل محلی یکسان است. QA دیداری دسکتاپ باقی است.
 - rollback: فقط رشتهٔ تصویر و alt در `renderers.index` در `app.js` را به فایل و متن قبلی برگردان؛ هر دو فایل تصویر را نگه دار.
 
 ## Checkpoint ادامهٔ کار — ۱۴ دسامبر ۲۰۲۶
