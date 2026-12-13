@@ -2747,7 +2747,7 @@
       "homepageMobile": {"screenshot":"preview-19/product-revision/downloads/homepage-mobile-review-2026-12-13.png","sha256":"33477C6238677C2AFEB0D422C8B75F6FBEBC508115CB30DA843514EF52A8E709","bytes":35303,"finding":"Mobile Chrome visual review of the hero and top section; hero and catalog images load."},
       "partnerLogosMobile": {"screenshot":"preview-19/product-revision/downloads/homepage-brand-logos-local-qa-2026-12-13.png","sha256":"AB86927721181E30C66C8A0F1BF21C3708CA11437BA208D3DA705DFAB1AEDA44","bytes":26774,"finding":"Mobile Chrome rendering shows all four local logos in the homepage partner section; image elements loaded with nonzero natural dimensions."}
     },
-    "publication": {"commit":"5b42958aead81cc023a20c8ec03d2be19b0e0773","pagesAction":{"id":"49047500442","conclusion":"success"},"cacheToken":"19-image-corrections-20261213j","appJsNormalizedLfSha256":"B0DAAEC370F8F1CCE51222801F45D268061EBC50D8D02E1DAA2D9D88D37F6D93","publicLogoHashesMatchLocal":true},
+    "publication": {"commit":"5b42958aead81cc023a20c8ec03d2be19b0e0773","pagesAction":{"id":"49047500442","conclusion":"success"},"cacheToken":"19-image-corrections-20261213j","appJsNormalizedLfSha256":"B0DAAEC370F8F1CCE51222801F45D268061EBC50D8D02E1DAA2D9D88D37F6D93","publicLogoHashesMatchLocal":true,"publicDomQa":{"page":"preview-19/brands.html","status":200,"partnerLogosLoaded":4,"clientLogosLoaded":24,"brokenImages":0,"screenshot":"not captured; Chrome screenshot call timed out, so no public visual screenshot is claimed"}},
     "rollback": "Remove the four local-name mappings inside logoGrid11 in preview-19/app.js and bump app.js cache token. Keep all downloaded files and original data.js URLs."
   }
 }
