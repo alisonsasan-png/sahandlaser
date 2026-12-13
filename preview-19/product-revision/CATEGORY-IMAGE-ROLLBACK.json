@@ -3013,5 +3013,32 @@
     "cache": "19-image-corrections-20261213t; bump-app-cache.mjs scanned 147 HTML files and updated 127 app.js references.",
     "rollback": "Remove only the CT-008 imageOverrides mapping and restore it to assets/repaired/cutting-logo-refresh-20261213/CT-008-clean-v1.svg; restore internal versionedImageUrl and 127 HTML app.js references from token ...13t to ...13s using bump-app-cache.mjs. Preserve the old SVG, CT-008.png, source catalog image, Preview 19 source copy, and new candidate.",
     "status": "Published in commit 5a0479ef2191feff1875e91ba1e0ffe7c3244ae6; GitHub Pages action 49147475600 (run 1431) succeeded. Public listing, app.js, product page, SVG, source image, and both local QA evidence files return HTTP 200; public SVG/source/screenshot hashes match local. Chrome public navigation timed out/reset, so public visual QA is pending and is not claimed. Current verifier: 97 products, zero active image/card/drawing/nested-SVG issues, 13 products with empty structured specs; 44 malformed catalog files are unreferenced and preserved. Exact SH6020C/double-table crosswalk remains provisional."
+  },
+  "productCardFrameStandardization2026-12-13": {
+    "date": "2026-12-13",
+    "scope": "Preview 19 product listing cards across all eight actual categories",
+    "files": {
+      "stylesheet": "preview-19/sahand.css",
+      "listingCacheToken": "preview-19/products.html",
+      "previousToken": "19-9",
+      "newToken": "19-10"
+    },
+    "change": "Removed the cutting-category exclusion from the shared white 4:3 image-frame rule; product artwork uses contained scaling within the same frame for all catalog categories.",
+    "before": "Public narrow viewport showed four frame widths in cutting because that route bypassed the shared rule; other seven routes used 286x215 CSS-pixel frames.",
+    "after": "Local and public category audit traversed all 97 product cards; all card images loaded after scroll and every frame measured 286x215 CSS px in the checked narrow viewport, with no unloaded cards.",
+    "publicVisualEvidence": "product-revision/downloads/cutting-category-equal-frames-public-qa-2026-12-13.png",
+    "publicVisualEvidenceSha256": "c0389d7a2f3fbe9733db35d96d0fbb0f4543763e4259d4ef4f4ba322d338ac4e",
+    "localEvidence": "product-revision/downloads/cutting-category-equal-frames-local-qa-2026-12-13.png",
+    "localEvidenceSha256": "24AA62B5280F3E43BE7DAEDABC052D084AD0E37A396F618A9386CC5DFA5D70AB",
+    "deployment": {
+      "commit": "6f8e546aace48e561e48005a40e0a3d758369277",
+      "pagesAction": "49151392973",
+      "result": "success",
+      "publicCssUrl": "https://alisonsasan-png.github.io/sahandlaser/preview-19/sahand.css?v=19-10",
+      "publicAssetChecks": 193,
+      "httpFailures": 0
+    },
+    "rollback": "Restore the two cutting-excluding CSS rules in sahand.css and return the products.html stylesheet token from 19-10 to 19-9. Keep both QA captures; do not delete originals or evidence.",
+    "limitations": "The category audit verifies image loading and frame geometry, not exact manufacturer/model identity for each product. 13 structured spec records and the separately logged product/model conflicts remain open."
   }
 }
