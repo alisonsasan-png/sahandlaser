@@ -226,3 +226,9 @@
 - ۱۴ ورودی JPG که در واقع رشتهٔ Base64 بودند، با اعتبارسنجی امضای JPEG و marker پایان decode شدند؛ نسخه‌های جدید در `assets/repaired/catalog-recovery-20261213/` هستند. اصل‌ها خارج از Preview 19 فقط خوانده شدند، تغییری نکردند و حذف نشدند. اجرای مجدد با اسکریپت `recover-base64-catalog-jpegs.mjs` از overwrite خروجی/manifest موجود جلوگیری می‌کند.
 - manifest `catalog-jpeg-recovery-manifest-2026-12-13.json` برای هر فایل hash منبع و خروجی را ثبت می‌کند. ۱۴ ورودی، ۹ تصویر یکتا هستند: CL-003/CLEAN-GENERIC، CN002/CN004/CN010 و WL-006/WL-007 هر کدام جفت/گروه تکراری دارند.
 - بازبینی دیداری ۹ نسخهٔ یکتا، نوشتهٔ نامربوط «CATALOG VISUAL — NO X-RAY GENERATED» را در بالای تصاویر نشان داد؛ بعضی تصاویر نیز نشان/متن مدل‌محور دارند. این‌ها برای استفادهٔ مستقیم در کاتالوگ واجد شرایط نیستند، در `imageOverrides` قرار نگرفتند و فقط candidateهای آرشیوی باقی می‌مانند.
+
+### مرحلهٔ ۴۶ — QA دیداری عمومیِ صفحهٔ cleaning
+
+- صفحهٔ `products.html?cat=cleaning` پس از reload با app.js cache token `19-image-corrections-20261213o` بررسی شد. نمای صفحه در viewport عمومی ۳۶۳×۹۰۷ پیکسل بود. تمام پنج کارت هنگام اسکرول، تصاویر را بارگذاری کردند؛ frame همهٔ کارت‌ها یکسان و ۲۸۶×۲۱۵ پیکسل بود. در screenshot کامل، زمینهٔ سفید و لوگوی کوچک بالا-چپ در هر پنج تصویر دیده می‌شود و نوشتهٔ افزوده‌ای روی تصاویر مشاهده نشد.
+- مدرک screenshot: `product-revision/downloads/cleaning-category-public-freshcache-qa-2026-12-13.png`, SHA-256 `564F733B1A7697EBE6FD036F221684F01B16C94844B572E41C1A26C42CCB8E4B`.
+- این QA فقط بارگذاری و نمایش را تأیید می‌کند؛ چون پنج تصویر AI-generated هستند، تطبیق دقیق دستگاه هنوز ثابت نشده است. CL-002/004 توان و مدلشان متعارض است، پس عکس/datasheet مالک و نقشه‌های cleaning با ابعاد واقعی هنوز لازم‌اند. این بررسی mobile/narrow-width است و QA desktop و دسته‌های دیگر را پوشش نمی‌دهد.
