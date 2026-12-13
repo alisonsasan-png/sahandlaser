@@ -1,4 +1,26 @@
 {
+  "cleaningImageSizeOptimization2026-12-14": {
+    "scope": "Five cleaning-category card/detail images in Preview 19 only",
+    "method": "Encoded the existing 1254x1254 white-background AI-assisted PNG artwork as JPEG quality 92; did not regenerate or alter composition. Added versioned SVG wrappers preserving the existing small upper-left official logo overlay. Original PNGs and v1 SVG wrappers remain unchanged.",
+    "cacheVersion": "19-image-corrections-20261214b",
+    "beforeBytesTotal": 7572467,
+    "afterBytesTotal": 953885,
+    "reductionPercent": 87.4,
+    "items": [
+      {"code":"CL-001","previous":"assets/repaired/cleaning-image-refresh-20261213/CL-001-clean-v1.svg","previousWrapperSha256":"F4C81C7D0EFE9F055EE0EF0764835DA7257DD4C0E46B0CA41B5F0AF3B1F79021","sourcePng":"assets/repaired/cleaning-image-refresh-20261213/CL-001-ai-v1.png","sourcePngSha256":"D3BF7294FA9534E63E3C421C4CA0639BE84835058532D0B3BCD3EDF18B3CE00B","replacement":"assets/repaired/cleaning-image-refresh-20261213/CL-001-clean-v2.svg","replacementSha256":"8372909E657473EBF9DA679A9D44B84E6304AB039E0FAF5D42FE7D513509E890","raster":"assets/repaired/cleaning-image-refresh-20261213/CL-001-ai-v1-q92.jpg","rasterSha256":"B22981DB7BDC2622833F44CB8D157338056716BA917D69532865885127EC0F92","rasterBytes":297943,"dimensions":"1254x1254"},
+      {"code":"CL-002","previous":"assets/repaired/cleaning-image-refresh-20261213/CL-002-clean-v1.svg","previousWrapperSha256":"CC4483FAEA35A04566FB45202B2EDBCED606DB116A0C87DBD2E8C327A15227F4","sourcePng":"assets/repaired/cleaning-image-refresh-20261213/CL-002-ai-v1.png","sourcePngSha256":"43DF23DA84617DED1DE937060B892074171DB2E08C0520FB26846F147F1ECE7B","replacement":"assets/repaired/cleaning-image-refresh-20261213/CL-002-clean-v2.svg","replacementSha256":"5BEEE53237203B955C4257333EB08FC4A432538C067740876B9D8B3A68C67C87","raster":"assets/repaired/cleaning-image-refresh-20261213/CL-002-ai-v1-q92.jpg","rasterSha256":"056BA62A51D5EFD6FCF72372B69371A74767805CEB86FDF57F550F962EA4B4CF","rasterBytes":235448,"dimensions":"1254x1254"},
+      {"code":"CL-003","previous":"assets/repaired/cleaning-image-refresh-20261213/CL-003-clean-v1.svg","previousWrapperSha256":"4BB789ED63B6AED6F3C9E29C5DBBF90AE98BD42192DFADA18C20A2F70987A1AD","sourcePng":"assets/repaired/cleaning-image-refresh-20261213/CL-003-ai-v1.png","sourcePngSha256":"E2DC060028610BCB47957CC25DB1E12DFD879E3AE5E9A8F95568AF17D2270EF3","replacement":"assets/repaired/cleaning-image-refresh-20261213/CL-003-clean-v2.svg","replacementSha256":"4A7A4F4245146E3ABF58ED5E29130A17008313B4B01B7C598A56642A6C033248","raster":"assets/repaired/cleaning-image-refresh-20261213/CL-003-ai-v1-q92.jpg","rasterSha256":"E2AB2FFE21E6D73BB5E0C17C88278110CCB889537FB85F04F4C96040FB83B921","rasterBytes":164287,"dimensions":"1254x1254"},
+      {"code":"CL-004","previous":"assets/repaired/cleaning-image-refresh-20261213/CL-004-clean-v1.svg","previousWrapperSha256":"C475AE136F5CF0CFB10D562F878639D25E119C504E5BF58A4B27D65C6B69A09A","sourcePng":"assets/repaired/cleaning-image-refresh-20261213/CL-004-ai-v1.png","sourcePngSha256":"4FE2D734BDA4461423FB15B68CDF40FF3EEBA122D3CE0387592C4A3DCC3359B2","replacement":"assets/repaired/cleaning-image-refresh-20261213/CL-004-clean-v2.svg","replacementSha256":"F58DA6AF66B4E94A0C8034B79B5C7E822C91F7FAD6243DDAA2D34E356FAB58A9","raster":"assets/repaired/cleaning-image-refresh-20261213/CL-004-ai-v1-q92.jpg","rasterSha256":"CB5FE30BC907A4006FBF6F252D50B7DF2B01E3BECE0DA46439A33D48153A3CA8","rasterBytes":108772,"dimensions":"1254x1254"},
+      {"code":"CLEAN-GENERIC","previous":"assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-clean-v1.svg","previousWrapperSha256":"2A0667E3A90D3CAEA46773AB2738D3568AD4823C8980CBF6C10814748A817B03","sourcePng":"assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-ai-v1.png","sourcePngSha256":"4216C65F4A7B20B5F8B86BAD18E663C34BFF2D101BD53630D01035E0591D59C6","replacement":"assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-clean-v2.svg","replacementSha256":"3363ADEF9706A95DABD30C25BCF3607E3C50496BF44224284A7138AD5671AC9F","raster":"assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-ai-v1-q92.jpg","rasterSha256":"A561A95B12B112CB4E4D8137B2F33FB075F16AE05DAD7858596A35CE7FFB3058","rasterBytes":147435,"dimensions":"1254x1254"}
+    ],
+    "localVisualQa": {
+      "viewportCssPixels": "363x907",
+      "cardsVisuallyChecked": ["CL-001","CL-002","CL-003","CL-004","CLEAN-GENERIC"],
+      "result": "All five product images rendered with white background and existing small logo overlay; no extra writing was visible. Lazy cards load when entering the intersection observer range.",
+      "limitations": "Images remain AI-assisted illustrations and have not been verified as exact manufacturer/SKU photographs. Public QA is pending deployment."
+    },
+    "rollback": "In preview-19/app.js restore the five cleaning imageOverrides entries to their previous v1 SVG paths listed above, change versionedImageUrl cache token to 19-image-corrections-20261214a, and run node preview-19/product-revision/bump-app-cache.mjs 19-image-corrections-20261214a. Keep every original PNG, v1 wrapper, q92 JPEG and v2 wrapper."
+  },
   "preview19Checkpoint2026-12-14": {
     "publishedCommit": "f9b97d194c65b5b21b2294c8205e93416ad56bbf",
     "pagesAction": {
