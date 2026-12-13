@@ -2903,7 +2903,21 @@
     "newCardSha256": "026EE76662E64F5D007D5565E7B76180241EC0653013EC8455FC1D8575E592CE",
     "scope": "CT-003 catalog card only; root source and detail hero unchanged",
     "rollback": "Remove only the CT-003 productCardImageOverrides entry and restore products.html app.js URL and internal versionedImageUrl token from 19-image-corrections-20261213r to 19-image-corrections-20261213q. Preserve source and derivative.",
-    "status": "Pending verifier, publish, and public visual QA"
+    "status": "Published and publicly visually verified in Chrome on 2026-12-13; Pages action 49129694336 succeeded. Direct PNG natural size 1200x1200; equal white card frame, complete device and small upper-left logo observed. A persistent screenshot capture timed out; the failed blank capture was retained as downloads/cutting-CT003-card-public-qa-2026-12-13-capture-failed.png (SHA-256 4245F0F8B8D279C07D50005B523381DB15747CC6B5E23805AE90C73E03760689) and is not visual evidence."
+  },
+  "srcRayC4000SCardRasterHotfix2026-12-13": {
+    "code": "SRC-RAY-C4000S",
+    "previousCardSource": "assets/repaired/FS-C4000S-HP-clean-v1.svg",
+    "baseRaster": "assets/repaired/quarantine/FS-C4000S-HP-clean-review-20261207.png",
+    "baseRasterSha256": "8F7785D29EF3F5853D539C048A961FBBF999730B12018B31FE816568F4630665",
+    "logoSource": "assets/repaired/brand/sahand-laser-official-2026.jpg",
+    "logoSha256": "2BC7DFCD2F0BDEFE6ACF07B833BBC8EC6F60039C59E442A56F2F44F12236FABB",
+    "newCardSource": "assets/repaired/category-logo-refresh/SRC-RAY-C4000S-HP-card-clean-v2.png",
+    "newCardSha256": "0E818B695692BBBFB9495E43CDF3E40A7193F53E4082BB43B2CE10B1FED90F69",
+    "scope": "SRC-RAY-C4000S catalog card only; existing AI-edited source image and product detail mapping remain unchanged",
+    "method": "Flatten the existing 1200x1200 clean-review image onto white and place the official logo at x=44,y=30,w=220,h=64. No product pixels, model claims, or detail-page image were changed.",
+    "rollback": "Remove only the SRC-RAY-C4000S productCardImageOverrides entry and restore products.html app.js URL and internal versionedImageUrl token from 19-image-corrections-20261213s to 19-image-corrections-20261213r. Preserve all source and derived files.",
+    "status": "Card-only override and token 19-image-corrections-20261213s applied locally; verifier passes; local source category shows direct IMG natural size 1200x1200 after lazy-load. Pending publication and public category-card QA. Underlying AI-edited image fine-detail fidelity remains unverified."
   },
   "ct013CardRasterHotfix2026-12-13": {
     "code": "CT-013",

@@ -137,6 +137,7 @@
   const productCardImageOverrides = {
     'CT-003': 'assets/repaired/parts-clean/CT-003-card-clean-v1.png',
     'CT-013': 'assets/repaired/parts-clean/CT-013-card-clean-v2.png',
+    'SRC-RAY-C4000S': 'assets/repaired/category-logo-refresh/SRC-RAY-C4000S-HP-card-clean-v2.png',
     'ML-007': 'assets/repaired/ML-007-card-clean-v3.png',
     'CP-CERAMIC': 'assets/repaired/parts-clean/CP-CERAMIC-card-product-only-v1.svg',
     'CN001': 'assets/repaired/parts-clean/CN001-clean-v2-card-product-only-v1.svg',
@@ -327,7 +328,7 @@
     layers:'m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 5 9 5 9-5'
   };
   const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${iconPaths[name]||iconPaths.layers}"/></svg>`;
-  function versionedImageUrl(src){const url=new URL(src,document.baseURI);if(url.origin!==location.origin)return src;url.searchParams.set('v','19-image-corrections-20261213r');return url.href;}
+  function versionedImageUrl(src){const url=new URL(src,document.baseURI);if(url.origin!==location.origin)return src;url.searchParams.set('v','19-image-corrections-20261213s');return url.href;}
   function imageAsset(src,alt,eager=false){const url=versionedImageUrl(src);if(/\.svg(?:[?#]|$)/i.test(src)){const attribute=eager?'data':'data-src';return `<object class="product-art" ${attribute}="${E(url)}" type="image/svg+xml" role="img" aria-label="${E(alt)}" tabindex="-1"></object>`;}return `<img class="product-art" src="${E(url)}" alt="${E(alt)}" loading="${eager?'eager':'lazy'}" ${eager?'fetchpriority="high"':''} decoding="async">`;}
   document.head.insertAdjacentHTML('beforeend','<style id="preview-svg-object-layout">.image-frame>.product-art{display:block;flex:1 1 auto;align-self:stretch;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:#fff;pointer-events:none}.image-frame>object.product-art{border:0}#image-dialog>object{display:block;width:100%;height:85vh;max-height:85vh;object-fit:contain;padding:35px;border:0;background:#fff}</style>');
   function inheritedImage(p, cls='', eager=false){return `<div class="${cls} image-frame">${imageAsset(p.image,p.imageIsFamily?'نمونهٔ هم‌خانوادهٔ '+p.name:p.name,eager)}${p.imageIsFamily?'<span class="family-note">تصویر نمونه از خانوادهٔ محصول</span>':''}</div>`;}
