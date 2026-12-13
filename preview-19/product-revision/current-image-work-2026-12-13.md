@@ -4,7 +4,7 @@
 
 - در آرشیو محلی عکس هم‌کد `assets/products/ML-007/_MG_4184.jpg` یافت شد؛ کپی مرجع در Preview 19 با SHA-256 `49E42E2BFF1E1A050F886E003733123B58755F39D2F3DC9B492813FEBDFEFDE0` نگهداری می‌شود و فایل مبدا تغییر نکرد.
 - مشتق تصویریِ مبتنی بر عکس واقعی به WebP تبدیل و در قاب SVG سفید ۱۲۵۴×۱۲۵۴ همراه نشان رسمی کوچک بالا-چپ قرار گرفت. چون پاک‌سازی پس‌زمینه/متن با image generation انجام شده، خروجی «عکس دست‌نخوردهٔ سازنده» معرفی نمی‌شود؛ تصویر مفهومی قبلی و همهٔ منابع حفظ شده‌اند. detail و family-card هر دو به یک asset واحد اشاره می‌کنند.
-- QA محلی در `product.html?code=ML-007` و کارت `products.html?cat=marking`، viewport ۳۶۳×۹۰۷: تصویر بارگذاری شد، نشان در بالا-چپ، زمینه سفید و کل دستگاه در قاب دیده شد؛ خطای console سایت صفر. capture جزئیات `downloads/ML-007-photo-mobile-local-qa-2026-12-14.png` با SHA-256 `95FFC6B4E84AF7D443E20D381C0903ED23BB11CF4E419682E26A2FBC9BBDFED8` و capture کارت `downloads/ML-007-family-card-mobile-local-qa-2026-12-14.png` با SHA-256 `B6482314B07F08D589CFB2E71472C24298147FD0BF378B096C926F0A88A6FA5C` ثبت شدند. QA عمومی/دسکتاپ هنوز انجام نشده.
+- QA محلی و عمومی در `product.html?code=ML-007` و کارت `products.html?cat=marking`، viewport ۳۶۳×۹۰۷: تصویر بارگذاری شد، نشان بالا-چپ، پس‌زمینه سفید و کل دستگاه در قاب دیده شد. captureهای جزئیات/کارت محلی و عمومی با hashهایشان در manifest ثبت شدند. انتشار `3cd12b20a79011eb7d78087f7a8e1bd44e146cbc` / Pages run `49177159594` موفق است؛ HTTP 200 و تطبیق hash برای SVG و WebP عمومی تأیید شد. QA دسکتاپ هنوز انجام نشده.
 - rollback: فقط دو override کد ML-007 در `app.js` را به `assets/repaired/ML-007-clean-v2.svg` و `assets/repaired/ML-007-card-clean-v3.png` برگردان؛ فایل‌های جدید و مرجع را حذف نکن.
 
 ## تصویر صفحهٔ اصلی — ۱۴ دسامبر ۲۰۲۶

@@ -62,7 +62,19 @@
       "screenshotSha256": "95FFC6B4E84AF7D443E20D381C0903ED23BB11CF4E419682E26A2FBC9BBDFED8",
       "familyCardScreenshot": "product-revision/downloads/ML-007-family-card-mobile-local-qa-2026-12-14.png",
       "familyCardScreenshotSha256": "B6482314B07F08D589CFB2E71472C24298147FD0BF378B096C926F0A88A6FA5C",
-      "result": "Square image rendered with white background, small official mark in the upper-left, and the complete edited ML-007 photo; detail and family card point to the same wrapper. Public QA remains pending."
+      "publicPagesRun": "49177159594",
+      "publicCommit": "3cd12b20a79011eb7d78087f7a8e1bd44e146cbc",
+      "publicDetailScreenshot": "product-revision/downloads/ML-007-photo-mobile-public-qa-2026-12-14.png",
+      "publicDetailScreenshotSha256": "16C79461DD33545C0C933CEB03B6F471B0379F8FDDBF1425A47CEFF4EF45DE4B",
+      "publicFamilyCardScreenshot": "product-revision/downloads/ML-007-family-card-mobile-public-qa-2026-12-14.png",
+      "publicFamilyCardScreenshotSha256": "9CE657852DFB67FD7B98D0192D84282E407E7933E415C0963159F873FC26118E",
+      "publicAssets": {
+        "svgHttpStatus": 200,
+        "svgSha256": "C146B8671CEB4BEF85BB9B07593E5A8E2E94B7A6AE5EC92A62BC272A243F1439",
+        "webpHttpStatus": 200,
+        "webpSha256": "5946E7564115EEC6434F2672753408B012172B0D0F5D11D660B43F7B08FF8C3A"
+      },
+      "result": "Square image rendered on public detail and family-card pages with white background and small official mark at upper-left. Both public asset hashes match local files; desktop QA remains pending."
     },
     "rollback": "In preview-19/app.js, restore the ML-007 imageOverrides value to assets/repaired/ML-007-clean-v2.svg and the productCardImageOverrides value to assets/repaired/ML-007-card-clean-v3.png. Keep the archive photo and both replacement files."
   },
