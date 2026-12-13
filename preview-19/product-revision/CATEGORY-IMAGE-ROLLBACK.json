@@ -2917,7 +2917,7 @@
     "scope": "SRC-RAY-C4000S catalog card only; existing AI-edited source image and product detail mapping remain unchanged",
     "method": "Flatten the existing 1200x1200 clean-review image onto white and place the official logo at x=44,y=30,w=220,h=64. No product pixels, model claims, or detail-page image were changed.",
     "rollback": "Remove only the SRC-RAY-C4000S productCardImageOverrides entry and restore products.html app.js URL and internal versionedImageUrl token from 19-image-corrections-20261213s to 19-image-corrections-20261213r. Preserve all source and derived files.",
-    "status": "Card-only override and token 19-image-corrections-20261213s applied locally; verifier passes; local source category shows direct IMG natural size 1200x1200 after lazy-load. Pending publication and public category-card QA. Underlying AI-edited image fine-detail fidelity remains unverified."
+    "status": "Published in commit 2b45667305668180678ef4d766c0bc0c7575c452; GitHub Pages action 49137022919 (run 1428) succeeded. Public listing/app/image return HTTP 200; public PNG is 1089070 bytes and SHA-256 matches the local derivative exactly (0E818B695692BBBFB9495E43CDF3E40A7193F53E4082BB43B2CE10B1FED90F69). Chrome public visual QA is still pending because navigation returned ERR_CONNECTION_RESET. Underlying AI-edited image fine-detail fidelity remains unverified."
   },
   "ct013CardRasterHotfix2026-12-13": {
     "code": "CT-013",
