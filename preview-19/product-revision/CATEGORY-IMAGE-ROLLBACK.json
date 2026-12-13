@@ -3091,7 +3091,7 @@
   },
   "cleaningDimensionDrawings2026-12-14": {
     "date": "2026-12-14",
-    "status": "locally implemented and visually checked; publication pending",
+    "status": "published and visually verified on GitHub Pages",
     "ownerSource": {
       "file": "product-revision/downloads/owner-reference-cleaning-2026-12-13.jfif",
       "sha256": "42CE07681A66C5E780EE0DA793528F8B9F299C404AEB513DED4A750CB020F762",
@@ -3103,6 +3103,14 @@
       {"code":"CL-003","dimensions":"1050 × 650 × 1100 mm","sourceDrawing":"CL-002 family drawing; shared water-cooled form factor","output":"assets/repaired/cleaning-dimensions/CL-002-dimensions-v1.svg","scopeNote":"Family-level drawing only; exact 1000W housing silhouette has not been independently verified."},
       {"code":"CL-004","dimensions":"1000 × 600 × 1450 mm","sourceDrawing":"assets/images/catalog/CL-004_0003.jpg","sourceSha256":"FC1A7C96EF87D1F30038128ABFF0F5B2591DDEBB2C70E82FDBE30F27751F2009","output":"assets/repaired/cleaning-dimensions/CL-004-dimensions-v1.svg","outputSha256":"4C3C2568BF5EC7802B3020E0C6AFC5A25037A3E141722856DB8B2D2BB4577E6C","evidence":"product-revision/downloads/cleaning-dimension-CL-004-local-qa-2026-12-14.png","evidenceSha256":"30F1622C345FFAAA4F9A0C3EC1C95ADD07079E28B526AC7B86993C40A93448A6"}
     ],
+    "publicDeployment": {"commit":"e1f1e00d84517e4c62f0b6d3d5c849c512e64d53","pagesRun":"49167311789","result":"success","publicRoute":"https://alisonsasan-png.github.io/sahandlaser/preview-19/product.html"},
+    "publicVisualEvidence": [
+      {"code":"CL-001","file":"product-revision/downloads/cleaning-dimension-CL-001-public-qa-2026-12-14.png","sha256":"8E075FFF36431F5CD4EAE046FE88575F3FD65569AED1FD0C0C5670CD835B1E26"},
+      {"code":"CL-002","file":"product-revision/downloads/cleaning-dimension-CL-002-public-qa-2026-12-14.png","sha256":"7AAED89E6B47CB5D73158F933A5E3A4C71EB86D2D96E8A1237AF46CF43C5CF6C"},
+      {"code":"CL-003","file":"product-revision/downloads/cleaning-dimension-CL-003-public-qa-2026-12-14.png","sha256":"A377946092856AEFCD3BE0CDD78FA804A43CDAF8D686363E90E97025A54882EB"},
+      {"code":"CL-004","file":"product-revision/downloads/cleaning-dimension-CL-004-public-qa-2026-12-14.png","sha256":"451DAE1568EB5389A4E81720226E7FC2B13159EF16820A51BA30E9EAFC394498"}
+    ],
+    "publicVisualResult": "All four public detail pages show the dimension diagram in the technical-views section. CL-003 intentionally reuses the CL-002 family-level drawing; exact body identity remains unverified.",
     "renderingFix": "SVG drawings contain nested external image references; IMG rendering appeared blank. Product detail pages now replace SVG drawing IMG nodes with OBJECT and apply responsive drawing layout.",
     "cacheToken": "19-image-corrections-20261214a",
     "rollback": "In app.js restore previous drawingOverrides for CL-001..004, remove these four specOverrides and the SVG drawing IMG-to-OBJECT conversion/layout style; set the versioned asset token back to 19-image-corrections-20261213t and run node preview-19/product-revision/bump-app-cache.mjs 19-image-corrections-20261213t. Keep all source scans, SVG derivatives, and QA captures; delete nothing.",
