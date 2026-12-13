@@ -3088,5 +3088,18 @@
     },
     "rollback": "Restore the two cutting-excluding CSS rules in sahand.css and return the products.html stylesheet token from 19-10 to 19-9. Keep both QA captures; do not delete originals or evidence.",
     "limitations": "The category audit verifies image loading and frame geometry, not exact manufacturer/model identity for each product. 13 structured spec records and the separately logged product/model conflicts remain open."
+  },
+  "pagesDeploymentRecoveryAndFinalVerification2026-12-14": {
+    "date": "2026-12-14",
+    "commit": "520d400a02c3e906dd75c490c0743dc678f44633",
+    "previousTransientFailuresCommit": "c69e37ea0bb1b7b3f7a72e85263a9db90593b065",
+    "previousFailedRun": "49159342450",
+    "successfulRun": "49161489435",
+    "successfulDeployment": "8519124632",
+    "result": "success",
+    "publicVerification": "manager-report.html, AI-HANDOFF.md, this manifest, the daily work log, owner image reference and welding-family QA screenshot all returned HTTP 200; public manager report contains stage 59 QA and the earlier deployment-failure note. HTTP checks confirm accessibility/content, not fresh visual QA.",
+    "finalVerifier": "97 products; no duplicate codes; zero effective broken product/card/drawing/nested-SVG paths; 13 products with empty structured specs; 44 malformed or mislabeled catalog assets are unreferenced and preserved.",
+    "rollback": "No product or image changes in this stage; no operational rollback required. To revert this stage's documentation only, remove this manifest record and stage 61 entries in the daily log, AI-HANDOFF, and manager report. Preserve all source assets and previous records.",
+    "remaining": "Desktop and per-product visual QA, full product SEO review, authoritative SKU/model mappings for disputed cleaning and CT/WL/ML items, and source-backed missing specs/drawings remain open. Do not infer engineering dimensions from appearance."
   }
 }
