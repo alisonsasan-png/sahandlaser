@@ -1,4 +1,24 @@
 {
+  "ml004ArchiveReview2026-12-14": {
+    "productCode": "ML-004",
+    "reviewedSources": [
+      {
+        "file": "C:/Users/Sharif/Downloads/پروژه‌ها و سایت/sahandlaser-site-download/sahandlaser-site/assets/products/ML-004/_MG_4353.jpg",
+        "sha256": "50128581D704FFDD541F76CA461EB1164B041F61C71D45B6CD3C1E974A81591B"
+      },
+      {
+        "file": "C:/Users/Sharif/Downloads/پروژه‌ها و سایت/sahandlaser-site-download/sahandlaser-site/assets/products/ML-004/_MG_4354.jpg",
+        "sha256": "2474EE00C9AD541A7F726D7427F62E16F8A0D78F6B0AC78DB48FF15DD23F7E4D"
+      },
+      {
+        "file": "C:/Users/Sharif/Downloads/پروژه‌ها و سایت/sahandlaser-site-download/sahandlaser-site/assets/products/ML-004/_MG_4357.jpg",
+        "sha256": "DAD7325CA082C7B09DFC40D26A62471C169780AB80F24C1F8A0738DFC8D8CFEC"
+      }
+    ],
+    "result": "Reviewed visually. Workshop photos show a different/uncertain arm configuration and do not verify the active ML-004 UV desktop marker. No image mapping or source asset was changed.",
+    "rollback": "No runtime changes were made for ML-004; the active mapping remains assets/repaired/ML-004-catalog-logo-small-v4.svg. Remove this audit record only if correcting the log; do not remove or overwrite any source photo.",
+    "date": "2026-12-14"
+  },
   "homepageHero2026-12-14": {
     "previous": {
       "asset": "assets/hero-laser-welding-v1.png",
