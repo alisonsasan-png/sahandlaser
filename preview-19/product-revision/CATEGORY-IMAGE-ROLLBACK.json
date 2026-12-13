@@ -1,10 +1,35 @@
 {
+  "cleaningImageRefresh2026-12-13": {
+    "scope": ["CL-001", "CL-002", "CL-003", "CL-004", "CLEAN-GENERIC"],
+    "ownerConfirmedSourceBrand": "Raycus; exact source model and installed power not specified",
+    "origin": "AI-generated visual edits/variant based on retained catalog images; not official manufacturer photographs",
+    "displayStandard": {"background":"white","canvas":"1250x1250","logo":"official Sahand Laser mark, small, upper-left via SVG wrapper","overlaidText":"logo only"},
+    "files": {
+      "CL-001": {"previous":"assets/images/catalog/CL-001_0001.jpg","png":"assets/repaired/cleaning-image-refresh-20261213/CL-001-ai-v1.png","pngSha256":"D3BF7294FA9534E63E3C421C4CA0639BE84835058532D0B3BCD3EDF18B3CE00B","svg":"assets/repaired/cleaning-image-refresh-20261213/CL-001-clean-v1.svg","svgSha256":"F4C81C7D0EFE9F055EE0EF0764835DA7257DD4C0E46B0CA41B5F0AF3B1F79021"},
+      "CL-002": {"previous":"assets/images/catalog/تمیزکاری لیزری پالسی 300 وات - CLEAN-300W.jpg","png":"assets/repaired/cleaning-image-refresh-20261213/CL-002-ai-v1.png","pngSha256":"43DF23DA84617DED1DE937060B892074171DB2E08C0520FB26846F147F1ECE7B","svg":"assets/repaired/cleaning-image-refresh-20261213/CL-002-clean-v1.svg","svgSha256":"CC4483FAEA35A04566FB45202B2EDBCED606DB116A0C87DBD2E8C327A15227F4"},
+      "CL-003": {"previous":"assets/repaired/ef4eb6a8fbe2cf1a90.jpg","png":"assets/repaired/cleaning-image-refresh-20261213/CL-003-ai-v1.png","pngSha256":"E2DC060028610BCB47957CC25DB1E12DFD879E3AE5E9A8F95568AF17D2270EF3","svg":"assets/repaired/cleaning-image-refresh-20261213/CL-003-clean-v1.svg","svgSha256":"4BB789ED63B6AED6F3C9E29C5DBBF90AE98BD42192DFADA18C20A2F70987A1AD"},
+      "CL-004": {"previous":"assets/images/catalog/تمیزکاری لیزری پیوسته 2000 وات - CLEAN-2000W.jpg","png":"assets/repaired/cleaning-image-refresh-20261213/CL-004-ai-v1.png","pngSha256":"4FE2D734BDA4461423FB15B68CDF40FF3EEBA122D3CE0387592C4A3DCC3359B2","svg":"assets/repaired/cleaning-image-refresh-20261213/CL-004-clean-v1.svg","svgSha256":"C475AE136F5CF0CFB10D562F878639D25E119C504E5BF58A4B27D65C6B69A09A"},
+      "CLEAN-GENERIC": {"previous":"assets/repaired/7c12759858e2bc6d98.jpg","png":"assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-ai-v1.png","pngSha256":"4216C65F4A7B20B5F8B86BAD18E663C34BFF2D101BD53630D01035E0591D59C6","svg":"assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-clean-v1.svg","svgSha256":"2A0667E3A90D3CAEA46773AB2738D3568AD4823C8980CBF6C10814748A817B03"}
+    },
+    "activeInPreview19": true,
+    "remaining": ["Verify each generated body matches delivered equipment", "Resolve CL-002 300/500 W and CL-004 1500/2000 W conflicts", "Get owner-confirmed dimensions before drawing charts", "Visual browser review unavailable during current session"],
+    "rollback": "Remove only the five imageOverrides entries from preview-19/app.js and bump cache. Keep the generated derivatives and all original sources."
+  },
   "ownerConfirmation2026-12-13": {
     "base": "a29c252",
     "CT-010": {"previous":"pending; static page 3015","model":"4020","shareImage":"assets/repaired/CT-010-pending-model-logo-small-v1.svg"},
     "sourceBrand": {"codes":["CL-001","CL-002","CL-003","CL-004","CLEAN-GENERIC"],"previous":null,"value":"Raycus"},
     "rollback":"Restore selected metadata/specs from base in app.js and CT-010 static page if relevant, then bump app cache.",
     "qa":"Executed product overrides on 97 records; 13 without specs. No source image edits."
+  },
+  "ct010ImageResearchCandidate2026-12-13": {
+    "productCode":"CT-010",
+    "ownerConfirmedModel":"4020",
+    "file":"assets/repaired/CT-010-DZ-single-table-family-source-v1.jpg",
+    "sha256":"5A8ABBFE69FE7632AA209BB95DF5D904C6AAD72DF0388D96408B2CB7BA244580",
+    "source":"https://www.dzlasermachine.com/products/single-table-fiber-laser-cutting-machine.html",
+    "status":"Retained as a family-level source candidate; not active because the manufacturer page does not verify this image as the exact 4020 model.",
+    "rollback":"No active mapping was changed; leave the candidate file in place."
   },
   "otherCategoryLocalSourceReview2026-12-12": {
     "scope": ["WL-008", "CH005"],

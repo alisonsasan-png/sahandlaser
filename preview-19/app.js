@@ -97,6 +97,11 @@
     'CT-006': 'assets/repaired/CT-006-6020-double-rotary-clean-v1.svg',
     'CT-012': 'assets/repaired/CT-012-cabin-clean-v1.svg',
     'CT-010': 'assets/repaired/CT-010-pending-model-logo-small-v1.svg',
+    'CL-001': 'assets/repaired/cleaning-image-refresh-20261213/CL-001-clean-v1.svg',
+    'CL-002': 'assets/repaired/cleaning-image-refresh-20261213/CL-002-clean-v1.svg',
+    'CL-003': 'assets/repaired/cleaning-image-refresh-20261213/CL-003-clean-v1.svg',
+    'CL-004': 'assets/repaired/cleaning-image-refresh-20261213/CL-004-clean-v1.svg',
+    'CLEAN-GENERIC': 'assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-clean-v1.svg',
     'ML-001': 'assets/repaired/ML-001-catalog-logo-small-v2.png',
     'ML-002': 'assets/repaired/ML-002-catalog-logo-small-v2.png',
     'ML-003': 'assets/repaired/ML-003-catalog-logo-small-v2.png',
@@ -229,6 +234,7 @@
     if (specOverrides[product.code]) product.specs = specOverrides[product.code];
     if (['CL-001', 'CL-002', 'CL-003', 'CL-004', 'CLEAN-GENERIC'].includes(product.code)) {
       product.specs = [['برند سورس لیزر', 'ریکاس (Raycus)'], ...product.specs];
+      product.detailDescription = [product.detailDescription, 'تصویر این پیش‌نمایش با پردازش مولد از تصویر مرجع تهیه شده است؛ مدل بدنه و مشخصات نهایی را پیش از سفارش با دستگاه واقعی تطبیق دهید.'].filter(Boolean).join(' ');
     }
     if (metadataOverrides[product.code]) Object.assign(product, metadataOverrides[product.code]);
   }
@@ -250,6 +256,7 @@
   const href = (code) => `product.html?code=${encodeURIComponent(code)}`;
   const route = (location.pathname.includes("/products/") ? "product" : location.pathname.includes("/services/") ? "service" : null) || location.pathname.split('/').pop().replace('.html','') || 'index';
   const params = new URLSearchParams(location.search); if(route==="product"&&!params.has("code"))params.set("code",decodeURIComponent(location.pathname.split("/").pop().replace(".html",""))); if(route==="service"&&!params.has("id"))params.set("id",decodeURIComponent(location.pathname.split("/").pop().replace(".html","")));
+  function updatePageMeta(title,description,imageUrl){document.title=title;const set=(selector,value)=>{const node=document.querySelector(selector);if(node)node.setAttribute('content',value)};set('meta[name="description"]',description);set('meta[property="og:title"]',title);set('meta[property="og:description"]',description);if(imageUrl)set('meta[property="og:image"]',new URL(imageUrl,document.baseURI).href);}
   const counts = Object.fromEntries(cats.map(c=>[c[0],D.products.filter(p=>p.cat===c[0]).length]));
   const definitions = {
     cutting:['برش دقیق از طرح تا قطعه','برای انتخاب دستگاه برش، جنس و ضخامت ورق، ابعاد قطعه، حجم سفارش و نیاز به برش لوله یا پروفیل را مشخص کنید. تفاوت میز ثابت، میز تعویض‌شونده، روتاری و کابین در مسیر تولید و فضای نصب اثر دارد.'],
@@ -437,7 +444,7 @@
     const info={cutting:['اجزای کلیدی دستگاه برش','سورس فایبر، هد برش، کنترلر حرکت، میز کار و چیلر باید بر اساس توان، ضخامت و ظرفیت تولید با هم هماهنگ باشند.','سورس فایبر','هد برش','کنترلر و میز کار'],welding:['اجزای کلیدی دستگاه جوش','سورس لیزر، هد جوش، سیستم خنک‌کاری و متعلقات گاز و سیم باید با جنس قطعه و روش جوشکاری سازگار انتخاب شوند.','سورس لیزر','هد جوش','خنک‌کاری و متعلقات'],marking:['اجزای کلیدی دستگاه حکاکی','سورس مارکینگ، هد اسکن، لنز، کنترلر و میز یا پایهٔ قطعه، کیفیت و سرعت نشانه‌گذاری را تعیین می‌کنند.','سورس مارکینگ','هد اسکن و لنز','کنترلر و میز قطعه']}[p.cat];
     return '<section class="section shell product-components"><div class="section-heading"><div><span class="eyebrow">KNOW YOUR MACHINE</span><h2>'+info[0]+'</h2><p>'+info[1]+'</p></div><a class="button secondary" href="atlas.html">اطلس فنی اجزا</a></div><div class="component-grid">'+info.slice(2).map((x,i)=>'<article class="component-card"><span class="component-number">0'+(i+1)+'</span><h3>'+x+'</h3><p>تطبیق این بخش با مدل، توان و کاربرد دستگاه پیش از انتخاب اهمیت دارد.</p></article>').join('')+'</div></section>';
   }
-  function product(){const p=D.products.find(p=>p.code===params.get('code'));if(!p)return notFound('محصول مورد نظر پیدا نشد.','products.html','مشاهده محصولات');document.title=p.name+' | سهند لیزر';
+  function product(){const p=D.products.find(p=>p.code===params.get('code'));if(!p)return notFound('محصول مورد نظر پیدا نشد.','products.html','مشاهده محصولات');updatePageMeta(p.name+' | سهند لیزر',(p.name+'؛ '+p.summary).slice(0,160),versionedImageUrl(p.image));
     const def=definitions[p.cat],power=p.name.match(/(\d+)\s*وات/),model=p.name.match(/(?:SH\d+[A-Z]?|CWFL-\d+|HL-\d+|RFL-[\w/-]+|FSCUT\w+|BM\w+|BT\w+|ITV\d+|QG-[\w-]+)/i);
     const specs=[['کد محصول',p.code],['نوع دستگاه',label(p.cat)],...(model?[['مدل',model[0]]]:[]),...(power?[['توان لیزر',power[1]+' W']]:[]),...p.specs.filter(([k])=>!/توان نام/.test(k))];
     return breadcrumb(label(p.cat),'products.html?cat='+p.cat)+`<section class="shell product-detail"><div class="detail-media"><div class="detail-image">${image(p,'',true)}<button class="image-zoom" data-zoom="${E(p.image)}" data-alt="${E(p.name)}">مشاهده تصویر کامل</button></div><div class="image-label"><span dir="ltr">${E(p.code)}</span><span>SAHAND LASER</span></div></div><div class="detail-copy"><a class="eyebrow" href="products.html?cat=${p.cat}">${label(p.cat)}</a><h1>${E(p.name)}</h1><p class="detail-lead">${E(p.summary)}</p><dl class="spec-list">${specs.map(([k,v])=>`<div><dt>${E(k)}</dt><dd dir="${/(ابعاد|طول|عرض|ارتفاع)/.test(k)?'ltr':'auto'}">${E(v)}</dd></div>`).join('')}</dl><div class="button-row"><button class="button primary" data-quote="${E(p.code)}">استعلام این محصول</button><label class="button secondary compare-control"><input type="checkbox" data-compare="${E(p.code)}">مقایسه</label></div></div></section><section class="section shell product-information"><div class="tab-buttons" role="tablist" aria-label="اطلاعات محصول"><button role="tab" id="description-tab" aria-selected="true" aria-controls="description-panel" data-tab="description">توضیحات محصول</button><button role="tab" id="selection-tab" aria-selected="false" aria-controls="selection-panel" data-tab="selection" tabindex="-1">کاربرد و انتخاب</button><button role="tab" id="support-tab" aria-selected="false" aria-controls="support-panel" data-tab="support" tabindex="-1">خدمات مرتبط</button></div><div role="tabpanel" id="description-panel" aria-labelledby="description-tab"><h2>${def[0]}</h2><p>${E(p.summary)}</p><p>${E(p.detailDescription||def[1])}</p>${productKnowledge(p)}<p>برای ${label(p.cat)}، هماهنگی دستگاه با جنس و اندازهٔ قطعه، نحوهٔ استقرار در کارگاه و برنامهٔ تولید اهمیت دارد. در کنار انتخاب دستگاه، دسترسی به آموزش، نگهداری و قطعات مصرفی را هم در برنامهٔ بهره‌برداری در نظر بگیرید.</p></div><div role="tabpanel" id="selection-panel" aria-labelledby="selection-tab" hidden><h2>انتخاب متناسب با خط تولید</h2><p>${E(p.selectionCriteria||def[1])}</p><a class="button secondary" href="chooser.html?use=${p.cat}">راهنمای انتخاب</a></div><div role="tabpanel" id="support-panel" aria-labelledby="support-tab" hidden><h2>خدمات مرتبط</h2>${serviceCards(3)}</div></section>${p.drawings.length?`<section class="section shell drawings-section"><span class="eyebrow">TECHNICAL VIEWS</span><h2>نقشه و نمای ابعادی</h2><div class="drawing-grid">${p.drawings.map(u=>`<button data-zoom="${E(u)}" data-alt="نقشه ${E(p.name)}"><img src="${E(u)}" alt="نقشه و نمای ابعادی ${E(p.name)}" loading="lazy"></button>`).join('')}</div></section>`:''}${productComponents(p)}<section class="section shell">${heading('RELATED EQUIPMENT','در همین خانواده','','products.html?cat='+p.cat)}<div class="product-grid">${D.products.filter(x=>x.cat===p.cat&&x.code!==p.code).slice(0,4).map(x=>card(x)).join('')}</div></section>`;
@@ -450,7 +457,7 @@
   function setup11(){document.querySelector('#theme-switch').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('sahand11-theme',t)}catch{}});
     document.querySelectorAll('.nav-links>a').forEach(a=>{if(new URL(a.href).pathname===location.pathname)a.setAttribute('aria-current','page')});
     // Public metadata is generated with exact product identity, without invented prices.
-    if(route==='product'){const p=D.products.find(p=>p.code===params.get('code'));if(p){const imageMeta=document.querySelector('meta[property="og:image"]');if(imageMeta)imageMeta.setAttribute('content',new URL(versionedImageUrl(p.image),document.baseURI).href);const script=document.createElement('script');script.type='application/ld+json';script.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,sku:p.code,image:p.image,description:p.summary,brand:{'@type':'Brand',name:'Sahand Laser'}});document.head.append(script)}}
+    if(route==='product'){const p=D.products.find(p=>p.code===params.get('code'));if(p){const imageMeta=document.querySelector('meta[property="og:image"]');if(imageMeta)imageMeta.setAttribute('content',new URL(versionedImageUrl(p.image),document.baseURI).href);const script=document.createElement('script');script.type='application/ld+json';script.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.name,sku:p.code,image:new URL(versionedImageUrl(p.image),document.baseURI).href,description:p.summary,brand:{'@type':'Brand',name:'Sahand Laser'}});document.head.append(script)}}
     if(route==='about'){const s=document.createElement('section');s.className='section shell';s.innerHTML='<h2>برندهای قابل عرضه</h2>'+logoGrid11(D.brands)+'<a class="button secondary" href="brands.html">مشتریان و برندهای همکار</a>';document.querySelector('main').append(s)}
   }
 
@@ -486,7 +493,7 @@
   function inheritedProduct(){
     const p=D.products.find(x=>x.code===params.get('code'));
     if(!p)return notFound('محصول مورد نظر پیدا نشد.','products.html','بازگشت به محصولات');
-    document.title=p.name+' | سهند لیزر';
+    updatePageMeta(p.name+' | سهند لیزر',(p.name+'؛ '+p.summary).slice(0,160),versionedImageUrl(p.image));
     const def=definitions[p.cat], power=p.name.match(/(\d[\d,]*)\s*وات/), models=p.name.match(/(?:SH|CWFL-|HL-|BM|BT|FSCUT|RFL-|ITV|QCW|QG-|3015|6020)[A-Z\d./-]*/gi);
     const summary=/تأیید|کانفیگ دقیق قبل|خانواده محصول توسط/.test(p.summary)?def[1]:p.summary;
     const catalog=catalogSpec(p);
@@ -558,7 +565,7 @@
       let ps=D.products.filter(p=>(cat==='all'||p.cat===cat)&&(cat!=='cutting'||isType(p,sub))&&(!search.value.trim()||norm(p.name+' '+p.code+' '+label(p.cat)).includes(norm(search.value.trim()))));
       if(sort.value==='name')ps.sort((a,b)=>a.name.localeCompare(b.name,'fa'));if(sort.value==='code')ps.sort((a,b)=>a.code.localeCompare(b.code));
       const results=document.getElementById('product-results');results.classList.toggle('list-view',listView);results.classList.add('grouped-product-results');results.innerHTML=groupedMarkup(ps);
-      document.getElementById('result-count').textContent=num(ps.length)+' محصول';document.getElementById('active-category').textContent=cat==='all'?'تمام خانواده‌ها':label(cat);
+      document.getElementById('result-count').textContent=num(ps.length)+' محصول';document.getElementById('active-category').textContent=cat==='all'?'تمام خانواده‌ها':label(cat);const categoryName=cat==='all'?'محصولات لیزر':label(cat);updatePageMeta(categoryName+' | سهند لیزر','مشاهده، بررسی و مقایسهٔ '+categoryName+' سهند لیزر و ثبت درخواست بررسی فنی.');
       document.querySelectorAll('[data-cat]').forEach(b=>{const on=b.dataset.cat===cat;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));});
       const subs=document.getElementById('subtypes');subs.hidden=cat!=='cutting';subs.innerHTML=types.map(t=>'<button class="'+(sub===t[0]?'is-active':'')+'" aria-pressed="'+(sub===t[0])+'" data-sub="'+t[0]+'">'+t[1]+'</button>').join('');
       const u=new URL(location.href);if(cat==='all')u.searchParams.delete('cat');else u.searchParams.set('cat',cat);if(search.value)u.searchParams.set('q',search.value);else u.searchParams.delete('q');history.replaceState(null,'',u);syncTray();

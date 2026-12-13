@@ -62,6 +62,20 @@
       "rollback": "Not applicable; existing mapping remains active and untouched."
     }
   },
+  "followUp2026-12-13": {
+    "ownerConfirmedSourceBrand": "Raycus for all five listed cleaning products",
+    "modelIdentity": "Exact machine models and powers not confirmed; CL-002 source poster says 300W vs record 500W; CL-004 source poster says 2000W vs record 1500W.",
+    "generatedImages": {
+      "CL-001": "assets/repaired/cleaning-image-refresh-20261213/CL-001-clean-v1.svg",
+      "CL-002": "assets/repaired/cleaning-image-refresh-20261213/CL-002-clean-v1.svg",
+      "CL-003": "assets/repaired/cleaning-image-refresh-20261213/CL-003-clean-v1.svg",
+      "CL-004": "assets/repaired/cleaning-image-refresh-20261213/CL-004-clean-v1.svg",
+      "CLEAN-GENERIC": "assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-clean-v1.svg"
+    },
+    "provenance": "AI-generated display candidates derived from retained catalog images; not manufacturer originals. Canvas 1250x1250; white background; small official logo at upper-left; no poster text.",
+    "remaining": "Exact product-body approval, power conflicts, and owner-confirmed drawings/dimensions remain open.",
+    "rollback": "Remove the five cleaning imageOverrides in preview-19/app.js; bump app cache. Keep all source and generated files."
+  },
   "validation": {
     "downloadedFiles": 8,
     "sha256": "download-manifest.json and image-verification.json",
