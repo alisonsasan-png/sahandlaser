@@ -2903,7 +2903,9 @@
     "newCardSha256": "23EADEDED0451240C029CAC08AA211490FF7AC7D5F32C6F0D8D3A7D6B1E43986",
     "scope": "CT-013 catalog card only; original and detail image preserved",
     "rollback": "Remove only CT-013 productCardImageOverrides entry and restore the products.html app.js URL and internal versionedImageUrl token from 19-image-corrections-20261213q to 19-image-corrections-20261213p. Keep all original and new image files.",
-    "status": "Pending publish and public visual QA"
+    "status": "Published in 3dbf677e0c633c5977a9efde7b2eb32d05e419b6; Pages action 49126342988 succeeded; public visual QA passed",
+    "visualEvidence": "downloads/cutting-CT013-card-public-qa-2026-12-13.jpg",
+    "visualEvidenceSha256": "247DE040924DBB735D2F4B1DCC52D8BD55802C1E3206A3FB92B738BFFF12F65C"
   },
   "cleaningWeldingPublicVisualQa2026-12-13": {
     "routes": ["products.html?cat=cleaning", "products.html?cat=welding"],
