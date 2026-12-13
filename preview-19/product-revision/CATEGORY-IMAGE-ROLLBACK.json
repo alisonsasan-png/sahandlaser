@@ -2732,5 +2732,22 @@
     },
     "change": "No cleaning asset or product record was changed because the available exact-code evidence conflicts. Preserve current files until the owner/manufacturer confirms SKU, photo and dimensions.",
     "nextAction": "Prioritize owner/manufacturer model mapping for cleaning products and exact drawings or dimensions for the four affected welding/marking products."
+  },
+  "brandPartnerLogos2026-12-13": {
+    "scope": "Preview 19 homepage partner-brand logo strip",
+    "cacheToken": "19-image-corrections-20261213j",
+    "sourceFiles": {
+      "raytools.png": {"source":"https://sahandlaser.com/wp-content/uploads/2022/03/raytools-ok.png","bytes":8767,"sha256":"B22512F7CDE215A3526EB2E6A881039584F16705AC3BDF32DFB5B89F6033F675"},
+      "wavelength-opto-electronic.png": {"source":"https://sahandlaser.com/wp-content/uploads/2022/03/wavelength-opto-electronic.png","bytes":38139,"sha256":"FC5CDC507E79A0CA6FF0FCE707878548D2C714B55A786B7F4B22546360A861D8"},
+      "raycus.png": {"source":"https://sahandlaser.com/wp-content/uploads/2022/03/raycus.png","bytes":5993,"sha256":"7CEC72271C5187A2A356F44D4A7E42FDB3756D449BB738D7790C6B082D2F6DBC"},
+      "ipg-photonics.png": {"source":"https://sahandlaser.com/wp-content/uploads/2022/03/1280px-IPG_Photonics_logo.svg_.png","bytes":18175,"sha256":"1CE5E2A6C86BD71DB73A02333541A87FD1527521C7EE89B9033B31BA5680EE22"}
+    },
+    "change": "Preview 19 app.js maps exact partner names to local logo assets in logoGrid11. data.js and original URLs remain unchanged; HANLI remains text because it has no source URL.",
+    "localVisualQa": {
+      "homepageMobile": {"screenshot":"preview-19/product-revision/downloads/homepage-mobile-review-2026-12-13.png","sha256":"33477C6238677C2AFEB0D422C8B75F6FBEBC508115CB30DA843514EF52A8E709","bytes":35303,"finding":"Mobile Chrome visual review of the hero and top section; hero and catalog images load."},
+      "partnerLogosMobile": {"screenshot":"preview-19/product-revision/downloads/homepage-brand-logos-local-qa-2026-12-13.png","sha256":"AB86927721181E30C66C8A0F1BF21C3708CA11437BA208D3DA705DFAB1AEDA44","bytes":26774,"finding":"Mobile Chrome rendering shows all four local logos in the homepage partner section; image elements loaded with nonzero natural dimensions."}
+    },
+    "publication": "Local only; cache-busted release is not yet pushed.",
+    "rollback": "Remove the four local-name mappings inside logoGrid11 in preview-19/app.js and bump app.js cache token. Keep all downloaded files and original data.js URLs."
   }
 }
