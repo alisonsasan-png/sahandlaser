@@ -2700,7 +2700,37 @@
       "WL-001": {"screenshot":"preview-19/product-revision/downloads/WL-001-drawing-restored-local-qa-2026-12-13.png","sha256":"5F6BE4C81C3C5A20DD48942FA57FFC3D19ED8E379346B4109511CFA86F6BB2CB","bytes":36457,"finding":"Chrome local page rendered the restored drawing at natural size 1536x489; visually reviewed the separate technical-view section."},
       "WL-003": {"screenshot":"preview-19/product-revision/downloads/WL-003-drawing-restored-local-qa-2026-12-13.png","sha256":"B99AEB04FC4E6127C58CDF9B35E0831373C46084320B8920DA1F939C018F119B","bytes":37640,"finding":"Chrome local page rendered the restored drawing at natural size 1536x489; visually reviewed the separate technical-view section."}
     },
-    "verification": "verify-image-assets.mjs reports 97 products, zero duplicate codes, zero active image/drawing issues and zero nested SVG issues. Public Pages deployment/QA is pending.",
+    "verification": "verify-image-assets.mjs reports 97 products, zero duplicate codes, zero active image/drawing issues and zero nested SVG issues. Pages deployment succeeded; public visual QA remains incomplete.",
     "rollback": "Set only WL-001 and WL-003 drawingOverrides to empty arrays in preview-19/app.js and issue a fresh cache token. Keep both source composites, generator, SVG outputs, and QA screenshots."
+  },
+  "publicRelease2026-12-13": {
+    "commit": "1d377c474466bae719cdf6b2ca3912c2ea36f610",
+    "branch": "main",
+    "pagesAction": {"id":"49044335994","conclusion":"success"},
+    "cacheToken": "19-image-corrections-20261213i",
+    "publicChecks": {
+      "productPageWL001": {"status":200,"cacheToken":"19-image-corrections-20261213i"},
+      "managerReport": {"status":200},
+      "dailyLog": {"status":200},
+      "manifest": {"status":200},
+      "WL001Drawing": {"status":200,"bytes":413958,"sha256":"2D9B275E3F2088AD86CA528545840993A9BC7D30C83486FAB3CE36740B232A3B","matchesLocal":true},
+      "WL003Drawing": {"status":200,"bytes":409846,"sha256":"FAE27E15218E15BB1D826848252AEF828C7A3CE277F28FE9C9A3364B266D318E","matchesLocal":true},
+      "appJsNormalizedLf": {"sha256":"9FEE2F4E82A0650359B8BDB8F62889CAAD09C362C842027956020A5F63760C66","matchesLocal":true,"note":"Local CRLF normalized to LF before comparison."}
+    },
+    "publicVisualQa": {"result":"Not confirmed. Browser navigation timed out and returned a blank screenshot; no visual-public pass is claimed. Both product drawings passed local Chrome visual review.","diagnosticScreenshot":"preview-19/product-revision/downloads/WL-001-drawing-restored-public-qa-2026-12-13.png","sha256":"DF218E528EC293E421133AB77F373DEE8A6D6DCBE171A88B732A246A52D9F45C","bytes":2250},
+    "rollback": "Revert the WL-001/WL-003 drawing overrides and cache token in a follow-up Preview 19 commit; keep the current release available in git history."
+  },
+  "localSourceSearch2026-12-13": {
+    "scope": ["WELD-2000", "WELD-3000", "ML-006", "ML-007", "CL-001", "CL-002", "CL-004"],
+    "search": "Read-only search of the repository and named local downloads/archive folders; six-page Sahand fiber-marking brochure text extracted with pdfplumber and relevant pages rendered for visual review.",
+    "weldingDrawings": "No valid exact-model drawing found. Existing root catalog drawings WELD-2000_0053.png and WELD-3000_0054.png are truncated. Local posters are promotional product/spec layouts without dimension views or overall dimensions.",
+    "markingDimensions": "The brochure describes general fiber-marking component and configuration ranges; it does not identify ML-006/ML-007 or state their overall machine dimensions. Do not apply generic scan lens or laser-source ranges as cabinet dimensions.",
+    "cleaningMismatches": {
+      "CL-001": "Catalog composite shows a cabinet-style air-cooled/pulsed machine and a 600x350x600 mm drawing while Preview 19 title says portable 200 W; exact identity is unresolved.",
+      "CL-002": "Catalog filename/image labels 300 W; Preview 19 record says 500 W.",
+      "CL-004": "Catalog filename/image labels 2000 W; Preview 19 record says 1500 W."
+    },
+    "change": "No cleaning asset or product record was changed because the available exact-code evidence conflicts. Preserve current files until the owner/manufacturer confirms SKU, photo and dimensions.",
+    "nextAction": "Prioritize owner/manufacturer model mapping for cleaning products and exact drawings or dimensions for the four affected welding/marking products."
   }
 }
