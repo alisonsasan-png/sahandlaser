@@ -2867,5 +2867,20 @@
       "publicVisualQa": "Public bytes verified exactly; browser-rendered public product page still needs a visual pass."
     },
     "rollback": "In preview-19/app.js, remove only the MK-FIBER-GENERIC image override to restore the prior data.js photo, restore its drawing override to assets/repaired/MK-FIBER-GENERIC-dimensions-embedded-v1.svg, then run bump-app-cache.mjs with a fresh token. Keep all old/new image and drawing files."
+  },
+  "consumablesCardLogoRemoval2026-12-13": {
+    "scope": "Product cards on the consumables category listing (CN001-CN013 and CP-LENS-BLT/RAY/WSX). Product-detail hero images remain mapped to the existing branded versions.",
+    "productCount": 16,
+    "changedCards": 15,
+    "unchangedProductOnlyCard": "CN013 was already product-only and keeps its existing image.",
+    "method": "For 14 changed SVG card images, remove only the single added Sahand logo <image> element. For CP-CERAMIC, cover the logo area in the PNG with a precise opaque white mask. Preserve product-image data, canvas, existing masks, crop geometry and source references. The sidecar manifest contains previous/new paths and SHA-256 values for every code.",
+    "detailsManifest": {"file":"preview-19/product-revision/consumables-card-image-manifest-2026-12-13.json","sha256":"DE30C63B56255F7A25FF66192895CBFD3706FB76E0B6D37C480B7B945E648E21"},
+    "builder": "preview-19/product-revision/build-consumables-card-images.mjs",
+    "cardImageMapping": "productCardImageOverrides in preview-19/app.js; imageOverrides remains unchanged for detail pages.",
+    "cacheTokens": {"htmlAppScript":"19-image-corrections-20261213o","versionedAssets":"19-image-corrections-20261213o"},
+    "localValidation": {"productCount":97,"cardImageOverrideCount":16,"activeCardImageIssues":0,"nestedCardSvgIssues":0,"activeProductImageIssues":0,"activeDrawingIssues":0},
+    "publication": "Pending deployment and exact public hash audit.",
+    "visualQa": "Underlying PNG/source assets were reviewed; generated SVGs are structurally exact logo-element removals. Browser-rendered category page remains unverified because the in-app browser preload failed in this session.",
+    "rollback": "Remove only the productCardImageOverrides entries added for these codes in preview-19/app.js, then bump the HTML app.js cache token and the versionedImageUrl asset token. Keep all previous and new SVG files."
   }
 }

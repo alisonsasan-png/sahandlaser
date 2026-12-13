@@ -21,6 +21,9 @@ if (!Array.isArray(products)) throw new Error('Could not read products from prev
 const overrideBlock = applicationSource.match(/const imageOverrides\s*=\s*\{([\s\S]*?)\n\s*\};/);
 if (!overrideBlock) throw new Error('Could not find imageOverrides in preview-19/app.js');
 
+const cardImageOverrideBlock = applicationSource.match(/const productCardImageOverrides\s*=\s*\{([\s\S]*?)\n\s*\};/);
+if (!cardImageOverrideBlock) throw new Error('Could not find productCardImageOverrides in preview-19/app.js');
+
 const drawingOverrideBlock = applicationSource.match(/const drawingOverrides\s*=\s*\{([\s\S]*?)\n\s*\};/);
 if (!drawingOverrideBlock) throw new Error('Could not find drawingOverrides in preview-19/app.js');
 
@@ -32,6 +35,11 @@ if (!specOverrideBlock) throw new Error('Could not find specOverrides in preview
 
 const imageOverrides = Object.fromEntries(
   Array.from(overrideBlock[1].matchAll(/['"]([^'"]+)['"]\s*:\s*['"]([^'"]+)['"]/g),
+    ([, code, assetPath]) => [code, assetPath]),
+);
+
+const productCardImageOverrides = Object.fromEntries(
+  Array.from(cardImageOverrideBlock[1].matchAll(/['"]([^'"]+)['"]\s*:\s*['"]([^'"]+)['"]/g),
     ([, code, assetPath]) => [code, assetPath]),
 );
 
@@ -107,8 +115,10 @@ function fileIssue(assetPath) {
 const codes = products.map(product => product.code);
 const duplicateCodes = codes.filter((code, index) => codes.indexOf(code) !== index);
 const imageIssues = [];
+const cardImageIssues = [];
 const drawingIssues = [];
 const nestedSvgIssues = [];
+const nestedCardSvgIssues = [];
 const hashesByProduct = new Map();
 const categoryCounts = {};
 const missingSpecs = [];
@@ -148,6 +158,25 @@ for (const product of products) {
           const nestedIssue = fileIssue(nestedPath);
           if (nestedIssue) nestedSvgIssues.push({ code: product.code, href, issue: nestedIssue });
         }
+      }
+    }
+  }
+
+  const cardImageUrl = productCardImageOverrides[product.code];
+  if (cardImageUrl) {
+    const cardImagePath = assetPathFromUrl(cardImageUrl);
+    recordReference(cardImagePath, product.code, 'card-image');
+    const cardIssue = fileIssue(cardImagePath);
+    if (cardIssue) {
+      cardImageIssues.push({ code: product.code, path: cardImageUrl, issue: cardIssue });
+    } else if (cardImagePath.toLowerCase().endsWith('.svg')) {
+      const svgSource = readFileSync(cardImagePath, 'utf8');
+      for (const [, href] of svgSource.matchAll(/<image\b[^>]*\bhref=["']([^"']+)["']/gi)) {
+        if (/^(data:|https?:)/i.test(href)) continue;
+        const nestedPath = assetPathFromUrl(href, dirname(cardImagePath));
+        recordReference(nestedPath, product.code, 'nested-card-svg-image');
+        const nestedIssue = fileIssue(nestedPath);
+        if (nestedIssue) nestedCardSvgIssues.push({ code: product.code, href, issue: nestedIssue });
       }
     }
   }
@@ -242,16 +271,19 @@ const report = {
   duplicateCodes,
   categoryCounts,
   productImagesWithIssues: imageIssues,
+  productCardImagesWithIssues: cardImageIssues,
   drawingsWithIssues: drawingIssues,
   nestedSvgAssetsWithIssues: nestedSvgIssues,
+  nestedCardSvgAssetsWithIssues: nestedCardSvgIssues,
   duplicateEffectiveImages,
   invalidCatalogImages: invalidCatalogImages.filter(entry => entry.issue),
   productsMissingStructuredSpecs: missingSpecs,
   imageOverrideCount: Object.keys(imageOverrides).length,
+  productCardImageOverrideCount: Object.keys(productCardImageOverrides).length,
   publicAssetUrlsChecked: process.argv.includes('--public') ? publicAssetResults.length : null,
   publicAssetHttpFailures: publicAssetResults.filter(result => typeof result.status === 'number' && result.status !== 200),
   publicAssetRequestErrors: publicAssetResults.filter(result => result.error),
 };
 
 console.log(JSON.stringify(report, null, 2));
-if (duplicateCodes.length || imageIssues.length || drawingIssues.length || nestedSvgIssues.length || publicAssetResults.some(result => result.status !== 200)) process.exitCode = 1;
+if (duplicateCodes.length || imageIssues.length || cardImageIssues.length || drawingIssues.length || nestedSvgIssues.length || nestedCardSvgIssues.length || publicAssetResults.some(result => result.status !== 200)) process.exitCode = 1;

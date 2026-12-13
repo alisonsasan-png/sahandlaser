@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-13",
+  "scope": "Preview 19 consumables catalog cards; product-detail hero images remain unchanged.",
+  "method": "Clone each current active SVG and remove exactly one Sahand logo image element, except CP-CERAMIC where a precise opaque white mask covers only the logo area in the PNG. Preserve product-image data, viewBox, existing masks, crop geometry and source references. CN013 was already logo-free and remains mapped to its existing asset.",
+  "totalCardCount": 16,
+  "changedCardCount": 15,
+  "outputs": {
+    "CN001": {
+      "source": "assets/repaired/parts-clean/CN001-clean-v2.svg",
+      "output": "assets/repaired/parts-clean/CN001-clean-v2-card-product-only-v1.svg",
+      "sourceSha256": "F4F97E8DD8897F746CAEFC33767DCCE81F0660155C843E711AB146E40B817E83",
+      "outputSha256": "4A61007877E103D34C90AAAEFBE8E3356DAF0C63EC46BF2CCBB5D78D31DBA0A7",
+      "removedLogoReferences": 1
+    },
+    "CN002": {
+      "source": "assets/repaired/parts-clean/CN002-TRA-clean-v2.svg",
+      "output": "assets/repaired/parts-clean/CN002-TRA-clean-v2-card-product-only-v1.svg",
+      "sourceSha256": "FD2A1F713C7901B15AA5229AFBC39FE54AC3A03008644A454CF70140151EC205",
+      "outputSha256": "9142DF9CB4A1C4B51D267400789450637F722087AA5271A9BD4F16AA77854224",
+      "removedLogoReferences": 1
+    },
+    "CN003": {
+      "source": "assets/repaired/parts-clean/CN003-clean-v2.svg",
+      "output": "assets/repaired/parts-clean/CN003-clean-v2-card-product-only-v1.svg",
+      "sourceSha256": "3CBCB0AFB9E9441905CD52117DA1AFE739185216F2105ED6598D5D5B036BAA6B",
+      "outputSha256": "4774FAF936AB0970418CA4A1E5FC8CAA453A4D64CDE0B5EAA46A7E3B0687FD45",
+      "removedLogoReferences": 1
+    },
+    "CN004": {
+      "source": "assets/repaired/parts-clean/CN004-clean-v2.svg",
+      "output": "assets/repaired/parts-clean/CN004-clean-v2-card-product-only-v1.svg",
+      "sourceSha256": "F7071F28FB0024D57D7BEBEA041D00D979605E85C26009DF8C2E6F3AB370AB79",
+      "outputSha256": "EC48D8883CA4B23EF28270E6CAEB6872EBB91DCB0731E31C1BB53074A53F2BF1",
+      "removedLogoReferences": 1
+    },
+    "CN006": {
+      "source": "assets/repaired/parts-clean/CN006-clean-v2.svg",
+      "output": "assets/repaired/parts-clean/CN006-clean-v2-card-product-only-v1.svg",
+      "sourceSha256": "7CFEB58B69AF6C16A188E4A5230C9524B1924DDB3765527AB7A31B6D0EF9BF69",
+      "outputSha256": "99C2ED7B633EFC0393A64381B4E58E7583757C538CC9F7124A4A8795FE6CE714",
+      "removedLogoReferences": 1
+    },
+    "CN007": {
+      "source": "assets/repaired/parts-clean/CN007-clean-v2.svg",
+      "output": "assets/repaired/parts-clean/CN007-clean-v2-card-product-only-v1.svg",
+      "sourceSha256": "FEACD62059AF5EE71EF8AC725BCFD89D401327E335883E30B4A32F0D99C723E2",
+      "outputSha256": "39A5FCEF6EB2BADD40BB0845E8FB26339D3B5C140BCE0F74E68E680BFC2C2851",
+      "removedLogoReferences": 1
+    },
+    "CN008": {
+      "source": "assets/repaired/parts-clean/CN008-clean-v2.svg",
+      "output": "assets/repaired/parts-clean/CN008-clean-v2-card-product-only-v1.svg",
+      "sourceSha256": "3BC9E228B5A7A764590E4D7D56ADE541CD94B8099B784D916A91EF6FF2A21C10",
+      "outputSha256": "D63A64B64F7628EA7F5FB65AC873BF09AF99D1A006C4ED0479F0B46DC11F1A66",
+      "removedLogoReferences": 1
+    },
+    "CN009": {
+      "source": "assets/repaired/parts-clean/CN009-clean-v2.svg",
+      "output": "assets/repaired/parts-clean/CN009-clean-v2-card-product-only-v1.svg",
+      "sourceSha256": "AABC6FAEE09EDC16555DCD6C03E4C93880C22C7FA25B6CB57792157B5B9231C6",
+      "outputSha256": "5D1AD35F4C0705A88AA2CE87303A4B9720CEFDD4B0EBF3E84FDF9504DD2BB35B",
+      "removedLogoReferences": 1
+    },
+    "CN010": {
+      "source": "assets/repaired/parts-clean/CN010-BM114S-clean-v2.svg",
+      "output": "assets/repaired/parts-clean/CN010-BM114S-clean-v2-card-product-only-v1.svg",
+      "sourceSha256": "E8D4386CA4A4F9DE24938D4C6B8C8BBE9F64CBD562C5721A74C45E3626FAB52D",
+      "outputSha256": "3EF19365DE7939F5A3B67728AA4800B17EC1CB5DF8BC3935DBDAF694CA667EAE",
+      "removedLogoReferences": 1
+    },
+    "CN011": {
+      "source": "assets/repaired/parts-clean/CN011-clean-v2.svg",
+      "output": "assets/repaired/parts-clean/CN011-clean-v2-card-product-only-v1.svg",
+      "sourceSha256": "F2D76338C0FCB525BE57CEAB81398E589F4AC803D234738913B0C4D32BC1B233",
+      "outputSha256": "30C05307A7D35D81A8BB818A6F27CBEB6356F2E7D62B138C855BE284C723FC99",
+      "removedLogoReferences": 1
+    },
+    "CN012": {
+      "source": "assets/repaired/logo-standardized/CN012.svg",
+      "output": "assets/repaired/logo-standardized/CN012-card-product-only-v1.svg",
+      "sourceSha256": "A1306785552BCAF1EDA6605BBF368A04B4AB7C6224C14E809E2EA2E3716681B2",
+      "outputSha256": "A68DBDAB09A83327649E968893CB500152548586E4985AAA5662A69CFC5922D4",
+      "removedLogoReferences": 1
+    },
+    "CP-LENS-BLT": {
+      "source": "assets/repaired/logo-standardized/CP-LENS-BLT.svg",
+      "output": "assets/repaired/logo-standardized/CP-LENS-BLT-card-product-only-v1.svg",
+      "sourceSha256": "9B134FA41CE1E80CA9CC6F51756EAFAD93C6128690584E0C5573DB3D3F542D69",
+      "outputSha256": "64A69960D9876342CE02551649E288642F8402A0417F7CE1B940F68E467FA326",
+      "removedLogoReferences": 1
+    },
+    "CP-LENS-RAY": {
+      "source": "assets/repaired/logo-standardized/CP-LENS-RAY.svg",
+      "output": "assets/repaired/logo-standardized/CP-LENS-RAY-card-product-only-v1.svg",
+      "sourceSha256": "C8AF2D4FD632470AE3C0BE054B12D3C714DE3BC4D242AED864CA66BBE6DC8845",
+      "outputSha256": "20D1FB954448E8AFEB877449B66F686455180C8EA8E3479BFF40A491F737CC3B",
+      "removedLogoReferences": 1
+    },
+    "CP-LENS-WSX": {
+      "source": "assets/repaired/logo-standardized/CP-LENS-WSX.svg",
+      "output": "assets/repaired/logo-standardized/CP-LENS-WSX-card-product-only-v1.svg",
+      "sourceSha256": "7BF34931C46EC2A3642BE76E14006216BA3E533B63D514E4FB4484C8FB02F170",
+      "outputSha256": "576FE13F9D15DF3067BD9D0AB4FE0463F09BB24D952D935652BA1A1DA9B1C3D1",
+      "removedLogoReferences": 1
+    },
+    "CP-CERAMIC": {
+      "source": "assets/repaired/parts-clean/CP-CERAMIC-clean-v1.png",
+      "output": "assets/repaired/parts-clean/CP-CERAMIC-card-product-only-v1.svg",
+      "sourceSha256": "947ACB9E5EA48E4C0D3BF84C8D812F77279F4E27637259D78029E4ACFAE4AB5D",
+      "outputSha256": "B79F9CEC32C85E81128B516877E942EF0D463ECAF7C8A8E6BB40BA2F0A7FAACD",
+      "removedLogoReferences": 1,
+      "logoTreatment": "opaque white mask outside the product silhouette",
+      "mask": {
+        "x": 0,
+        "y": 0,
+        "width": 300,
+        "height": 145
+      }
+    }
+  },
+  "unchangedProductOnly": {
+    "CN013": {
+      "source": "assets/repaired/parts-clean/CN013-product-only-v2.svg",
+      "output": "assets/repaired/parts-clean/CN013-product-only-v2.svg",
+      "sha256": "495AA23675A0B9B7BE572FF048709E48DAF9900255D8EDA1B04D3C0041AB8D81",
+      "reason": "Already a logo-free product-only image."
+    }
+  },
+  "productCardImageOverrides": {
+    "CN001": "assets/repaired/parts-clean/CN001-clean-v2-card-product-only-v1.svg",
+    "CN002": "assets/repaired/parts-clean/CN002-TRA-clean-v2-card-product-only-v1.svg",
+    "CN003": "assets/repaired/parts-clean/CN003-clean-v2-card-product-only-v1.svg",
+    "CN004": "assets/repaired/parts-clean/CN004-clean-v2-card-product-only-v1.svg",
+    "CN006": "assets/repaired/parts-clean/CN006-clean-v2-card-product-only-v1.svg",
+    "CN007": "assets/repaired/parts-clean/CN007-clean-v2-card-product-only-v1.svg",
+    "CN008": "assets/repaired/parts-clean/CN008-clean-v2-card-product-only-v1.svg",
+    "CN009": "assets/repaired/parts-clean/CN009-clean-v2-card-product-only-v1.svg",
+    "CN010": "assets/repaired/parts-clean/CN010-BM114S-clean-v2-card-product-only-v1.svg",
+    "CN011": "assets/repaired/parts-clean/CN011-clean-v2-card-product-only-v1.svg",
+    "CN012": "assets/repaired/logo-standardized/CN012-card-product-only-v1.svg",
+    "CP-LENS-BLT": "assets/repaired/logo-standardized/CP-LENS-BLT-card-product-only-v1.svg",
+    "CP-LENS-RAY": "assets/repaired/logo-standardized/CP-LENS-RAY-card-product-only-v1.svg",
+    "CP-LENS-WSX": "assets/repaired/logo-standardized/CP-LENS-WSX-card-product-only-v1.svg",
+    "CP-CERAMIC": "assets/repaired/parts-clean/CP-CERAMIC-card-product-only-v1.svg",
+    "CN013": "assets/repaired/parts-clean/CN013-product-only-v2.svg"
+  },
+  "rollback": "Remove only the productCardImageOverrides entries added for these codes in preview-19/app.js, then bump the HTML app.js cache token and the versionedImageUrl asset token. Keep all previous and new SVG files."
+}
