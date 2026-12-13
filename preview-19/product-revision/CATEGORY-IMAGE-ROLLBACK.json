@@ -15,6 +15,22 @@
     "remaining": ["Verify each generated body matches delivered equipment", "Resolve CL-002 300/500 W and CL-004 1500/2000 W conflicts", "Get owner-confirmed dimensions before drawing charts", "Visual browser review unavailable during current session"],
     "rollback": "Remove only the five imageOverrides entries from preview-19/app.js and bump cache. Keep the generated derivatives and all original sources."
   },
+  "cuttingLogoRefresh2026-12-13": {
+    "scope": ["CT-001", "CT-002", "CT-003", "CT-005", "CT-007", "CT-008", "CT-009", "CT-011"],
+    "method": "Reversible 1250x1250 SVG wrappers preserve each existing product raster, cover only its large top-left legacy logo on the white background, and place the official small red logo at the upper-left. Original product rasters are unchanged.",
+    "files": {
+      "CT-001": {"source":"CT-001.png","sourceSha256":"A4F6A30005CEAA6B58A8E65274908F1A2DF902770A5CBC8B8DC87455D15910DD","output":"assets/repaired/cutting-logo-refresh-20261213/CT-001-clean-v1.svg","outputSha256":"90C58046764EF1A228DA3D686741C9853606CE6DCB7111C9B6DEAAF0D44419B0"},
+      "CT-002": {"source":"CT-002.png","sourceSha256":"6B4E5A241955E9EF48D09B224ADCA1A75494DF1C2BB5EE1A431F8D88AEC54EBA","output":"assets/repaired/cutting-logo-refresh-20261213/CT-002-clean-v1.svg","outputSha256":"4C04DA863138F0D935CDBD13FE316E8C76AFB2DDC5D5BCF17339991AE94CE368"},
+      "CT-003": {"source":"CT-003.png","sourceSha256":"B163C714936E35CEAEBD45A2E4A7A0DE0E8D35E7C2D4A9BB8F40FFC18F44C5A5","output":"assets/repaired/cutting-logo-refresh-20261213/CT-003-clean-v1.svg","outputSha256":"CB208381553672C6ACE62EB5C087E120DB716D3AFF9446654B500C04DA295196"},
+      "CT-005": {"source":"CT-005.png","sourceSha256":"BD395EE5C21E441950C0D302E3E2DD62D6DD5D53EB234F1DBE6C35D0D6A73174","output":"assets/repaired/cutting-logo-refresh-20261213/CT-005-clean-v1.svg","outputSha256":"27F521230D3A4FE652E85E5BA5377B14EF3D3A6653AA87FE4F50050A87B0BE31"},
+      "CT-007": {"source":"CT-007.png","sourceSha256":"E70CD324ACF435BA411B962C49AE88E1F82FB2697BB367200252F34BB6D0B81C","output":"assets/repaired/cutting-logo-refresh-20261213/CT-007-clean-v1.svg","outputSha256":"88F9185F46CFCB4272DECFBBB27D741937594EFB2F3E0B5C10F941B6967ED955"},
+      "CT-008": {"source":"CT-008.png","sourceSha256":"67FF44AB8D539F07D89870A51841C0E1188E09C1B2880FB5441D433E1CB4F069","output":"assets/repaired/cutting-logo-refresh-20261213/CT-008-clean-v1.svg","outputSha256":"AB266946A2D1134465FF9BBD03E169474BB38DF80B615DFEB3623362BAAF951A"},
+      "CT-009": {"source":"CT-009.png","sourceSha256":"0451661E309E0ED50CB57847649BD7CC90477FE699B5A817063F25585D585804","output":"assets/repaired/cutting-logo-refresh-20261213/CT-009-clean-v1.svg","outputSha256":"1E9E61B3B45157449EDFAF27D458B7B52B446B2325DF1135C64EF8F64630E9AD"},
+      "CT-011": {"source":"CT-011.png","sourceSha256":"110FDA359B3E3B31F70903799E967F388A971E5FDDF4A8280E87F09CF4DBC520","output":"assets/repaired/cutting-logo-refresh-20261213/CT-011-clean-v1.svg","outputSha256":"474D2DCA0FB39F18F161CEEC469142D1870B07019ECB02BE104EBA0845F431F7"}
+    },
+    "qa": "Original images visually reviewed; wrappers pass local asset-path audit. Browser rendering remains unverified because Chrome bridge is unavailable.",
+    "rollback": "Remove only the eight matching code entries from preview-19/app.js imageOverrides and bump the app cache. Keep all SVGs and original rasters."
+  },
   "ownerConfirmation2026-12-13": {
     "base": "a29c252",
     "CT-010": {"previous":"pending; static page 3015","model":"4020","shareImage":"assets/repaired/CT-010-pending-model-logo-small-v1.svg"},

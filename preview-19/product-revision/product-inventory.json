@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T14:39:41.237Z",
+  "generatedAt": "2026-12-13T07:16:27.582Z",
   "preview": "preview-19",
   "categories": {
     "cutting": "برش لیزر فایبر",
@@ -22,10 +22,10 @@
         "../assets/images/catalog/CUT-3015-1_0008.jpg",
         "../assets/images/catalog/CUT-3015-1_0010.jpg"
       ],
-      "specCount": 0,
+      "specCount": 3,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../CT-001.png",
+      "effectiveImage": "assets/repaired/cutting-logo-refresh-20261213/CT-001-clean-v1.svg",
       "baselineImage": "../assets/images/catalog/%D8%AA%DA%A9%E2%80%8C%D9%85%DB%8C%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%D8%AF%203015%20-%20CUT-3015-STD.jpg",
       "dataImage": "../CT-001.png",
       "baselineDrawings": [
@@ -52,10 +52,10 @@
       "drawings": [
         "../assets/images/catalog/CUT-3015-2_0012.jpg"
       ],
-      "specCount": 0,
+      "specCount": 5,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../CT-002.png",
+      "effectiveImage": "assets/repaired/cutting-logo-refresh-20261213/CT-002-clean-v1.svg",
       "baselineImage": "../assets/images/catalog/DZ3015H%20-%20CUT-3015-2.jpg",
       "dataImage": "../CT-002.png",
       "baselineDrawings": [
@@ -79,10 +79,10 @@
       "drawings": [
         "../assets/images/catalog/CUT-3015-3_0013.jpg"
       ],
-      "specCount": 0,
+      "specCount": 5,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../CT-003.png",
+      "effectiveImage": "assets/repaired/cutting-logo-refresh-20261213/CT-003-clean-v1.svg",
       "baselineImage": "../assets/images/catalog/%D8%AF%D9%88%D9%85%DB%8C%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%D8%AF%203015%20%D8%A8%D8%A7%20%D8%B1%D9%88%D8%AA%D8%A7%D8%B1%DB%8C%20-%20CUT-3015-STD-DOUBLE-ROTARY.jpg",
       "dataImage": "../CT-003.png",
       "baselineDrawings": [
@@ -104,7 +104,7 @@
       "categoryFa": "برش لیزر فایبر",
       "image": "../CT-004.png",
       "drawings": [],
-      "specCount": 0,
+      "specCount": 5,
       "hasDescription": true,
       "hasApplications": true,
       "effectiveImage": "assets/repaired/parts-clean/CT-004-clean.png",
@@ -125,10 +125,10 @@
       "drawings": [
         "../assets/images/catalog/CUT-6020-1_0018.jpg"
       ],
-      "specCount": 0,
+      "specCount": 5,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../CT-005.png",
+      "effectiveImage": "assets/repaired/cutting-logo-refresh-20261213/CT-005-clean-v1.svg",
       "baselineImage": "../assets/images/catalog/%D8%AA%DA%A9%E2%80%8C%D9%85%DB%8C%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%D8%AF%206020%20-%20CUT-6020-STD.jpg",
       "dataImage": "../CT-005.png",
       "baselineDrawings": [
@@ -152,10 +152,10 @@
       "drawings": [
         "../assets/images/catalog/CUT-6020-3_0020.jpg"
       ],
-      "specCount": 0,
+      "specCount": 8,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../CT-006.png",
+      "effectiveImage": "assets/repaired/CT-006-6020-double-rotary-clean-v1.svg",
       "baselineImage": "../assets/images/catalog/%D8%AF%D9%88%D9%85%DB%8C%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%A7%D9%86%D8%AF%D8%A7%D8%B1%D8%AF%206020%20-%20CUT-6020-STD-DOUBLE.jpg",
       "dataImage": "../CT-006.png",
       "baselineDrawings": [
@@ -180,10 +180,10 @@
         "../assets/images/catalog/CUT-6020-6_0021.jpg",
         "../assets/images/catalog/%D8%AA%DA%A9%E2%80%8C%D9%85%DB%8C%D8%B2%20%D8%AD%D8%B1%D9%81%D9%87%E2%80%8C%D8%A7%DB%8C%206020%20-%20CUT-6020-PRO.jpg"
       ],
-      "specCount": 0,
+      "specCount": 4,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../CT-007.png",
+      "effectiveImage": "assets/repaired/cutting-logo-refresh-20261213/CT-007-clean-v1.svg",
       "baselineImage": "../assets/images/catalog/%D8%AA%DA%A9%E2%80%8C%D9%85%DB%8C%D8%B2%20%D8%AD%D8%B1%D9%81%D9%87%E2%80%8C%D8%A7%DB%8C%206020%20-%20CUT-6020-PRO.jpg",
       "dataImage": "../CT-007.png",
       "baselineDrawings": [
@@ -211,7 +211,7 @@
       "specCount": 0,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../CT-008.png",
+      "effectiveImage": "assets/repaired/cutting-logo-refresh-20261213/CT-008-clean-v1.svg",
       "baselineImage": "../assets/images/catalog/%DA%A9%D8%A7%D8%A8%DB%8C%D9%86%E2%80%8C%D8%AF%D8%A7%D8%B1%20%D8%AD%D8%B1%D9%81%D9%87%E2%80%8C%D8%A7%DB%8C%203015%20%D8%A8%D8%A7%20%D8%B1%D9%88%D8%AA%D8%A7%D8%B1%DB%8C%20-%20CUT-3015-CABIN-PRO-ROTARY.jpg",
       "dataImage": "../CT-008.png",
       "baselineDrawings": [],
@@ -232,7 +232,7 @@
       "specCount": 0,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../CT-009.png",
+      "effectiveImage": "assets/repaired/cutting-logo-refresh-20261213/CT-009-clean-v1.svg",
       "baselineImage": "../assets/images/catalog/DZT6020T%20(%DA%A9%D8%AF%20%D9%85%D8%AF%D9%84)%20-%20DZT6020T.jpg",
       "dataImage": "../CT-009.png",
       "baselineDrawings": [
@@ -257,12 +257,12 @@
         "../assets/images/catalog/WL-001_0055.jpg",
         "../assets/images/catalog/WL-001_0056.png"
       ],
-      "specCount": 0,
+      "specCount": 1,
       "hasDescription": true,
       "hasApplications": true,
       "effectiveImage": "assets/repaired/category-logo-refresh/WL-001-clean-v2-embedded.svg",
       "baselineImage": "../assets/images/catalog/WL-001_0055-white.png?v=wl001-final-20261121",
-      "dataImage": "../assets/images/catalog/WL-001_0055-white.png?v=wl001-final-20261121",
+      "dataImage": "assets/welding-products/WL-001-main.png",
       "baselineDrawings": [
         "../assets/images/catalog/WL-001_0055.jpg",
         "../assets/images/catalog/WL-001_0056.png"
@@ -273,8 +273,7 @@
         "../assets/images/catalog/WL-001_0056.png"
       ],
       "effectiveDrawings": [
-        "../assets/images/catalog/WL-001_0055.jpg",
-        "../assets/images/catalog/WL-001_0056.png"
+        "assets/repaired/welding-dimensions/WL-001-catalog-crop-v1.svg"
       ],
       "dataCategory": "welding"
     },
@@ -287,12 +286,12 @@
       "drawings": [
         "assets/repaired/welding-dimensions/WL-002.svg"
       ],
-      "specCount": 0,
+      "specCount": 1,
       "hasDescription": true,
       "hasApplications": true,
       "effectiveImage": "assets/repaired/category-logo-refresh/WL-002-clean-v2.svg",
       "baselineImage": "../assets/images/catalog/WL-002_0057.jpg",
-      "dataImage": "assets/product-main/WL-002-main.jpg",
+      "dataImage": "assets/welding-products/WL-002-main.png",
       "baselineDrawings": [],
       "baselineCategory": "welding",
       "dataDrawings": [
@@ -318,7 +317,7 @@
       "hasApplications": true,
       "effectiveImage": "assets/repaired/category-logo-refresh/WL-003-clean-v2-embedded.svg",
       "baselineImage": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%84%DB%8C%D8%B2%D8%B1%20Air-Cooled%20-%20WL-003.jpg",
-      "dataImage": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%84%DB%8C%D8%B2%D8%B1%20Air-Cooled%20-%20WL-003.jpg",
+      "dataImage": "assets/welding-products/WL-003-main.png",
       "baselineDrawings": [
         "../assets/images/catalog/WL-003_0058.jpg",
         "../assets/images/catalog/WL-003_0059.png"
@@ -329,8 +328,7 @@
         "../assets/images/catalog/WL-003_0059.png"
       ],
       "effectiveDrawings": [
-        "../assets/images/catalog/WL-003_0058.jpg",
-        "../assets/images/catalog/WL-003_0059.png"
+        "assets/repaired/welding-dimensions/WL-003-catalog-crop-v1.svg"
       ],
       "dataCategory": "welding"
     },
@@ -343,12 +341,12 @@
       "drawings": [
         "assets/repaired/welding-dimensions/WL-004.svg"
       ],
-      "specCount": 0,
+      "specCount": 1,
       "hasDescription": true,
       "hasApplications": true,
       "effectiveImage": "assets/repaired/category-logo-refresh/WL-004-clean-v2.svg",
       "baselineImage": "../assets/images/catalog/WL-004_0060.jpg",
-      "dataImage": "assets/product-main/WL-004-main.jpg",
+      "dataImage": "assets/welding-products/WL-004-main.png",
       "baselineDrawings": [],
       "baselineCategory": "welding",
       "dataDrawings": [
@@ -373,7 +371,7 @@
       "hasApplications": true,
       "effectiveImage": "assets/repaired/category-logo-refresh/WL-005-clean-v2.svg",
       "baselineImage": "../assets/images/catalog/WL-005_0062.jpg",
-      "dataImage": "assets/product-main/WL-005-main.jpg",
+      "dataImage": "assets/welding-products/WL-005-main.png",
       "baselineDrawings": [
         "../assets/images/catalog/WL-005_0061.png"
       ],
@@ -399,7 +397,7 @@
       "hasApplications": true,
       "effectiveImage": "assets/repaired/category-logo-refresh/WL-006-crop-v2.svg",
       "baselineImage": "assets/repaired/35b9f919ed3f06b250.jpg",
-      "dataImage": "assets/repaired/35b9f919ed3f06b250.jpg",
+      "dataImage": "assets/welding-products/WL-006-main.png",
       "baselineDrawings": [],
       "baselineCategory": "welding",
       "dataDrawings": [],
@@ -418,7 +416,7 @@
       "hasApplications": true,
       "effectiveImage": "assets/repaired/category-logo-refresh/WL-007.svg",
       "baselineImage": "assets/repaired/37383e5ee5a8e9e10c.jpg",
-      "dataImage": "assets/repaired/37383e5ee5a8e9e10c.jpg",
+      "dataImage": "assets/welding-products/WL-007-main.png",
       "baselineDrawings": [],
       "baselineCategory": "welding",
       "dataDrawings": [],
@@ -437,7 +435,7 @@
       "hasApplications": true,
       "effectiveImage": "assets/repaired/category-logo-refresh/WL-008.svg",
       "baselineImage": "assets/repaired/9e8b1e7c0c4cbbdf59.jpg",
-      "dataImage": "assets/repaired/9e8b1e7c0c4cbbdf59.jpg",
+      "dataImage": "assets/welding-products/WL-008-main.png",
       "baselineDrawings": [],
       "baselineCategory": "welding",
       "dataDrawings": [],
@@ -456,7 +454,7 @@
       "hasApplications": true,
       "effectiveImage": "assets/repaired/category-logo-refresh/WL-009-crop-v2.svg",
       "baselineImage": "assets/repaired/039e4e48ad91fb958f.jpg",
-      "dataImage": "assets/repaired/039e4e48ad91fb958f.jpg",
+      "dataImage": "assets/welding-products/WL-009-main.png",
       "baselineDrawings": [],
       "baselineCategory": "welding",
       "dataDrawings": [],
@@ -475,7 +473,7 @@
       "hasApplications": true,
       "effectiveImage": "assets/repaired/category-logo-refresh/WL-010-crop-v2.svg",
       "baselineImage": "assets/repaired/0774cc14b441acdb9c.jpg",
-      "dataImage": "assets/repaired/0774cc14b441acdb9c.jpg",
+      "dataImage": "assets/welding-products/WL-010-main.png",
       "baselineDrawings": [],
       "baselineCategory": "welding",
       "dataDrawings": [],
@@ -549,7 +547,7 @@
       "specCount": 0,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "assets/repaired/ML-004-catalog-logo-small-v3.svg",
+      "effectiveImage": "assets/repaired/ML-004-catalog-logo-small-v4.svg",
       "baselineImage": "../assets/images/catalog/%D9%85%D8%A7%D8%B1%DA%A9%DB%8C%D9%86%DA%AF%20UV%20%D9%85%DB%8C%D8%B2%D8%AF%D8%A7%D8%B1%20-%20ML-004.jpg",
       "dataImage": "assets/repaired/ML-004-catalog.png",
       "baselineDrawings": [],
@@ -567,7 +565,7 @@
       "drawings": [
         "assets/repaired/ML-005-dimensions-embedded-v2.svg"
       ],
-      "specCount": 0,
+      "specCount": 1,
       "hasDescription": true,
       "hasApplications": true,
       "effectiveImage": "assets/repaired/ML-005-catalog-logo-small-v2.png",
@@ -608,9 +606,7 @@
       "dataDrawings": [
         "../assets/images/catalog/ML-006_0039.png"
       ],
-      "effectiveDrawings": [
-        "../assets/images/catalog/ML-006_0039.png"
-      ],
+      "effectiveDrawings": [],
       "dataCategory": "marking"
     },
     {
@@ -638,10 +634,7 @@
         "../assets/images/catalog/ML-007_0040.png",
         "../assets/images/catalog/ML-007_0041.png"
       ],
-      "effectiveDrawings": [
-        "../assets/images/catalog/ML-007_0040.png",
-        "../assets/images/catalog/ML-007_0041.png"
-      ],
+      "effectiveDrawings": [],
       "dataCategory": "marking"
     },
     {
@@ -673,7 +666,7 @@
       "specCount": 1,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../assets/images/catalog/CL-001_0001.jpg",
+      "effectiveImage": "assets/repaired/cleaning-image-refresh-20261213/CL-001-clean-v1.svg",
       "baselineImage": "../assets/images/catalog/CL-001_0001.jpg",
       "dataImage": "../assets/images/catalog/CL-001_0001.jpg",
       "baselineDrawings": [],
@@ -694,7 +687,7 @@
       "specCount": 1,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%D8%A7%D9%84%D8%B3%DB%8C%20300%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-300W.jpg",
+      "effectiveImage": "assets/repaired/cleaning-image-refresh-20261213/CL-002-clean-v1.svg",
       "baselineImage": "../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%D8%A7%D9%84%D8%B3%DB%8C%20300%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-300W.jpg",
       "dataImage": "../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%D8%A7%D9%84%D8%B3%DB%8C%20300%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-300W.jpg",
       "baselineDrawings": [
@@ -704,9 +697,7 @@
       "dataDrawings": [
         "../assets/images/catalog/CL-002_0002.jpg"
       ],
-      "effectiveDrawings": [
-        "../assets/images/catalog/CL-002_0002.jpg"
-      ],
+      "effectiveDrawings": [],
       "dataCategory": "cleaning"
     },
     {
@@ -719,7 +710,7 @@
       "specCount": 1,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "assets/repaired/ef4eb6a8fbe2cf1a90.jpg",
+      "effectiveImage": "assets/repaired/cleaning-image-refresh-20261213/CL-003-clean-v1.svg",
       "baselineImage": "assets/repaired/ef4eb6a8fbe2cf1a90.jpg",
       "dataImage": "assets/repaired/ef4eb6a8fbe2cf1a90.jpg",
       "baselineDrawings": [],
@@ -741,7 +732,7 @@
       "specCount": 1,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%DB%8C%D9%88%D8%B3%D8%AA%D9%87%202000%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-2000W.jpg",
+      "effectiveImage": "assets/repaired/cleaning-image-refresh-20261213/CL-004-clean-v1.svg",
       "baselineImage": "../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%DB%8C%D9%88%D8%B3%D8%AA%D9%87%202000%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-2000W.jpg",
       "dataImage": "../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%DB%8C%D9%88%D8%B3%D8%AA%D9%87%202000%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-2000W.jpg",
       "baselineDrawings": [
@@ -753,10 +744,7 @@
         "../assets/images/catalog/CL-004_0003.jpg",
         "../assets/images/catalog/CL-004_0004.jpg"
       ],
-      "effectiveDrawings": [
-        "../assets/images/catalog/CL-004_0003.jpg",
-        "../assets/images/catalog/CL-004_0004.jpg"
-      ],
+      "effectiveDrawings": [],
       "dataCategory": "cleaning"
     },
     {
@@ -978,7 +966,7 @@
       "specCount": 1,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20TRA%20%D8%A8%D8%B1%D8%A7%DB%8C%20FL200-FL1501%20-%20CN013.jpg",
+      "effectiveImage": "assets/repaired/parts-clean/CN013-product-only-v2.svg",
       "baselineImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20TRA%20%D8%A8%D8%B1%D8%A7%DB%8C%20FL200-FL1501%20-%20CN013.jpg",
       "dataImage": "../assets/images/catalog/%D9%86%D8%A7%D8%B2%D9%84%20RayTools%20TRA%20%D8%A8%D8%B1%D8%A7%DB%8C%20FL200-FL1501%20-%20CN013.jpg",
       "baselineDrawings": [],
@@ -1339,7 +1327,7 @@
       "specCount": 8,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../assets/images/catalog/RayTools%20BM115%20-%20CH005.jpg",
+      "effectiveImage": "assets/repaired/category-logo-refresh/CH005-BM115-clean-v1.svg",
       "baselineImage": "../assets/images/catalog/RayTools%20BM115%20-%20CH005.jpg",
       "dataImage": "../assets/images/catalog/RayTools%20BM115%20-%20CH005.jpg",
       "baselineDrawings": [],
@@ -1699,7 +1687,7 @@
       "drawings": [
         "assets/repaired/MK-FIBER-GENERIC-dimensions-embedded-v1.svg"
       ],
-      "specCount": 1,
+      "specCount": 2,
       "hasDescription": true,
       "hasApplications": true,
       "effectiveImage": "assets/product-main/MK-FIBER-GENERIC-main.jpg",
@@ -1730,7 +1718,7 @@
       "hasApplications": true,
       "effectiveImage": "assets/repaired/category-logo-refresh/WELD-1500-clean-v2.svg",
       "baselineImage": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%201500%20%D9%88%D8%A7%D8%AA%20-%20WELD-1500.jpg",
-      "dataImage": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%201500%20%D9%88%D8%A7%D8%AA%20-%20WELD-1500.jpg",
+      "dataImage": "assets/welding-products/WELD-1500-main.png",
       "baselineDrawings": [
         "../assets/images/catalog/WELD-1500_0051.jpg",
         "../assets/images/catalog/WELD-1500_0052.jpg"
@@ -1760,7 +1748,7 @@
       "hasApplications": true,
       "effectiveImage": "assets/repaired/category-logo-refresh/WELD-2000-clean-v2.svg",
       "baselineImage": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%202000%20%D9%88%D8%A7%D8%AA%20-%20WELD-2000.jpg",
-      "dataImage": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%202000%20%D9%88%D8%A7%D8%AA%20-%20WELD-2000.jpg",
+      "dataImage": "assets/welding-products/WELD-2000-main.png",
       "baselineDrawings": [
         "../assets/images/catalog/WELD-2000_0053.png"
       ],
@@ -1768,9 +1756,7 @@
       "dataDrawings": [
         "../assets/images/catalog/WELD-2000_0053.png"
       ],
-      "effectiveDrawings": [
-        "../assets/images/catalog/WELD-2000_0053.png"
-      ],
+      "effectiveDrawings": [],
       "dataCategory": "welding"
     },
     {
@@ -1787,7 +1773,7 @@
       "hasApplications": true,
       "effectiveImage": "assets/repaired/category-logo-refresh/WELD-3000-clean-v3.svg",
       "baselineImage": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%203000%20%D9%88%D8%A7%D8%AA%20-%20WELD-3000.jpg",
-      "dataImage": "../assets/images/catalog/%D8%AF%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D8%AC%D9%88%D8%B4%20%D9%81%D8%A7%DB%8C%D8%A8%D8%B1%203000%20%D9%88%D8%A7%D8%AA%20-%20WELD-3000.jpg",
+      "dataImage": "assets/welding-products/WELD-3000-main.png",
       "baselineDrawings": [
         "../assets/images/catalog/WELD-3000_0054.png"
       ],
@@ -1795,9 +1781,7 @@
       "dataDrawings": [
         "../assets/images/catalog/WELD-3000_0054.png"
       ],
-      "effectiveDrawings": [
-        "../assets/images/catalog/WELD-3000_0054.png"
-      ],
+      "effectiveDrawings": [],
       "dataCategory": "welding"
     },
     {
@@ -1810,7 +1794,7 @@
       "specCount": 4,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "assets/repaired/7c12759858e2bc6d98.jpg",
+      "effectiveImage": "assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-clean-v1.svg",
       "baselineImage": "assets/repaired/7c12759858e2bc6d98.jpg",
       "dataImage": "assets/repaired/7c12759858e2bc6d98.jpg",
       "baselineDrawings": [],
@@ -1973,15 +1957,15 @@
     },
     {
       "code": "CT-010",
-      "name": "دستگاه برش لیزر تک‌میز حرفه‌ای 3015",
+      "name": "دستگاه برش لیزر تک‌میز حرفه‌ای 4020",
       "category": "cutting",
       "categoryFa": "برش لیزر فایبر",
       "image": "../CT-010.png",
       "drawings": [],
-      "specCount": 0,
+      "specCount": 1,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "assets/repaired/parts-clean/CT-010-clean.png",
+      "effectiveImage": "assets/repaired/CT-010-pending-model-logo-small-v1.svg",
       "baselineImage": "https://sahandlaser.com/wp-content/uploads/2025/06/Professional-single-table-laser-cutting-machine-3015.png",
       "dataImage": "../CT-010.png",
       "baselineDrawings": [],
@@ -1997,10 +1981,10 @@
       "categoryFa": "برش لیزر فایبر",
       "image": "../CT-011.png",
       "drawings": [],
-      "specCount": 0,
+      "specCount": 5,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../CT-011.png",
+      "effectiveImage": "assets/repaired/cutting-logo-refresh-20261213/CT-011-clean-v1.svg",
       "baselineImage": "https://sahandlaser.com/wp-content/uploads/2025/06/Standard-3015-double-table-laser-cutting-machine-with-rotary.png",
       "dataImage": "../CT-011.png",
       "baselineDrawings": [],
@@ -2019,7 +2003,7 @@
       "specCount": 0,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../CT-012.png",
+      "effectiveImage": "assets/repaired/CT-012-cabin-clean-v1.svg",
       "baselineImage": "https://sahandlaser.com/wp-content/uploads/2025/06/Professional-3015-cabin-laser-cutting-machine-3.png",
       "dataImage": "../CT-012.png",
       "baselineDrawings": [],
@@ -2048,6 +2032,6 @@
       "dataCategory": "cutting"
     }
   ],
-  "effectiveImageCacheVersion": "19-image-corrections-20261207ao",
+  "effectiveImageCacheVersion": "19-image-corrections-20261213m",
   "baselineGeneratedAt": "2026-11-28T10:40:27.556Z"
 }

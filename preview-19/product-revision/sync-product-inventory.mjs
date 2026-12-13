@@ -16,19 +16,18 @@ if (!Array.isArray(products)) throw new Error('Could not read products from prev
 const applicationSource = readFileSync(join(previewDirectory, 'app.js'), 'utf8');
 
 function readObject(name) {
-  const match = applicationSource.match(new RegExp(`const ${name}\\s*=\\s*\\{([\\s\\S]*?)\\n\\s*\\};`));
-  if (!match) throw new Error(`Could not find ${name} in preview-19/app.js`);
-  return Object.fromEntries(
-    Array.from(match[1].matchAll(/['"]([^'"]+)['"]\s*:\s*(\[[^\]]*\]|['"][^'"]*['"])/g),
-      ([, key, value]) => [key, value.startsWith('[')
-        ? Array.from(value.matchAll(/['"]([^'"]+)['"]/g), ([, item]) => item)
-        : value.slice(1, -1)]),
-  );
+  const declaration = `const ${name} = `;
+  const start = applicationSource.indexOf(declaration) + declaration.length;
+  const end = applicationSource.indexOf('\n  };', start) + '\n  }'.length;
+  if (start < declaration.length || end < start) throw new Error(`Could not find ${name} in preview-19/app.js`);
+  return runInNewContext(`(${applicationSource.slice(start, end)})`);
 }
 
 const imageOverrides = readObject('imageOverrides');
 const drawingOverrides = readObject('drawingOverrides');
 const categoryOverrides = readObject('categoryOverrides');
+const metadataOverrides = readObject('metadataOverrides');
+const specOverrides = readObject('specOverrides');
 const productTemplate = readFileSync(join(previewDirectory, 'product.html'), 'utf8');
 const cacheVersion = productTemplate.match(/app\.js\?v=([^"'&\s>]+)/)?.[1];
 if (!cacheVersion) throw new Error('Could not find Preview 19 image cache version');
@@ -50,14 +49,16 @@ if (inventoryByCode.size !== products.length || products.some(product => !invent
 inventory.categories = Object.fromEntries(Object.entries(categoryLabels).map(([key, label]) => [key, label]));
 inventory.products = products.map(product => {
   const item = inventoryByCode.get(product.code);
+  const metadata = metadataOverrides[product.code] ?? {};
+  const specs = specOverrides[product.code] ?? metadata.specs ?? product.specs ?? [];
   const category = categoryOverrides[product.code] ?? product.cat;
-  item.name = product.name;
+  item.name = metadata.name ?? product.name;
   item.category = category;
   item.categoryFa = categoryLabels[category] ?? category;
   item.dataImage = product.image;
   item.dataDrawings = product.drawings ?? [];
   item.effectiveDrawings = drawingOverrides[product.code] ?? product.drawings ?? [];
-  item.specCount = Array.isArray(product.specs) ? product.specs.length : 0;
+  item.specCount = Array.isArray(specs) ? specs.length : 0;
   item.hasDescription = Boolean(product.detailDescription);
   item.hasApplications = Array.isArray(product.applications) && product.applications.length > 0;
   item.effectiveImage = imageOverrides[product.code] ?? product.image;
