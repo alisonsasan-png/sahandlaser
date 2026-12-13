@@ -3,6 +3,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
+import { inflateSync } from 'node:zlib';
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = resolve(scriptDirectory, '../..');
@@ -61,7 +62,32 @@ function fileIssue(assetPath) {
   if (bytes.length === 0) return 'empty';
 
   const extension = assetPath.split('.').pop().toLowerCase();
-  if (extension === 'png' && bytes.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') return 'invalid-png';
+  if (extension === 'png') {
+    if (bytes.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') return 'invalid-png-signature';
+    let offset = 8;
+    let sawHeader = false;
+    let sawEnd = false;
+    const imageData = [];
+    while (offset + 12 <= bytes.length) {
+      const chunkLength = bytes.readUInt32BE(offset);
+      const chunkType = bytes.toString('ascii', offset + 4, offset + 8);
+      const chunkEnd = offset + 12 + chunkLength;
+      if (chunkEnd > bytes.length) return 'truncated-png-chunk';
+      if (chunkType === 'IHDR') sawHeader = true;
+      if (chunkType === 'IDAT') imageData.push(bytes.subarray(offset + 8, offset + 8 + chunkLength));
+      offset = chunkEnd;
+      if (chunkType === 'IEND') {
+        sawEnd = true;
+        break;
+      }
+    }
+    if (!sawHeader || !sawEnd || imageData.length === 0) return 'incomplete-png';
+    try {
+      inflateSync(Buffer.concat(imageData), { maxOutputLength: 268435456 });
+    } catch {
+      return 'invalid-png-image-data';
+    }
+  }
   if (['jpg', 'jpeg'].includes(extension) && !(bytes[0] === 0xff && bytes[1] === 0xd8)) {
     const encoded = bytes.toString('ascii').trim();
     if (/^[A-Za-z0-9+/\s]*={0,2}$/.test(encoded)) {

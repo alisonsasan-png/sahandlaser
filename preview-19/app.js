@@ -123,10 +123,15 @@
   const drawingOverrides = {
     'MK-FIBER-GENERIC': ['assets/repaired/MK-FIBER-GENERIC-dimensions-embedded-v1.svg'],
     'ML-005': ['assets/repaired/ML-005-dimensions-embedded-v2.svg'],
-    'WL-001': ['../assets/images/catalog/WL-001_0056.png'],
+    'WL-001': ['assets/repaired/welding-dimensions/WL-001-catalog-crop-v1.svg'],
     'WL-002': ['assets/repaired/welding-dimensions/WL-002.svg'],
     'WL-004': ['assets/repaired/welding-dimensions/WL-004.svg'],
     'WL-005': ['assets/repaired/welding-dimensions/WL-005.svg'],
+    'WL-003': ['assets/repaired/welding-dimensions/WL-003-catalog-crop-v1.svg'],
+    'WELD-2000': [],
+    'WELD-3000': [],
+    'ML-006': [],
+    'ML-007': [],
     'CL-002': [],
     'CL-004': []
   };
