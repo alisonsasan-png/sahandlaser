@@ -1,4 +1,11 @@
 {
+  "ownerConfirmation2026-12-13": {
+    "base": "a29c252",
+    "CT-010": {"previous":"pending; static page 3015","model":"4020","shareImage":"assets/repaired/CT-010-pending-model-logo-small-v1.svg"},
+    "sourceBrand": {"codes":["CL-001","CL-002","CL-003","CL-004","CLEAN-GENERIC"],"previous":null,"value":"Raycus"},
+    "rollback":"Restore selected metadata/specs from base in app.js and CT-010 static page if relevant, then bump app cache.",
+    "qa":"Executed product overrides on 97 records; 13 without specs. No source image edits."
+  },
   "otherCategoryLocalSourceReview2026-12-12": {
     "scope": ["WL-008", "CH005"],
     "candidateFiles": {

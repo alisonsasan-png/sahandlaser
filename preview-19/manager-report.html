@@ -80,6 +80,17 @@
       <div class="evidence"><a href="product-revision/current-image-work-2026-12-13.md">گزارش ریز ۱۳ دسامبر</a><a href="product-revision/current-image-work-2026-12-12.md">گزارش ۱۲ دسامبر</a><a href="product-revision/CATEGORY-IMAGE-ROLLBACK.json">manifest و بازگشت</a></div>
     </section>
 
+    <section class="wrap section" id="daily-20261213" style="scroll-margin-top:6rem">
+      <h2>ریز مراحل ۱۳ دسامبر ۲۰۲۶</h2>
+      <p>دو نقشه بازیابی شد. چهار نقشه به فایل سالم نیاز دارند. بررسی سئو از ۲۲ صفحه آغاز شد.</p>
+      <p>تأیید مالک: CT-010 مدل 4020 است. برند سورس CL-001 تا CL-004 و CLEAN-GENERIC ریکاس (Raycus) است. مدل سورس و توان تصاویر همچنان نیازمند تطبیق‌اند. ۱۳ محصول جدول مشخصات خالی دارند.</p>
+      <details>
+        <summary style="cursor:pointer;padding:1rem 0">نمایش همهٔ مراحل، کارهای باقی‌مانده و روش بازگشت</summary>
+        <div id="daily-log" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:2" aria-live="polite">در حال دریافت گزارش…</div>
+      </details>
+      <div class="evidence"><a href="product-revision/current-image-work-2026-12-13.md">باز کردن فایل گزارش روز</a></div>
+    </section>
+
     <section class="wrap section reveal" id="status">
       <div class="section-head"><div><div class="kicker">EXECUTIVE SNAPSHOT</div><h2>تصویر سریع پروژه</h2></div><p class="section-intro">شمارنده‌ها از فایل‌های پروژه گرفته شده‌اند. «مسیر موجود» به‌معنای تأیید کیفیت بصری همهٔ تصاویر نیست.</p></div>
       <div class="stats">
@@ -187,6 +198,17 @@
   </main>
   <footer class="wrap foot"><span>گزارش مدیریتی Preview 19 · سهند لیزر · آخرین یادداشت اجرایی: ۱۳ دسامبر ۲۰۲۶</span><span>این صفحه عمومی است؛ اطلاعات مشتری، مبلغ واقعی، رمز یا اطلاعات محرمانه در آن درج نشده.</span></footer>
   <script>
+    const daily = document.getElementById('daily-20261213');
+    daily.querySelector('details').addEventListener('toggle', async () => {
+      const output = daily.querySelector('#daily-log');
+      try {
+        const response = await fetch(daily.querySelector('a').href, {cache:'no-cache'});
+        if (!response.ok) throw new Error(String(response.status));
+        output.textContent = await response.text();
+      } catch {
+        output.textContent = 'دریافت متن ممکن نشد. فایل گزارش روز را از پیوند زیر باز کنید.';
+      }
+    }, {once:true});
     const fa = new Intl.NumberFormat('fa-IR');
     const ids = ['vol','before','after','rate'];
     function calc(){

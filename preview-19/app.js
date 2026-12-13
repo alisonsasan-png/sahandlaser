@@ -139,6 +139,9 @@
     'CP-CERAMIC': 'consumables'
   };
   const specOverrides = {
+    'CT-010': [
+      ['مدل', '4020']
+    ],
     'CT-002': [
       ['برند', 'DZ LASER'],
       ['مدل', 'SH3015'],
@@ -214,9 +217,9 @@
   };
   const metadataOverrides = {
     'CT-010': {
-      name: 'دستگاه برش لیزر فایبر تک‌میز، مدل در انتظار تأیید',
-      summary: 'مدل تجاری و پیکربندی نهایی این محصول هنوز در حال تأیید است؛ برای مشخصات دقیق پیش از سفارش استعلام بگیرید.',
-      detailDescription: 'تا زمان تأیید مدل، توان سورس، محدودهٔ برش، ابعاد و تجهیزات نصب‌شده برای این رکورد قطعی نیستند. پیکربندی را پیش از انتخاب با واحد فنی یا فروش تطبیق دهید.'
+      name: 'دستگاه برش لیزر تک‌میز حرفه‌ای 4020',
+      summary: 'دستگاه برش فایبر حرفه‌ای 4020 برای برش ورق فلزی.',
+      detailDescription: 'برای انتخاب پیکربندی مدل 4020، جنس و ضخامت ورق را به واحد فنی اعلام کنید تا توان سورس و تجهیزات متناسب با سفارش مشخص شود.'
     }
   };
   for (const product of window.SAHAND_DATA.products) {
@@ -224,6 +227,9 @@
     if (drawingOverrides[product.code]) product.drawings = drawingOverrides[product.code];
     if (categoryOverrides[product.code]) product.cat = categoryOverrides[product.code];
     if (specOverrides[product.code]) product.specs = specOverrides[product.code];
+    if (['CL-001', 'CL-002', 'CL-003', 'CL-004', 'CLEAN-GENERIC'].includes(product.code)) {
+      product.specs = [['برند سورس لیزر', 'ریکاس (Raycus)'], ...product.specs];
+    }
     if (metadataOverrides[product.code]) Object.assign(product, metadataOverrides[product.code]);
   }
   const D = window.SAHAND_DATA, C = window.SAHAND_CONFIG;
