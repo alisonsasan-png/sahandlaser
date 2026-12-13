@@ -2894,6 +2894,15 @@
     "nextSteps": ["Obtain owner/manufacturer model-to-code mapping, exact photos, datasheets and dimensions.", "Resolve cleaning model/power conflicts; replace or label generated illustrations based on confirmed identity.", "Add only source-backed structured specs and dimension drawings.", "Run public desktop/mobile visual QA for category cards, product families, product drawings, cart/inquiry and SEO.", "If malformed unreferenced assets are repaired, write separate derivatives and preserve originals."],
     "preservation": "No source files or user files were deleted."
   },
+  "consumablesPublicVisualQa2026-12-13": {
+    "route": "products.html?cat=consumables",
+    "cardsReviewed": 16,
+    "viewportCssPixels": "363x907",
+    "imageFrameCssPixels": "286x214.5",
+    "visualResult": "All 16 cards visually show the product crop on white with no additional Sahand logo overlay; vendor/model accuracy is not implied.",
+    "evidence": "downloads/consumables-public-full-qa-2026-12-13.jpg",
+    "evidenceSha256": "716EBCBF591E2011921F5177E8E216C1679FCCE21EFD37D81A37D6635FD269BE"
+  },
   "ml007CardRasterHotfix2026-12-13": {
     "code": "ML-007",
     "previousCardSource": "assets/repaired/ML-007-clean-v2.svg",
