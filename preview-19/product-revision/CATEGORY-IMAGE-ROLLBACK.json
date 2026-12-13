@@ -1,4 +1,21 @@
 {
+  "preview19Checkpoint2026-12-14": {
+    "publishedCommit": "f9b97d194c65b5b21b2294c8205e93416ad56bbf",
+    "pagesAction": {
+      "id": 49178409058,
+      "conclusion": "success"
+    },
+    "visualQa": {
+      "productCode": "CL-002",
+      "page": "products.html?cat=cleaning and product.html?code=CL-002",
+      "viewportCssPixels": "363x907",
+      "result": "Card image appeared after the card entered the viewport and lazy loading settled; public detail page image was visually present.",
+      "screenshot": "product-revision/downloads/cleaning-category-CL002-mobile-public-qa-2026-12-14.png",
+      "screenshotSha256": "BDDC3D2C7FAF20CC3D9E24EDD5EF7BEEA7FC979EDA4D8A599660ECA68C306CC5",
+      "limitations": "Single product visual check at narrow viewport; not desktop QA and not confirmation of exact model identity for AI-assisted cleaning illustrations."
+    },
+    "rollback": "This checkpoint adds QA evidence only. No product image mapping changed. Preserve the screenshot and use the individual image rollback records for any product asset changes."
+  },
   "ml004ArchiveReview2026-12-14": {
     "productCode": "ML-004",
     "reviewedSources": [
