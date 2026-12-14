@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#fff"/>
+  <image href="CP-TRA-source-2026-12-14.png" x="0" y="100" width="1200" height="1000" preserveAspectRatio="xMidYMid meet"/>
+  <path fill="#fff" d="M0 100h500v110H0zM870 100h330v90H870z"/>
+</svg>
