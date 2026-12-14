@@ -3326,6 +3326,17 @@
       "desktopCardFrame": "248x260px for all 97 cards",
       "mobileCardFrame": "341x260px",
       "horizontalOverflow": false,
+      "publication": {
+        "commit": "b04195c59be6bceea21b1bda26798b12147454cc",
+        "pagesRun": "49190858630",
+        "result": "success"
+      },
+      "publicVisualQa": {
+        "route": "products.html?cat=marking",
+        "viewport": "mobile 334 CSS px content width",
+        "result": "All nine product frames measured 314x260px with no horizontal overflow. Scrolled public screenshot visually confirmed ML-002 and ML-005 product images; all inspected image elements eventually loaded at 1254px natural width.",
+        "limitations": "Desktop public viewport QA and visual inspection of every marking item remain pending; desktop layout was verified locally only."
+      },
       "evidence": "product-revision/downloads/*-desktop-first-row-local-qa-2026-12-14.png; marking-desktop-frames-fixed-local-qa-2026-12-14.png",
       "note": "Existing files with public-qa in their names were captured locally; they are retained as-is. The marking screenshot is copied under a correctly labeled local-qa filename. Public post-deployment visual QA remains required."
     },
