@@ -2,7 +2,7 @@
 
 ## به‌روزرسانی CP-TRA — ۱۴ دسامبر ۲۰۲۶
 
-برای کارت CP-TRA یک SVG product-only در Preview 19 ساخته و محلی دیداری بررسی شد؛ source و تصویر صفحهٔ جزئیات حفظ شده‌اند. این تغییر در انتظار انتشار است؛ پس از آن در کاتالوگ عمومی دستهٔ head کنترل بصری انجام بده. اطلاعات فایل، hash و rollback در `AI-HANDOFF.md` و manifest با کلید `cpTraCardProductOnly2026-12-14` ثبت است.
+برای کارت CP-TRA یک SVG product-only در Preview 19 ساخته و محلی و عمومی دیداری بررسی شد؛ source و تصویر صفحهٔ جزئیات حفظ شده‌اند. commit `eebd28f5fbd2ac7f53c49e085a0710ababfe9d17` و Pages run `49193022820` موفق‌اند. اطلاعات فایل، hash، screenshot و rollback در `AI-HANDOFF.md` و manifest با کلید `cpTraCardProductOnly2026-12-14` ثبت است.
 
 ## وضعیت قطعی تا ۱۴ دسامبر ۲۰۲۶
 

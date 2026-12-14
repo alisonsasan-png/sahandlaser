@@ -3358,7 +3358,17 @@
       "file": "assets/repaired/parts-clean/CP-TRA-card-product-only-v1.svg",
       "sha256": "FABF261B788FD11D83E03021B7E5CAB07E400A25312D4C025E877BD9CACF1457",
       "method": "SVG composition on white using the preserved source raster. Opaque white masks cover the embedded legacy logo and heading; the product pixels remain unchanged. Applied only through productCardImageOverrides so the product detail route keeps its previous image.",
-      "visualQa": "Local browser rendered the SVG and actual head-category card. Confirmed the complete TRA cutting head on white, no old Sahand logo/title overlaid, and a 314x260px product frame. Card capture: product-revision/downloads/CP-TRA-head-card-local-qa-2026-12-14.png (SHA-256 A18E63FD4B5891435FC62AFBC052B0362CB14F6635274BE281660581B470450C). Isolated SVG capture: product-revision/downloads/CP-TRA-product-only-local-qa-2026-12-14.png."
+      "visualQa": "Local browser rendered the SVG and actual head-category card. Confirmed the complete TRA cutting head on white, no old Sahand logo/title overlaid, and a 314x260px product frame. Local card capture: product-revision/downloads/CP-TRA-head-card-local-qa-2026-12-14.png (SHA-256 A18E63FD4B5891435FC62AFBC052B0362CB14F6635274BE281660581B470450C). Isolated SVG capture: product-revision/downloads/CP-TRA-product-only-local-qa-2026-12-14.png.",
+      "publicVerification": {
+        "commit": "eebd28f5fbd2ac7f53c49e085a0710ababfe9d17",
+        "pagesRun": "49193022820",
+        "result": "success",
+        "route": "products.html?cat=head",
+        "viewport": "mobile 348 CSS px viewport",
+        "resultDetails": "Public card displayed the product-only SVG, white background, and full TRA head; frame measured 314x260px with no horizontal overflow. SVG and copied source PNG returned HTTP 200.",
+        "capture": "product-revision/downloads/CP-TRA-head-card-public-qa-2026-12-14.png",
+        "captureSha256": "A18E63FD4B5891435FC62AFBC052B0362CB14F6635274BE281660581B470450C"
+      }
     },
     "rollback": "Remove only productCardImageOverrides['CP-TRA'] from preview-19/app.js; restore HTML app.js cache references and versionedImageUrl token to 19-image-corrections-20261214d. Retain both source copy and SVG derivative; do not alter the detail image or delete any original.",
     "remaining": "After publishing, verify the public head catalog CP-TRA card visually. This fix addresses only the CP-TRA card; it does not confirm or fix all middle-menu images."
