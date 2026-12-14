@@ -3295,5 +3295,23 @@
     "finalVerifier": "97 products; no duplicate codes; zero effective broken product/card/drawing/nested-SVG paths; 13 products with empty structured specs; 44 malformed or mislabeled catalog assets are unreferenced and preserved.",
     "rollback": "No product or image changes in this stage; no operational rollback required. To revert this stage's documentation only, remove this manifest record and stage 61 entries in the daily log, AI-HANDOFF, and manager report. Preserve all source assets and previous records.",
     "remaining": "Desktop and per-product visual QA, full product SEO review, authoritative SKU/model mappings for disputed cleaning and CT/WL/ML items, and source-backed missing specs/drawings remain open. Do not infer engineering dimensions from appearance."
+  },
+  "continuationStatusCorrection2026-12-14": {
+    "date": "2026-12-14",
+    "scope": "Preview 19 operational documentation only",
+    "issue": "NEXT-SESSION-PROMPT.md named an outdated latest commit and Pages run.",
+    "verifiedSnapshot": {
+      "commit": "b24e1912f28c9440e280c890bcc009b63e22c5a9",
+      "pagesRun": "49185685123",
+      "pagesResult": "success"
+    },
+    "correctionPublication": {
+      "commit": "dee3bd86115ba76752762a63c4cb72080d37bce6",
+      "pagesRun": "49186307395",
+      "pagesResult": "success"
+    },
+    "verification": "Public NEXT-SESSION-PROMPT.md normalized text matched local after publication. Manager report records the updated publication and remaining blockers.",
+    "rollback": "Documentation-only change. Revert the referenced commits or restore the prior report text; no product mappings/assets changed. Preserve all untracked user files and source assets.",
+    "remaining": "13 empty structured-spec records, 44 unreferenced malformed/mislabeled assets retained, authoritative SKU/photo validation, four missing model drawings, desktop/per-product/SEO visual QA."
   }
 }
