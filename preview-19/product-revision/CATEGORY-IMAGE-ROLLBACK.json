@@ -1,4 +1,30 @@
 {
+  "catalogArtworkFinal20261214f": {
+    "base": "1ab63ab",
+    "version": "20261214f",
+    "images": [
+      {
+        "code": "CP-TRA",
+        "previous": "assets/repaired/parts-clean/CP-TRA-card-product-only-v1.svg",
+        "file": "assets/repaired/parts-clean/CP-TRA-card-v2.png",
+        "sha256": "D740F9A4660093BBA0C6C617C1449277703DB1E1D50BFEADA2C38BB2832E9EDD"
+      },
+      {
+        "code": "CP-TRA",
+        "previous": "../CP-TRA.png",
+        "file": "assets/repaired/parts-clean/CP-TRA-detail-v2.png",
+        "sha256": "7C137AD7702D3DCF20B771CF77D0401272314248051092C8EDE0C87532F96252"
+      },
+      {
+        "code": "FS006",
+        "previous": "../assets/images/catalog/Raycus 3000 وات - FS006.jpg",
+        "file": "assets/repaired/category-logo-refresh/FS006-RFL-C3000S-CE-official-composite-v2.png",
+        "sha256": "17039B803A1A5B13A01B16546815C85509088D58C4A9367E18D821F64E778FEB"
+      }
+    ],
+    "qa": "در بازبینی دقیق‌تر مشخص شد پوشش سفید نسخهٔ اول بخشی از دهانهٔ هد را پنهان کرده بود. برش اصلاح شد؛ کارت فقط هد و جزئیات نشان کوچک سهند را دارد. برای FS006 از عکس رسمی ریکاس با وضوح اصلی ۴۴۷×۲۷۳ استفاده شد؛ وضوح عکس با اندازهٔ بوم فرق دارد. هر سه خروجی PNG روی بوم سفید ۱۲۰۰×۱۲۰۰ در اندازهٔ ۴۶۰ پیکسل بازبینی شدند. تصاویر مرورگر قبلی مربوط به نسخهٔ قبلی‌اند. از میان ۹۷ صفحهٔ ثابت، پس از اصلاح اولیهٔ دو محصول، ۹۰ نشانی تصویر با نشانی نهایی متفاوت بود و ۹۷ توضیح اشتراک‌گذاری وجود نداشت. اکنون نام، کد، نشانی تصویر در OG و JSON-LD، وجود توضیح و noindex هر ۹۷ صفحه کنترل شد. این آزمون نمایش در پیام‌رسان یا تطبیق مدل را اثبات نمی‌کند.",
+    "rollback": "ادامه: نسخهٔ عمومی را با فایل‌های انتشار 20261214f بسنج؛ کارت و جزئیات هر دو کد و خانواده‌ها را در دسکتاپ و موبایل ببین. ۱۳ مشخصات فنی، نقشه‌های WELD-2000، WELD-3000، ML-006 و ML-007 و تطبیق بدنهٔ CL-003 سند معتبر می‌خواهند. برای بازگشت هر کد، نگاشت و اطلاعات اشتراک‌گذاری همان کد را از 1ab63ab برگردان، کش را تازه کن و اصل‌ها را نگه دار."
+  },
   "cleaningImageSizeOptimization2026-12-14": {
     "scope": "Five cleaning-category card/detail images in Preview 19 only",
     "method": "Encoded the existing 1254x1254 white-background AI-assisted PNG artwork as JPEG quality 92; did not regenerate or alter composition. Added versioned SVG wrappers preserving the existing small upper-left official logo overlay. Original PNGs and v1 SVG wrappers remain unchanged.",
@@ -3340,9 +3366,9 @@
       "evidence": "product-revision/downloads/*-desktop-first-row-local-qa-2026-12-14.png; marking-desktop-frames-fixed-local-qa-2026-12-14.png",
       "note": "Existing files with public-qa in their names were captured locally; they are retained as-is. The marking screenshot is copied under a correctly labeled local-qa filename. Public post-deployment visual QA remains required."
     },
-    "investigation": "Root CP-TRA.png is a composite source image with the legacy Sahand logo and TRA heading baked into pixels; no code-added overlay was established, so no image was replaced. FS006 public image loads but contains a promotional caption; the exact RFL-C3000S-CE official candidate remains deferred in quarantine pending adequate visual quality and framing.",
+    "investigation": "Root CP-TRA.png is a composite source image with the legacy Sahand logo and TRA heading baked into pixels; its card now has a product-only derivative. FS006 previously had a captioned active image; the official RFL-C3000S-CE source has since been tested in the real card and activated in a separate record.",
     "rollback": "Remove only the grouped-product-width-fix style insertion from preview-19/app.js and restore the previous app cache token in HTML. Keep all screenshots, source assets, and user files.",
-    "remaining": "Public desktop QA and visual inspection of every category/product remain. Resolve FS006 image caption/source quality, verify all product SKU-image mappings and detail/family views, fill only source-backed missing specs, and produce missing model-specific drawings."
+    "remaining": "Public desktop QA and visual inspection of every category/product remain. Verify all product SKU-image mappings and detail/family views, fill only source-backed missing specs, and produce missing model-specific drawings."
   },
   "cpTraCardProductOnly2026-12-14": {
     "date": "2026-12-14",
@@ -3371,6 +3397,28 @@
       }
     },
     "rollback": "Remove only productCardImageOverrides['CP-TRA'] from preview-19/app.js; restore HTML app.js cache references and versionedImageUrl token to 19-image-corrections-20261214d. Retain both source copy and SVG derivative; do not alter the detail image or delete any original.",
-    "remaining": "After publishing, verify the public head catalog CP-TRA card visually. This fix addresses only the CP-TRA card; it does not confirm or fix all middle-menu images."
+    "remaining": "This fix addresses only the CP-TRA card; it does not confirm or fix all middle-menu images."
+  },
+  "fs006OfficialRaycusImage2026-12-14": {
+    "date": "2026-12-14",
+    "scope": "FS006 RFL-C3000S-CE product image and card, Preview 19 only",
+    "issue": "The active FS006 photo contained a promotional caption beneath the device, contrary to the product-image standard.",
+    "officialSource": {
+      "url": "https://en.raycuslaser.com/upload/20250715/1j06ghffk1hq31cklo.png",
+      "asset": "assets/repaired/category-logo-refresh/FS006-RFL-C3000S-CE-official-source-v1.png",
+      "bytes": 77608,
+      "dimensions": "447x273",
+      "sha256": "6EC7B62FF43F261456EE8487E0DF8AB212CDC86D6AB28D14DF4B037674E45C8F",
+      "verification": "Downloaded the official URL and confirmed byte count and SHA-256 match the retained quarantine candidate exactly. The device bears the RFL-C3000S CE model marking and Raycus brand physically on its enclosure."
+    },
+    "replacement": {
+      "file": "assets/repaired/category-logo-refresh/FS006-RFL-C3000S-CE-official-composite-v2.svg",
+      "sha256": "22094862C7785933BD3F71141EB4BB31883E054EB0A1EF7183816BE15982760A",
+      "method": "SVG on white with a small official Sahand logo in the upper-left and the exact manufacturer image. The graphic does not add a promotional caption. Activated as imageOverrides.FS006; original catalog image and quarantine candidate remain untouched.",
+      "localQa": "Local category card shows the source on white with logo in the upper-left; frame 314x260px. Capture product-revision/downloads/FS006-Raycus-official-local-qa-2026-12-14.png (SHA-256 B15DDD6FBFE7A0720DC1277A811ADCC832E716620CFE741836F5A28511B5D277). Mobile detail-page hero also visually confirmed the exact source and title: product-revision/downloads/FS006-Raycus-official-detail-local-qa-2026-12-14.png (SHA-256 60F309B843FA939F93CC8A48DA752C103C58DD05C891D529C44CE3076DAD73DC)."
+    },
+    "cacheVersion": "19-image-corrections-20261214f",
+    "rollback": "Remove only imageOverrides.FS006 from preview-19/app.js; restore HTML app.js references and versionedImageUrl to 19-image-corrections-20261214e. Keep the active candidate SVG, copied official source, quarantine source, and former product image.",
+    "remaining": "Publish and visually verify the public source/category and product-detail images. The raster is 447x273px; confirm it remains acceptable at desktop detail scale before considering this work fully finished."
   }
 }

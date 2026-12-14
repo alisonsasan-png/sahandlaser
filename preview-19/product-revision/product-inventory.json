@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T07:16:27.582Z",
+  "generatedAt": "2026-12-14T04:58:30.390Z",
   "preview": "preview-19",
   "categories": {
     "cutting": "برش لیزر فایبر",
@@ -211,7 +211,7 @@
       "specCount": 0,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "assets/repaired/cutting-logo-refresh-20261213/CT-008-clean-v1.svg",
+      "effectiveImage": "assets/repaired/category-logo-refresh-20261213/CT-008-CUT-6020-CABIN-DOUBLE-clean-v1.svg",
       "baselineImage": "../assets/images/catalog/%DA%A9%D8%A7%D8%A8%DB%8C%D9%86%E2%80%8C%D8%AF%D8%A7%D8%B1%20%D8%AD%D8%B1%D9%81%D9%87%E2%80%8C%D8%A7%DB%8C%203015%20%D8%A8%D8%A7%20%D8%B1%D9%88%D8%AA%D8%A7%D8%B1%DB%8C%20-%20CUT-3015-CABIN-PRO-ROTARY.jpg",
       "dataImage": "../CT-008.png",
       "baselineDrawings": [],
@@ -622,7 +622,7 @@
       "specCount": 0,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "assets/repaired/ML-007-clean-v2.svg",
+      "effectiveImage": "assets/repaired/ML-007-photo-clean-v1.svg",
       "baselineImage": "../assets/images/catalog/MARK-DESKTOP-FIBER_0032.jpg",
       "dataImage": "../assets/images/catalog/MARK-DESKTOP-FIBER_0032.jpg",
       "baselineDrawings": [
@@ -663,16 +663,18 @@
       "categoryFa": "تمیزکاری لیزری",
       "image": "../assets/images/catalog/CL-001_0001.jpg",
       "drawings": [],
-      "specCount": 1,
+      "specCount": 2,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "assets/repaired/cleaning-image-refresh-20261213/CL-001-clean-v1.svg",
+      "effectiveImage": "assets/repaired/cleaning-image-refresh-20261213/CL-001-clean-v2.svg",
       "baselineImage": "../assets/images/catalog/CL-001_0001.jpg",
       "dataImage": "../assets/images/catalog/CL-001_0001.jpg",
       "baselineDrawings": [],
       "baselineCategory": "cleaning",
       "dataDrawings": [],
-      "effectiveDrawings": [],
+      "effectiveDrawings": [
+        "assets/repaired/cleaning-dimensions/CL-001-dimensions-v1.svg"
+      ],
       "dataCategory": "cleaning"
     },
     {
@@ -684,10 +686,10 @@
       "drawings": [
         "../assets/images/catalog/CL-002_0002.jpg"
       ],
-      "specCount": 1,
+      "specCount": 2,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "assets/repaired/cleaning-image-refresh-20261213/CL-002-clean-v1.svg",
+      "effectiveImage": "assets/repaired/cleaning-image-refresh-20261213/CL-002-clean-v2.svg",
       "baselineImage": "../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%D8%A7%D9%84%D8%B3%DB%8C%20300%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-300W.jpg",
       "dataImage": "../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%D8%A7%D9%84%D8%B3%DB%8C%20300%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-300W.jpg",
       "baselineDrawings": [
@@ -697,7 +699,9 @@
       "dataDrawings": [
         "../assets/images/catalog/CL-002_0002.jpg"
       ],
-      "effectiveDrawings": [],
+      "effectiveDrawings": [
+        "assets/repaired/cleaning-dimensions/CL-002-dimensions-v1.svg"
+      ],
       "dataCategory": "cleaning"
     },
     {
@@ -707,16 +711,18 @@
       "categoryFa": "تمیزکاری لیزری",
       "image": "assets/repaired/ef4eb6a8fbe2cf1a90.jpg",
       "drawings": [],
-      "specCount": 1,
+      "specCount": 2,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "assets/repaired/cleaning-image-refresh-20261213/CL-003-clean-v1.svg",
+      "effectiveImage": "assets/repaired/cleaning-image-refresh-20261213/CL-003-clean-v2.svg",
       "baselineImage": "assets/repaired/ef4eb6a8fbe2cf1a90.jpg",
       "dataImage": "assets/repaired/ef4eb6a8fbe2cf1a90.jpg",
       "baselineDrawings": [],
       "baselineCategory": "cleaning",
       "dataDrawings": [],
-      "effectiveDrawings": [],
+      "effectiveDrawings": [
+        "assets/repaired/cleaning-dimensions/CL-002-dimensions-v1.svg"
+      ],
       "dataCategory": "cleaning"
     },
     {
@@ -729,10 +735,10 @@
         "../assets/images/catalog/CL-004_0003.jpg",
         "../assets/images/catalog/CL-004_0004.jpg"
       ],
-      "specCount": 1,
+      "specCount": 2,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "assets/repaired/cleaning-image-refresh-20261213/CL-004-clean-v1.svg",
+      "effectiveImage": "assets/repaired/cleaning-image-refresh-20261213/CL-004-clean-v2.svg",
       "baselineImage": "../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%DB%8C%D9%88%D8%B3%D8%AA%D9%87%202000%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-2000W.jpg",
       "dataImage": "../assets/images/catalog/%D8%AA%D9%85%DB%8C%D8%B2%DA%A9%D8%A7%D8%B1%DB%8C%20%D9%84%DB%8C%D8%B2%D8%B1%DB%8C%20%D9%BE%DB%8C%D9%88%D8%B3%D8%AA%D9%87%202000%20%D9%88%D8%A7%D8%AA%20-%20CLEAN-2000W.jpg",
       "baselineDrawings": [
@@ -744,7 +750,9 @@
         "../assets/images/catalog/CL-004_0003.jpg",
         "../assets/images/catalog/CL-004_0004.jpg"
       ],
-      "effectiveDrawings": [],
+      "effectiveDrawings": [
+        "assets/repaired/cleaning-dimensions/CL-004-dimensions-v1.svg"
+      ],
       "dataCategory": "cleaning"
     },
     {
@@ -1194,7 +1202,7 @@
       "specCount": 14,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../assets/images/catalog/Raycus%203000%20%D9%88%D8%A7%D8%AA%20-%20FS006.jpg",
+      "effectiveImage": "assets/repaired/category-logo-refresh/FS006-RFL-C3000S-CE-official-composite-v2.png",
       "baselineImage": "../assets/images/catalog/Raycus%203000%20%D9%88%D8%A7%D8%AA%20-%20FS006.jpg",
       "dataImage": "../assets/images/catalog/Raycus%203000%20%D9%88%D8%A7%D8%AA%20-%20FS006.jpg",
       "baselineDrawings": [],
@@ -1403,7 +1411,7 @@
       "specCount": 4,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "../CP-TRA.png",
+      "effectiveImage": "assets/repaired/parts-clean/CP-TRA-detail-v2.png",
       "baselineImage": "../CP-TRA.png",
       "dataImage": "../CP-TRA.png",
       "baselineDrawings": [],
@@ -1690,7 +1698,7 @@
       "specCount": 2,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "assets/product-main/MK-FIBER-GENERIC-main.jpg",
+      "effectiveImage": "assets/repaired/MK-FIBER-GENERIC-main-clean-v1.svg",
       "baselineImage": "../assets/images/catalog/MARK-PORTABLE-BLUE_0034.png",
       "dataImage": "assets/product-main/MK-FIBER-GENERIC-main.jpg",
       "baselineDrawings": [],
@@ -1699,7 +1707,7 @@
         "assets/product-main/MK-FIBER-GENERIC-dimensions.svg?v=19-marking-fiber-dimensions-4"
       ],
       "effectiveDrawings": [
-        "assets/repaired/MK-FIBER-GENERIC-dimensions-embedded-v1.svg"
+        "assets/repaired/MK-FIBER-GENERIC-dimensions-embedded-v2.svg"
       ],
       "dataCategory": "marking"
     },
@@ -1794,7 +1802,7 @@
       "specCount": 4,
       "hasDescription": true,
       "hasApplications": true,
-      "effectiveImage": "assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-clean-v1.svg",
+      "effectiveImage": "assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-clean-v2.svg",
       "baselineImage": "assets/repaired/7c12759858e2bc6d98.jpg",
       "dataImage": "assets/repaired/7c12759858e2bc6d98.jpg",
       "baselineDrawings": [],
@@ -2032,6 +2040,6 @@
       "dataCategory": "cutting"
     }
   ],
-  "effectiveImageCacheVersion": "19-image-corrections-20261213m",
+  "effectiveImageCacheVersion": "19-image-corrections-20261214f",
   "baselineGeneratedAt": "2026-11-28T10:40:27.556Z"
 }

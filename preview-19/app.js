@@ -76,6 +76,8 @@
     'FS003': 'assets/repaired/category-logo-refresh/FS003-catalog-clean-v2.png',
     'FS004': 'assets/repaired/category-logo-refresh/FS004-catalog-clean-v2.png',
     'FS005': 'assets/repaired/category-logo-refresh/FS005-catalog-clean-v2.png',
+    'FS006': 'assets/repaired/category-logo-refresh/FS006-RFL-C3000S-CE-official-composite-v2.png',
+    'CP-TRA': 'assets/repaired/parts-clean/CP-TRA-detail-v2.png',
     'FS007': 'assets/repaired/category-logo-refresh/FS007-RFL-C4000S-CE-official-composite-v1.png',
     'FS008': 'assets/repaired/category-logo-refresh/FS008-RFL-C6000S-HP-official-composite-v1.png',
     'SRC-RAY-C3000S': 'assets/repaired/category-logo-refresh/FS006-RFL-C3000S-HP-clean-v1.png',
@@ -156,7 +158,7 @@
     'CP-LENS-BLT': 'assets/repaired/logo-standardized/CP-LENS-BLT-card-product-only-v1.svg',
     'CP-LENS-RAY': 'assets/repaired/logo-standardized/CP-LENS-RAY-card-product-only-v1.svg',
     'CP-LENS-WSX': 'assets/repaired/logo-standardized/CP-LENS-WSX-card-product-only-v1.svg',
-    'CP-TRA': 'assets/repaired/parts-clean/CP-TRA-card-product-only-v1.svg'
+    'CP-TRA': 'assets/repaired/parts-clean/CP-TRA-card-v2.png'
   };
   const drawingOverrides = {
     'MK-FIBER-GENERIC': ['assets/repaired/MK-FIBER-GENERIC-dimensions-embedded-v2.svg'],
@@ -348,7 +350,7 @@
     layers:'m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 5 9 5 9-5'
   };
   const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${iconPaths[name]||iconPaths.layers}"/></svg>`;
-  function versionedImageUrl(src){const url=new URL(src,document.baseURI);if(url.origin!==location.origin)return src;url.searchParams.set('v','19-image-corrections-20261214e');return url.href;}
+  function versionedImageUrl(src){const url=new URL(src,document.baseURI);if(url.origin!==location.origin)return src;url.searchParams.set('v','19-image-corrections-20261214f');return url.href;}
   function imageAsset(src,alt,eager=false){const url=versionedImageUrl(src);if(/\.svg(?:[?#]|$)/i.test(src)){const attribute=eager?'data':'data-src';return `<object class="product-art" ${attribute}="${E(url)}" type="image/svg+xml" role="img" aria-label="${E(alt)}" tabindex="-1"></object>`;}return `<img class="product-art" src="${E(url)}" alt="${E(alt)}" loading="${eager?'eager':'lazy'}" ${eager?'fetchpriority="high"':''} decoding="async">`;}
   document.head.insertAdjacentHTML('beforeend','<style id="drawing-svg-object-layout">.drawing-grid object{display:block;width:100%;height:auto;min-width:0;min-height:0;border:0;background:#fff}</style>');
   document.head.insertAdjacentHTML('beforeend','<style id="preview-svg-object-layout">.image-frame>.product-art{display:block;flex:1 1 auto;align-self:stretch;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:#fff;pointer-events:none}.image-frame>object.product-art{border:0}#image-dialog>object{display:block;width:100%;height:85vh;max-height:85vh;object-fit:contain;padding:35px;border:0;background:#fff}</style>');
