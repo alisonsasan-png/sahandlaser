@@ -1,5 +1,11 @@
 # گزارش اجرایی Preview 19 — ۱۳ دسامبر ۲۰۲۶
 
+## تأیید عمومی OG، فرم و سبد — ۱۴ دسامبر ۲۰۲۶
+
+- commit `fc2f55fb24e0a4229a137dbd1d7336477ab71709` / Pages action `49183561964` موفق شد. public CL-002: og:description با meta description برابر، og:title مطابق عنوان، og:image دارای token `19-image-corrections-20261214c` و `robots=noindex,follow`.
+- فرم عمومی contact دارای چهار فیلد required نام، تلفن، شهر و آدرس و سه کانال wa/eitaa/bale است. بدون کلیک روی ارسال، ارسال پیام یا انتقال داده انجام نشد.
+- public و local basket smoke: CL-002 به سبد اضافه شد، نمایش شمارنده/عنوان تأیید شد، سپس حذف شد و حالت خالی برگشت. شاهد و محدودیت‌ها در manifest با کلید `preview19InquirySmoke2026-12-14` ثبت‌اند.
+
 ## QA عمومی و metadata — ۱۴ دسامبر ۲۰۲۶
 
 - انتشار تصاویر کم‌حجم cleaning: commit `c5634872912a64ad46362be7d4e3b5cc2ac8f59e`، Pages action `49181611609` موفق.

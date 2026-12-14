@@ -58,8 +58,14 @@
     "change": "updatePageMeta now creates the missing og:description element before setting the route-specific description. The preview robots noindex,follow directive is unchanged.",
     "cacheVersion": "19-image-corrections-20261214c",
     "localQa": {"page":"product.html?code=CL-002","ogDescriptionMatchesMetaDescription":true,"productTitleAndOgTitleMatch":true,"robots":"noindex,follow"},
-    "publicQa": "Pending deployment of the cache-version-c commit.",
+    "publicQa": {"commit":"fc2f55fb24e0a4229a137dbd1d7336477ab71709","pagesAction":{"id":49183561964,"conclusion":"success"},"page":"product.html?code=CL-002","ogDescriptionMatchesMetaDescription":true,"productTitleAndOgTitleMatch":true,"ogImageUsesFreshCacheToken":true,"robots":"noindex,follow"},
     "rollback": "Restore the prior updatePageMeta function in preview-19/app.js, restore app cache token 19-image-corrections-20261214b, and run node preview-19/product-revision/bump-app-cache.mjs 19-image-corrections-20261214b. No product image mapping changes are involved."
+  },
+  "preview19InquirySmoke2026-12-14": {
+    "scope": "Preview 19 inquiry form and basket; no external message or form submission was sent.",
+    "publicQa": {"contactPage":"contact.html","formFound":true,"requiredFields":["name","phone","city","address"],"messageChannels":["wa","eitaa","bale"],"basketPage":"basket.html","addedProduct":"CL-002","itemVisibleInBasket":true,"removedItem":true,"emptyStateRestored":true},
+    "localQa": {"addedProduct":"CL-002","itemVisibleInBasket":true,"removedItem":true,"emptyStateRestored":true},
+    "limitations": "UI smoke check only; did not open a messaging app or transmit data."
   },
   "ml004ArchiveReview2026-12-14": {
     "productCode": "ML-004",

@@ -1146,3 +1146,6 @@ commit `c69e37ea0bb1b7b3f7a72e85263a9db90593b065` روی `main` سه شکست م
 ### 2026-12-14 — اصلاح metadata اشتراک‌گذاری محصول
 
 در public preview، title، description، og:title و og:image محصول تنظیم می‌شدند اما تگ `og:description` در HTML پایه وجود نداشت؛ در نتیجه توضیح اشتراک‌گذاری عملاً خالی می‌ماند. تابع مرکزی اکنون تگ را در صورت فقدان ایجاد می‌کند و مقدار route-specific را می‌نویسد. QA محلی CL-002 تطبیق og:description با description را نشان داد و `noindex,follow` پیش‌نمایش حفظ شد. cache token به `19-image-corrections-20261214c` تغییر کرد؛ public QA پس از انتشار pending است. جزئیات/rollback در manifest با کلید `preview19OgDescriptionFix2026-12-14` است.
+### 2026-12-14 — انتشار SEO و smoke-test فرم/سبد
+
+commit `fc2f55fb24e0a4229a137dbd1d7336477ab71709` و Pages action `49183561964` موفق شدند. در public product route CL-002، og:description با meta description برابر است، og:title با عنوان صفحه تطبیق دارد، og:image از cache token جدید استفاده می‌کند و `noindex,follow` حفظ شده است. در فرم تماس، چهار فیلد نام/تلفن/شهر/آدرس required و گزینه‌های wa/eitaa/bale موجود بودند. در public و local سبد، افزودن CL-002، نمایش در سبد و حذف تا بازگشت حالت خالی تست شد؛ ارسال فرم یا پیام واقعی انجام نشد. رکورد/محدودیت در manifest با کلید `preview19InquirySmoke2026-12-14` آمده است. QA desktop/SEO عمیق و تطبیق تصویرها با مدل دقیق هنوز باز هستند.
