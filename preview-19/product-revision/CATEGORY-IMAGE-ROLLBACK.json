@@ -17,7 +17,22 @@
       "viewportCssPixels": "363x907",
       "cardsVisuallyChecked": ["CL-001","CL-002","CL-003","CL-004","CLEAN-GENERIC"],
       "result": "All five product images rendered with white background and existing small logo overlay; no extra writing was visible. Lazy cards load when entering the intersection observer range.",
-      "limitations": "Images remain AI-assisted illustrations and have not been verified as exact manufacturer/SKU photographs. Public QA is pending deployment."
+      "limitations": "Images remain AI-assisted illustrations and have not been verified as exact manufacturer/SKU photographs. Desktop QA remains pending."
+    },
+    "publicVisualQa": {
+      "commit": "c5634872912a64ad46362be7d4e3b5cc2ac8f59e",
+      "pagesAction": {"id":49181611609,"conclusion":"success"},
+      "viewportCssPixels": "363x907",
+      "method": "Scrolled each card into view and waited five seconds for its lazy-loaded artwork before capture.",
+      "assets": [
+        {"code":"CL-001","screenshot":"product-revision/downloads/cleaning-CL-001-mobile-public-qa-2026-12-14.png","screenshotSha256":"D1E2A43DBA9FEF256CCBAABFD09E2D191823C4FD76CFABA4F28BAEFF823F0EF6","publicSvgSha256":"8372909E657473EBF9DA679A9D44B84E6304AB039E0FAF5D42FE7D513509E890","publicJpegSha256":"B22981DB7BDC2622833F44CB8D157338056716BA917D69532865885127EC0F92"},
+        {"code":"CL-002","screenshot":"product-revision/downloads/cleaning-CL-002-mobile-public-qa-2026-12-14.png","screenshotSha256":"ED16801B5AB0ABFAFD47B6642F93481BFFFAA6F74769D54E2F5198D0A35125FC","publicSvgSha256":"5BEEE53237203B955C4257333EB08FC4A432538C067740876B9D8B3A68C67C87","publicJpegSha256":"056BA62A51D5EFD6FCF72372B69371A74767805CEB86FDF57F550F962EA4B4CF"},
+        {"code":"CL-003","screenshot":"product-revision/downloads/cleaning-CL-003-mobile-public-qa-2026-12-14.png","screenshotSha256":"EAD1B8180C1A69C72854DEA8156BB24C3628BC11FF017EE07AB2181142C8E12F","publicSvgSha256":"4A7A4F4245146E3ABF58ED5E29130A17008313B4B01B7C598A56642A6C033248","publicJpegSha256":"E2AB2FFE21E6D73BB5E0C17C88278110CCB889537FB85F04F4C96040FB83B921"},
+        {"code":"CL-004","screenshot":"product-revision/downloads/cleaning-CL-004-mobile-public-qa-2026-12-14.png","screenshotSha256":"9A8058A803B80D8FAEED52B762AE8E9A17DA6F4B47268E237D6D773CF8C1A112","publicSvgSha256":"F58DA6AF66B4E94A0C8034B79B5C7E822C91F7FAD6243DDAA2D34E356FAB58A9","publicJpegSha256":"CB5FE30BC907A4006FBF6F252D50B7DF2B01E3BECE0DA46439A33D48153A3CA8"},
+        {"code":"CLEAN-GENERIC","screenshot":"product-revision/downloads/cleaning-CLEAN-GENERIC-mobile-public-qa-2026-12-14.png","screenshotSha256":"D835BDA5BCA1891A157D6554F3A4672DA0BB158ED30D3A1662CC39300796E87D","publicSvgSha256":"3363ADEF9706A95DABD30C25BCF3607E3C50496BF44224284A7138AD5671AC9F","publicJpegSha256":"A561A95B12B112CB4E4D8137B2F33FB075F16AE05DAD7858596A35CE7FFB3058"}
+      ],
+      "result": "All five public cards visibly loaded on white backgrounds with the small logo overlay, without additional copy on the artwork; public SVG/JPEG SHA-256 hashes exactly match local files.",
+      "limitations": "Narrow mobile viewport only; exact model/brand identity of the AI-assisted artworks and desktop layout remain unverified."
     },
     "rollback": "In preview-19/app.js restore the five cleaning imageOverrides entries to their previous v1 SVG paths listed above, change versionedImageUrl cache token to 19-image-corrections-20261214a, and run node preview-19/product-revision/bump-app-cache.mjs 19-image-corrections-20261214a. Keep every original PNG, v1 wrapper, q92 JPEG and v2 wrapper."
   },
@@ -37,6 +52,14 @@
       "limitations": "Single product visual check at narrow viewport; not desktop QA and not confirmation of exact model identity for AI-assisted cleaning illustrations."
     },
     "rollback": "This checkpoint adds QA evidence only. No product image mapping changed. Preserve the screenshot and use the individual image rollback records for any product asset changes."
+  },
+  "preview19OgDescriptionFix2026-12-14": {
+    "issue": "Product route changes og:description dynamically, but source HTML templates omit that meta element so the social description was absent.",
+    "change": "updatePageMeta now creates the missing og:description element before setting the route-specific description. The preview robots noindex,follow directive is unchanged.",
+    "cacheVersion": "19-image-corrections-20261214c",
+    "localQa": {"page":"product.html?code=CL-002","ogDescriptionMatchesMetaDescription":true,"productTitleAndOgTitleMatch":true,"robots":"noindex,follow"},
+    "publicQa": "Pending deployment of the cache-version-c commit.",
+    "rollback": "Restore the prior updatePageMeta function in preview-19/app.js, restore app cache token 19-image-corrections-20261214b, and run node preview-19/product-revision/bump-app-cache.mjs 19-image-corrections-20261214b. No product image mapping changes are involved."
   },
   "ml004ArchiveReview2026-12-14": {
     "productCode": "ML-004",

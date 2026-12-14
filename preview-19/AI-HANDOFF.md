@@ -1139,3 +1139,10 @@ commit `c69e37ea0bb1b7b3f7a72e85263a9db90593b065` روی `main` سه شکست م
 ### 2026-12-14 — بهینه‌سازی حجم تصاویر تمیزکاری
 
 پنج PNG فعالِ تمیزکاری ۷٬۵۷۲٬۴۶۷ بایت بودند و بارگیری lazy کارت‌ها پیش از پایان دریافت، سطح سفید خالی نشان می‌داد. از همان artworkها بدون تغییر چیدمان و با JPEG کیفیت ۹۲ مشتق ساختم؛ هر پنج فایل ۱۲۵۴×۱۲۵۴ باقی ماندند و مجموع rasterها به ۹۵۳٬۸۸۵ بایت (کاهش ۸۷٫۴٪) رسید. wrapperهای SVG تازه لوگوی کوچک فعلی را حفظ می‌کنند و فقط نگاشت پنج کد CL-001…CL-004 و CLEAN-GENERIC در `app.js` تغییر کرده؛ PNGها و wrapperهای قبلی دست‌نخورده‌اند. QA محلی موبایل هر پنج کارت را دیداری بررسی کرد. منبع تصاویر همچنان AI-assisted است و تطبیق قطعی مدل/توان تأیید نشده؛ QA عمومی پس از انتشار pending است. hashهای هر فایل، مسیر قبلی/جدید، cache token و rollback در manifest با کلید `cleaningImageSizeOptimization2026-12-14` ثبت شد.
+### 2026-12-14 — QA عمومی پنج تصویر تمیزکاری
+
+انتشار بهینه‌سازی commit `c5634872912a64ad46362be7d4e3b5cc2ac8f59e` در Pages action `49181611609` موفق شد. در صفحهٔ عمومی `products.html?cat=cleaning` هر پنج کارت را در viewport موبایل ۳۶۳×۹۰۷ دیداری بررسی کردم؛ هر تصویر پس از رسیدن به محدودهٔ lazy-load، زمینهٔ سفید، قاب ثابت و لوگوی کوچک جداگانهٔ بالا-چپ دارد و متن دیگری روی artwork دیده نمی‌شود. SHA-256 هر ۱۰ فایل SVG/JPEG عمومی دقیقاً با نسخهٔ محلی برابر است. پنج capture و hash آن‌ها در manifest ذیل `cleaningImageSizeOptimization2026-12-14.publicVisualQa` ثبت شده‌اند. QA دسکتاپ و تطبیق AI artworkها با عکس دقیق سازنده/مدل هنوز باز است.
+
+### 2026-12-14 — اصلاح metadata اشتراک‌گذاری محصول
+
+در public preview، title، description، og:title و og:image محصول تنظیم می‌شدند اما تگ `og:description` در HTML پایه وجود نداشت؛ در نتیجه توضیح اشتراک‌گذاری عملاً خالی می‌ماند. تابع مرکزی اکنون تگ را در صورت فقدان ایجاد می‌کند و مقدار route-specific را می‌نویسد. QA محلی CL-002 تطبیق og:description با description را نشان داد و `noindex,follow` پیش‌نمایش حفظ شد. cache token به `19-image-corrections-20261214c` تغییر کرد؛ public QA پس از انتشار pending است. جزئیات/rollback در manifest با کلید `preview19OgDescriptionFix2026-12-14` است.

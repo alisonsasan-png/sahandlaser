@@ -1,5 +1,11 @@
 # گزارش اجرایی Preview 19 — ۱۳ دسامبر ۲۰۲۶
 
+## QA عمومی و metadata — ۱۴ دسامبر ۲۰۲۶
+
+- انتشار تصاویر کم‌حجم cleaning: commit `c5634872912a64ad46362be7d4e3b5cc2ac8f59e`، Pages action `49181611609` موفق.
+- پنج کارت CL-001…CL-004 و CLEAN-GENERIC در public mobile viewport ۳۶۳×۹۰۷ دیداری بررسی شدند. هر کارت پس از ورود به محدودهٔ lazy-load بارگذاری شد؛ زمینه سفید، قاب ثابت و لوگوی کوچک بالا-چپ درست‌اند؛ نوشتهٔ دیگری روی artwork دیده نشد. hash عمومی SVG و JPEG هر مورد با فایل محلی برابر است. captureها و hashهایشان در manifest ثبت شده‌اند. این بررسی desktop یا تأیید هویت دقیق مدل را پوشش نمی‌دهد.
+- SEO smoke-check محصول CL-002 نشان داد meta title/description و og:title/og:image پویا هستند اما og:description در HTML پایه وجود نداشت. اصلاح مرکزی انجام و در local مرورگر تأیید شد؛ `noindex,follow` دست‌نخورده است. cache token `19-image-corrections-20261214c`؛ public deployment/QA هنوز pending است.
+
 ## بهینه‌سازی تصاویر تمیزکاری — ۱۴ دسامبر ۲۰۲۶
 
 - پنج PNG موجودِ category cleaning بدون تغییر حفظ شدند؛ برای هرکدام JPEG کیفیت ۹۲ ساخته و wrapper SVG جداگانهٔ v2 ایجاد شد. rasterها همان ۱۲۵۴×۱۲۵۴ هستند؛ مجموع حجم از ۷٬۵۷۲٬۴۶۷ به ۹۵۳٬۸۸۵ بایت (۸۷٫۴٪ کمتر) رسید.
