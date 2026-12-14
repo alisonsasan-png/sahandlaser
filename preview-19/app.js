@@ -44,7 +44,6 @@
   const imageOverrides = {
     'CN001': 'assets/repaired/parts-clean/CN001-clean-v2.svg',
     // TODO: Restore only after a code-specific catalog source verifies each model.
-    'CT-013': 'assets/repaired/parts-clean/CT-013-clean.svg',
     'CN006': 'assets/repaired/parts-clean/CN006-clean-v2.svg',
     'CN007': 'assets/repaired/parts-clean/CN007-clean-v2.svg',
     'CN013': 'assets/repaired/parts-clean/CN013-product-only-v2.svg',
@@ -96,18 +95,6 @@
     'CH-S&A-20000': 'assets/repaired/logo-standardized/CH-S&A-20000.svg',
     'CH-HANLI-6000': 'assets/repaired/logo-standardized/CH-HANLI-6000-v3.svg',
     'CH-HANLI-12000': 'assets/repaired/logo-standardized/CH-HANLI-12000-v3.svg',
-    'CT-004': 'assets/repaired/parts-clean/CT-004-clean.png',
-    'CT-006': 'assets/repaired/CT-006-6020-double-rotary-clean-v1.svg',
-    'CT-012': 'assets/repaired/CT-012-cabin-clean-v1.svg',
-    'CT-010': 'assets/repaired/CT-010-pending-model-logo-small-v1.svg',
-    'CT-001': 'assets/repaired/cutting-logo-refresh-20261213/CT-001-clean-v1.svg',
-    'CT-002': 'assets/repaired/cutting-logo-refresh-20261213/CT-002-clean-v1.svg',
-    'CT-003': 'assets/repaired/cutting-logo-refresh-20261213/CT-003-clean-v1.svg',
-    'CT-005': 'assets/repaired/cutting-logo-refresh-20261213/CT-005-clean-v1.svg',
-    'CT-007': 'assets/repaired/cutting-logo-refresh-20261213/CT-007-clean-v1.svg',
-    'CT-008': 'assets/repaired/category-logo-refresh-20261213/CT-008-CUT-6020-CABIN-DOUBLE-clean-v1.svg',
-    'CT-009': 'assets/repaired/cutting-logo-refresh-20261213/CT-009-clean-v1.svg',
-    'CT-011': 'assets/repaired/cutting-logo-refresh-20261213/CT-011-clean-v1.svg',
     'CL-001': 'assets/repaired/cleaning-image-refresh-20261213/CL-001-clean-v2.svg',
     'CL-002': 'assets/repaired/cleaning-image-refresh-20261213/CL-002-clean-v2.svg',
     'CL-003': 'assets/repaired/cleaning-image-refresh-20261213/CL-003-clean-v2.svg',
@@ -138,8 +125,6 @@
     'SRC-RAY-C4000S': 'assets/repaired/FS-C4000S-HP-clean-v1.svg'
   };
   const productCardImageOverrides = {
-    'CT-003': 'assets/repaired/parts-clean/CT-003-card-clean-v1.png',
-    'CT-013': 'assets/repaired/parts-clean/CT-013-card-clean-v2.png',
     'SRC-RAY-C4000S': 'assets/repaired/category-logo-refresh/SRC-RAY-C4000S-HP-card-clean-v2.png',
     'ML-007': 'assets/repaired/ML-007-photo-clean-v1.svg',
     'CP-CERAMIC': 'assets/repaired/parts-clean/CP-CERAMIC-card-product-only-v1.svg',
