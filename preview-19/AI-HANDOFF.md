@@ -1402,3 +1402,12 @@ commit `eb7733a` روی `main` پوش شد. راستی‌آزمایی زنده �
 - No runtime change in this round (no JS/CSS edit, no token bump).
 - Verified: a no-op run of `preview-sync` (same token) produced zero unintended diffs. Functional smoke test passed: header search, category filter (13 welding cards), compare (`?codes=`), basket add-to-inquiry (counter = ۱), quote dialog (8 fields), language switch. A first "broken image" scan was a false alarm — refs are percent-encoded and all resolve after `decodeURIComponent` (0 broken images, 0 broken drawings).
 - Rollback: delete `tools/preview-sync.cjs` and `NEXT-STEPS.md`. No files deleted; preview-19 untouched except this report + handoff.
+
+## 2026-12-15 (round 13) — اطلس فنی در ناوبری اصلی + بازرسی لینک‌ها
+
+- Request: «به ترتیب شروع کن انجام بده» — item 3 of the NEXT-STEPS list (surface the atlas in the primary nav), plus a full link audit.
+- Change: `preview-{21,22,23,24}/site-extra.js` (byte-identical) adds `navAtlas()` — injects `<a href="atlas.html">اطلس فنی</a>` into `#main-nav` after the gallery link (or before contact), with `aria-current="page"` on the atlas page. Idempotent; skips themes that already ship the link. Called from `enhance()`. This avoids editing `app.js`, whose cache token differs per preview.
+- Cache: `site-extra.js?` token `21-19` → `21-20` across 512 HTML files. `app.js` / `growth.css` untouched.
+- Verified: nav of all four previews now has 9 items incl. «اطلس فنی». `qa-layout` ALL CLEAN on index/atlas/products at 3 widths (the 9th item causes no overflow). Internal link crawl over 16 pages (index, catalog, category, product, atlas, articles, article, downloads, services, service, contact, chooser, compare, films, gallery, showroom): **0 broken links**. Skip-link confirmed (`#main` target exists).
+- Not done (needs owner): the home hero image. `view_image` is unavailable to me and the built-in `image_gen` tool is not present in this toolset, so I cannot judge or generate a better hero safely. Blocked on the owner supplying a photo or approving the CLI image-generation fallback (needs OPENAI_API_KEY).
+- Rollback: remove the `navAtlas()` call + function and set the token back to `21-19`. No files deleted; preview-19 untouched except this report + handoff.

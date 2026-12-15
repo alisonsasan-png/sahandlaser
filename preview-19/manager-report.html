@@ -602,5 +602,25 @@
       <p>این دور فقط فایل‌های ابزاری/مستندات اضافه کرده و هیچ کد اجرایی را تغییر نداده؛ برای بازگشت کافی است <code>tools/preview-sync.cjs</code> و <code>NEXT-STEPS.md</code> را حذف کنید. هیچ فایلی حذف نشد و Preview 19 دست‌نخورده ماند.</p>
     </div>
   </section>
+<section class="wrap section" id="preview-21-22-23-24-round13-2026-12-15">
+    <div class="section-head"><div><div class="kicker">ROUND 13 &middot; 2026-12-15</div><h2>دور سیزدهم — اطلس فنی در ناوبری و بازرسی سراسری</h2></div><p class="section-intro">لینک «اطلس فنی» به ناوبری اصلی هر چهار پیش‌نمایش اضافه شد (پیش‌تر فقط در پاورقی بود). این کار از طریق <code>site-extra.js</code> انجام شد تا نیازی به دست‌زدن به <code>app.js</code> و توکن آن نباشد. یک بازرسی سراسری هم انجام شد: صفر لینک شکسته، صفر تصویر شکسته. Preview 19 دست‌نخورده است (جز همین گزارش و <code>AI-HANDOFF.md</code>).</p></div>
+
+    <div class="panel"><h3>۱) تغییر</h3>
+      <p>تابع <code>navAtlas()</code> در <code>site-extra.js</code>: اگر <code>#main-nav</code> لینک <code>atlas.html</code> نداشته باشد، آن را بعد از «نمونه‌کارها» (یا پیش از «تماس») درج می‌کند و در صفحهٔ اطلس <code>aria-current="page"</code> می‌گذارد. ایدمپوتنت است و در تم‌هایی که از قبل لینک را دارند دست نمی‌زند.</p>
+    </div>
+
+    <div class="panel"><h3>۲) فایل‌ها و توکن کش</h3>
+      <p><code>site-extra.js</code> در چهار پیش‌نمایش همسان؛ توکن <code>?v=21-19</code> → <code>?v=21-20</code> در ۵۱۲ فایل HTML. <code>app.js</code> و <code>growth.css</code> بدون تغییر.</p>
+    </div>
+
+    <div class="panel"><h3>۳) راستی‌آزمایی (QA)</h3>
+      <p>ناوبری هر چهار پیش‌نمایش شامل ۹ آیتم با «اطلس فنی» است. <code>qa-layout</code> روی خانه/اطلس/کاتالوگ در سه عرض: ALL CLEAN (هیچ سرریزی از افزودن آیتم نهم پیش نیامد). بازرسی لینک داخلی روی ۱۶ صفحه (خانه، کاتالوگ، دسته، محصول، اطلس، مقالات، مقاله، دانلود، خدمات، خدمت، تماس، انتخابگر، مقایسه، فیلم، گالری، نمایشگاه): <b>۰ لینک شکسته</b>. لینک «پرش به محتوا» تأیید شد (هدف <code>#main</code> موجود است).</p>
+      <div class="evidence"><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/index.html">خانه ۲۳</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/atlas.html">اطلس فنی ۲۳</a></div>
+    </div>
+
+    <div class="panel"><h3>۴) راه بازگشت (Rollback)</h3>
+      <p>فراخوانی <code>navAtlas()</code> و تابع آن را از <code>site-extra.js</code> بردارید و توکن را به <code>21-19</code> برگردانید. هیچ فایلی حذف نشد و Preview 19 دست‌نخورده ماند.</p>
+    </div>
+  </section>
 </body>
 </html>

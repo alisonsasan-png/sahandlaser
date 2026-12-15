@@ -908,6 +908,24 @@
     injected.clear();
   }
 
+  // Surface the technical atlas in the primary navigation. app.js generates the
+  // nav per theme and rebuilds #site on navigation, so this runs from enhance()
+  // and is idempotent (skips when the link already exists, e.g. the exhibition
+  // theme which ships it).
+  function navAtlas() {
+    const nav = document.getElementById("main-nav");
+    if (!nav || nav.querySelector('a[href="atlas.html"]')) return;
+    const link = document.createElement("a");
+    link.href = "atlas.html";
+    link.textContent = "اطلس فنی";
+    if (/atlas\.html$/.test(location.pathname)) link.setAttribute("aria-current", "page");
+    const after = nav.querySelector('a[href$="gallery.html"]');
+    const before = nav.querySelector('a[href$="contact.html"]');
+    if (after) after.insertAdjacentElement("afterend", link);
+    else if (before) before.insertAdjacentElement("beforebegin", link);
+    else nav.appendChild(link);
+  }
+
   function stickyBar() {
     if (document.getElementById("gx-sticky")) return;
     const bar = document.createElement("div");
@@ -1351,6 +1369,7 @@
 
     jsonLd(graph);
     stickyBar();
+    navAtlas();
     addFooterReference();
     addCalculatorHandlers(site);
     productTechnical();
