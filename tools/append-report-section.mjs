@@ -1,6 +1,8 @@
 // Record the Preview 21/22/23 research + build report in Preview 19's report page
 // (manager-report.html) and handoff log (AI-HANDOFF.md).
-// Idempotent: re-running only prepends the nav link once and skips existing sections.
+// Idempotent: re-running regenerates the report section in place (so updating the
+// text below and running again refreshes the published report) and appends the
+// handoff entry only once.
 // Usage: node tools/append-report-section.mjs
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -46,6 +48,12 @@ const section = `<section class="wrap section" id="${SECTION_ID}">
       <div class="evidence"><a href="AI-HANDOFF.md">گزارش کامل مراحل</a><a href="../preview-21/site-extra.js">لایهٔ محتوا/سئو</a><a href="../preview-22/theme-22.css">تم ۲۲</a><a href="../preview-23/theme-23.css">تم ۲۳</a><a href="../preview-23/anim-23.js">انیمیشن ۲۳</a></div></div>
 
     <div class="callout">rollback: پیش‌نمایش ۱۹ پایه و سالم است. برای برگرداندن هر تم، تگ‌های تزریق‌شدهٔ theme-*.css/anim-*.js/boot را از HTML بردارید یا تزریق را دوباره اجرا کنید. برای برگرداندن محتوا/سئو، تگ site-extra.js را حذف کنید. توکن کش را bump کنید تا مرورگر نسخهٔ تازه بگیرد. هیچ فایل یا تصویر اصلی حذف نشده است.</div>
+
+    <div class="panel"><h3>انتشار و تأیید عمومی</h3>
+      <p>commit <code>5443f6b</code> روی <code>main</code> پوش شد. سپس روی هاست عمومی بازبینی شد: <code>preview-22</code> با متغیر <code>--accent:#4b3cff</code> و پس‌زمینهٔ روشن <code>#f7f9ff</code> و کلاس <code>a22-reveal-ready</code>، <code>preview-23</code> با <code>--accent:#ff3d81</code> و canvas پرتوها و کلاس <code>a23-reveal-ready</code>، و <code>preview-21</code> با لایهٔ فعال (<code>site-extra.js?v=21-4</code>). صفحهٔ اصلی Preview 19 بدون تغییر (تم پایه، ۶ سکشن) باقی ماند.</p>
+      <div class="evidence"><a href="https://alisonsasan-png.github.io/sahandlaser/preview-21/index.html">۲۱ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-22/index.html">۲۲ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/index.html">۲۳ عمومی</a></div>
+      <p class="pill-row"><span class="pill">۳۸۴ فایل HTML در سه پیش‌نمایش</span><span class="pill">صفر رفرنس شکستهٔ واقعی</span><span class="pill">صفر خطای ساختاری در تست دود</span></p>
+      <p><b>باقی‌مانده:</b> تنها تصویر «شکسته» یک img با src خالی در app.js پایه است (از قبل، بی‌ضرر). بازبینی تصویری تصویر‌به‌تصویر تم‌های ۲۲/۲۳ در عرض‌های دسکتاپ/موبایل و ثبت screenshot همچنان مانده است؛ در این نشست تأیید در سطح DOM/استایل انجام شد، نه پیکسل‌به‌پیکسل.</p></div>
   </section>`;
 
 if (!existsSync(reportPath)) {
@@ -54,15 +62,23 @@ if (!existsSync(reportPath)) {
 }
 
 let html = readFileSync(reportPath, "utf8");
-if (!html.includes(`id="${SECTION_ID}"`)) {
+const startMarker = `<section class="wrap section" id="${SECTION_ID}">`;
+const startIdx = html.indexOf(startMarker);
+if (startIdx >= 0) {
+  const closeIdx = html.indexOf("</section>", startIdx);
+  html = html.slice(0, startIdx) + section + html.slice(closeIdx + "</section>".length);
+  if (!html.includes(`href="#${SECTION_ID}"`)) {
+    html = html.replace('<a href="#savings">', `<a href="#${SECTION_ID}">پیش‌نمایش ۲۱–۲۳</a><a href="#savings">`);
+  }
+  writeFileSync(reportPath, html);
+  console.log("manager-report.html: section refreshed");
+} else {
   html = html.replace("</body>", `${section}\n</body>`);
   if (!html.includes(`href="#${SECTION_ID}"`)) {
     html = html.replace('<a href="#savings">', `<a href="#${SECTION_ID}">پیش‌نمایش ۲۱–۲۳</a><a href="#savings">`);
   }
   writeFileSync(reportPath, html);
   console.log("manager-report.html: section added");
-} else {
-  console.log("manager-report.html: already present");
 }
 
 const handoff = `
@@ -102,6 +118,17 @@ let md = existsSync(handoffPath) ? readFileSync(handoffPath, "utf8") : "";
 if (!md.includes(HANDOFF_MARK)) {
   writeFileSync(handoffPath, md.replace(/\s*$/, "") + "\n" + handoff);
   console.log("AI-HANDOFF.md: section appended");
-} else {
-  console.log("AI-HANDOFF.md: already present");
+}
+
+const PUB_MARK = "### انتشار پیش‌نمایش ۲۱/۲۲/۲۳";
+const pub = `
+### انتشار پیش‌نمایش ۲۱/۲۲/۲۳
+
+commit 5443f6b روی main پوش شد و صفحات عمومی تأیید شدند: preview-22 با accent ‎#4b3cff و پس‌زمینهٔ روشن ‎#f7f9ff و کلاس a22-reveal-ready، preview-23 با accent ‎#ff3d81 و canvas پرتوها (a23-beams) و کلاس a23-reveal-ready، و preview-21 با لایهٔ فعال و توکن site-extra.js?v=21-4. صفحهٔ اصلی Preview 19 بدون تغییر (تم پایه، ۶ سکشن) باقی ماند و صفحهٔ manager-report.html سکشن جدید را نمایش می‌دهد.
+
+باقی‌مانده: یک img با src خالی در app.js پایه (از قبل، بی‌ضرر) و بازبینی تصویری پیکسل‌به‌پیکسل تم‌های ۲۲/۲۳ در عرض‌های دسکتاپ/موبایل که در این نشست انجام نشد؛ تأیید انجام‌شده در سطح DOM/استایل و توکن‌های انتشار است.
+`;
+if (md.length && !md.includes(PUB_MARK)) {
+  writeFileSync(handoffPath, readFileSync(handoffPath, "utf8").replace(/\s*$/, "") + "\n" + pub);
+  console.log("AI-HANDOFF.md: publication note appended");
 }
