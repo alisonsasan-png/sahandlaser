@@ -1411,3 +1411,13 @@ commit `eb7733a` روی `main` پوش شد. راستی‌آزمایی زنده �
 - Verified: nav of all four previews now has 9 items incl. «اطلس فنی». `qa-layout` ALL CLEAN on index/atlas/products at 3 widths (the 9th item causes no overflow). Internal link crawl over 16 pages (index, catalog, category, product, atlas, articles, article, downloads, services, service, contact, chooser, compare, films, gallery, showroom): **0 broken links**. Skip-link confirmed (`#main` target exists).
 - Not done (needs owner): the home hero image. `view_image` is unavailable to me and the built-in `image_gen` tool is not present in this toolset, so I cannot judge or generate a better hero safely. Blocked on the owner supplying a photo or approving the CLI image-generation fallback (needs OPENAI_API_KEY).
 - Rollback: remove the `navAtlas()` call + function and set the token back to `21-19`. No files deleted; preview-19 untouched except this report + handoff.
+
+## 2026-12-15 (round 14) — بهبود جست‌وجوی کاتالوگ (انگلیسی/برند/خلاصه)
+
+- Request: «به ترتیب شروع کن انجام بده» — continuing site-quality work; found that the catalog search ignored English/brand terms.
+- Defect: `apply()` in `app.js` filtered on `norm(p.name + ' ' + p.code + ' ' + label(p.cat))` only, so English queries like "laser"/"welding" returned nothing useful (Persian names + Persian category labels).
+- Change: `preview-{21,22,23,24}/app.js` — the haystack is now `name + code + label(cat) + summary + subcategory + CAT_EN[cat]`, with a new `CAT_EN` map giving each category's English terms (fiber laser cutting machine, laser welding machine, laser marking engraving, laser cleaning machine, laser source raycus max, laser head raytools controller optics, chiller compressor parts, nozzle lens consumables). Applied by `tools/_patch-search.cjs` (byte-preserving except the two replaced spans).
+- Cache: `app.js?v=` token → `19-image-corrections-20261217a` in 508 HTML files. `site-extra.js`/`growth.css` untouched (still `21-20`).
+- Also normalized the one stray whitespace line so all four `app.js` are textually identical (a 3-byte CRLF difference remains in preview-23; git treats them as equal).
+- Verified: search counts — laser 68, welding 13, fiber 14, cleaning 5, marking 9, raycus 12, «برش» 42, nonsense 0 with the empty state. `qa-layout` ALL CLEAN on catalog / `?q=laser` / index at 3 widths.
+- Rollback: restore the old filter expression, drop `CAT_EN`, set the `app.js` token back to `19-image-corrections-20261216b`. No files deleted; preview-19 untouched except this report + handoff.

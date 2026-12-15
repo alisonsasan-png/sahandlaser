@@ -806,7 +806,7 @@
   document.addEventListener('click',e=>{
     const quote=e.target.closest('[data-quote]');if(quote){lastFocus=quote;const d=document.querySelector('#quote-dialog');document.querySelector('#quote-content').innerHTML=quoteForm(quote.dataset.quote);d.showModal();return;}
     if(e.target.closest('.dialog-close')){e.target.closest('dialog').close();return;}
-     const zoom=e.target.closest('[data-zoom]');if(zoom){lastFocus=zoom;const d=document.querySelector('#image-dialog'),img=d.querySelector('img');if(isSvgSrc(zoom.dataset.zoom)){img.hidden=true;let obj=d.querySelector('object');if(!obj){obj=document.createElement('object');obj.type='image/svg+xml';obj.setAttribute('role','img');d.append(obj);}obj.data=versionedImageUrl(zoom.dataset.zoom);obj.setAttribute('aria-label',zoom.dataset.alt);obj.hidden=false;}else{const obj=d.querySelector('object');if(obj)obj.hidden=true;img.hidden=false;img.src=versionedImageUrl(zoom.dataset.zoom);img.alt=zoom.dataset.alt;}d.showModal();return;}
+    const zoom=e.target.closest('[data-zoom]');if(zoom){lastFocus=zoom;const d=document.querySelector('#image-dialog'),img=d.querySelector('img');if(isSvgSrc(zoom.dataset.zoom)){img.hidden=true;let obj=d.querySelector('object');if(!obj){obj=document.createElement('object');obj.type='image/svg+xml';obj.setAttribute('role','img');d.append(obj);}obj.data=versionedImageUrl(zoom.dataset.zoom);obj.setAttribute('aria-label',zoom.dataset.alt);obj.hidden=false;}else{const obj=d.querySelector('object');if(obj)obj.hidden=true;img.hidden=false;img.src=versionedImageUrl(zoom.dataset.zoom);img.alt=zoom.dataset.alt;}d.showModal();return;}
     if(e.target.closest('[data-clear-compare]')){selected=[];syncTray();}
     const mobile=e.target.closest('.mobile-toggle');if(mobile){const on=mobile.getAttribute('aria-expanded')!=='true';mobile.setAttribute('aria-expanded',String(on));document.querySelector('#main-nav').classList.toggle('is-open',on);}
     const tab=e.target.closest('[data-tab]');if(tab){document.querySelectorAll('[data-tab]').forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;document.getElementById(t.dataset.tab+'-panel').hidden=!on;});}
@@ -830,6 +830,7 @@
       return label(p.cat);
     };
     const groupTitle=(key)=>key;
+    const CAT_EN={cutting:'fiber laser cutting machine',welding:'laser welding machine',marking:'laser marking engraving',cleaning:'laser cleaning machine',source:'laser source raycus max',head:'laser head raytools controller optics',parts:'chiller compressor parts',consumables:'nozzle lens consumables'};
     function groupedMarkup(ps){
       const order=cat==='all'?['cutting','welding','marking','cleaning','source','head','parts','consumables']:[cat];
       const sections=[];
@@ -842,7 +843,7 @@
       return sections.join('')||'<div class="empty-state"><h2>محصولی با این عبارت پیدا نشد.</h2><p>نام یا کد کوتاه‌تری جست‌وجو کنید.</p><button class="button secondary" data-reset>پاک کردن فیلترها</button></div>';
     }
     function apply(){
-      let ps=D.products.filter(p=>(cat==='all'||p.cat===cat)&&(cat!=='cutting'||isType(p,sub))&&(!search.value.trim()||norm(p.name+' '+p.code+' '+label(p.cat)).includes(norm(search.value.trim()))));
+      let ps=D.products.filter(p=>(cat==='all'||p.cat===cat)&&(cat!=='cutting'||isType(p,sub))&&(!search.value.trim()||norm(p.name+' '+p.code+' '+label(p.cat)+' '+(p.summary||'')+' '+(p.subcategory||'')+' '+(CAT_EN[p.cat]||'')).includes(norm(search.value.trim()))));
       if(sort.value==='name')ps.sort((a,b)=>a.name.localeCompare(b.name,'fa'));if(sort.value==='code')ps.sort((a,b)=>a.code.localeCompare(b.code));
       const results=document.getElementById('product-results');results.classList.toggle('list-view',listView);results.classList.add('grouped-product-results');results.innerHTML=groupedMarkup(ps);
       document.getElementById('result-count').textContent=num(ps.length)+' محصول';document.getElementById('active-category').textContent=cat==='all'?'تمام خانواده‌ها':label(cat);const categoryName=cat==='all'?'محصولات لیزر':label(cat);updatePageMeta(categoryName+' | سهند لیزر','مشاهده، بررسی و مقایسهٔ '+categoryName+' سهند لیزر و ثبت درخواست بررسی فنی.');

@@ -622,5 +622,25 @@
       <p>فراخوانی <code>navAtlas()</code> و تابع آن را از <code>site-extra.js</code> بردارید و توکن را به <code>21-19</code> برگردانید. هیچ فایلی حذف نشد و Preview 19 دست‌نخورده ماند.</p>
     </div>
   </section>
+<section class="wrap section" id="preview-21-22-23-24-round14-2026-12-15">
+    <div class="section-head"><div><div class="kicker">ROUND 14 &middot; 2026-12-15</div><h2>دور چهاردهم — بهبود جست‌وجوی کاتالوگ</h2></div><p class="section-intro">جست‌وجوی کاتالوگ فقط نام، کد و برچسب دستهٔ فارسی را می‌دید، بنابراین عبارت‌های انگلیسی و نام برندها نتیجه نمی‌داد (مثلاً «laser» صفر نتیجه بود). اکنون خلاصهٔ محصول، زیردسته و معادل‌های انگلیسی دسته هم جست‌وجو می‌شوند. Preview 19 دست‌نخورده است (جز همین گزارش و <code>AI-HANDOFF.md</code>).</p></div>
+
+    <div class="panel"><h3>۱) تغییر</h3>
+      <p>در <code>app.js</code>، تابع <code>apply()</code> صفحهٔ کاتالوگ حالا روی ترکیب <code>name + code + label(cat) + summary + subcategory + CAT_EN[cat]</code> جست‌وجو می‌کند. نقشهٔ <code>CAT_EN</code> معادل انگلیسی هر دسته را می‌دهد (fiber laser cutting, laser welding, laser marking engraving, laser cleaning, laser source, laser head …, chiller parts, nozzle consumables).</p>
+    </div>
+
+    <div class="panel"><h3>۲) فایل‌ها و توکن کش</h3>
+      <p><code>app.js</code> در چهار پیش‌نمایش (منطق یکسان). توکن <code>app.js?v=</code> به <code>19-image-corrections-20261217a</code> به‌روزرسانی شد (۵۰۸ فایل HTML). <code>site-extra.js</code> و <code>growth.css</code> بدون تغییر (توکن آن‌ها <code>21-20</code>).</p>
+    </div>
+
+    <div class="panel"><h3>۳) راستی‌آزمایی (QA)</h3>
+      <p>تست جست‌وجو: «laser» از ۰ به <b>۶۸</b>، «welding» <b>۱۳</b>، «fiber» <b>۱۴</b>، «cleaning» <b>۵</b>، «marking» <b>۹</b>، «raycus» <b>۱۲</b>، «برش» <b>۴۲</b>، عبارت بی‌معنی صفر با حالت خالی درست. <code>qa-layout</code> روی کاتالوگ، <code>products.html?q=laser</code> و خانه در سه عرض: ALL CLEAN.</p>
+      <div class="evidence"><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/products.html?q=welding">جست‌وجوی welding ۲۳</a></div>
+    </div>
+
+    <div class="panel"><h3>۴) راه بازگشت (Rollback)</h3>
+      <p>عبارت فیلتر در <code>apply()</code> را به حالت قبل برگردانید و <code>CAT_EN</code> را بردارید؛ توکن <code>app.js</code> را به <code>19-image-corrections-20261216b</code> برگردانید. هیچ فایلی حذف نشد و Preview 19 دست‌نخورده ماند.</p>
+    </div>
+  </section>
 </body>
 </html>

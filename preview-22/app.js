@@ -830,6 +830,7 @@
       return label(p.cat);
     };
     const groupTitle=(key)=>key;
+    const CAT_EN={cutting:'fiber laser cutting machine',welding:'laser welding machine',marking:'laser marking engraving',cleaning:'laser cleaning machine',source:'laser source raycus max',head:'laser head raytools controller optics',parts:'chiller compressor parts',consumables:'nozzle lens consumables'};
     function groupedMarkup(ps){
       const order=cat==='all'?['cutting','welding','marking','cleaning','source','head','parts','consumables']:[cat];
       const sections=[];
@@ -842,7 +843,7 @@
       return sections.join('')||'<div class="empty-state"><h2>محصولی با این عبارت پیدا نشد.</h2><p>نام یا کد کوتاه‌تری جست‌وجو کنید.</p><button class="button secondary" data-reset>پاک کردن فیلترها</button></div>';
     }
     function apply(){
-      let ps=D.products.filter(p=>(cat==='all'||p.cat===cat)&&(cat!=='cutting'||isType(p,sub))&&(!search.value.trim()||norm(p.name+' '+p.code+' '+label(p.cat)).includes(norm(search.value.trim()))));
+      let ps=D.products.filter(p=>(cat==='all'||p.cat===cat)&&(cat!=='cutting'||isType(p,sub))&&(!search.value.trim()||norm(p.name+' '+p.code+' '+label(p.cat)+' '+(p.summary||'')+' '+(p.subcategory||'')+' '+(CAT_EN[p.cat]||'')).includes(norm(search.value.trim()))));
       if(sort.value==='name')ps.sort((a,b)=>a.name.localeCompare(b.name,'fa'));if(sort.value==='code')ps.sort((a,b)=>a.code.localeCompare(b.code));
       const results=document.getElementById('product-results');results.classList.toggle('list-view',listView);results.classList.add('grouped-product-results');results.innerHTML=groupedMarkup(ps);
       document.getElementById('result-count').textContent=num(ps.length)+' محصول';document.getElementById('active-category').textContent=cat==='all'?'تمام خانواده‌ها':label(cat);const categoryName=cat==='all'?'محصولات لیزر':label(cat);updatePageMeta(categoryName+' | سهند لیزر','مشاهده، بررسی و مقایسهٔ '+categoryName+' سهند لیزر و ثبت درخواست بررسی فنی.');
