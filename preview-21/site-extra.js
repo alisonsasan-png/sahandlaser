@@ -109,6 +109,7 @@
     ["پلاک و کد رهگیری", "حکاکی سریال، لوگو و QR روی قطعات صنعتی به‌صورت ماندگار.", "marking"],
     ["آماده‌سازی سطح", "تمیزکاری زنگ، رنگ و جوش‌پاشی روی سازه و مخازن بدون مواد شیمیایی.", "cleaning"],
     ["نگهداری خط تولید", "تأمین سورس، هد، چیلر و مواد مصرفی برای تداوم تولید کارگاه‌ها.", "parts"],
+    ["برش لوله و مقاطع", "برش لوله، پروفیل و مقاطع فلزی با دستگاه لوله‌بر فایبر و پشتیبانی چرخان.", "cutting"],
   ];
 
   const GLOSSARY = [
@@ -159,19 +160,83 @@
   };
   const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-  function heading(kicker, title, text) {
-    return `<div class="gx-head"><span class="eyebrow">${esc(kicker)}</span><h2>${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ""}</div>`;
+  // Inline stroke icons (currentColor) so the added sections read at a glance
+  // without pulling an icon font or an external request.
+  const ICONS = {
+    target: `<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>`,
+    shield: `<path d="M12 3l7 3v6c0 4.3-2.9 7.7-7 9-4.1-1.3-7-4.7-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/>`,
+    lifebuoy: `<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.7 5.7l3.7 3.7M14.6 14.6l3.7 3.7M18.3 5.7l-3.7 3.7M9.4 14.6l-3.7 3.7"/>`,
+    book: `<path d="M4 5.5A2.5 2.5 0 016.5 3H19v15H6.5A2.5 2.5 0 004 20.5V5.5z"/><path d="M19 18v3H6.5"/>`,
+    truck: `<path d="M3 7h11v8H3z"/><path d="M14 10h4l3 3v2h-7z"/><circle cx="7" cy="18" r="1.7"/><circle cx="17.5" cy="18" r="1.7"/>`,
+    cog: `<circle cx="12" cy="12" r="3"/><path d="M12 3v2.2M12 18.8V21M4.9 7.5l1.9 1.1M17.2 15.4l1.9 1.1M4.9 16.5l1.9-1.1M17.2 8.6l1.9-1.1"/>`,
+    phone: `<path d="M6 3h3l1.7 4-2 1.3a11 11 0 005 5L15 11.3 19 13v3a2 2 0 01-2 2A14 14 0 014 6a2 2 0 012-3z"/>`,
+    message: `<path d="M21 11.5a8.4 8.4 0 01-12.6 7.3L4 20l1.3-4.2A8.4 8.4 0 1121 11.5z"/><path d="M8.5 11.5h7"/>`,
+    file: `<path d="M6 3h7l5 5v13H6z"/><path d="M13 3v5h5"/>`,
+    download: `<path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M4 19h16"/>`,
+    check: `<path d="M4 12.5l5 5L20 6.5"/>`,
+    calculator: `<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01"/>`,
+    coins: `<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 10.4h5M9.5 13.6h5"/>`,
+    layers: `<path d="M12 3l8 4.5-8 4.5-8-4.5z"/><path d="M4 12l8 4.5 8-4.5"/>`,
+    gauge: `<path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4.2-6"/>`,
+    grid: `<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/>`,
+    lens: `<circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/>`,
+    swap: `<path d="M4 8h13l-3-3M20 16H7l3 3"/>`,
+    snowflake: `<path d="M12 3v18M4.4 7.6l15.2 8.8M19.6 7.6L4.4 16.4"/>`,
+    bolt: `<path d="M13 2L5 13h5l-1 9 8-11h-5z"/>`,
+    factory: `<path d="M3 20V10l5 3V10l5 3V10l5 3v7z"/><path d="M3 20h18"/>`,
+    flame: `<path d="M12 3c3 3.5 5 6 5 9a5 5 0 01-10 0c0-1.6.6-2.9 1.5-4.2C9.9 6 11 4.7 12 3z"/>`,
+    sparkles: `<path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6z"/><path d="M18.5 15.6l.6 1.9 1.9.6-1.9.6-.6 1.9-.6-1.9-1.9-.6 1.9-.6z"/>`,
+    cut: `<circle cx="7" cy="18" r="2.4"/><circle cx="17" cy="18" r="2.4"/><path d="M8.6 16.2L19 4M15.4 16.2L5 4"/>`,
+    qr: `<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2.5v2.5H14zM18.5 18.5H20"/>`,
+    ruler: `<path d="M3.5 14.5L14.5 3.5l6 6-11 11z"/><path d="M8 10l2 2M11 7l2 2M14 4l2 2"/>`,
+  };
+  const icon = (name, cls = "gx-ico") =>
+    ICONS[name]
+      ? `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]}</svg>`
+      : "";
+
+  const CASE_ICONS = { cutting: "cut", welding: "flame", marking: "qr", cleaning: "sparkles", parts: "cog" };
+  const STANDARD_ICONS = ["shield", "target", "bolt", "snowflake", "file"];
+  const PRICE_ICONS = ["gauge", "grid", "lens", "swap", "layers", "truck", "cog"];
+  const PREP_STEPS = [
+    ["file", "نمونه، عکس یا نقشهٔ قطعه"],
+    ["layers", "جنس و ضخامت مواد"],
+    ["ruler", "ابعاد بزرگ‌ترین قطعه"],
+    ["factory", "تیراژ و برنامهٔ تولید"],
+    ["target", "کیفیت سطح و دقت مورد انتظار"],
+    ["bolt", "فضا و برق موجود کارگاه"],
+  ];
+  const TRUST_ITEMS = [
+    ["target", "انتخاب بر پایهٔ کاربرد", "از نیاز تولید به مدل می‌رسیم، نه برعکس."],
+    ["book", "مستندات و آموزش", "راه‌اندازی، آموزش اپراتور و چک‌لیست نگهداری."],
+    ["truck", "زنجیرهٔ تأمین قطعات", "سورس، هد، چیلر و مواد مصرفی در یک مجموعه."],
+    ["lifebuoy", "پشتیبانی پس از فروش", "پیگیری فنی و تأمین قطعات مصرفی."],
+  ];
+  // Market research (see tools/research/ANALYSIS.md) showed Iranian buyers look for
+  // the buying process, delivery/installation, training and support commitments
+  // before pricing, so this flow is described without inventing commercial terms.
+  const PURCHASE_STEPS = [
+    ["message", "استعلام و بررسی کاربرد", "کاربرد، متریال، ضخامت و ابعاد قطعه را می‌سنجیم و گزینه‌های مناسب را پیشنهاد می‌دهیم."],
+    ["calculator", "انتخاب مدل و پیش‌فاکتور", "توان، ابعاد میز و تجهیزات جانبی نهایی می‌شود؛ شیوهٔ پرداخت و شرایط در پیش‌فاکتور و قرارداد تعیین می‌شود."],
+    ["truck", "حمل، نصب و راه‌اندازی", "برنامهٔ ارسال، جانمایی، نصب و راه‌اندازی مطابق شرایط توافق‌شده انجام می‌شود."],
+    ["book", "آموزش و تحویل مستندات", "آموزش اپراتور و تحویل دفترچهٔ راه‌اندازی و چک‌لیست نگهداری."],
+    ["shield", "گارانتی و پشتیبانی", "بازهٔ گارانتی و دامنهٔ پشتیبانی هر دستگاه در قرارداد همان دستگاه مشخص می‌شود."],
+    ["cog", "تأمین قطعات و مصرفی", "سورس، هد، لنز، نازل و چیلر از یک زنجیرهٔ تأمین برای تداوم تولید."],
+  ];
+
+  function heading(kicker, title, text, ico) {
+    return `<div class="gx-head"><span class="eyebrow">${ico ? icon(ico, "gx-ico gx-ico-inline") : ""}${esc(kicker)}</span><h2>${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ""}</div>`;
   }
   function faqBlock(items, title = "پرسش‌های پرتکرار") {
     if (!items?.length) return "";
-    return `<section class="gx-section gx-faq" data-gx="faq"><div class="shell">${heading("FAQ / KNOWLEDGE", title, "پاسخ‌ها عمومی و فنی‌اند؛ برای اعداد دقیقِ مدل، استعلام بگیرید.")}<div class="gx-faq-list">${items
+    return `<section class="gx-section gx-faq" data-gx="faq"><div class="shell">${heading("FAQ / KNOWLEDGE", title, "پاسخ‌ها عمومی و فنی‌اند؛ برای اعداد دقیقِ مدل، استعلام بگیرید.", "message")}<div class="gx-faq-list">${items
       .map(([q, a]) => `<details class="gx-faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`)
       .join("")}</div></div></section>`;
   }
 
   const calculator = () => `
 <section class="gx-section gx-tools" data-gx="calculator"><div class="shell">
-  ${heading("CUTTING COST ESTIMATE", "برآورد سریع هزینهٔ برش", "یک تخمین اولیه برای مقایسهٔ گزینه‌ها؛ عدد نهایی پس از بررسی فنی اعلام می‌شود.")}
+  ${heading("CUTTING COST ESTIMATE", "برآورد سریع هزینهٔ برش", "یک تخمین اولیه برای مقایسهٔ گزینه‌ها؛ عدد نهایی پس از بررسی فنی اعلام می‌شود.", "calculator")}
   <div class="gx-calc" role="group" aria-label="ماشین‌حساب برآورد برش">
     <div class="gx-calc-fields">
       <label>متریال برش<select id="gx-mat">
@@ -198,50 +263,53 @@
 
   const priceFactors = () => `
 <section class="gx-section" data-gx="price"><div class="shell">
-  ${heading("COST DRIVERS", "چه چیزی روی قیمت اثر می‌گذارد؟", "پیش از مقایسهٔ قیمت‌ها، این عوامل را کنار هم بگذارید.")}
-  <div class="gx-grid gx-grid-2">${PRICE_FACTORS.map(([t, d]) => `<article class="gx-card"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join("")}</div>
+  ${heading("COST DRIVERS", "چه چیزی روی قیمت اثر می‌گذارد؟", "پیش از مقایسهٔ قیمت‌ها، این عوامل را کنار هم بگذارید.", "coins")}
+  <div class="gx-grid gx-grid-2">${PRICE_FACTORS.map(([t, d], i) => `<article class="gx-card">${icon(PRICE_ICONS[i] || "coins")}<h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join("")}</div>
 </div></section>`;
 
   const standards = () => `
 <section class="gx-section gx-standards" data-gx="standards"><div class="shell">
-  ${heading("STANDARDS & REQUIREMENTS", "استانداردها و الزامات فنی", "مواردی که در انتخاب، نصب و بهره‌برداری یک سامانهٔ لیزر صنعتی بررسی می‌شود.")}
-  <div class="gx-grid gx-grid-3">${STANDARDS.map(([t, d], i) => `<article class="gx-card"><span class="gx-num">${String(i + 1).padStart(2, "0")}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join("")}</div>
+  ${heading("STANDARDS & REQUIREMENTS", "استانداردها و الزامات فنی", "مواردی که در انتخاب، نصب و بهره‌برداری یک سامانهٔ لیزر صنعتی بررسی می‌شود.", "shield")}
+  <div class="gx-grid gx-grid-3">${STANDARDS.map(([t, d], i) => `<article class="gx-card"><span class="gx-ico-row">${icon(STANDARD_ICONS[i] || "shield")}<span class="gx-num">${String(i + 1).padStart(2, "0")}</span></span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join("")}</div>
   <p class="gx-note">این فهرست، چارچوب بررسی فنی است و به‌معنای اعلام گواهی‌نامهٔ خاص برای هر مدل نیست؛ مدارک هر مدل جداگانه ارائه می‌شود.</p>
 </div></section>`;
 
   const caseStudies = () => `
 <section class="gx-section gx-cases" data-gx="cases"><div class="shell">
-  ${heading("APPLICATIONS IN PRACTICE", "کاربردها در عمل", "نمونه‌های رایج از پروژه‌هایی که با همین خانوادهٔ تجهیزات اجرا می‌شوند.")}
-  <div class="gx-grid gx-grid-3">${CASE_STUDIES.map(([t, d, c]) => `<article class="gx-case"><span class="gx-tag">${esc(cats[c]?.short || "")}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><a class="gx-link" href="products.html?cat=${esc(c)}">دیدن تجهیزات این کاربرد</a></article>`).join("")}</div>
+  ${heading("APPLICATIONS IN PRACTICE", "کاربردها در عمل", "نمونه‌های رایج از پروژه‌هایی که با همین خانوادهٔ تجهیزات اجرا می‌شوند.", "factory")}
+  <div class="gx-grid gx-grid-3">${CASE_STUDIES.map(([t, d, c]) => `<article class="gx-case"><span class="gx-ico-row">${icon(CASE_ICONS[c] || "factory")}<span class="gx-tag">${esc(cats[c]?.short || "")}</span></span><h3>${esc(t)}</h3><p>${esc(d)}</p><a class="gx-link" href="products.html?cat=${esc(c)}">دیدن تجهیزات این کاربرد</a></article>`).join("")}</div>
 </div></section>`;
 
   const glossary = () => `
 <section class="gx-section gx-glossary" data-gx="glossary"><div class="shell">
-  ${heading("TECHNICAL GLOSSARY", "واژه‌نامهٔ فنی لیزر", "اصطلاح‌هایی که در گفت‌وگوی فنی و مقایسهٔ مدل‌ها زیاد به کار می‌آیند.")}
+  ${heading("TECHNICAL GLOSSARY", "واژه‌نامهٔ فنی لیزر", "اصطلاح‌هایی که در گفت‌وگوی فنی و مقایسهٔ مدل‌ها زیاد به کار می‌آیند.", "book")}
   <dl class="gx-gloss-list">${GLOSSARY.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>
 </div></section>`;
 
   const downloads = () => `
 <section class="gx-section gx-downloads" data-gx="downloads"><div class="shell">
-  ${heading("DOCUMENTS", "کاتالوگ و مستندات", "برای بررسی دقیق‌تر، این اقلام را دریافت کنید.")}
-  <div class="gx-grid gx-grid-3">${CATALOGUE_FILES.map(([t, d, file]) => `<a class="gx-doc" href="contact.html?doc=${esc(file)}"><b>${esc(t)}</b><span>${esc(d)}</span><em>درخواست دریافت</em></a>`).join("")}</div>
+  ${heading("DOCUMENTS", "کاتالوگ و مستندات", "برای بررسی دقیق‌تر، این اقلام را دریافت کنید.", "download")}
+  <div class="gx-grid gx-grid-3">${CATALOGUE_FILES.map(([t, d, file]) => `<a class="gx-doc" href="contact.html?doc=${esc(file)}">${icon("file")}<b>${esc(t)}</b><span>${esc(d)}</span><em>${icon("download", "gx-ico gx-ico-inline")}درخواست دریافت</em></a>`).join("")}</div>
 </div></section>`;
 
   const beforeOrder = () => `
 <section class="gx-section gx-before" data-gx="prep"><div class="shell">
-  ${heading("BEFORE YOU ORDER", "پیش از استعلام این‌ها را آماده کنید", "هرچه اطلاعات دقیق‌تر باشد، پاسخ فنی سریع‌تر و مطمئن‌تر است.")}
+  ${heading("BEFORE YOU ORDER", "پیش از استعلام این‌ها را آماده کنید", "هرچه اطلاعات دقیق‌تر باشد، پاسخ فنی سریع‌تر و مطمئن‌تر است.", "check")}
   <ul class="gx-checklist">
-    <li>نمونه، عکس یا نقشهٔ قطعه</li><li>جنس و ضخامت مواد</li><li>ابعاد بزرگ‌ترین قطعه</li>
-    <li>تیراژ و برنامهٔ تولید</li><li>کیفیت سطح و دقت مورد انتظار</li><li>فضا و برق موجود کارگاه</li>
+    ${PREP_STEPS.map(([ic, txt]) => `<li class="has-ico">${icon(ic)}<span>${esc(txt)}</span></li>`).join("")}
   </ul>
 </div></section>`;
 
   const trustRow = () => `
 <section class="gx-trust" data-gx="trust"><div class="shell">
-  <div><b>انتخاب بر پایهٔ کاربرد</b><span>از نیاز تولید به مدل می‌رسیم، نه برعکس.</span></div>
-  <div><b>مستندات و آموزش</b><span>راه‌اندازی، آموزش اپراتور و چک‌لیست نگهداری.</span></div>
-  <div><b>زنجیرهٔ تأمین قطعات</b><span>سورس، هد، چیلر و مواد مصرفی در یک مجموعه.</span></div>
-  <div><b>پشتیبانی پس از فروش</b><span>پیگیری فنی و تأمین قطعات مصرفی.</span></div>
+  ${TRUST_ITEMS.map(([ic, t, d]) => `<div>${icon(ic)}<b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("")}
+</div></section>`;
+
+  const buyingFlow = () => `
+<section class="gx-section gx-terms" data-gx="terms"><div class="shell">
+  ${heading("HOW BUYING WORKS", "فرایند خرید، تحویل و پشتیبانی", "مسیر روشن از استعلام تا بهره‌برداری؛ جزئیات تجاری در پیش‌فاکتور و قرارداد هر دستگاه مشخص می‌شود.", "swap")}
+  <div class="gx-grid gx-grid-3">${PURCHASE_STEPS.map(([ic, t, d], i) => `<article class="gx-card gx-step"><span class="gx-ico-row">${icon(ic)}<span class="gx-num">${String(i + 1).padStart(2, "0")}</span></span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join("")}</div>
+  <p class="gx-note">هیچ شرایط مالی یا گارانتی‌ای در این صفحه تعیین نمی‌شود؛ مبنای هر سفارش، پیش‌فاکتور و قرارداد همان دستگاه است.</p>
 </div></section>`;
 
   // -------------------------------------------------------------- injection ---
@@ -271,7 +339,7 @@
     const bar = document.createElement("div");
     bar.id = "gx-sticky";
     bar.className = "gx-sticky";
-    bar.innerHTML = `<a href="tel:${TEL}">تماس: ${esc(TEL_FA)}</a><a href="${WHATSAPP}" target="_blank" rel="noopener">واتساپ</a><button type="button" data-gx-quote>درخواست مشاوره</button>`;
+    bar.innerHTML = `<a href="tel:${TEL}">${icon("phone", "gx-ico gx-ico-inline")}تماس: ${esc(TEL_FA)}</a><a href="${WHATSAPP}" target="_blank" rel="noopener">${icon("message", "gx-ico gx-ico-inline")}واتساپ</a><button type="button" data-gx-quote>${icon("sparkles", "gx-ico gx-ico-inline")}درخواست مشاوره</button>`;
     document.body.appendChild(bar);
     bar.querySelector("[data-gx-quote]")?.addEventListener("click", () => {
       const trigger = document.querySelector("[data-quote]");
@@ -438,6 +506,7 @@
     if (r === "index") {
       insert(site, "trust", trustRow());
       insert(site, "cases", caseStudies());
+      insert(site, "terms", buyingFlow());
       insert(site, "standards", standards());
       insert(site, "downloads", downloads());
       insert(site, "glossary", glossary());
@@ -449,13 +518,16 @@
         insert(site, "price", priceFactors());
       }
       insert(site, "cases", caseStudies());
+      insert(site, "terms", buyingFlow());
     } else if (r === "product" || r === "sku") {
       faqItems = [...(CATEGORY_FAQ[cat] || []), ...GENERAL_FAQ.slice(0, 4)];
       insert(site, "prep", beforeOrder());
+      insert(site, "terms", buyingFlow());
       const p = productGraph();
       if (p) graph.push(p);
     } else if (r === "services" || r === "service") {
       insert(site, "standards", standards());
+      insert(site, "terms", buyingFlow());
       const s = serviceGraph();
       if (s) graph.push(s);
     } else if (r === "articles" || r === "article") {
@@ -466,7 +538,9 @@
     } else if (r === "about") {
       insert(site, "standards", standards());
       insert(site, "cases", caseStudies());
+      insert(site, "terms", buyingFlow());
     } else if (r === "contact") {
+      insert(site, "terms", buyingFlow());
       graph.push({ "@type": "ContactPage", name: "تماس با سهند لیزر", url: absolute(location.pathname.replace(PREVIEW_ROOT_RE, "")) });
     } else if (r === "applications" || r === "chooser" || r === "compare") {
       insert(site, "cases", caseStudies());

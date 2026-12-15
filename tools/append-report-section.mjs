@@ -17,16 +17,16 @@ const section = `<section class="wrap section" id="${SECTION_ID}">
     <div class="section-head"><div><div class="kicker">NEW PREVIEWS &middot; 2026-12-15</div><h2>پیش‌نمایش ۲۱، ۲۲ و ۲۳ — تحقیق بازار، سئو و سه تم کامل</h2></div><p class="section-intro">بر پایهٔ Preview 19 ساخته شد؛ خودِ ۱۹ دست‌نخورده ماند و فقط همین صفحهٔ گزارش و AI-HANDOFF به‌روزرسانی شد.</p></div>
 
     <div class="panel"><h3>گام ۱ تا ۳ — تحقیق رقبا، دسته‌بندی و بررسی سئو</h3>
-      <p>۳۶ سایت رقیب ایرانی و خارجی با دو ابزار <code>tools/research/search.mjs</code> (جستجوی DuckDuckGo) و <code>tools/research/audit.mjs</code> خزش شد؛ ۳۲ مورد پاسخ داد و ۴ مورد (bystronic، raycuslaser، maxphotonics، yihailasers/fa) با خطای دسترسی/شبکه ثبت شد. خروجی خام در <code>tools/research/competitors.json</code> و فهرست منابع در <code>tools/research/urls.txt</code> است.</p>
-      <p>برای هر رقیب عنوان، توضیح، canonical، hreflang، OG/Twitter، گراف JSON-LD، ساختار H1–H3، فرم‌ها و شماره‌های تماس استخراج و دسته‌بندی شد. الگوهای مشترک مبنای تکمیل سایت ما شد: FAQPage و Product و AggregateRating در داده‌ساختاریافته، hreflang چندزبانه (تا ۱۰۵ مورد)، مرکز دانش/بلاگ، مقایسهٔ مدل، ماشین‌حساب هزینه، دانلود دیتاشیت، تضمین/گارانتی و استانداردها و دکمهٔ شناور تماس/واتساپ.</p></div>
-
+      <p>در دو دور تحقیق، <b>۵۳ سایت</b> رقیب و همکار (۳۵ ایرانی، ۱۸ جهانی/فروشگاهی) با <code>tools/research/search.mjs</code> و <code>tools/research/audit.mjs</code> خزش و تحلیل شد. دور اول: ۳۶ مورد (۳۲ پاسخ، ۴ خطای دسترسی: bystronic، raycuslaser، maxphotonics، yihailasers/fa) با خروجی <code>tools/research/competitors.json</code> و <code>tools/research/urls.txt</code>. دور دوم: ۲۸ مورد تازه (amiranlaser، simayeshahr، pasargadmachine، lasermarket، mobin، iranhak، winnertoolsco، iranpadra، davoudcnc، caspianlaser، megamachineservice، mateonline، laseryadak، cncyar، sepehrlaser، rooyeshsanat، personageco، khayamlaser، radoxgroup، parsjet، cutlasers، igemsiran، ariamachinery، findlaser، lasermaxwave، raytools، huaraylaser و …) با خروجی <code>tools/research/competitors2.json</code> و <code>tools/research/urls2.txt</code>.</p>
+      <p>برای هر رقیب عنوان، توضیح، canonical، hreflang، OG/Twitter، گراف JSON-LD، ساختار H1–H3، فرم‌ها و شماره‌های تماس استخراج و دسته‌بندی شد. ابزار تحلیلی <code>tools/research/analysis.mjs</code> هر دو دور را ادغام، دسته‌بندی (ایرانی/جهانی/فروشگاهی) و امتیازدهی سئو می‌کند و شکاف محتوایی ما را می‌سازد؛ خروجی: <code>tools/research/analysis.json</code> و <code>tools/research/ANALYSIS.md</code>.</p>
+      <p>پرکاربردترین واژه‌های رقبا: قطعات/مصرفی ۳۲، قیمت ۲۷، سورس ۲۶، تعمیر ۱۹، آموزش ۱۷، چیلر ۱۶، برش لوله ۱۵، ایمنی/استاندارد ۱۵، نصب ۱۳، دانلود ۱۱، نمونه‌کار ۹، اقساط ۶، گارانتی ۶، دمو ۶، دست‌دوم ۴. پرتکرارترین JSON-LD: Organization ۳۶، WebSite ۳۵، ImageObject ۳۱، WebPage ۲۵، SearchAction ۲۱، BreadcrumbList ۱۹، Article ۱۳، FAQPage ۸.</p></div>
     <div class="panel"><h3>گام ۴ — تکمیل اطلاعات سایت ما</h3>
-      <p>سکشن‌های افزوده در پیش‌نمایش ۲۱ (و به همین شکل در ۲۲ و ۲۳): اعتماد/گارانتی، نمونه‌کارها، استانداردها، دانلودها، واژه‌نامه، ماشین‌حساب برش (فقط برآورد نسبی؛ عدد قطعی ادعا نمی‌شود)، راهنمای خرید/آماده‌سازی، پرسش‌های متداول و سبد شناور موبایل.</p>
+      <p>سکشن‌ها و لایهٔ محتوای افزوده در پیش‌نمایش ۲۱ (و همین‌طور ۲۲ و ۲۳): اعتماد/گارانتی، نمونه‌کارها، استانداردها، دانلودها، واژه‌نامه، ماشین‌حساب برش (فقط برآورد نسبی؛ عدد قطعی ادعا نمی‌شود)، راهنمای خرید/آماده‌سازی، پرسش‌های متداول و سبد شناور موبایل. شکاف‌های پیداشده از تحلیل رقبا در دور دوم پوشش داده شد: بخش تازهٔ <b>«فرایند خرید، تحویل و نصب و پشتیبانی»</b> با ۶ گام آیکون‌دار روی صفحه‌های اصلی، کاتالوگ، محصول، خدمات، درباره‌ما و تماس، و نمونه‌کار تازه <b>«برش لوله و مقاطع»</b> در دستهٔ cutting که در کل سایت ظاهر می‌شود. (شکاف «دست‌دوم/کارکرده» عمداً پیاده نشد چون ادعای تجاری متناظر نداریم.)</p>
+      <p>آیکون‌ها: مجموعهٔ SVG درون‌خطی با <code>currentColor</code> در <code>site-extra.js</code> (<code>ICONS</code> و <code>icon()</code>) که رنگ را از <code>--accent</code> هر تم ارث می‌برد و در سرتیتر بخش‌ها، ردیف اعتماد، استانداردها، نمونه‌کارها، کارت‌های قیمت، دانلودها، چک‌لیست آماده‌سازی و نوار شناور تماس استفاده شده است؛ استایل در <code>growth.css</code>.</p>
       <p>لایهٔ سئو: canonical خودارجاع، og کامل (site_name/locale/url/image/alt)، twitter card و گراف JSON-LD شامل Organization+LocalBusiness، WebSite، BreadcrumbList، FAQPage و در صفحات محصول Product. <code>robots=noindex,follow</code> مثل قبل حفظ شد چون این‌ها پیش‌نمایش‌اند و نباید ایندکس شوند. سکشن‌ها با IntersectionObserver ظاهر می‌شوند و با prefers-reduced-motion خاموش می‌شوند.</p></div>
-
     <div class="status-grid">
       <div class="panel"><div class="status-top"><h3>Preview 21 — مبنا + لایهٔ محتوا/سئو</h3><span class="tag done">آماده</span></div>
-        <p>کلون فقط‌کد از ۱۹ با بازنویسی مسیر دارایی‌ها به <code>../preview-19/assets/</code>. توکن کش لایه: <code>21-4</code>. سکشن‌ها، ماشین‌حساب، FAQ و گراف JSON-LD در ۱۲۸ فایل HTML فعال است.</p>
+        <p>کلون فقط‌کد از ۱۹ با بازنویسی مسیر دارایی‌ها به <code>../preview-19/assets/</code>. توکن کش لایه: <code>21-6</code>. سکشن‌ها، ماشین‌حساب، FAQ، بخش «فرایند خرید» و آیکون‌ها و گراف JSON-LD در ۱۲۸ فایل HTML فعال است؛ <code>growth.css</code> و <code>site-extra.js</code> در هر سه پیش‌نمایش (۳۸۴ فایل) هم‌مرجع شده‌اند.</p>
         <div class="evidence"><a href="../preview-21/index.html">صفحهٔ اصلی ۲۱</a><a href="../preview-21/products.html?cat=cutting">کاتالوگ برش</a><a href="../preview-21/product.html?code=CT-001">صفحهٔ محصول</a></div></div>
       <div class="panel"><div class="status-top"><h3>Preview 22 — تم Aurora Light</h3><span class="tag done">آماده</span></div>
         <p>تم روشن ادیتوریال: گرادیان aurora، سطوح شیشه‌ای، گوشه‌های گرد، سوییپ لیزری روی تصاویر محصول و reveal/count-up/tilt/parallax. توکن: <code>22-1</code>.</p>
@@ -44,7 +44,8 @@ const section = `<section class="wrap section" id="${SECTION_ID}">
 
     <div class="panel"><h3>تست‌ها و روش اجرا</h3>
       <p><code>node --check</code> روی anim-22/anim-23/site-extra سبز است. <code>node tools/check-preview-assets.mjs preview-22 preview-19</code> صفر رفرنس شکستهٔ واقعی می‌دهد (۳ مورد مثبت کاذب از نوع template-literal). تست دود مرورگر روی ۱۴ مسیر در هر پیش‌نمایش: canonical و og:url و JSON-LD درست، صفر خطای ساختاری؛ تنها تصویر «شکسته» یک img با src خالی است که از قبل در app.js وجود داشت.</p>
-      <p>اجرا: <code>node tools/serve.mjs 8137 .</code> سپس <code>node tools/build-preview.mjs preview-19 preview-21</code>، و تزریق تم با <code>node tools/inject-preview-layer.mjs preview-23 theme-23.css anim-23.js 23-1 preview-23/theme-23-boot.js</code>.</p>
+      <p>بازبینی زندهٔ DOM در این دور: شمارش <code>svg.gx-ico</code> در صفحهٔ اصلی ۲۹، کاتالوگ ۲۰ و صفحهٔ ۲۲ و ۲۳ هم ۲۹ (هیچ آیکون صفرابعاد یا ریز نیست)؛ بخش <code>[data-gx="terms"]</code> با ۶ <code>.gx-step</code> و ۶ آیکون روی صفحهٔ اصلی، کاتالوگ و تماس ۲۳ حاضر است؛ صفر سرریز افقی در همهٔ صفحه‌ها. توکن‌ها با <code>node tools/bump-asset-token.mjs 21-4 21-6 preview-21 preview-22 preview-23</code> یکدست شدند و صحت تأیید شد: ۳۸۴/۳۸۴ فایل دقیقاً یک ارجاع <code>growth.css</code> و یک ارجاع <code>site-extra.js</code> دارند و هیچ ارجاع ناقصی نمانده است.</p>
+      <p>اجرا: <code>node tools/serve.mjs 8137 .</code> سپس <code>node tools/build-preview.mjs preview-19 preview-21</code>، تزریق تم با <code>node tools/inject-preview-layer.mjs preview-23 theme-23.css anim-23.js 23-1 preview-23/theme-23-boot.js</code>، و همگام‌سازی نسخهٔ کش با <code>node tools/bump-asset-token.mjs 21-4 21-6 preview-21 preview-22 preview-23</code>.</p>
       <div class="evidence"><a href="AI-HANDOFF.md">گزارش کامل مراحل</a><a href="../preview-21/site-extra.js">لایهٔ محتوا/سئو</a><a href="../preview-22/theme-22.css">تم ۲۲</a><a href="../preview-23/theme-23.css">تم ۲۳</a><a href="../preview-23/anim-23.js">انیمیشن ۲۳</a></div></div>
 
     <div class="callout">rollback: پیش‌نمایش ۱۹ پایه و سالم است. برای برگرداندن هر تم، تگ‌های تزریق‌شدهٔ theme-*.css/anim-*.js/boot را از HTML بردارید یا تزریق را دوباره اجرا کنید. برای برگرداندن محتوا/سئو، تگ site-extra.js را حذف کنید. توکن کش را bump کنید تا مرورگر نسخهٔ تازه بگیرد. هیچ فایل یا تصویر اصلی حذف نشده است.</div>
@@ -131,4 +132,39 @@ commit 5443f6b روی main پوش شد و صفحات عمومی تأیید شد�
 if (md.length && !md.includes(PUB_MARK)) {
   writeFileSync(handoffPath, readFileSync(handoffPath, "utf8").replace(/\s*$/, "") + "\n" + pub);
   console.log("AI-HANDOFF.md: publication note appended");
+}
+
+const HANDOFF2_MARK = "## 2026-12-15 — پیش‌نمایش ۲۱/۲۲/۲۳ (دور دوم: تحقیق گسترده، آیکون‌ها و بخش‌های تازه)";
+const handoff2 = `
+## 2026-12-15 — پیش‌نمایش ۲۱/۲۲/۲۳ (دور دوم: تحقیق گسترده، آیکون‌ها و بخش‌های تازه)
+
+دور دوم کار روی همان پیش‌نمایش‌های ۲۱/۲۲/۲۳ انجام شد. Preview 19 همچنان دست‌نخورده است و فقط همین فایل و manager-report.html به‌روزرسانی شدند. هیچ فایل یا تصویری حذف نشده است.
+
+### تحقیق و تحلیل (گام ۱ تا ۳)
+- ۲۸ سایت تازه در \`tools/research/urls2.txt\` خزش شد؛ خروجی: \`tools/research/competitors2.json\`. مجموع دو دور: ۵۳ سایت (۳۵ ایرانی، ۱۸ جهانی/فروشگاهی).
+- ابزار تازه \`tools/research/analysis.mjs\` دو دور را ادغام، دسته‌بندی و امتیازدهی سئو می‌کند → \`tools/research/analysis.json\` و \`tools/research/ANALYSIS.md\`.
+- فراوانی واژه‌های رقبا: قطعات/مصرفی ۳۲، قیمت ۲۷، سورس ۲۶، تعمیر ۱۹، آموزش ۱۷، چیلر ۱۶، برش لوله ۱۵، ایمنی/استاندارد ۱۵، نصب ۱۳، دانلود ۱۱، نمونه‌کار ۹، اقساط ۶، گارانتی ۶، دمو ۶، دست‌دوم ۴.
+- JSON-LD پرتکرار رقبا: Organization ۳۶، WebSite ۳۵، ImageObject ۳۱، WebPage ۲۵، SearchAction ۲۱، BreadcrumbList ۱۹، Article ۱۳، FAQPage ۸.
+- شکاف‌های محتوایی یافت‌شده: (الف) فرایند خرید/تحویل/نصب/پشتیبانی و شیوهٔ پرداخت، (ب) دستگاه دست‌دوم/کارکرده، (ج) برش لوله. موارد الف و ج پیاده شد؛ مورد ب عمداً پیاده نشد چون ادعای تجاری متناظر نداریم.
+
+### تکمیل سایت (گام ۴)
+- بخش تازهٔ \`[data-gx="terms"]\` «فرایند خرید، تحویل و نصب و پشتیبانی» با ۶ گام آیکون‌دار در صفحه‌های اصلی، کاتالوگ، محصول/SKU، خدمات، درباره‌ما و تماس درج شد.
+- نمونه‌کار تازهٔ «برش لوله و مقاطع» (دستهٔ cutting) به \`CASE_STUDIES\` اضافه شد؛ اکنون ۷ نمونه‌کار روی کل سایت نمایش داده می‌شود.
+- آیکون‌ها: مجموعهٔ SVG درون‌خطی با \`currentColor\` در \`site-extra.js\` (\`ICONS\` و \`icon()\`) که از \`--accent\` هر تم ارث می‌برد؛ در سرتیتر بخش‌ها، ردیف اعتماد، استانداردها، نمونه‌کارها، کارت‌های قیمت، دانلودها، چک‌لیست آماده‌سازی و نوار شناور به‌کار رفته و استایلش در \`growth.css\` است.
+- نسخهٔ کش با \`tools/bump-asset-token.mjs\` از \`21-4\` به \`21-6\` ارتقا یافت (growth.css و site-extra.js در ۳۸۴ فایل هر سه پیش‌نمایش).
+
+### تست‌ها
+- شمارش زندهٔ \`svg.gx-ico\`: صفحهٔ اصلی ۲۹، کاتالوگ ۲۰، صفحهٔ ۲۲ و ۲۳ هر یک ۲۹؛ هیچ آیکون صفرابعاد. \`[data-gx="terms"]\` با ۶ \`.gx-step\` و ۶ آیکون در صفحه‌های موردنظر حاضر است. صفر سرریز افقی.
+- صحت توکن: ۳۸۴/۳۸۴ فایل دقیقاً یک \`growth.css?v=…\` و یک \`site-extra.js?v=…\` دارند؛ صفر ارجاع ناقص.
+- \`node --check preview-21/site-extra.js\` سبز؛ سرور محلی نسخهٔ \`v=21-6\` را سرو می‌کند.
+
+### rollback
+پیش‌نمایش ۱۹ پایه و سالم است. برای برگرداندن این دور: حذف بخش \`[data-gx="terms"]\` و نمونه‌کار لوله از \`site-extra.js\`/\`growth.css\` (یا حذف کامل تگ site-extra.js)، بعد bump توکن. برای برگرداندن تم‌ها همان روش قبل: حذف تگ‌های theme-*.css/anim-*.js/boot. هیچ فایل یا تصویر اصلی حذف نشده است.
+`;
+{
+  const cur = readFileSync(handoffPath, "utf8");
+  if (!cur.includes(HANDOFF2_MARK)) {
+    writeFileSync(handoffPath, cur.replace(/\s*$/, "") + "\n" + handoff2);
+    console.log("AI-HANDOFF.md: round-2 section appended");
+  }
 }

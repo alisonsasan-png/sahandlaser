@@ -188,6 +188,24 @@
   .gx-section, .gx-trust, .gx-case, .gx-card, .gx-doc, .gx-gloss-list > div { opacity: 1; transform: none; }
 }
 
+/* icons ---------------------------------------------------------------------- */
+.gx-ico { width: 22px; height: 22px; flex: 0 0 auto; color: var(--accent, #22d3ee); }
+.gx-ico-inline { width: 17px; height: 17px; display: inline-block; vertical-align: -3px; margin-inline-end: 7px; }
+.gx-ico-row { display: inline-flex; align-items: center; gap: 9px; }
+.gx-head .eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+.gx-head .eyebrow .gx-ico-inline { margin-inline-end: 0; }
+.gx-trust .gx-ico { display: block; width: 24px; height: 24px; margin-bottom: 9px; }
+.gx-doc .gx-ico { width: 24px; height: 24px; }
+.gx-doc em { display: inline-flex; align-items: center; }
+.gx-doc em .gx-ico-inline { margin-inline: 0 6px; }
+.gx-checklist li.has-ico { display: flex; align-items: flex-start; gap: 10px; padding: 15px 16px; }
+.gx-checklist li.has-ico::before { display: none; }
+.gx-checklist li.has-ico .gx-ico { width: 20px; height: 20px; margin-top: 2px; }
+.gx-checklist li.has-ico span { color: var(--ink, #eaf3fa); }
+.gx-sticky .gx-ico-inline { margin-inline-end: 6px; }
+.gx-step .gx-ico-row { width: 100%; justify-content: space-between; }
+.gx-terms .gx-note { max-width: 900px; }
+
 @media (max-width: 1000px) {
   .gx-grid-3, .gx-gloss-list, .gx-checklist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gx-trust .shell { grid-template-columns: repeat(2, minmax(0, 1fr)); }
