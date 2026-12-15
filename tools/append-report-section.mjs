@@ -51,7 +51,8 @@ const section = `<section class="wrap section" id="${SECTION_ID}">
     <div class="callout">rollback: پیش‌نمایش ۱۹ پایه و سالم است. برای برگرداندن هر تم، تگ‌های تزریق‌شدهٔ theme-*.css/anim-*.js/boot را از HTML بردارید یا تزریق را دوباره اجرا کنید. برای برگرداندن محتوا/سئو، تگ site-extra.js را حذف کنید. توکن کش را bump کنید تا مرورگر نسخهٔ تازه بگیرد. هیچ فایل یا تصویر اصلی حذف نشده است.</div>
 
     <div class="panel"><h3>انتشار و تأیید عمومی</h3>
-      <p>commit <code>5443f6b</code> روی <code>main</code> پوش شد. سپس روی هاست عمومی بازبینی شد: <code>preview-22</code> با متغیر <code>--accent:#4b3cff</code> و پس‌زمینهٔ روشن <code>#f7f9ff</code> و کلاس <code>a22-reveal-ready</code>، <code>preview-23</code> با <code>--accent:#ff3d81</code> و canvas پرتوها و کلاس <code>a23-reveal-ready</code>، و <code>preview-21</code> با لایهٔ فعال (<code>site-extra.js?v=21-4</code>). صفحهٔ اصلی Preview 19 بدون تغییر (تم پایه، ۶ سکشن) باقی ماند.</p>
+      <p>دور اول — commit <code>5443f6b</code> روی <code>main</code> پوش شد: <code>preview-22</code> با متغیر <code>--accent:#4b3cff</code>، پس‌زمینهٔ روشن <code>#f7f9ff</code> و کلاس <code>a22-reveal-ready</code>؛ <code>preview-23</code> با <code>--accent:#ff3d81</code> و canvas پرتوها و کلاس <code>a23-reveal-ready</code>؛ <code>preview-21</code> با لایهٔ فعال.</p>
+      <p>دور دوم — commit <code>edbdf34</code> روی <code>main</code> پوش شد و صفحات عمومی زنده بازبینی شدند (صفحهٔ اصلی هر سه پیش‌نمایش): توکن <code>site-extra.js?v=21-6</code> و <code>growth.css?v=21-6</code> فعال، ۳۷ آیکون <code>svg.gx-ico</code>، بخش <code>[data-gx="terms"]</code> با ۶ گام، نمونه‌کار «برش لوله و مقاطع» و صفر سرریز افقی. رنگ تم‌ها هم تأیید شد: ۲۲ با accent <code>#4b3cff</code> و پس‌زمینهٔ روشن، ۲۳ با accent <code>#ff3d81</code>، پس‌زمینهٔ تیره (<code>--bg:#05070f</code> + گرادیان + canvas <code>#a23-beams</code>). صفحهٔ اصلی Preview 19 بدون تغییر (تم پایه، ۶ سکشن) و صفحهٔ گزارش همین سکشن به‌روز را نمایش می‌دهد.</p>
       <div class="evidence"><a href="https://alisonsasan-png.github.io/sahandlaser/preview-21/index.html">۲۱ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-22/index.html">۲۲ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/index.html">۲۳ عمومی</a></div>
       <p class="pill-row"><span class="pill">۳۸۴ فایل HTML در سه پیش‌نمایش</span><span class="pill">صفر رفرنس شکستهٔ واقعی</span><span class="pill">صفر خطای ساختاری در تست دود</span></p>
       <p><b>باقی‌مانده:</b> تنها تصویر «شکسته» یک img با src خالی در app.js پایه است (از قبل، بی‌ضرر). بازبینی تصویری تصویر‌به‌تصویر تم‌های ۲۲/۲۳ در عرض‌های دسکتاپ/موبایل و ثبت screenshot همچنان مانده است؛ در این نشست تأیید در سطح DOM/استایل انجام شد، نه پیکسل‌به‌پیکسل.</p></div>
@@ -166,5 +167,21 @@ const handoff2 = `
   if (!cur.includes(HANDOFF2_MARK)) {
     writeFileSync(handoffPath, cur.replace(/\s*$/, "") + "\n" + handoff2);
     console.log("AI-HANDOFF.md: round-2 section appended");
+  }
+}
+
+const PUB2_MARK = "### انتشار دور دوم پیش‌نمایش ۲۱/۲۲/۲۳";
+const pub2 = `
+### انتشار دور دوم پیش‌نمایش ۲۱/۲۲/۲۳
+
+commit \`edbdf34\` روی \`main\` پوش شد. بازبینی زندهٔ صفحات عمومی (صفحهٔ اصلی هر سه پیش‌نمایش و گزارش ۱۹): توکن \`site-extra.js?v=21-6\` و \`growth.css?v=21-6\` فعال، ۳۷ آیکون \`svg.gx-ico\`، بخش \`[data-gx="terms"]\` با ۶ گام، نمونه‌کار «برش لوله و مقاطع»، صفر سرریز افقی. تم ۲۲: accent ‎#4b3cff و پس‌زمینهٔ روشن. تم ۲۳: accent ‎#ff3d81، \`--bg:#05070f\`، گرادیان تیره و canvas \`#a23-beams\`. صفحهٔ اصلی Preview 19 بدون تغییر و manager-report.html سکشن به‌روز را نشان می‌دهد.
+
+باقی‌مانده: یک img با src خالی در app.js پایه (از قبل، بی‌ضرر) و بازبینی تصویری پیکسل‌به‌پیکسل (screenshot) تم‌ها که در این نشست امکان‌پذیر نبود؛ تأیید انجام‌شده در سطح DOM استایل/ساختار و توکن‌های انتشار است.
+`;
+{
+  const cur2 = readFileSync(handoffPath, "utf8");
+  if (!cur2.includes(PUB2_MARK)) {
+    writeFileSync(handoffPath, cur2.replace(/\s*$/, "") + "\n" + pub2);
+    console.log("AI-HANDOFF.md: round-2 publication note appended");
   }
 }
