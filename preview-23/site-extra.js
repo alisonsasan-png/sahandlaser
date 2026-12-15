@@ -994,11 +994,27 @@
     // so they share one canonical instead of competing as two pages.
     const code = (new URLSearchParams(location.search).get("code") || "").trim();
     const CANONICAL_ALIAS = { "media.html": "films.html" };
-    const canonicalPath =
-      /^product\.html$/i.test(path) && /^[A-Za-z0-9_-]+$/.test(code)
-        ? "products/" + code + ".html"
-        : CANONICAL_ALIAS[String(path).toLowerCase()] || path;
-    const url = absolute(canonicalPath);
+    // Query-driven content pages (article?id=, service?id=, application?use=,
+    // chooser?use=, products?cat=) render different content per parameter but
+    // have no static twin in the preview, so they must self-canonicalise WITH
+    // the parameter. Without this they all collapse onto one bare URL.
+    const CANON_QUERY = {
+      "article.html": "id",
+      "service.html": "id",
+      "application.html": "use",
+      "chooser.html": "use",
+      "products.html": "cat",
+    };
+    const key = String(path).toLowerCase();
+    let canonicalPath = CANONICAL_ALIAS[key] || path;
+    let canonicalQuery = "";
+    if (/^product\.html$/i.test(path) && /^[A-Za-z0-9_-]+$/.test(code)) {
+      canonicalPath = "products/" + code + ".html";
+    } else if (CANON_QUERY[key]) {
+      const val = (new URLSearchParams(location.search).get(CANON_QUERY[key]) || "").trim();
+      if (/^[A-Za-z0-9_-]+$/.test(val)) canonicalQuery = "?" + CANON_QUERY[key] + "=" + val;
+    }
+    const url = absolute(canonicalPath) + canonicalQuery;
     const desc = document.head.querySelector('meta[name="description"]')?.getAttribute("content") || "";
     const title = document.title;
     return [
@@ -1175,7 +1191,7 @@
       image: BRAND_IMAGE,
       author: { "@type": "Organization", name: BRAND, "@id": SITE + "/#org" },
       publisher: { "@id": SITE + "/#org" },
-      mainEntityOfPage: absolute(location.pathname.replace(PREVIEW_ROOT_RE, "")),
+      mainEntityOfPage: absolute("article.html") + "?id=" + encodeURIComponent(id),
     };
   }
 

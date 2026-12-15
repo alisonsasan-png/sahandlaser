@@ -1373,3 +1373,14 @@ commit `eb7733a` روی `main` پوش شد. راستی‌آزمایی زنده �
 - Verified: CDP `@graph` inspection — catalog = ItemList, article = BlogPosting, films = 9 VideoObject, atlas = TechArticle. `qa-layout` ALL CLEAN (4 pages x 3 widths, 0 overflow / 0 broken / 0 clipped / 0 JS errors), no regression.
 - Deliberately NOT done (needs explicit launch sign-off): removing `noindex`, `robots.txt`, `sitemap.xml`, `hreflang` (translations are client-side only today, so hreflang targets would not exist).
 - Rollback: drop the four schema functions and their `enhance()` calls, set the token back to `21-16`. No files deleted; preview-19 untouched except this report + handoff.
+
+## 2026-12-15 (round 10) — اصلاح canonical صفحات پارامتری و بستهٔ راه‌اندازی SEO
+
+- Request: «به ترتیب شروع کن انجام بده» — next step named at the end of round 9: launch-readiness SEO.
+- Bug fixed: `headEntries()` in `site-extra.js` gave every query-driven page the same bare canonical (`article.html`, `service.html`, `products.html`), so Google would consolidate all articles/services/categories into one URL. Added `CANON_QUERY = { article.html:id, service.html:id, application.html:use, chooser.html:use, products.html:cat }` — these now self-canonicalise WITH the parameter (canonical + og:url). Existing aliases kept: `product.html?code=… -> products/CODE.html`, `media.html -> films.html`. `articleGraph().mainEntityOfPage` now carries `?id=`.
+- New tool `tools/seo-launch.mjs`: `status` (report), `preview` (force `noindex,follow` — safe default), `sitemap` (build only), `live` (set `index,follow,max-image-preview:large,…` + rebuild sitemap). `manager-report.html` is hard-coded noindex in every mode.
+- New files: `preview-{21,22,23,24}/sitemap.xml` (149 URLs each: static pages, product SKUs, services, categories `products.html?cat=`, articles `article.html?id=`).
+- Previews remain `noindex` on purpose (they are previews); `live` is the one-command publish. Root `robots.txt`/`sitemap.xml` (old site) untouched.
+- Cache: `site-extra.js?` token `21-17` → `21-18` across 512 HTML files.
+- Verified: CDP canonical checks — two different articles now have two distinct canonicals; service?id / products?cat self-canonical; product?code → products/CODE.html; media → films. `qa-seo` ALL CLEAN (6 pages). `qa-layout` clean on article + index (the pre-existing overflow on the internal `manager-report.html` page is unrelated to this round — only a `<meta name="robots">` line was added to it).
+- Rollback: remove the `CANON_QUERY` block from `headEntries()` and set the token back to `21-17`; run `node tools/seo-launch.mjs preview` to un-launch. No files deleted; preview-19 untouched except this report + handoff.
