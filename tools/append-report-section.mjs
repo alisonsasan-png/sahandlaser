@@ -66,7 +66,7 @@ const section = `<section class="wrap section" id="${SECTION_ID}">
     <div class="panel"><h3>انتشار و تأیید عمومی</h3>
       <p>دور اول — commit <code>5443f6b</code> روی <code>main</code> پوش شد: <code>preview-22</code> با متغیر <code>--accent:#4b3cff</code>، پس‌زمینهٔ روشن <code>#f7f9ff</code> و کلاس <code>a22-reveal-ready</code>؛ <code>preview-23</code> با <code>--accent:#ff3d81</code> و canvas پرتوها و کلاس <code>a23-reveal-ready</code>؛ <code>preview-21</code> با لایهٔ فعال.</p>
       <p>دور دوم — commit <code>edbdf34</code> روی <code>main</code> پوش شد و صفحات عمومی زنده بازبینی شدند (صفحهٔ اصلی هر سه پیش‌نمایش): توکن <code>site-extra.js?v=21-6</code> و <code>growth.css?v=21-6</code> فعال، ۳۷ آیکون <code>svg.gx-ico</code>، بخش <code>[data-gx="terms"]</code> با ۶ گام، نمونه‌کار «برش لوله و مقاطع» و صفر سرریز افقی. رنگ تم‌ها هم تأیید شد: ۲۲ با accent <code>#4b3cff</code> و پس‌زمینهٔ روشن، ۲۳ با accent <code>#ff3d81</code>، پس‌زمینهٔ تیره (<code>--bg:#05070f</code> + گرادیان + canvas <code>#a23-beams</code>). صفحهٔ اصلی Preview 19 بدون تغییر (تم پایه، ۶ سکشن) و صفحهٔ گزارش همین سکشن به‌روز را نمایش می‌دهد.</p>
-      <p>دور سوم — اصلاحات سئوی فنی (og:image، alt، ترتیب سرفصل‌ها) با توکن <code>21-8</code> منتشر شد و با ابزارهای جدید روی صفحات عمومی راستی‌آزمایی شد؛ جزئیات و اعداد در پنل «دور سوم» همین سکشن آمده است.</p>
+      <p>دور سوم — commit <code>eb7733a</code> روی <code>main</code> پوش شد و اصلاحات سئوی فنی با توکن <code>21-8</code> منتشر شد. راستی‌آزمایی زنده روی خود هاست عمومی: <code>qa-layout</code> روی صفحهٔ اصلی هر سه پیش‌نمایش و صفحهٔ محصول در سه عرض = ۱۲ ترکیب، همه پاک (صفر سرریز، صفر تصویر شکسته، صفر خطای JS)؛ <code>qa-seo</code> روی ۸ صفحهٔ عمومی = صفر ایراد، <code>og:image</code> مطلق و کد پاسخ HTTP ۲۰۰ روی همهٔ صفحه‌ها (در صفحهٔ محصول تصویر اختصاصی همان محصول). جزئیات در پنل «دور سوم» همین سکشن.</p>
       <div class="evidence"><a href="https://alisonsasan-png.github.io/sahandlaser/preview-21/index.html">۲۱ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-22/index.html">۲۲ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/index.html">۲۳ عمومی</a></div>
       <p class="pill-row"><span class="pill">۳۸۴ فایل HTML در سه پیش‌نمایش</span><span class="pill">صفر رفرنس شکستهٔ واقعی</span><span class="pill">صفر خطای ساختاری در تست دود</span></p>
       <p><b>باقی‌مانده:</b> تنها تصویر «شکسته» یک img با src خالی در app.js پایه است (از قبل، بی‌ضرر). بازبینی تصویری تصویر‌به‌تصویر تم‌های ۲۲/۲۳ در عرض‌های دسکتاپ/موبایل و ثبت screenshot همچنان مانده است؛ در این نشست تأیید در سطح DOM/استایل انجام شد، نه پیکسل‌به‌پیکسل.</p></div>
@@ -234,5 +234,21 @@ Preview 19 دست‌نخورده ماند (فقط همین فایل و manager-r
   if (!cur3.includes(HANDOFF3_MARK)) {
     writeFileSync(handoffPath, cur3.replace(/\s*$/, "") + "\n" + handoff3);
     console.log("AI-HANDOFF.md: round-3 section appended");
+  }
+}
+
+const PUB3_MARK = "### انتشار دور سوم پیش‌نمایش ۲۱/۲۲/۲۳";
+const pub3 = `
+### انتشار دور سوم پیش‌نمایش ۲۱/۲۲/۲۳
+
+commit \`eb7733a\` روی \`main\` پوش شد. راستی‌آزمایی زنده روی هاست عمومی: توکن \`site-extra.js?v=21-8\` و \`growth.css?v=21-8\` فعال؛ \`qa-layout\` روی \`preview-21/index\`، \`preview-22/index\`، \`preview-23/index\` و \`preview-21/product?code=CT-001\` در سه عرض (۱۴۴۰/۷۶۸/۳۹۰) = ۱۲ ترکیب پاک؛ \`qa-seo\` روی ۸ صفحهٔ عمومی = صفر ایراد با \`og:image\` مطلق و HTTP 200 روی همهٔ صفحه‌ها (صفحهٔ محصول: تصویر اختصاصی همان محصول). زنجیرهٔ توکن: ۲۱-۴ → ۲۱-۶ → ۲۱-۷ → ۲۱-۸.
+
+پیوست‌ها: \`tools/research/qa-layout.json\` و \`tools/research/qa-seo.json\` (خروجی خام ابزارها) و پوشهٔ اسکرین‌شات \`qa-shots\` (بیرون مخزن).
+`;
+{
+  const cur4 = readFileSync(handoffPath, "utf8");
+  if (!cur4.includes(PUB3_MARK)) {
+    writeFileSync(handoffPath, cur4.replace(/\s*$/, "") + "\n" + pub3);
+    console.log("AI-HANDOFF.md: round-3 publication note appended");
   }
 }
