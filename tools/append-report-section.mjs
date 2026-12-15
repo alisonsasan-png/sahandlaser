@@ -48,6 +48,12 @@ const section = `<section class="wrap section" id="${SECTION_ID}">
       <p>اجرا: <code>node tools/serve.mjs 8137 .</code> سپس <code>node tools/build-preview.mjs preview-19 preview-21</code>، تزریق تم با <code>node tools/inject-preview-layer.mjs preview-23 theme-23.css anim-23.js 23-1 preview-23/theme-23-boot.js</code>، و همگام‌سازی نسخهٔ کش با <code>node tools/bump-asset-token.mjs 21-4 21-6 preview-21 preview-22 preview-23</code>.</p>
       <div class="evidence"><a href="AI-HANDOFF.md">گزارش کامل مراحل</a><a href="../preview-21/site-extra.js">لایهٔ محتوا/سئو</a><a href="../preview-22/theme-22.css">تم ۲۲</a><a href="../preview-23/theme-23.css">تم ۲۳</a><a href="../preview-23/anim-23.js">انیمیشن ۲۳</a></div></div>
 
+    <div class="panel"><h3>پرامپت آمادهٔ ادامهٔ کار (برای هوش مصنوعی بعدی)</h3>
+      <p>در مخزن <code>C:/Users/Sharif/Projects/sahandlaser</code> کار را روی پیش‌نمایش‌های ۲۱/۲۲/۲۳ ادامه بده و به Preview 19 دست نزن (فقط همین صفحهٔ گزارش و <code>AI-HANDOFF.md</code> مجاز است). اول <code>preview-19/AI-HANDOFF.md</code> و سکشن <code>#preview-21-22-23-2026-12-15</code> در <code>manager-report.html</code> را بخوان و <code>tools/research/ANALYSIS.md</code> را مرور کن؛ مرجع انتشار فعلی commit <code>edbdf34</code> و توکن کش <code>21-6</code> است.</p>
+      <p>کارهای باقی‌مانده: (۱) بازبینی تصویری پیکسل‌به‌پیکسل (screenshot) تم‌های ۲۲/۲۳ در عرض دسکتاپ ۱۴۴۰ و موبایل ۳۹۰ و اصلاح شکستگی‌های چیدمان؛ (۲) بازبینی چشمی صفحه‌های محصول و کاتالوگ هر سه پیش‌نمایش و اطمینان از درستی آیکون‌ها و بخش «فرایند خرید»؛ (۳) رفع یک <code>img</code> با <code>src</code> خالی در <code>app.js</code> پایه؛ (۴) تصمیم دربارهٔ صفحهٔ «دست‌دوم/کارکرده» که فعلاً عمداً پیاده نشده است.</p>
+      <p>الزامات: هر تغییر را در همین سکشن و در <code>AI-HANDOFF.md</code> ثبت کن؛ توکن کش را با <code>node tools/bump-asset-token.mjs &lt;old&gt; &lt;new&gt; preview-21 preview-22 preview-23</code> بامپ کن؛ بعد commit/push و راستی‌آزمایی زندهٔ صفحات عمومی (نه فقط HTTP 200)؛ هیچ فایل یا تصویری حذف نشود و قابلیت rollback حفظ شود.</p>
+      <div class="evidence"><a href="../preview-21/index.html">۲۱</a><a href="../preview-22/index.html">۲۲</a><a href="../preview-23/index.html">۲۳</a></div></div>
+
     <div class="callout">rollback: پیش‌نمایش ۱۹ پایه و سالم است. برای برگرداندن هر تم، تگ‌های تزریق‌شدهٔ theme-*.css/anim-*.js/boot را از HTML بردارید یا تزریق را دوباره اجرا کنید. برای برگرداندن محتوا/سئو، تگ site-extra.js را حذف کنید. توکن کش را bump کنید تا مرورگر نسخهٔ تازه بگیرد. هیچ فایل یا تصویر اصلی حذف نشده است.</div>
 
     <div class="panel"><h3>انتشار و تأیید عمومی</h3>
