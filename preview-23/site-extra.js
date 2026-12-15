@@ -413,7 +413,18 @@
 
   function headEntries() {
     const path = location.pathname.replace(PREVIEW_ROOT_RE, "");
-    const url = absolute(path);
+    // Two duplication patterns exist in the template. The catalogue links to
+    // product.html?code=XXX while an identical static twin lives at
+    // products/XXX.html, so the pretty static URL is declared canonical.
+    // media.html is a byte-for-byte twin of films.html and both are routed,
+    // so they share one canonical instead of competing as two pages.
+    const code = (new URLSearchParams(location.search).get("code") || "").trim();
+    const CANONICAL_ALIAS = { "media.html": "films.html" };
+    const canonicalPath =
+      /^product\.html$/i.test(path) && /^[A-Za-z0-9_-]+$/.test(code)
+        ? "products/" + code + ".html"
+        : CANONICAL_ALIAS[String(path).toLowerCase()] || path;
+    const url = absolute(canonicalPath);
     const desc = document.head.querySelector('meta[name="description"]')?.getAttribute("content") || "";
     const title = document.title;
     return [

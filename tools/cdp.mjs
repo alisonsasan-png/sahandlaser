@@ -29,8 +29,8 @@ export function findChrome() {
   throw new Error("No Chrome/Edge binary found. Set CHROME_PATH.");
 }
 
-async function fetchJson(url) {
-  const res = await fetch(url);
+async function fetchJson(url, method = "GET") {
+  const res = await fetch(url, { method });
   return res.json();
 }
 
@@ -97,13 +97,15 @@ export async function launchChrome({ port = 9333 } = {}) {
     port,
     version,
     async newSession() {
-      const target = await fetchJson(`http://127.0.0.1:${port}/json/new?${encodeURIComponent("about:blank")}`)
+      // Chrome 111+ requires PUT for /json/new; GET now returns 405.
+      const target = await fetchJson(`http://127.0.0.1:${port}/json/new?${encodeURIComponent("about:blank")}`, "PUT")
         .catch(() => null);
       let wsUrl = target && target.webSocketDebuggerUrl;
       if (!wsUrl) {
         const list = await fetchJson(`http://127.0.0.1:${port}/json/list`);
         wsUrl = list[0] && list[0].webSocketDebuggerUrl;
       }
+      if (!wsUrl) throw new Error("Chrome did not return a debuggable target on port " + port);
       const cdp = await connect(wsUrl);
       await cdp.send("Page.enable");
       await cdp.send("Runtime.enable");

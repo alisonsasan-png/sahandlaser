@@ -1310,3 +1310,11 @@ Preview 19 دست‌نخورده ماند (فقط همین فایل و manager-r
 commit `eb7733a` روی `main` پوش شد. راستی‌آزمایی زنده روی هاست عمومی: توکن `site-extra.js?v=21-8` و `growth.css?v=21-8` فعال؛ `qa-layout` روی `preview-21/index`، `preview-22/index`، `preview-23/index` و `preview-21/product?code=CT-001` در سه عرض (۱۴۴۰/۷۶۸/۳۹۰) = ۱۲ ترکیب پاک؛ `qa-seo` روی ۸ صفحهٔ عمومی = صفر ایراد با `og:image` مطلق و HTTP 200 روی همهٔ صفحه‌ها (صفحهٔ محصول: تصویر اختصاصی همان محصول). زنجیرهٔ توکن: ۲۱-۴ → ۲۱-۶ → ۲۱-۷ → ۲۱-۸.
 
 پیوست‌ها: `tools/research/qa-layout.json` و `tools/research/qa-seo.json` (خروجی خام ابزارها) و پوشهٔ اسکرین‌شات `qa-shots` (بیرون مخزن).
+
+## 2026-12-15 (round 4) — canonical/duplicate-URL fixes
+
+- Duplicate-URL fix: in `preview-21/22/23/site-extra.js` (`headEntries`) the query route `product.html?code=XXX` now declares canonical + `og:url` = `products/XXX.html`; `media.html` and `films.html` share canonical `films.html` (via `CANONICAL_ALIAS`).
+- Tooling fix: `tools/cdp.mjs` `newSession()` now uses `PUT /json/new` (Chrome 111+ requires PUT; GET returns 405 → the Invalid URL error).
+- Verified with headless Chrome: canonicals correct in all three previews; `qa-layout` 24 combos clean; `qa-seo` 12 pages clean. Asset token bumped `21-8` → `21-9`.
+- Rollback: remove the `CANONICAL_ALIAS`/canonicalPath block from `headEntries`, set token back to `21-8`, republish. No files were deleted; Preview 19 untouched.
+- Still open: `sitemap.xml`/`robots.txt` deliberately deferred (previews are `noindex,follow`); pixel-level visual review by the owner; Preview 24 lava/frame theme not started.

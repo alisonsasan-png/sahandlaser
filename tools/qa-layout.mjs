@@ -14,7 +14,7 @@
 //   node tools/qa-layout.mjs [baseUrl] [path1 path2 ...]
 //   QA_PORT=9333 node tools/qa-layout.mjs http://127.0.0.1:8137
 
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { VIEWPORTS, launchChrome, sleep, goto, evaluate, pageErrors, scrollAll } from "./cdp.mjs";
 
 const DEFAULT_PAGES = [
@@ -151,7 +151,10 @@ async function main() {
 
         let data;
         try {
-          data = await evaluate(cdp, process.env.QA_EXPR || "(" + auditPage.toString() + ")()");
+          const expr = process.env.QA_EXPR_FILE
+            ? readFileSync(process.env.QA_EXPR_FILE, "utf8")
+            : process.env.QA_EXPR || "(" + auditPage.toString() + ")()";
+          data = await evaluate(cdp, expr);
         } catch (e) {
           data = { error: String(e.message || e) };
         }
@@ -173,7 +176,7 @@ async function main() {
           consoleErrors: logErrors
         });
         const d = data || {};
-        if (process.env.QA_EXPR) {
+        if (process.env.QA_EXPR || process.env.QA_EXPR_FILE) {
           console.log(JSON.stringify({ page, viewport: vp.label, data }, null, 1));
         }
         const flag = (d.overflowX || 0) > 1 ? "OVERFLOW" : "ok";
