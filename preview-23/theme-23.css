@@ -94,19 +94,21 @@ body::after {
   position: fixed;
   inset-inline: 0;
   top: 0;
-  height: 2px;
+  height: 0.9px;
   z-index: 95;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, var(--accent-2), var(--accent), transparent);
-  box-shadow: 0 0 26px 4px color-mix(in srgb, var(--accent-2) 60%, transparent);
-  animation: a23-beam 6.5s cubic-bezier(.6, .05, .35, .95) infinite;
+  background: linear-gradient(90deg, transparent 10%, color-mix(in srgb, var(--accent-2) 70%, #fff) 46%, color-mix(in srgb, var(--accent-2) 95%, #fff) 52%, transparent 90%);
+  filter: blur(.5px) drop-shadow(0 0 7px color-mix(in srgb, var(--accent-2) 55%, transparent)) drop-shadow(0 0 20px color-mix(in srgb, var(--accent-2) 35%, transparent));
+  will-change: transform, opacity;
+  animation: a23-beam 11s cubic-bezier(.45, .05, .55, .95) infinite;
 }
 @keyframes a23-beam {
-  0% { transform: translateY(0) scaleX(.6); opacity: 0; }
-  12% { opacity: 1; }
-  50% { transform: translateY(48vh) scaleX(1); opacity: .9; }
-  88% { opacity: .8; }
-  100% { transform: translateY(96vh) scaleX(.7); opacity: 0; }
+  0% { transform: translate3d(0, -2px, 0); opacity: 0; }
+  12% { opacity: .34; }
+  32% { opacity: .76; }
+  68% { opacity: .76; }
+  88% { opacity: .3; }
+  100% { transform: translate3d(0, calc(100vh + 2px), 0); opacity: 0; }
 }
 
 /* glass surfaces ----------------------------------------------------------------- */
@@ -268,4 +270,265 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent-2) !impor
 @keyframes a23-caret {
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0; }
+}
+
+/* four laser applications, directly under the site header --------------------- */
+.a23-apps-wrap {
+  padding: 14px 0 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 88%, transparent), transparent);
+}
+.a23-apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.a23-app {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-decoration: none;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  overflow: hidden;
+  transition: transform .3s cubic-bezier(.2, .7, .3, 1), border-color .3s, box-shadow .3s;
+}
+.a23-app:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent-2) 60%, transparent);
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--accent-2) 18%, transparent);
+}
+.a23-app b { color: var(--ink); font-size: .95rem; }
+.a23-app small { color: var(--muted); font-size: .76rem; line-height: 1.6; }
+.a23-art {
+  position: relative;
+  display: block;
+  height: 58px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+}
+@media (max-width: 900px) { .a23-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .a23-art { height: 48px; } .a23-app { padding: 10px 12px 12px; } }
+
+/* 1. welding: the seam is drawn, then sparks fly off the moving head */
+.a23-art--weld .w-seam {
+  position: absolute; left: 12%; right: 12%; top: 50%; height: 2px; margin-top: -1px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-2), #fff, var(--accent-2), transparent);
+  transform-origin: 0 50%;
+  animation: a23-w-seam 3.2s ease-in-out infinite;
+}
+@keyframes a23-w-seam {
+  0% { transform: scaleX(0); opacity: .2; }
+  20% { opacity: 1; }
+  65% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: .35; }
+}
+.a23-art--weld .w-head {
+  position: absolute; top: 50%; left: 12%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, var(--accent-2) 45%, transparent 72%);
+  box-shadow: 0 0 14px 4px color-mix(in srgb, var(--accent-2) 55%, transparent);
+  animation: a23-w-head 3.2s ease-in-out infinite;
+}
+@keyframes a23-w-head {
+  0% { left: 12%; opacity: 0; }
+  18% { opacity: 1; }
+  65% { left: 86%; opacity: 1; }
+  100% { left: 86%; opacity: 0; }
+}
+.a23-art--weld .w-sp {
+  position: absolute; top: 50%; left: 86%; width: 2px; height: 2px; border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 2px color-mix(in srgb, var(--accent-3) 70%, transparent);
+  opacity: 0;
+}
+.a23-art--weld .w-sp:nth-of-type(3) { animation: a23-w-sp 1.9s ease-out infinite; }
+.a23-art--weld .w-sp:nth-of-type(4) { animation: a23-w-sp 1.9s .3s ease-out infinite; }
+.a23-art--weld .w-sp:nth-of-type(5) { animation: a23-w-sp 1.9s .6s ease-out infinite; }
+.a23-art--weld .w-sp:nth-of-type(6) { animation: a23-w-sp 1.9s .9s ease-out infinite; }
+@keyframes a23-w-sp {
+  0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-30px, -17px) scale(.25); }
+}
+
+/* 2. cutting: the beam rides over the plate and leaves a kerf */
+.a23-art--cut .c-plate {
+  position: absolute; left: 9%; right: 9%; top: 64%; height: 3px; border-radius: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--muted) 45%, transparent), color-mix(in srgb, var(--ink) 60%, transparent), color-mix(in srgb, var(--muted) 45%, transparent));
+}
+.a23-art--cut .c-beam {
+  position: absolute; top: 6%; bottom: 36%; width: 2px; left: 10%;
+  background: linear-gradient(180deg, transparent, var(--accent-2) 42%, #fff 80%, transparent);
+  filter: blur(.3px) drop-shadow(0 0 7px color-mix(in srgb, var(--accent-2) 65%, transparent));
+  animation: a23-c-beam 3.6s cubic-bezier(.5, .05, .5, .95) infinite;
+}
+@keyframes a23-c-beam {
+  0% { left: 10%; opacity: .1; }
+  12% { opacity: 1; }
+  50% { left: 88%; opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: 88%; opacity: .1; }
+}
+.a23-art--cut .c-head {
+  position: absolute; top: 50%; left: 10%; width: 12px; height: 12px; margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, var(--accent) 45%, transparent 72%);
+  box-shadow: 0 0 16px 5px color-mix(in srgb, var(--accent) 45%, transparent);
+  animation: a23-c-head 3.6s cubic-bezier(.5, .05, .5, .95) infinite;
+}
+@keyframes a23-c-head {
+  0% { left: 10%; opacity: .2; }
+  15% { opacity: 1; }
+  50% { left: 88%; opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 88%; opacity: .2; }
+}
+
+/* 3. marking: a dot matrix is written, cell by cell */
+.a23-art--mark {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  padding: 10px 12px;
+}
+.a23-art--mark > span {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent-2) 14%, transparent);
+  animation: a23-m-dot 3.4s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * .085s);
+}
+@keyframes a23-m-dot {
+  0%, 100% { background: color-mix(in srgb, var(--accent-2) 14%, transparent); box-shadow: none; }
+  7% { background: var(--accent-2); box-shadow: 0 0 9px color-mix(in srgb, var(--accent-2) 70%, transparent); }
+  20% { background: color-mix(in srgb, var(--accent-2) 14%, transparent); box-shadow: none; }
+}
+
+/* 4. cleaning: a sweep wipes the surface clean */
+.a23-art--clean::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--ink) 14%, transparent), color-mix(in srgb, var(--accent-2) 10%, transparent));
+}
+.a23-art--clean .cl-dirt {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(115deg, color-mix(in srgb, var(--muted) 26%, transparent) 0 4px, transparent 4px 9px),
+    color-mix(in srgb, #b07a3c 22%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, #000 0 50%, transparent 50% 100%);
+  mask-image: linear-gradient(90deg, #000 0 50%, transparent 50% 100%);
+  -webkit-mask-size: 200% 100%;
+  mask-size: 200% 100%;
+  animation: a23-cl-wipe 3.8s ease-in-out infinite;
+}
+@keyframes a23-cl-wipe {
+  0% { -webkit-mask-position: 0 0; mask-position: 0 0; }
+  65% { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  100% { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+}
+.a23-art--clean .cl-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4%;
+  width: 14px;
+  margin-left: -7px;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  filter: blur(1px);
+  opacity: .85;
+  animation: a23-cl-sweep 3.8s ease-in-out infinite;
+}
+@keyframes a23-cl-sweep {
+  0% { left: 5%; opacity: .2; }
+  10% { opacity: .9; }
+  65% { left: 95%; opacity: .9; }
+  100% { left: 95%; opacity: .2; }
+}
+
+/* per-product motion: a process-matched backdrop on cards and detail pages ---- */
+.product-card > .a23-catfx {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .55;
+}
+.product-card > *:not(.a23-catfx) { position: relative; z-index: 1; }
+.a23-catfx--cutting {
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 30%, transparent), transparent);
+  background-size: 240% 100%;
+  animation: a23-fx-sweep 4.6s linear infinite;
+}
+@keyframes a23-fx-sweep {
+  0% { background-position: 180% 0; }
+  100% { background-position: -80% 0; }
+}
+.a23-catfx--welding {
+  background: radial-gradient(150px 90px at 18% 100%, color-mix(in srgb, var(--accent-3) 30%, transparent), transparent 72%);
+  animation: a23-fx-pulse 3.8s ease-in-out infinite;
+}
+@keyframes a23-fx-pulse {
+  0%, 100% { opacity: .3; }
+  50% { opacity: .8; }
+}
+.a23-catfx--marking {
+  background-image: radial-gradient(color-mix(in srgb, var(--accent-2) 36%, transparent) 1px, transparent 1px);
+  background-size: 12px 12px;
+  animation: a23-fx-mark 5.5s ease-in-out infinite;
+}
+@keyframes a23-fx-mark {
+  0%, 100% { opacity: .16; }
+  50% { opacity: .48; }
+}
+.a23-catfx--cleaning {
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent-2) 26%, transparent), transparent);
+  background-size: 100% 220%;
+  animation: a23-fx-clean 4.6s ease-in-out infinite;
+}
+@keyframes a23-fx-clean {
+  0% { background-position: 0 180%; }
+  100% { background-position: 0 -80%; }
+}
+
+.product-detail { position: relative; }
+.product-detail > * { position: relative; z-index: 1; }
+.product-detail::before {
+  content: "";
+  position: absolute;
+  /* Kept inside the container on narrow screens: a negative inline inset here
+   * adds a couple of pixels of horizontal scroll on phones. */
+  inset: -24px 0;
+  border-radius: 22px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .8;
+}
+body.cat-cutting .product-detail::before {
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+  background-size: 240% 100%;
+  animation: a23-fx-sweep 5.5s linear infinite;
+}
+body.cat-welding .product-detail::before {
+  background: radial-gradient(60% 80% at 14% 86%, color-mix(in srgb, var(--accent-3) 26%, transparent), transparent 72%);
+  animation: a23-fx-pulse 4s ease-in-out infinite;
+}
+body.cat-marking .product-detail::before {
+  background-image: radial-gradient(color-mix(in srgb, var(--accent-2) 30%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
+  opacity: .35;
+  animation: a23-fx-mark 6s ease-in-out infinite;
+}
+body.cat-cleaning .product-detail::before {
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent-2) 24%, transparent), transparent);
+  background-size: 100% 240%;
+  animation: a23-fx-clean 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a23-art *, .a23-art::before, .a23-catfx, .product-detail::before { animation: none !important; }
 }

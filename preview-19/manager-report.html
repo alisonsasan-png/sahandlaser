@@ -368,5 +368,39 @@
       <div class="evidence"><a href="https://alisonsasan-png.github.io/sahandlaser/preview-21/index.html">۲۱ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-22/index.html">۲۲ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/index.html">۲۳ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-24/index.html">۲۴ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-19/manager-report.html#preview-21-22-23-2026-12-15">سکشن دور ۱ تا ۳</a></div>
     </div>
   </section>
+<section class="wrap section" id="preview-21-22-23-round5-2026-12-15">
+    <div class="section-head"><div><div class="kicker">ROUND 5 &middot; 2026-12-15</div><h2>دور پنجم — لایهٔ مرجع فنی + پرداخت حرکت Preview 23</h2></div><p class="section-intro">Preview 19 دست‌نخورده ماند (به‌جز همین صفحهٔ گزارش و <code>AI-HANDOFF.md</code>). کار روی لایهٔ مشترک محتوا و روی Preview 23 انجام شد.</p></div>
+
+    <div class="panel"><h3>۱) سایت به‌عنوان «مرجع علمی لیزر» (لایهٔ مشترک <code>site-extra.js</code>)</h3>
+      <p>یک مسیر تازهٔ <code>atlas</code> و صفحهٔ <code>atlas.html</code> به مرجع فنی تبدیل شد. در <code>site-extra.js</code> آرایهٔ <code>REF_DOCS</code> با <b>۱۰ سند فنی</b> ساخته شد: فیزیک پرتو، جذب مواد، جدول برش، جدول جوش، جدول حکاکی، جدول تمیزکاری، انتخاب گاز کمکی، مقایسهٔ فناوری‌ها (فایبر/CO₂/دیود/سبز-UV)، ایمنی و استاندارد، و واژه‌نامهٔ پارامترها. همه در قالب جدول‌های واقعی (<code>gx-ref-table</code>) به‌علاوهٔ <b>۶ فرمول</b> کلیدی (قطر لکه، شعاع ریلی، چگالی توان، انرژی پالس، فلوئنس، هم‌پوشانی) رندر می‌شوند.</p>
+      <p><b>دیده‌شدن:</b> چون فقط لینک کافی نبود، یک بخش <b>علمِ پشت دستگاه</b> (<code>#gx-science</code>) به صفحهٔ اصلی اضافه شد که دو جدول واقعی (فیزیک پرتو + جذب مواد) و فرمول‌ها را مستقیماً نشان می‌دهد؛ به‌علاوهٔ کارت <code>reference-cta</code> و یک لینک ثابت «مرجع فنی لیزر» در فوتر همهٔ صفحات.</p>
+    </div>
+
+    <div class="panel"><h3>۲) زیرِ هدر: چهار کاربرد لیزر با انیمیشن (Preview 23)</h3>
+      <p>تابع <code>appsStrip()</code> در <code>anim-23.js</code> یک بخش <code>#a23-apps</code> بلافاصله پس از هدر تزریق می‌کند با <b>چهار کاشی</b>: جوش، برش، حکاکی، تمیزکاری. هر کاشی یک صحنهٔ انیمیشنِ تماماً CSS دارد (<code>appArt(kind)</code>): درزِ جوش + جرقه، جاروی پرتو برش، نوشتنِ نقطه‌ماتریسی حکاکی، و پاک‌کنِ کشویی تمیزکاری. هر کاشی به <code>products.html?cat=…</code> لینک است.</p>
+    </div>
+
+    <div class="panel"><h3>۳) انیمیشن مرتبط با هر محصول در پس‌زمینه (Preview 23)</h3>
+      <p>تابع <code>markCats(root)</code> از آدرس <code>product.html?code=…</code> کلاس <code>body.cat-&lt;cat&gt;</code> را می‌سازد و روی هر کارت محصول <code>data-a23-cat</code> و یک عنصر <code>.a23-catfx--&lt;cat&gt;</code> سوار می‌کند. نتیجه: در صفحهٔ هر محصول، یک پس‌زمینهٔ فرایندی بر اساس دسته‌اش (<code>product-detail::before</code>) و روی کارت‌های «همین خانواده» حرکت متناسب با فرایند همان دسته دیده می‌شود.</p>
+    </div>
+
+    <div class="panel"><h3>۴) نرم‌تر و دقیق‌تر شدن نور Preview 23</h3>
+      <p>پرتو افقی (<code>body::after</code>) نازک‌تر شد (۰٫۹px)، هاله‌اش پهن‌تر و محوتر (<code>blur(.5px)</code> + دو <code>drop-shadow</code> نرم)، و پروفایل اپاسیتی‌اش ملایم‌تر شد (اوج ۰٫۷۶ به‌جای ۰٫۹۵). ذرات روی canvas (<code>#a23-beams</code>) از یک ضربهٔ سخت به <b>سه لایه</b> تغییر کردند: هالهٔ پهنِ خیلی کم‌رنگ، درخشش میانی، و هستهٔ باریکِ تیز — که حس «دقیق ولی نرم» می‌دهد. گام زمانی مستقل از نرخ فریم باقی ماند.</p>
+      <p class="pill-row"><span class="pill">توکن دارایی 21-13</span><span class="pill">توکن تم 23</span><span class="pill">۳۰ ذره Canvas</span></p>
+    </div>
+
+    <div class="panel"><h3>۵) رفع ایراد دسترس‌پذیری (a11y)</h3>
+      <p>تابع <code>fixNames()</code> به <code>enhance()</code> و به ناظر Mutation وصل شد: دکمه‌ها/لینک‌های بی‌متن که نقشه‌های SVG را داخل <code>&lt;object&gt;</code> نشان می‌دهند، از <code>data-alt</code> خود یک <code>aria-label</code> می‌گیرند. پیش از این ایراد <code>qa-seo</code> روی <code>product.html?code=WL-004</code> («۱ عنصرِ کلیک‌شدنی بدون نام») اکنون برطرف است.</p>
+    </div>
+
+    <div class="panel"><h3>راستی‌آزمایی (QA)</h3>
+      <p><code>qa-seo</code> روی Preview 23: <b>۱۲ صفحهٔ نمونه</b> پاک (شامل <code>WL-004</code> که قبلاً ایراد داشت). <code>qa-layout</code> روی ۷ صفحه × ۳ عرض = <b>۲۱ ترکیب</b>: صفر سرریز، صفر تصویر شکسته، صفر خطای JS. بررسی زنده در Chrome بی‌سر: <code>#a23-apps</code> با ۴ لینک دسته، <code>body.cat-cleaning</code> فعال، ۴ کارت با <code>.a23-catfx</code>، وجود ۱۰ بلوک مرجع در <code>atlas.html</code> و بخش <code>#gx-science</code> با ۲ جدول و ۶ فرمول در صفحهٔ اصلی.</p>
+      <div class="evidence"><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/index.html">۲۳ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/atlas.html">اطلس فنی ۲۳</a></div>
+    </div>
+
+    <div class="panel"><h3>نحوهٔ بازگشت به عقب (Rollback)</h3>
+      <p>لایهٔ مشترک (<code>site-extra.js</code> و <code>growth.css</code>) در ۲۱/۲۲/۲۳/۲۴ بایت‌به‌بایت یکسان است. برای بازگرداندن مرجع فنی، فراخوانی‌های <code>insert(site,"science",…)</code>، <code>insert(site,"reference-cta",…)</code>، <code>insert(site,"reference",…)</code>، <code>addFooterReference()</code> و <code>fixNames(document)</code> را بردارید. برای بازگرداندن حرکت Preview 23، تابع‌های <code>appsStrip()</code> و <code>markCats()</code> و بلوک‌های CSS <code>.a23-app*</code>/<code>.a23-catfx*</code> را حذف و توکن <code>23</code> را به <code>23-3</code> برگردانید. هیچ فایلی حذف نشد.</p>
+    </div>
+  </section>
 </body>
 </html>

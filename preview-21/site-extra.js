@@ -150,6 +150,7 @@
     if (/applications?\.html$/.test(p) || /application\.html$/.test(p)) return "applications";
     if (/chooser\.html$/.test(p)) return "chooser";
     if (/compare\.html$/.test(p)) return "compare";
+    if (/atlas\.html$/.test(p)) return "atlas";
     if (/basket\.html$/.test(p)) return "basket";
     if (/index\.html$/.test(p) || p.endsWith("/")) return "index";
     return "other";
@@ -311,6 +312,290 @@
   <div class="gx-grid gx-grid-3">${PURCHASE_STEPS.map(([ic, t, d], i) => `<article class="gx-card gx-step"><span class="gx-ico-row">${icon(ic)}<span class="gx-num">${String(i + 1).padStart(2, "0")}</span></span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join("")}</div>
   <p class="gx-note">هیچ شرایط مالی یا گارانتی‌ای در این صفحه تعیین نمی‌شود؛ مبنای هر سفارش، پیش‌فاکتور و قرارداد همان دستگاه است.</p>
 </div></section>`;
+
+  // -------------------------------------------------------- laser reference ---
+  // Technical reference rendered on the Atlas page. Every figure is a typical
+  // range taken from laser-processing literature and vendor handbooks: it orients
+  // the reader and is never a setting recipe for one specific machine.
+  const REF_INTRO =
+    "هدف این بخش، قابل‌بررسی کردن ادعاهاست: فیزیک پرتو، جدول‌های راهنمای فرایند، انتخاب گاز، مقایسهٔ فناوری‌ها و الزامات ایمنی — همه در یک صفحه و بدون وابستگی به فروشنده.";
+
+  const REF_DOCS = [
+    {
+      id: "gx-ref-physics",
+      kicker: "01 · LASER PHYSICS",
+      title: "فیزیک پرتو: طول موج، توان و چگالی توان",
+      intro:
+        "انتخاب دستگاه از فیزیک پرتو شروع می‌شود. طول موج تعیین می‌کند ماده چقدر نور را جذب کند، اپتیک تعیین می‌کند قطر لکه و عمق فوکوس چقدر باشد، و چگالی توان تعیین می‌کند فرایند «ذوب» یا «تبخیر» رخ دهد.",
+      cols: ["کمیت", "بازهٔ معمول", "چرا مهم است"],
+      rows: [
+        ["طول موج فایبر", "۱۰۶۴ تا ۱۰۸۰ نانومتر", "طول موج رایج فیبر و Nd:YAG؛ انتقال با فیبر نوری و جذب مناسب در فلزات"],
+        ["طول موج CO₂", "۱۰٫۶ میکرومتر", "جذب بالا در غیرفلزات؛ انتقال پرتو با آینه"],
+        ["طول موج سبز / UV", "۵۳۲ و ۳۵۵ نانومتر", "برای مس، برنج، طلا، برد مدار و حکاکی بسیار ظریف"],
+        ["چگالی توان برش", "۱۰⁶ تا ۱۰⁷ وات بر سانتی‌متر مربع", "ذوب فلز و دمش مذاب با گاز کمکی"],
+        ["چگالی توان جوش رسانشی", "۱۰⁴ تا ۱۰⁵ وات بر سانتی‌متر مربع", "ذوب سطحی بدون تبخیر؛ درز کم‌عمق و تمیز"],
+        ["چگالی توان جوش کلیدچاهی", "بالای ۱۰⁶ وات بر سانتی‌متر مربع", "ایجاد حفرهٔ بخار و نفوذ عمیق"],
+        ["چگالی توان حکاکی", "۱۰⁵ تا ۱۰⁷ وات بر سانتی‌متر مربع", "با پالس کوتاه؛ تغییر رنگ یا بافت سطح"],
+        ["چگالی توان تمیزکاری", "۱۰⁶ تا ۱۰⁸ وات بر سانتی‌متر مربع", "کندن لایهٔ آلودگی بدون آسیب به زیرلایه"],
+      ],
+      formulas: [
+        ["قطر لکهٔ فوکوس", "d ≈ 4·λ·f·M² / (π·D)", "λ طول موج، f فاصلهٔ کانونی لنز، D قطر پرتو روی لنز، M² ضریب کیفیت پرتو"],
+        ["شعاع ریلی (عمق فوکوس)", "z_R = π·w₀² / λ", "عمق فوکوس تقریباً ۲·z_R؛ w₀ شعاع لکه"],
+        ["چگالی توان", "I = 4P / (π·d²)", "P توان متوسط، d قطر لکه"],
+        ["انرژی پالس", "E = P̄ / f_r", "P̄ توان متوسط، f_r نرخ تکرار"],
+        ["فلوئنس (چگالی انرژی)", "F = E / A", "انرژی بر واحد سطح؛ معیار اصلی حکاکی و تمیزکاری"],
+        ["نسبت هم‌پوشانی", "O = (1 − v / (f_r·d)) × ۱۰۰٪", "v سرعت جابه‌جایی؛ کم بودن آن باعث خط‌خطی شدن مسیر می‌شود"],
+      ],
+      note:
+        "نمونهٔ محاسبه: با λ=۱۰۶۴nm، لنز ۱۲۵mm، پرتو ۲۵mm و ‎M²≈۱٫۱ قطر لکه نزدیک ۷٫۵ میکرومتر می‌شود؛ با w₀=۱۲ میکرومتر عمق فوکوس حدود ۰٫۸ میلی‌متر است. لنز کوتاه‌تر لکهٔ ریزتر و عمق فوکوس کمتر می‌دهد؛ همین دو عدد، مرز بین «برش» و «جوش» است.",
+    },
+    {
+      id: "gx-ref-absorption",
+      kicker: "02 · ABSORPTION",
+      title: "جذب نور در مواد؛ چرا فایبر و CO₂ فرق دارند",
+      intro:
+        "جذب، نسبت نور تبدیل‌شده به گرماست. این عدد با طول موج، جنس ماده، زبری سطح و دما تغییر می‌کند و تعیین‌کنندهٔ بازده واقعی فرایند است.",
+      cols: ["ماده", "جذب در ۱۰۶۴ نانومتر (فایبر)", "جذب در ۱۰٫۶ میکرومتر (CO₂)", "نکته"],
+      rows: [
+        ["فولاد کربنی", "≈ ۳۰ تا ۳۵٪", "≈ ۸ تا ۱۲٪", "با اکسید شدن سطح، جذب بالا می‌رود"],
+        ["استنلس استیل", "≈ ۳۵ تا ۴۰٪", "≈ ۱۰ تا ۱۵٪", "سطح صیقلی بازتاب بالایی دارد"],
+        ["آلومینیوم", "≈ ۵ تا ۱۰٪", "≈ ۲ تا ۵٪", "در دمای بالا جذب به‌شکل محسوس زیاد می‌شود"],
+        ["مس و برنج", "≈ ۵ تا ۱۰٪", "≈ ۱ تا ۳٪", "به طول موج سبز/فایبر پرقدرت نیاز دارد"],
+        ["تیتانیوم", "≈ ۴۰ تا ۵۰٪", "≈ ۱۵٪", "به اکسیداسیون حساس است؛ گاز محافظ تعیین‌کننده است"],
+        ["نیکل و سوپرآلیاژ", "≈ ۳۰٪", "≈ ۱۰٪", "در جوش، گاز محافظ و پیش‌گرم بررسی شود"],
+      ],
+      note:
+        "این اعداد بازهٔ تقریبی‌اند و با زبری سطح، دما و زاویهٔ تابش تغییر می‌کنند. برای هر کار جدید، آزمون روی قطعهٔ واقعی جای محاسبه را نمی‌گیرد.",
+    },
+    {
+      id: "gx-ref-cutting",
+      kicker: "03 · CUTTING",
+      title: "جدول راهنمای برش فایبر",
+      intro:
+        "برش، ذوب و دمش مذاب است. توان، گاز، فشار، فاصلهٔ نازل و سرعت با هم تنظیم می‌شوند؛ آن‌چه در ادامه می‌آید بازهٔ شروعی برای آزمون است.",
+      cols: ["ماده", "ضخامت", "توان", "گاز", "سرعت راهنما"],
+      rows: [
+        ["فولاد کربنی", "۱ میلی‌متر", "۱ کیلووات", "O₂", "۶ تا ۸ متر بر دقیقه"],
+        ["فولاد کربنی", "۳ میلی‌متر", "۳ کیلووات", "O₂", "۲٫۵ تا ۴ متر بر دقیقه"],
+        ["فولاد کربنی", "۶ میلی‌متر", "۶ کیلووات", "O₂", "۲٫۵ تا ۳٫۵ متر بر دقیقه"],
+        ["فولاد کربنی", "۱۲ میلی‌متر", "۱۲ کیلووات", "O₂", "۱٫۲ تا ۲ متر بر دقیقه"],
+        ["فولاد کربنی", "۲۰ میلی‌متر", "۲۰ کیلووات", "O₂", "۰٫۶ تا ۱٫۲ متر بر دقیقه"],
+        ["استنلس استیل", "۱ میلی‌متر", "۱ کیلووات", "N₂", "۸ تا ۱۲ متر بر دقیقه"],
+        ["استنلس استیل", "۳ میلی‌متر", "۳ کیلووات", "N₂", "۳ تا ۵ متر بر دقیقه"],
+        ["استنلس استیل", "۶ میلی‌متر", "۶ کیلووات", "N₂", "۱٫۵ تا ۲٫۵ متر بر دقیقه"],
+        ["آلومینیوم", "۲ میلی‌متر", "۳ کیلووات", "N₂ یا هوای فشرده", "۳ تا ۵ متر بر دقیقه"],
+        ["آلومینیوم", "۶ میلی‌متر", "۸ کیلووات", "N₂", "۱٫۵ تا ۲٫۵ متر بر دقیقه"],
+      ],
+      list: [
+        "زاویهٔ پرتی (taper) و پهنای شیار (kerf) به ضخامت، فوکوس و نوع گاز وابسته است؛ نمونهٔ اول را اندازه بگیرید.",
+        "در ضخامت‌های بالا، آینه‌کاریِ لبه و «قوس» نشانهٔ فشار گاز یا فوکوس نامناسب است، نه کمبود توان.",
+        "برای برش لبهٔ جوش‌پذیر، نیتروژن با فشار بالا انتخاب می‌شود؛ اکسیژن ارزان‌تر ولی لبهٔ اکسیدشده می‌دهد.",
+      ],
+    },
+    {
+      id: "gx-ref-welding",
+      kicker: "04 · WELDING",
+      title: "جدول راهنمای جوش لیزر",
+      intro:
+        "در جوش، هدف «اتصال ذوبی» است نه برش. گذر از حالت رسانشی به کلیدچاهی، مرز اصلی تنظیمات است.",
+      cols: ["کمیت", "بازهٔ راهنما", "توضیح"],
+      rows: [
+        ["حالت رسانشی", "۱۰⁴ تا ۱۰⁵ وات بر سانتی‌متر مربع", "درز سطحی و تمیز؛ مناسب ورق نازک"],
+        ["حالت کلیدچاهی", "بالای ۱۰⁶ وات بر سانتی‌متر مربع", "نفوذ عمیق؛ نسبت عمق به عرض می‌تواند به ۳ تا ۱۰ برسد"],
+        ["قطر لکهٔ معمول", "۰٫۲ تا ۰٫۶ میلی‌متر", "کوچک​تر = چگالی توان بالا​تر"],
+        ["نفوذ تقریبی (فولاد)", "≈ ۱ میلی‌متر بر کیلووات", "در سرعت متوسط و تمرکز مناسب"],
+        ["سرعت جوش", "۰٫۳ تا ۶ متر بر دقیقه", "با ضخامت و توان تغییر می‌کند"],
+        ["گاز محافظ", "۱۵ تا ۲۵ لیتر بر دقیقه", "آرگون یا نیتروژن؛ برای آلومینیوم ترکیب با هلیوم"],
+        ["آماده‌سازی اتصال", "فاصلهٔ ۰ تا ۰٫۱ میلی‌متر", "تمیزی و فیت‌آپ یکنواخت، کلید پیوستگی درز است"],
+      ],
+      list: [
+        "برای آلومینیوم و مس، توان بالاتر و هد لرزش‌گیر لازم است؛ بازتاب بالای سطح، اپتیک را تهدید می‌کند.",
+        "در جوش ورق نازک، ثبت «سرعت × توان» روی نمونه، تکرارپذیری را از تنظیم ذهنی جدا می‌کند.",
+      ],
+    },
+    {
+      id: "gx-ref-marking",
+      kicker: "05 · MARKING",
+      title: "جدول راهنمای حکاکی و مارکینگ",
+      intro: "در حکاکی، معیار «تغییر کنترل‌شدهٔ سطح» است؛ نه عمق و نه برش. پهنای پالس مهم‌تر از توان خالص است.",
+      cols: ["کاربرد", "پارامتر کلیدی", "بازهٔ راهنما"],
+      rows: [
+        ["حکاکی سیاه روی استنلس (MOPA)", "پهنای پالس", "۱۰ تا ۲۰۰ نانوثانیه"],
+        ["نشان‌گذاری رنگی", "فرکانس تکرار", "۲۰ تا ۱۰۰ کیلوهرتز"],
+        ["حکاکی عمیق", "فرکانس پایین‌تر و پاس بیشتر", "۱۰ تا ۳۰ کیلوهرتز"],
+        ["فاصلهٔ خطوط (hatch)", "پرکردن ناحیه", "۰٫۰۱ تا ۰٫۰۵ میلی‌متر"],
+        ["سرعت نشان‌گذاری", "یکنواختی خط", "۳۰۰ تا ۳۰۰۰ میلی‌متر بر ثانیه"],
+        ["میدان کاری", "لنز اسکنر", "۱۰۰ / ۱۶۰ / ۲۵۰ میلی‌متر", ],
+      ],
+      list: [
+        "هرچه میدان لنز بزرگ‌تر باشد، لکهٔ فوکوس درشت‌تر و چگالی توان کمتر می‌شود؛ برای نوشته‌های ریز، میدان کوچک‌تر انتخاب کنید.",
+        "برای پلاستیک و پوشش، پارامتر از «کمترین اثر قابل‌قبول» شروع می‌شود تا سطح نسوزد.",
+      ],
+    },
+    {
+      id: "gx-ref-cleaning",
+      kicker: "06 · CLEANING",
+      title: "جدول راهنمای تمیزکاری لیزر",
+      intro: "تمیزکاری لیزر، کندن لایهٔ سطحی با تبخیر ناگهانی آلودگی است؛ هدف آن آسیب‌ندیدن فلز زیرین است.",
+      cols: ["کمیت", "بازهٔ راهنما", "توضیح"],
+      rows: [
+        ["پهنای پالس", "۱۰ تا ۲۰۰ نانوثانیه", "پالس کوتاه‌تر، اثر حرارتی کمتر"],
+        ["فلوئنس", "۰٫۵ تا ۱۰ ژول بر سانتی‌متر مربع", "بسته به جنس آلودگی"],
+        ["نسبت هم‌پوشانی", "۵۰ تا ۸۰٪", "کمتر = باقی‌ماندن نوارهای تمیز‌نشده"],
+        ["سرعت پاکسازی", "۰٫۵ تا ۵ متر مربع بر ساعت", "تابع لایه، توان و عرض پرتو"],
+        ["دمش کمکی", "هوای فشرده", "دفع دود و ذرات کند‌شده"],
+      ],
+      list: [
+        "پیش از تمیزکاری سطح، «لایهٔ هدف» را مشخص کنید: زنگ، رنگ، روغن یا اکسید؛ هر کدام فلوئنس متفاوتی می‌خواهد.",
+        "روی ورق نازک، توان پایین و پاس‌های چندگانه، از تورفتگی و تاب برداشتن جلوگیری می‌کند.",
+      ],
+    },
+    {
+      id: "gx-ref-gas",
+      kicker: "07 · ASSIST GAS",
+      title: "انتخاب گاز کمکی",
+      intro: "گاز کمکی، مذاب را بیرون می‌برد و در فولاد کربنی، انرژی گرمازای اضافه هم فراهم می‌کند.",
+      cols: ["گاز", "کاربرد", "فشار معمول", "نتیجه"],
+      rows: [
+        ["اکسیژن (O₂)", "فولاد کربنی ضخیم", "۰٫۵ تا ۵ بار", "سرعت بالا، لبهٔ اکسیدشده"],
+        ["نیتروژن (N₂)", "استنلس، آلومینیوم، لبهٔ جوش‌پذیر", "۱۰ تا ۲۰ بار", "لبهٔ بدون اکسید، هزینهٔ بالاتر"],
+        ["هوای فشرده", "ورق نازک و کارهای غیرحساس", "۸ تا ۱۶ بار", "ارزان؛ کیفیت لبهٔ کمتر"],
+        ["آرگون", "جوش و کارهای حساس", "۱۰ تا ۲۰ لیتر بر دقیقه", "محافظت بهتر، سرعت کمتر"],
+      ],
+      note: "هزینهٔ گاز و کیفیت لبه، دو سر یک ترازو هستند؛ تصمیم درست با نمونهٔ کار خودتان گرفته می‌شود.",
+    },
+    {
+      id: "gx-ref-compare",
+      kicker: "08 · TECHNOLOGY",
+      title: "مقایسهٔ فناوری‌های لیزر صنعتی",
+      intro: "هر فناوری برای بخشی از کارها ساخته شده؛ «بهترین» بدون تعریف کاربرد، معنی ندارد.",
+      cols: ["فناوری", "طول موج", "نقطهٔ قوت", "محدودیت"],
+      rows: [
+        ["فایبر", "۱۰۶۴ تا ۱۰۸۰ نانومتر", "بازده بالا، نگهداری کم، انتقال با فیبر نوری", "جذب کمتر در مس و آلومینیوم نازک"],
+        ["CO₂", "۱۰٫۶ میکرومتر", "غیرفلزات: چوب، آکریلیک، شیشه و پارچه", "بازده کمتر، مسیر نوری با آینه"],
+        ["دیود", "۹۰۰ تا ۹۸۰ نانومتر", "قیمت و ابعاد کمتر، بازده بالا", "کیفیت پرتو پایین​تر؛ کاربرد محدود"],
+        ["سبز / UV", "۵۳۲ و ۳۵۵ نانومتر", "مس، طلا، برد مدار و حکاکی ظریف", "هزینهٔ خرید و نگهداری بالاتر"],
+      ],
+    },
+    {
+      id: "gx-ref-safety",
+      kicker: "09 · SAFETY & STANDARDS",
+      title: "ایمنی و استانداردها",
+      intro:
+        "لیزر صنعتی روباز معمولاً در کلاس ۴ قرار می‌گیرد. ایمنی، بخشی از راه‌اندازی است، نه ضمیمهٔ آن.",
+      cols: ["موضوع", "الزام/نکته"],
+      rows: [
+        ["طبقه‌بندی", "دستگاه‌های روباز فایبر معمولاً کلاس ۴ (IEC/EN 60825-1 و ANSI Z136.1)"],
+        ["حفاظت چشم", "عینک مخصوص همان طول موج با چگالی نوری (OD) کافی؛ شیشهٔ معمولی جای آن را نمی‌گیرد"],
+        ["محفظه و اینترلاک", "پوشش محافظ، کلید اینترلاک درِ کابین و محدودسازی دسترسی به ناحیهٔ پرتو"],
+        ["پرتو بازتابی", "آینه، فلز صیقلی و سطوح طلا/مس را از مسیر پرتو دور کنید"],
+        ["مکش دود", "استخراج دود و بخار در برش/حکاکی مواد پلیمری و پوشش‌دار ضروری است"],
+        ["سازمان", "آموزش کاربر، تعیین مسئول ایمنی لیزر و ثبت بازرسی دوره‌ای"],
+        ["زیرساخت", "برق و ارت استاندارد، خنک‌کاری پایدار و تهویهٔ محل نصب"],
+      ],
+      note:
+        "این بخش خلاصهٔ عمومی است. ارزیابی ریسک نهایی باید با فرد صلاحیت‌دار و بر پایهٔ دفترچهٔ همان دستگاه انجام شود.",
+    },
+    {
+      id: "gx-ref-terms",
+      kicker: "10 · PARAMETERS",
+      title: "واژه‌نامهٔ پارامترها",
+      intro: "اصطلاح‌هایی که در گفت‌وگوی فنی با فروشنده و در تنظیم دستگاه بیشترین کاربرد را دارند.",
+      terms: [
+        ["فلوئنس", "انرژی پالس تقسیم بر سطح؛ با ژول بر سانتی‌متر مربع سنجیده می‌شود و مرز «حکاکی» و «تمیزکاری» را تعیین می‌کند."],
+        ["عمق فوکوس (DOF)", "فاصله‌ای که لکه در آن تقریباً ریز می‌ماند؛ با لنز بلندتر زیاد می‌شود و برای برش ضخیم لازم است."],
+        ["‎M²", "ضریب کیفیت پرتو؛ به ۱ نزدیک‌تر باشد، پرتو بهتر و لکه ریزتر می‌شود."],
+        ["BPP", "حاصل‌ضرب پارامتر پرتو؛ معیار متمرکزشدن پرتو، خصوصاً وقتی لنز بلند لازم است."],
+        ["نرخ تکرار", "تعداد پالس در ثانیه؛ در حکاکی و تمیزکاری تعیین‌کننده است."],
+        ["چرخهٔ کاری", "نسبت زمان روشن بودن به کل زمان در دستگاه‌های پالسی."],
+        ["هچ", "فاصلهٔ خطوط پُرکننده در حکاکی؛ کوچک‌تر = سطح یکنواخت‌تر و کندتر."],
+        ["زاویهٔ پرتی", "اختلاف عرض شیار در بالا و پایین برش؛ از نشانه‌های کیفیت یک دستگاه است."],
+      ],
+    },
+  ];
+
+  function refTable(cols, rows) {
+    if (!rows?.length) return "";
+    const head = cols.map((c) => `<th scope="col">${esc(c)}</th>`).join("");
+    const body = rows
+      .map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join("")}</tr>`)
+      .join("");
+    return `<div class="gx-ref-table"><table class="gx-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+  }
+
+  function refBlock(s) {
+    const formulas = s.formulas?.length
+      ? `<div class="gx-ref-formulas">${s.formulas
+          .map(([n, e, note]) => `<div><b>${esc(n)}</b><code dir="ltr">${esc(e)}</code><span>${esc(note)}</span></div>`)
+          .join("")}</div>`
+      : "";
+    const terms = s.terms?.length
+      ? `<dl class="gx-gloss-list">${s.terms.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>`
+      : "";
+    const list = s.list?.length ? `<ul class="gx-ref-list">${s.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+    return `<article class="gx-ref-block" id="${esc(s.id)}">
+      <span class="eyebrow">${esc(s.kicker)}</span>
+      <h3>${esc(s.title)}</h3>
+      ${s.intro ? `<p class="gx-ref-intro">${esc(s.intro)}</p>` : ""}
+      ${s.cols ? refTable(s.cols, s.rows) : ""}
+      ${formulas}
+      ${terms}
+      ${list}
+      ${s.note ? `<p class="gx-note">${esc(s.note)}</p>` : ""}
+    </article>`;
+  }
+
+  const laserReference = () => `
+<section class="gx-section gx-ref" data-gx="reference" id="gx-reference"><div class="shell">
+  ${heading("TECHNICAL REFERENCE", "مرجع فنی لیزر سهند", REF_INTRO, "book")}
+  <nav class="gx-ref-toc" aria-label="فهرست مرجع فنی">${REF_DOCS.map((s) => `<a href="#${esc(s.id)}">${esc(s.kicker.split("· ")[1] || s.title)}</a>`).join("")}</nav>
+  ${REF_DOCS.map(refBlock).join("")}
+  <p class="gx-note">این اعداد بازهٔ راهنما برای فهم و مقایسه‌اند؛ تنظیم نهایی هر دستگاه با آزمون روی قطعهٔ واقعی و دفترچهٔ همان مدل انجام می‌شود.</p>
+</div></section>`;
+
+  const referenceCta = () => `
+<section class="gx-section gx-ref-cta" data-gx="reference-cta"><div class="shell">
+  ${heading("OPEN TECHNICAL LIBRARY", "دانش فنی را پنهان نمی‌کنیم", "اعداد، فرمول‌ها و منطق کار را منتشر می‌کنیم تا بتوانید مستقل تصمیم بگیرید.", "book")}
+  <div class="gx-ref-cta-grid">
+    <a href="atlas.html#gx-ref-physics">${icon("target")}<b>فیزیک پرتو</b><span>طول موج، قطر لکه، عمق فوکوس و چگالی توان با فرمول‌های پایه</span></a>
+    <a href="atlas.html#gx-ref-cutting">${icon("cut")}<b>جدول‌های فرایند</b><span>پارامترهای راهنمای برش، جوش، حکاکی و تمیزکاری</span></a>
+    <a href="atlas.html#gx-ref-gas">${icon("layers")}<b>انتخاب گاز کمکی</b><span>اکسیژن، نیتروژن و هوای فشرده؛ کِی و چرا</span></a>
+    <a href="atlas.html#gx-ref-compare">${icon("swap")}<b>مقایسهٔ فناوری‌ها</b><span>فایبر در برابر CO₂، دیود و سبز/UV</span></a>
+    <a href="atlas.html#gx-ref-safety">${icon("shield")}<b>ایمنی و استاندارد</b><span>کلاس لیزر، حفاظت چشم، مکش دود و مسئول ایمنی</span></a>
+  </div>
+  <div class="button-row"><a class="button primary" href="atlas.html#gx-reference">${icon("book", "gx-ico gx-ico-inline")}ورود به مرجع فنی لیزر</a></div>
+</div></section>`;
+
+  // A condensed, honest "science spot" for the home page: real reference numbers
+  // pulled from the same REF_DOCS source so there is a single source of truth.
+  const homeScience = () => {
+    const physics = REF_DOCS.find((d) => d.id === "gx-ref-physics");
+    const absorption = REF_DOCS.find((d) => d.id === "gx-ref-absorption");
+    return `
+<section class="gx-section gx-ref gx-ref-home" data-gx="science" id="gx-science"><div class="shell">
+  ${heading("WHY IT WORKS", "علمِ پشت دستگاه، نه شعار", "پیش از خرید، فیزیکِ فرایند را ببینید. چند عددِ کلیدی که کیفیت برش، جوش، حکاکی و تمیزکاری را تعیین می‌کند.", "target")}
+  ${refBlock(physics)}
+  ${refBlock(absorption)}
+  <div class="button-row"><a class="button primary" href="atlas.html#gx-reference">${icon("book", "gx-ico gx-ico-inline")}مرجع کامل فنی لیزر</a></div>
+</div></section>`;
+  };
+
+  // Adds a visible route to the technical reference from the footer, since the
+  // navigation itself is generated by app.js and is not edited here.
+  function addFooterReference() {
+    const footer = document.querySelector(".site-footer") || document.querySelector("footer");
+    if (!footer || footer.querySelector("[data-gx-ref-link]")) return;
+    const link = document.createElement("a");
+    link.href = "atlas.html#gx-reference";
+    link.textContent = "مرجع فنی لیزر";
+    link.setAttribute("data-gx-ref-link", "1");
+    const atlas = footer.querySelector('a[href^="atlas.html"]');
+    if (atlas) atlas.after(link);
+    else {
+      const col = footer.querySelector(".footer-grid > div:nth-child(2)") || footer.querySelector(".footer-grid > div");
+      if (col) col.appendChild(link);
+    }
+  }
 
   // -------------------------------------------------------------- injection ---
   const injected = new Map();
@@ -481,6 +766,21 @@
     });
   }
 
+  // Some technical drawings are SVG documents rendered through <object>, which
+  // has no text or alt of its own; the surrounding zoom button then has no
+  // accessible name. Its data-alt already carries the right label.
+  function fixNames(root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll("button:not([aria-label]):not([aria-labelledby]), a:not([aria-label]):not([aria-labelledby])").forEach((el) => {
+      if ((el.textContent || "").trim()) return;
+      // An <img alt> already gives the control a name; an <object>/inline SVG does
+      // not, so those still need an explicit aria-label on the control itself.
+      if (el.querySelector("img[alt]:not([alt=''])")) return;
+      const label = (el.getAttribute("data-alt") || el.getAttribute("title") || "").trim();
+      if (label) el.setAttribute("aria-label", label);
+    });
+  }
+
   // The baseline markup repeats a heading inside the mega menu (before the page
   // H1) and jumps from H1 straight to card H3s. Decorative menu headings are
   // removed from the outline and card headings get an explicit aria-level, so the
@@ -512,7 +812,10 @@
     let timer = 0;
     new MutationObserver(() => {
       clearTimeout(timer);
-      timer = setTimeout(() => fixAlts(document), 200);
+      timer = setTimeout(() => {
+        fixAlts(document);
+        fixNames(document);
+      }, 200);
     }).observe(document.body, { childList: true, subtree: true });
   }
 
@@ -602,6 +905,7 @@
     const cat = currentCat();
     seo();
     fixAlts(document);
+    fixNames(document);
     fixHeadings();
 
     const graph = baseGraph();
@@ -609,11 +913,13 @@
 
     if (r === "index") {
       insert(site, "trust", trustRow());
+      insert(site, "science", homeScience());
       insert(site, "cases", caseStudies());
       insert(site, "terms", buyingFlow());
       insert(site, "standards", standards());
       insert(site, "downloads", downloads());
       insert(site, "glossary", glossary());
+      insert(site, "reference-cta", referenceCta());
       faqItems = GENERAL_FAQ;
     } else if (r === "catalog") {
       faqItems = [...(CATEGORY_FAQ[cat] || []), ...GENERAL_FAQ.slice(0, 4)];
@@ -648,6 +954,10 @@
       graph.push({ "@type": "ContactPage", name: "تماس با سهند لیزر", url: absolute(location.pathname.replace(PREVIEW_ROOT_RE, "")) });
     } else if (r === "applications" || r === "chooser" || r === "compare") {
       insert(site, "cases", caseStudies());
+    } else if (r === "atlas") {
+      insert(site, "reference", laserReference());
+      insert(site, "glossary", glossary());
+      faqItems = GENERAL_FAQ.slice(0, 4);
     } else {
       faqItems = null;
     }
@@ -659,6 +969,7 @@
 
     jsonLd(graph);
     stickyBar();
+    addFooterReference();
     addCalculatorHandlers(site);
     animate(site);
   }
