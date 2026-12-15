@@ -583,5 +583,24 @@
       <p>قاعدهٔ <code>padding-block</code> و <code>inline-flex</code> را از <code>growth.css</code> بردارید و توکن را به <code>21-18</code> برگردانید. هیچ فایلی حذف نشد و Preview 19 دست‌نخورده ماند.</p>
     </div>
   </section>
+<section class="wrap section" id="preview-21-22-23-24-round12-2026-12-15">
+    <div class="section-head"><div><div class="kicker">ROUND 12 &middot; 2026-12-15</div><h2>دور دوازدهم — ابزار همگام‌سازی و پرامپت جلسهٔ بعد</h2></div><p class="section-intro">برای اینکه تغییرات آینده سریع و بدون خطا باشند، ابزار دائمی همگام‌سازی چهار پیش‌نمایش اضافه شد و یک سند «وضعیت و کارهای بعدی» با پرامپت آمادهٔ جلسهٔ بعد در ریشهٔ مخزن ساخته شد. Preview 19 دست‌نخورده است (جز همین گزارش و <code>AI-HANDOFF.md</code>).</p></div>
+
+    <div class="panel"><h3>۱) ابزار <code>tools/preview-sync.cjs</code></h3>
+      <p>یک فرمان: <code>node tools/preview-sync.cjs &lt;oldToken&gt; &lt;newToken&gt;</code> — <code>site-extra.js</code> و <code>growth.css</code> را از ۲۳ به ۲۱/۲۲/۲۴ کپی می‌کند و توکن کش را در ۵۱۲ فایل HTML به‌روزرسانی می‌کند. پیش‌تر این کار با اسکریپت‌های موقت انجام می‌شد.</p>
+    </div>
+
+    <div class="panel"><h3>۲) سند <code>NEXT-STEPS.md</code></h3>
+      <p>وضعیت مستقرشده، فهرست ابزارها، کارهای باقی‌مانده (به ترتیب) و یک پرامپت آمادهٔ کپی برای جلسهٔ بعد را گرد آورده تا هر دستیار بعدی بداند از کجا ادامه دهد.</p>
+    </div>
+
+    <div class="panel"><h3>۳) راستی‌آزمایی</h3>
+      <p>اجرای آزمونی <code>preview-sync</code> با توکن یکسان: صفر تغییر ناخواسته (فایل‌ها از قبل یکسان بودند). تست دودی جریان‌های سایت: جست‌وجو، فیلتر دسته (۱۳ کارت جوش)، مقایسه، سبد/افزودن به استعلام (شمارنده ۱)، دیالوگ استعلام (۸ فیلد) و سوییچ زبان — همه سالم.</p>
+    </div>
+
+    <div class="panel"><h3>۴) راه بازگشت (Rollback)</h3>
+      <p>این دور فقط فایل‌های ابزاری/مستندات اضافه کرده و هیچ کد اجرایی را تغییر نداده؛ برای بازگشت کافی است <code>tools/preview-sync.cjs</code> و <code>NEXT-STEPS.md</code> را حذف کنید. هیچ فایلی حذف نشد و Preview 19 دست‌نخورده ماند.</p>
+    </div>
+  </section>
 </body>
 </html>

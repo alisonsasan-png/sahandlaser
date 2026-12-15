@@ -1393,3 +1393,12 @@ commit `eb7733a` روی `main` پوش شد. راستی‌آزمایی زنده �
 - Cache: `growth.css?` + `site-extra.js?` token `21-18` → `21-19` across 512 HTML files. `site-extra.js` unchanged.
 - Verified: CDP at 390px — `below24 = 0` (was 12+); min heights footer 27px, `.gx-link` 28.5px, topbar 26.5px. `qa-layout` ALL CLEAN on index + atlas at 3 widths.
 - Rollback: remove the padding/inline-flex block from `growth.css`, set the token back to `21-18`. No files deleted; preview-19 untouched except this report + handoff.
+
+## 2026-12-15 (round 12) — ابزار همگام‌سازی و پرامپت کارهای بعدی
+
+- Request: «به ترتیب شروع کن انجام بده» — infrastructure so future changes are fast and error-free.
+- New tool `tools/preview-sync.cjs <oldToken> <newToken>`: copies `site-extra.js` + `growth.css` from preview-23 into 21/22/24 and rewrites the cache token across the 512 HTML files. Replaces the previous throwaway scratch scripts.
+- New doc `NEXT-STEPS.md` (repo root): deployed state, tool list, prioritised remaining work, and a ready-to-paste prompt for the next session.
+- No runtime change in this round (no JS/CSS edit, no token bump).
+- Verified: a no-op run of `preview-sync` (same token) produced zero unintended diffs. Functional smoke test passed: header search, category filter (13 welding cards), compare (`?codes=`), basket add-to-inquiry (counter = ۱), quote dialog (8 fields), language switch. A first "broken image" scan was a false alarm — refs are percent-encoded and all resolve after `decodeURIComponent` (0 broken images, 0 broken drawings).
+- Rollback: delete `tools/preview-sync.cjs` and `NEXT-STEPS.md`. No files deleted; preview-19 untouched except this report + handoff.
