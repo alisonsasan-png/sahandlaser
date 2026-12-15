@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<!-- SUPERSEDED: this iframe-based harness only works when the page's inline
+     script is allowed to run; the in-app browser executes page scripts in a
+     sandbox that did not run it. Use tools/qa-layout.mjs (Chrome DevTools
+     Protocol) instead. Kept for reference; not part of any workflow. -->
+<title>Layout QA harness (superseded by tools/qa-layout.mjs)</title>
+<style>body{margin:0;font:13px system-ui}#out{white-space:pre-wrap;padding:8px}</style>
+</head>
+<body>
+<div id="host"></div>
+<pre id="out"></pre>
+<script>
+(function () {
+  var host = document.getElementById("host");
+
+  function audit(doc, win) {
+    var de = doc.documentElement;
+    var clientW = de.clientWidth;
+    var res = {
+      clientW: clientW,
+      scrollW: de.scrollWidth,
+      overflowX: de.scrollWidth - clientW,
+      offenders: [],
+      brokenImgs: [],
+      emptySrcImgs: 0,
+      smallImgs: 0,
+      clippedText: [],
+      tallClip: 0
+    };
+
+    var all = doc.querySelectorAll("body *");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      var r = el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) continue;
+      if (r.right > clientW + 2 && res.offenders.length < 12) {
+        var cs = win.getComputedStyle(el);
+        if (cs.position === "fixed") continue;
+        res.offenders.push({
+          tag: el.tagName,
+          cls: String(el.className || "").slice(0, 40),
+          right: Math.round(r.right),
+          w: Math.round(r.width)
+        });
+      }
+    }
+
+    var imgs = doc.images;
+    for (var j = 0; j < imgs.length; j++) {
+      var im = imgs[j];
+      var src = im.currentSrc || im.getAttribute("src") || "";
+      if (!src) { res.emptySrcImgs++; continue; }
+      if (im.complete && im.naturalWidth === 0 && res.brokenImgs.length < 10) {
+        res.brokenImgs.push(src.slice(-80));
+      }
+      var rr = im.getBoundingClientRect();
+      if (rr.width > 0 && (rr.width < 40 || rr.height < 40)) res.smallImgs++;
+    }
+
+    var cands = doc.querySelectorAll("h1,h2,h3,h4,.title,.name,.card-title,.gx-head");
+    for (var k = 0; k < cands.length; k++) {
+      var c = cands[k];
+      var cc = win.getComputedStyle(c);
+      if (c.scrollWidth > c.clientWidth + 4 && (cc.overflow === "hidden" || cc.overflowX === "hidden")) {
+        if (res.clippedText.length < 10) {
+          res.clippedText.push({ t: c.tagName, txt: (c.textContent || "").trim().slice(0, 30) });
+        }
+      }
+      if (c.scrollHeight > c.clientHeight + 8 && (cc.overflow === "hidden" || cc.overflowY === "hidden")) {
+        res.tallClip++;
+      }
+    }
+    return res;
+  }
+
+  window.__run = function (url, w, h) {
+    return new Promise(function (resolve) {
+      var f = document.createElement("iframe");
+      f.style.cssText = "width:" + w + "px;height:" + h + "px;border:0;display:block";
+      f.setAttribute("scrolling", "no");
+      var done = false;
+      function finish(payload) {
+        if (done) return;
+        done = true;
+        try { f.remove(); } catch (e) {}
+        resolve(payload);
+      }
+      f.addEventListener("load", function () {
+        setTimeout(function () {
+          try {
+            var payload = audit(f.contentDocument, f.contentWindow);
+            payload.url = url;
+            payload.w = w;
+            payload.h = h;
+            var out = document.getElementById("out");
+            out.textContent += JSON.stringify(payload) + "\n";
+            finish(payload);
+          } catch (e) {
+            finish({ url: url, w: w, h: h, error: String(e) });
+          }
+        }, 2600);
+      });
+      f.src = url;
+      host.appendChild(f);
+      setTimeout(function () { finish({ url: url, w: w, h: h, error: "timeout" }); }, 20000);
+    });
+  };
+})();
+</script>
+</body>
+</html>

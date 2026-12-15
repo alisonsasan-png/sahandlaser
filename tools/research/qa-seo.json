@@ -1,0 +1,762 @@
+[
+  {
+    "page": "preview-21/index.html",
+    "url": "http://127.0.0.1:8137/preview-21/index.html",
+    "issues": [],
+    "js": [],
+    "console": [],
+    "lang": "fa",
+    "dir": "rtl",
+    "title": "تجهیزات و خدمات لیزر صنعتی | سهند لیزر",
+    "titleLen": 38,
+    "description": "تجهیزات برش، جوش، حکاکی و تمیزکاری لیزری؛ انتخاب دستگاه، قطعات و خدمات مهندسی سهند لیزر.",
+    "descriptionLen": 88,
+    "canonical": "https://alisonsasan-png.github.io/sahandlaser/preview-21/index.html",
+    "robots": "noindex,follow",
+    "themeColor": "#14181d",
+    "viewport": "width=device-width,initial-scale=1",
+    "og": {
+      "title": "تجهیزات و خدمات لیزر صنعتی | سهند لیزر",
+      "description": null,
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
+      "url": "https://alisonsasan-png.github.io/sahandlaser/preview-21/index.html",
+      "type": "website",
+      "siteName": "سهند لیزر",
+      "locale": "fa_IR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "تجهیزات و خدمات لیزر صنعتی | سهند لیزر",
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    },
+    "icons": [
+      "icon=../preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    ],
+    "h1": [
+      "دقت در فناوری.قدرت در تولید."
+    ],
+    "headingSkips": 0,
+    "jsonLd": {
+      "count": 2,
+      "types": [
+        "Organization",
+        "Organization|LocalBusiness",
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "invalid": []
+    },
+    "images": {
+      "total": 23,
+      "noAlt": 0,
+      "emptyAlt": 3,
+      "noLazy": 15
+    },
+    "links": {
+      "anchors": 75,
+      "badAnchors": 0
+    },
+    "a11y": {
+      "clickables": 89,
+      "withoutName": 0
+    }
+  },
+  {
+    "page": "preview-21/products.html?cat=cutting",
+    "url": "http://127.0.0.1:8137/preview-21/products.html?cat=cutting",
+    "issues": [],
+    "js": [],
+    "console": [],
+    "lang": "fa",
+    "dir": "rtl",
+    "title": "برش لیزر فایبر | سهند لیزر",
+    "titleLen": 26,
+    "description": "مشاهده، بررسی و مقایسهٔ برش لیزر فایبر سهند لیزر و ثبت درخواست بررسی فنی.",
+    "descriptionLen": 73,
+    "canonical": "https://alisonsasan-png.github.io/sahandlaser/preview-21/products.html",
+    "robots": "noindex,follow",
+    "themeColor": "#14181d",
+    "viewport": "width=device-width,initial-scale=1",
+    "og": {
+      "title": "برش لیزر فایبر | سهند لیزر",
+      "description": "مشاهده، بررسی و مقایسهٔ برش لیزر فایبر سهند لیزر و ثبت درخواست بررسی فنی.",
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
+      "url": "https://alisonsasan-png.github.io/sahandlaser/preview-21/products.html",
+      "type": "website",
+      "siteName": "سهند لیزر",
+      "locale": "fa_IR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "برش لیزر فایبر | سهند لیزر",
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    },
+    "icons": [
+      "icon=../preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    ],
+    "h1": [
+      "تجهیزات را با کاربردتان تطبیق دهید."
+    ],
+    "headingSkips": 0,
+    "jsonLd": {
+      "count": 2,
+      "types": [
+        "Organization",
+        "Organization|LocalBusiness",
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "invalid": []
+    },
+    "images": {
+      "total": 26,
+      "noAlt": 0,
+      "emptyAlt": 3,
+      "noLazy": 14
+    },
+    "links": {
+      "anchors": 88,
+      "badAnchors": 0
+    },
+    "a11y": {
+      "clickables": 132,
+      "withoutName": 0
+    }
+  },
+  {
+    "page": "preview-21/products.html?cat=welding",
+    "url": "http://127.0.0.1:8137/preview-21/products.html?cat=welding",
+    "issues": [],
+    "js": [],
+    "console": [],
+    "lang": "fa",
+    "dir": "rtl",
+    "title": "جوش لیزر | سهند لیزر",
+    "titleLen": 20,
+    "description": "مشاهده، بررسی و مقایسهٔ جوش لیزر سهند لیزر و ثبت درخواست بررسی فنی.",
+    "descriptionLen": 67,
+    "canonical": "https://alisonsasan-png.github.io/sahandlaser/preview-21/products.html",
+    "robots": "noindex,follow",
+    "themeColor": "#14181d",
+    "viewport": "width=device-width,initial-scale=1",
+    "og": {
+      "title": "جوش لیزر | سهند لیزر",
+      "description": "مشاهده، بررسی و مقایسهٔ جوش لیزر سهند لیزر و ثبت درخواست بررسی فنی.",
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
+      "url": "https://alisonsasan-png.github.io/sahandlaser/preview-21/products.html",
+      "type": "website",
+      "siteName": "سهند لیزر",
+      "locale": "fa_IR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "جوش لیزر | سهند لیزر",
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    },
+    "icons": [
+      "icon=../preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    ],
+    "h1": [
+      "تجهیزات را با کاربردتان تطبیق دهید."
+    ],
+    "headingSkips": 0,
+    "jsonLd": {
+      "count": 2,
+      "types": [
+        "Organization",
+        "Organization|LocalBusiness",
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "invalid": []
+    },
+    "images": {
+      "total": 14,
+      "noAlt": 0,
+      "emptyAlt": 3,
+      "noLazy": 14
+    },
+    "links": {
+      "anchors": 88,
+      "badAnchors": 0
+    },
+    "a11y": {
+      "clickables": 132,
+      "withoutName": 0
+    }
+  },
+  {
+    "page": "preview-21/product.html?code=CT-001",
+    "url": "http://127.0.0.1:8137/preview-21/product.html?code=CT-001",
+    "issues": [],
+    "js": [],
+    "console": [],
+    "lang": "fa",
+    "dir": "rtl",
+    "title": "دستگاه برش لیزر فایبر تک‌میز SH3015 | سهند لیزر",
+    "titleLen": 47,
+    "description": "دستگاه برش لیزر فایبر تک‌میز SH3015؛ دستگاه برای برش دقیق ورق‌های فولادی، استنلس استیل، آلومینیوم، مس و برنج طراحی شده است.",
+    "descriptionLen": 123,
+    "canonical": "https://alisonsasan-png.github.io/sahandlaser/preview-21/product.html",
+    "robots": "noindex,follow",
+    "themeColor": "#14181d",
+    "viewport": "width=device-width,initial-scale=1",
+    "og": {
+      "title": "دستگاه برش لیزر فایبر تک‌میز SH3015 | سهند لیزر",
+      "description": "دستگاه برش لیزر فایبر تک‌میز SH3015؛ دستگاه برای برش دقیق ورق‌های فولادی، استنلس استیل، آلومینیوم، مس و برنج طراحی شده است.",
+      "image": "http://127.0.0.1:8137/CT-001.png?v=19-image-corrections-20261214f",
+      "url": "https://alisonsasan-png.github.io/sahandlaser/preview-21/product.html",
+      "type": "website",
+      "siteName": "سهند لیزر",
+      "locale": "fa_IR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "دستگاه برش لیزر فایبر تک‌میز SH3015 | سهند لیزر",
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    },
+    "icons": [
+      "icon=../preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    ],
+    "h1": [
+      "دستگاه برش لیزر فایبر تک‌میز SH3015"
+    ],
+    "headingSkips": 0,
+    "jsonLd": {
+      "count": 3,
+      "types": [
+        "Organization",
+        "Product",
+        "Organization|LocalBusiness",
+        "WebSite",
+        "BreadcrumbList",
+        "Product",
+        "FAQPage"
+      ],
+      "invalid": []
+    },
+    "images": {
+      "total": 21,
+      "noAlt": 0,
+      "emptyAlt": 3,
+      "noLazy": 15
+    },
+    "links": {
+      "anchors": 61,
+      "badAnchors": 0
+    },
+    "a11y": {
+      "clickables": 87,
+      "withoutName": 0
+    }
+  },
+  {
+    "page": "preview-21/services.html",
+    "url": "http://127.0.0.1:8137/preview-21/services.html",
+    "issues": [],
+    "js": [],
+    "console": [],
+    "lang": "fa",
+    "dir": "rtl",
+    "title": "خدمات مهندسی | سهند لیزر",
+    "titleLen": 24,
+    "description": "تجهیزات برش، جوش، حکاکی و تمیزکاری لیزری؛ انتخاب دستگاه، قطعات و خدمات مهندسی سهند لیزر.",
+    "descriptionLen": 88,
+    "canonical": "https://alisonsasan-png.github.io/sahandlaser/preview-21/services.html",
+    "robots": "noindex,follow",
+    "themeColor": "#14181d",
+    "viewport": "width=device-width,initial-scale=1",
+    "og": {
+      "title": "خدمات مهندسی | سهند لیزر",
+      "description": null,
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
+      "url": "https://alisonsasan-png.github.io/sahandlaser/preview-21/services.html",
+      "type": "website",
+      "siteName": "سهند لیزر",
+      "locale": "fa_IR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "خدمات مهندسی | سهند لیزر",
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    },
+    "icons": [
+      "icon=../preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    ],
+    "h1": [
+      "خدمات برای تمام مسیر کار."
+    ],
+    "headingSkips": 0,
+    "jsonLd": {
+      "count": 2,
+      "types": [
+        "Organization",
+        "Organization|LocalBusiness",
+        "WebSite",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ],
+      "invalid": []
+    },
+    "images": {
+      "total": 14,
+      "noAlt": 0,
+      "emptyAlt": 3,
+      "noLazy": 14
+    },
+    "links": {
+      "anchors": 52,
+      "badAnchors": 0
+    },
+    "a11y": {
+      "clickables": 66,
+      "withoutName": 0
+    }
+  },
+  {
+    "page": "preview-21/about.html",
+    "url": "http://127.0.0.1:8137/preview-21/about.html",
+    "issues": [],
+    "js": [],
+    "console": [],
+    "lang": "fa",
+    "dir": "rtl",
+    "title": "درباره سهند لیزر | سهند لیزر",
+    "titleLen": 28,
+    "description": "تجهیزات برش، جوش، حکاکی و تمیزکاری لیزری؛ انتخاب دستگاه، قطعات و خدمات مهندسی سهند لیزر.",
+    "descriptionLen": 88,
+    "canonical": "https://alisonsasan-png.github.io/sahandlaser/preview-21/about.html",
+    "robots": "noindex,follow",
+    "themeColor": "#14181d",
+    "viewport": "width=device-width,initial-scale=1",
+    "og": {
+      "title": "درباره سهند لیزر | سهند لیزر",
+      "description": null,
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
+      "url": "https://alisonsasan-png.github.io/sahandlaser/preview-21/about.html",
+      "type": "website",
+      "siteName": "سهند لیزر",
+      "locale": "fa_IR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "درباره سهند لیزر | سهند لیزر",
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    },
+    "icons": [
+      "icon=../preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    ],
+    "h1": [
+      "لیزر را به زبانِ کاربرد می‌شناسیم."
+    ],
+    "headingSkips": 0,
+    "jsonLd": {
+      "count": 2,
+      "types": [
+        "Organization",
+        "Organization|LocalBusiness",
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "invalid": []
+    },
+    "images": {
+      "total": 19,
+      "noAlt": 0,
+      "emptyAlt": 3,
+      "noLazy": 15
+    },
+    "links": {
+      "anchors": 51,
+      "badAnchors": 0
+    },
+    "a11y": {
+      "clickables": 65,
+      "withoutName": 0
+    }
+  },
+  {
+    "page": "preview-21/contact.html",
+    "url": "http://127.0.0.1:8137/preview-21/contact.html",
+    "issues": [],
+    "js": [],
+    "console": [],
+    "lang": "fa",
+    "dir": "rtl",
+    "title": "تماس با سهند لیزر | سهند لیزر",
+    "titleLen": 29,
+    "description": "تجهیزات برش، جوش، حکاکی و تمیزکاری لیزری؛ انتخاب دستگاه، قطعات و خدمات مهندسی سهند لیزر.",
+    "descriptionLen": 88,
+    "canonical": "https://alisonsasan-png.github.io/sahandlaser/preview-21/contact.html",
+    "robots": "noindex,follow",
+    "themeColor": "#14181d",
+    "viewport": "width=device-width,initial-scale=1",
+    "og": {
+      "title": "تماس با سهند لیزر | سهند لیزر",
+      "description": null,
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
+      "url": "https://alisonsasan-png.github.io/sahandlaser/preview-21/contact.html",
+      "type": "website",
+      "siteName": "سهند لیزر",
+      "locale": "fa_IR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "تماس با سهند لیزر | سهند لیزر",
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    },
+    "icons": [
+      "icon=../preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    ],
+    "h1": [
+      "دربارهٔ پروژه‌تان بگویید."
+    ],
+    "headingSkips": 0,
+    "jsonLd": {
+      "count": 2,
+      "types": [
+        "Organization",
+        "Organization|LocalBusiness",
+        "WebSite",
+        "BreadcrumbList",
+        "ContactPage",
+        "FAQPage"
+      ],
+      "invalid": []
+    },
+    "images": {
+      "total": 16,
+      "noAlt": 0,
+      "emptyAlt": 5,
+      "noLazy": 16
+    },
+    "links": {
+      "anchors": 45,
+      "badAnchors": 0
+    },
+    "a11y": {
+      "clickables": 64,
+      "withoutName": 0
+    }
+  },
+  {
+    "page": "preview-21/articles.html",
+    "url": "http://127.0.0.1:8137/preview-21/articles.html",
+    "issues": [],
+    "js": [],
+    "console": [],
+    "lang": "fa",
+    "dir": "rtl",
+    "title": "مقالات و دانش لیزر | سهند لیزر",
+    "titleLen": 30,
+    "description": "تجهیزات برش، جوش، حکاکی و تمیزکاری لیزری؛ انتخاب دستگاه، قطعات و خدمات مهندسی سهند لیزر.",
+    "descriptionLen": 88,
+    "canonical": "https://alisonsasan-png.github.io/sahandlaser/preview-21/articles.html",
+    "robots": "noindex,follow",
+    "themeColor": "#14181d",
+    "viewport": "width=device-width,initial-scale=1",
+    "og": {
+      "title": "مقالات و دانش لیزر | سهند لیزر",
+      "description": null,
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
+      "url": "https://alisonsasan-png.github.io/sahandlaser/preview-21/articles.html",
+      "type": "website",
+      "siteName": "سهند لیزر",
+      "locale": "fa_IR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "مقالات و دانش لیزر | سهند لیزر",
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    },
+    "icons": [
+      "icon=../preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    ],
+    "h1": [
+      "دانش کاربردی، تصمیم آگاهانه."
+    ],
+    "headingSkips": 0,
+    "jsonLd": {
+      "count": 2,
+      "types": [
+        "Organization",
+        "Organization|LocalBusiness",
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "invalid": []
+    },
+    "images": {
+      "total": 14,
+      "noAlt": 0,
+      "emptyAlt": 3,
+      "noLazy": 14
+    },
+    "links": {
+      "anchors": 66,
+      "badAnchors": 0
+    },
+    "a11y": {
+      "clickables": 80,
+      "withoutName": 0
+    }
+  },
+  {
+    "page": "preview-21/downloads.html",
+    "url": "http://127.0.0.1:8137/preview-21/downloads.html",
+    "issues": [],
+    "js": [],
+    "console": [],
+    "lang": "fa",
+    "dir": "rtl",
+    "title": "دانلود نرم‌افزار و درایور | سهند لیزر",
+    "titleLen": 37,
+    "description": "تجهیزات برش، جوش، حکاکی و تمیزکاری لیزری؛ انتخاب دستگاه، قطعات و خدمات مهندسی سهند لیزر.",
+    "descriptionLen": 88,
+    "canonical": "https://alisonsasan-png.github.io/sahandlaser/preview-21/downloads.html",
+    "robots": "noindex,follow",
+    "themeColor": "#14181d",
+    "viewport": "width=device-width,initial-scale=1",
+    "og": {
+      "title": "دانلود نرم‌افزار و درایور | سهند لیزر",
+      "description": null,
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
+      "url": "https://alisonsasan-png.github.io/sahandlaser/preview-21/downloads.html",
+      "type": "website",
+      "siteName": "سهند لیزر",
+      "locale": "fa_IR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "دانلود نرم‌افزار و درایور | سهند لیزر",
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    },
+    "icons": [
+      "icon=../preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    ],
+    "h1": [
+      "ابزارهای کار با دستگاه."
+    ],
+    "headingSkips": 0,
+    "jsonLd": {
+      "count": 2,
+      "types": [
+        "Organization",
+        "Organization|LocalBusiness",
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "invalid": []
+    },
+    "images": {
+      "total": 14,
+      "noAlt": 0,
+      "emptyAlt": 3,
+      "noLazy": 14
+    },
+    "links": {
+      "anchors": 68,
+      "badAnchors": 0
+    },
+    "a11y": {
+      "clickables": 82,
+      "withoutName": 0
+    }
+  },
+  {
+    "page": "preview-21/compare.html",
+    "url": "http://127.0.0.1:8137/preview-21/compare.html",
+    "issues": [],
+    "js": [],
+    "console": [],
+    "lang": "fa",
+    "dir": "rtl",
+    "title": "مقایسه محصولات | سهند لیزر",
+    "titleLen": 26,
+    "description": "تجهیزات برش، جوش، حکاکی و تمیزکاری لیزری؛ انتخاب دستگاه، قطعات و خدمات مهندسی سهند لیزر.",
+    "descriptionLen": 88,
+    "canonical": "https://alisonsasan-png.github.io/sahandlaser/preview-21/compare.html",
+    "robots": "noindex,follow",
+    "themeColor": "#14181d",
+    "viewport": "width=device-width,initial-scale=1",
+    "og": {
+      "title": "مقایسه محصولات | سهند لیزر",
+      "description": null,
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
+      "url": "https://alisonsasan-png.github.io/sahandlaser/preview-21/compare.html",
+      "type": "website",
+      "siteName": "سهند لیزر",
+      "locale": "fa_IR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "مقایسه محصولات | سهند لیزر",
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    },
+    "icons": [
+      "icon=../preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    ],
+    "h1": [
+      "مدل‌ها را کنار هم ببینید."
+    ],
+    "headingSkips": 0,
+    "jsonLd": {
+      "count": 2,
+      "types": [
+        "Organization",
+        "Organization|LocalBusiness",
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "invalid": []
+    },
+    "images": {
+      "total": 14,
+      "noAlt": 0,
+      "emptyAlt": 3,
+      "noLazy": 14
+    },
+    "links": {
+      "anchors": 50,
+      "badAnchors": 0
+    },
+    "a11y": {
+      "clickables": 64,
+      "withoutName": 0
+    }
+  },
+  {
+    "page": "preview-22/index.html",
+    "url": "http://127.0.0.1:8137/preview-22/index.html",
+    "issues": [],
+    "js": [],
+    "console": [],
+    "lang": "fa",
+    "dir": "rtl",
+    "title": "تجهیزات و خدمات لیزر صنعتی | سهند لیزر",
+    "titleLen": 38,
+    "description": "تجهیزات برش، جوش، حکاکی و تمیزکاری لیزری؛ انتخاب دستگاه، قطعات و خدمات مهندسی سهند لیزر.",
+    "descriptionLen": 88,
+    "canonical": "https://alisonsasan-png.github.io/sahandlaser/preview-22/index.html",
+    "robots": "noindex,follow",
+    "themeColor": "#14181d",
+    "viewport": "width=device-width,initial-scale=1",
+    "og": {
+      "title": "تجهیزات و خدمات لیزر صنعتی | سهند لیزر",
+      "description": null,
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
+      "url": "https://alisonsasan-png.github.io/sahandlaser/preview-22/index.html",
+      "type": "website",
+      "siteName": "سهند لیزر",
+      "locale": "fa_IR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "تجهیزات و خدمات لیزر صنعتی | سهند لیزر",
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    },
+    "icons": [
+      "icon=../preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    ],
+    "h1": [
+      "دقت در فناوری.قدرت در تولید."
+    ],
+    "headingSkips": 0,
+    "jsonLd": {
+      "count": 2,
+      "types": [
+        "Organization",
+        "Organization|LocalBusiness",
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "invalid": []
+    },
+    "images": {
+      "total": 23,
+      "noAlt": 0,
+      "emptyAlt": 3,
+      "noLazy": 15
+    },
+    "links": {
+      "anchors": 75,
+      "badAnchors": 0
+    },
+    "a11y": {
+      "clickables": 89,
+      "withoutName": 0
+    }
+  },
+  {
+    "page": "preview-23/index.html",
+    "url": "http://127.0.0.1:8137/preview-23/index.html",
+    "issues": [],
+    "js": [],
+    "console": [],
+    "lang": "fa",
+    "dir": "rtl",
+    "title": "تجهیزات و خدمات لیزر صنعتی | سهند لیزر",
+    "titleLen": 38,
+    "description": "تجهیزات برش، جوش، حکاکی و تمیزکاری لیزری؛ انتخاب دستگاه، قطعات و خدمات مهندسی سهند لیزر.",
+    "descriptionLen": 88,
+    "canonical": "https://alisonsasan-png.github.io/sahandlaser/preview-23/index.html",
+    "robots": "noindex,follow",
+    "themeColor": "#14181d",
+    "viewport": "width=device-width,initial-scale=1",
+    "og": {
+      "title": "تجهیزات و خدمات لیزر صنعتی | سهند لیزر",
+      "description": null,
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
+      "url": "https://alisonsasan-png.github.io/sahandlaser/preview-23/index.html",
+      "type": "website",
+      "siteName": "سهند لیزر",
+      "locale": "fa_IR"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "title": "تجهیزات و خدمات لیزر صنعتی | سهند لیزر",
+      "image": "https://alisonsasan-png.github.io/sahandlaser/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    },
+    "icons": [
+      "icon=../preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg"
+    ],
+    "h1": [
+      "دقت در فناوری.قدرت در تولید."
+    ],
+    "headingSkips": 0,
+    "jsonLd": {
+      "count": 2,
+      "types": [
+        "Organization",
+        "Organization|LocalBusiness",
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "invalid": []
+    },
+    "images": {
+      "total": 23,
+      "noAlt": 0,
+      "emptyAlt": 3,
+      "noLazy": 15
+    },
+    "links": {
+      "anchors": 75,
+      "badAnchors": 0
+    },
+    "a11y": {
+      "clickables": 89,
+      "withoutName": 0
+    }
+  }
+]

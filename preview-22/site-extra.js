@@ -378,40 +378,131 @@
 
   // ------------------------------------------------------------------- SEO ---
   const HEAD_ATTR = "data-gx-head";
+  const BRAND_IMAGE = PUBLIC_BASE + "/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg";
 
   function absolute(path) {
     return SITE + "/" + String(path || "").replace(/^\.\//, "").replace(/^(\.\.\/)+/, "");
   }
 
-  function seo() {
-    const path = location.pathname.replace(PREVIEW_ROOT_RE, "");
-    const title = document.title;
-    const desc = document.head.querySelector('meta[name="description"]')?.getAttribute("content") || "";
-    const ogImg = document.head.querySelector('meta[property="og:image"]')?.getAttribute("content") || `../preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg`;
-    const ogImgAbs = /^https?:/.test(ogImg) ? ogImg : SITE + "/" + ogImg.replace(/^\.\.\/preview-19\//, "");
-    const ogImage = ogImgAbs.split(PREVIEW).join("preview-19");
+  // Exactly one node per head key. If a node already holds an absolute social
+  // image (e.g. the per-product image app.js writes) it wins and is left alone;
+  // a relative preview-19 leftover is corrected in place instead of duplicated.
+  function applyHead(entries) {
+    for (const entry of entries) {
+      const nodes = Array.from(document.head.querySelectorAll(entry.sel));
+      let keep = null;
+      if (nodes.length) {
+        keep = entry.preferAbsolute
+          ? nodes.find((n) => /^https?:\/\//i.test(n.getAttribute(entry.attr) || "")) || nodes[0]
+          : nodes[0];
+        const current = keep.getAttribute(entry.attr) || "";
+        const locked = entry.preferAbsolute && /^https?:\/\//i.test(current);
+        if (!locked && current !== entry.value) keep.setAttribute(entry.attr, entry.value);
+      } else {
+        const isLink = entry.sel.startsWith("link");
+        keep = document.createElement(isLink ? "link" : "meta");
+        const m = entry.sel.match(/\[(property|name|rel)="([^"]+)"\]/);
+        if (m) keep.setAttribute(m[1] === "rel" ? "rel" : m[1], m[2]);
+        keep.setAttribute(entry.attr, entry.value);
+        document.head.appendChild(keep);
+      }
+      keep.setAttribute(HEAD_ATTR, "1");
+      for (const n of nodes) if (n !== keep) n.remove();
+    }
+  }
 
-    const meta = [
-      `<link rel="canonical" href="${absolute(path)}">`,
-      `<meta property="og:site_name" content="${esc(BRAND)}">`,
-      `<meta property="og:locale" content="fa_IR">`,
-      `<meta property="og:url" content="${absolute(path)}">`,
-      `<meta property="og:image" content="${esc(ogImage)}">`,
-      `<meta property="og:image:width" content="1200">`,
-      `<meta property="og:image:height" content="1200">`,
-      `<meta property="og:image:alt" content="${esc(BRAND)}">`,
-      `<meta name="twitter:card" content="summary_large_image">`,
-      `<meta name="twitter:title" content="${esc(title)}">`,
-      `<meta name="twitter:description" content="${esc(desc)}">`,
-      `<meta name="twitter:image" content="${esc(ogImage)}">`,
-    ].join("");
-    const tpl = document.createElement("template");
-    tpl.innerHTML = meta.trim();
-    document.head.querySelectorAll(`[${HEAD_ATTR}="1"]`).forEach((n) => n.remove());
-    [...tpl.content.children].forEach((n) => {
-      n.setAttribute(HEAD_ATTR, "1");
-      document.head.appendChild(n);
+  function headEntries() {
+    const path = location.pathname.replace(PREVIEW_ROOT_RE, "");
+    const url = absolute(path);
+    const desc = document.head.querySelector('meta[name="description"]')?.getAttribute("content") || "";
+    const title = document.title;
+    return [
+      { sel: 'link[rel="canonical"]', attr: "href", value: url },
+      { sel: 'meta[property="og:site_name"]', attr: "content", value: BRAND },
+      { sel: 'meta[property="og:locale"]', attr: "content", value: "fa_IR" },
+      { sel: 'meta[property="og:url"]', attr: "content", value: url },
+      { sel: 'meta[property="og:image"]', attr: "content", value: BRAND_IMAGE, preferAbsolute: true },
+      { sel: 'meta[property="og:image:width"]', attr: "content", value: "1200" },
+      { sel: 'meta[property="og:image:height"]', attr: "content", value: "1200" },
+      { sel: 'meta[property="og:image:alt"]', attr: "content", value: BRAND },
+      { sel: 'meta[name="twitter:card"]', attr: "content", value: "summary_large_image" },
+      { sel: 'meta[name="twitter:title"]', attr: "content", value: title },
+      { sel: 'meta[name="twitter:description"]', attr: "content", value: desc },
+      { sel: 'meta[name="twitter:image"]', attr: "content", value: BRAND_IMAGE, preferAbsolute: true },
+    ];
+  }
+
+  function seo() {
+    applyHead(headEntries());
+  }
+
+  function headNeedsFix() {
+    const og = document.head.querySelector('meta[property="og:image"]')?.getAttribute("content") || "";
+    if (!og || !/^https?:\/\//i.test(og)) return true;
+    return [
+      'link[rel="canonical"]',
+      'meta[property="og:url"]',
+      'meta[property="og:image"]',
+      'meta[name="twitter:card"]',
+      'meta[name="twitter:image"]',
+    ].some((s) => document.head.querySelectorAll(s).length !== 1);
+  }
+
+  let headGuardStarted = false;
+  function startHeadGuard() {
+    if (headGuardStarted) return;
+    headGuardStarted = true;
+    let timer = 0;
+    new MutationObserver(() => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { if (headNeedsFix()) seo(); }, 150);
+    }).observe(document.head, { childList: true, attributes: true, attributeFilter: ["content", "href"] });
+  }
+
+  // Messenger icons and the app.js template placeholder ship without alt.
+  // A missing alt attribute is the actual a11y/SEO defect, so every image gets one.
+  function fixAlts(root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll("img:not([alt])").forEach((img) => {
+      const host = img.closest("[data-name]") || img.closest("a, li, figure");
+      const label = (img.getAttribute("data-alt") || img.getAttribute("title") || (host && host.dataset ? host.dataset.name : "") || "").trim();
+      img.setAttribute("alt", label);
     });
+  }
+
+  // The baseline markup repeats a heading inside the mega menu (before the page
+  // H1) and jumps from H1 straight to card H3s. Decorative menu headings are
+  // removed from the outline and card headings get an explicit aria-level, so the
+  // accessibility outline stays sequential without touching any styling.
+  function fixHeadings() {
+    if (!document.body) return;
+    document
+      .querySelectorAll("nav h1, nav h2, nav h3, nav h4, .mega-panel h1, .mega-panel h2, .mega-panel h3, .mega-panel h4")
+      .forEach((h) => {
+        if (h.getAttribute("role") !== "presentation") h.setAttribute("role", "presentation");
+      });
+    const heads = Array.from(document.querySelectorAll("h1, h2, h3, h4, h5, h6")).filter(
+      (h) => h.getAttribute("role") !== "presentation" && !h.closest("[aria-hidden='true']")
+    );
+    let prev = 0;
+    for (const h of heads) {
+      let level = Number(h.getAttribute("aria-level")) || Number(h.tagName[1]);
+      if (prev && level > prev + 1) {
+        level = prev + 1;
+        h.setAttribute("aria-level", String(level));
+      }
+      prev = level;
+    }
+  }
+  let altGuardStarted = false;
+  function startAltGuard() {
+    if (altGuardStarted || !document.body) return;
+    altGuardStarted = true;
+    let timer = 0;
+    new MutationObserver(() => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fixAlts(document), 200);
+    }).observe(document.body, { childList: true, subtree: true });
   }
 
   function jsonLd(graph) {
@@ -499,6 +590,8 @@
     const r = route();
     const cat = currentCat();
     seo();
+    fixAlts(document);
+    fixHeadings();
 
     const graph = baseGraph();
     let faqItems = GENERAL_FAQ.slice(0, 5);
@@ -598,6 +691,8 @@
     if (!site) return false;
     enhance();
     new MutationObserver(schedule).observe(site, { childList: true });
+    startHeadGuard();
+    startAltGuard();
     return true;
   };
   if (!boot()) {

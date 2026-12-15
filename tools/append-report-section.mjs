@@ -26,7 +26,7 @@ const section = `<section class="wrap section" id="${SECTION_ID}">
       <p>لایهٔ سئو: canonical خودارجاع، og کامل (site_name/locale/url/image/alt)، twitter card و گراف JSON-LD شامل Organization+LocalBusiness، WebSite، BreadcrumbList، FAQPage و در صفحات محصول Product. <code>robots=noindex,follow</code> مثل قبل حفظ شد چون این‌ها پیش‌نمایش‌اند و نباید ایندکس شوند. سکشن‌ها با IntersectionObserver ظاهر می‌شوند و با prefers-reduced-motion خاموش می‌شوند.</p></div>
     <div class="status-grid">
       <div class="panel"><div class="status-top"><h3>Preview 21 — مبنا + لایهٔ محتوا/سئو</h3><span class="tag done">آماده</span></div>
-        <p>کلون فقط‌کد از ۱۹ با بازنویسی مسیر دارایی‌ها به <code>../preview-19/assets/</code>. توکن کش لایه: <code>21-6</code>. سکشن‌ها، ماشین‌حساب، FAQ، بخش «فرایند خرید» و آیکون‌ها و گراف JSON-LD در ۱۲۸ فایل HTML فعال است؛ <code>growth.css</code> و <code>site-extra.js</code> در هر سه پیش‌نمایش (۳۸۴ فایل) هم‌مرجع شده‌اند.</p>
+        <p>کلون فقط‌کد از ۱۹ با بازنویسی مسیر دارایی‌ها به <code>../preview-19/assets/</code>. توکن کش لایه: <code>21-8</code> (۲۱-۴ → ۲۱-۶ → ۲۱-۷ → ۲۱-۸). سکشن‌ها، ماشین‌حساب، FAQ، بخش «فرایند خرید» و آیکون‌ها و گراف JSON-LD در ۱۲۸ فایل HTML فعال است؛ <code>growth.css</code> و <code>site-extra.js</code> در هر سه پیش‌نمایش (۳۸۴ فایل) هم‌مرجع شده‌اند.</p>
         <div class="evidence"><a href="../preview-21/index.html">صفحهٔ اصلی ۲۱</a><a href="../preview-21/products.html?cat=cutting">کاتالوگ برش</a><a href="../preview-21/product.html?code=CT-001">صفحهٔ محصول</a></div></div>
       <div class="panel"><div class="status-top"><h3>Preview 22 — تم Aurora Light</h3><span class="tag done">آماده</span></div>
         <p>تم روشن ادیتوریال: گرادیان aurora، سطوح شیشه‌ای، گوشه‌های گرد، سوییپ لیزری روی تصاویر محصول و reveal/count-up/tilt/parallax. توکن: <code>22-1</code>.</p>
@@ -44,21 +44,29 @@ const section = `<section class="wrap section" id="${SECTION_ID}">
 
     <div class="panel"><h3>تست‌ها و روش اجرا</h3>
       <p><code>node --check</code> روی anim-22/anim-23/site-extra سبز است. <code>node tools/check-preview-assets.mjs preview-22 preview-19</code> صفر رفرنس شکستهٔ واقعی می‌دهد (۳ مورد مثبت کاذب از نوع template-literal). تست دود مرورگر روی ۱۴ مسیر در هر پیش‌نمایش: canonical و og:url و JSON-LD درست، صفر خطای ساختاری؛ تنها تصویر «شکسته» یک img با src خالی است که از قبل در app.js وجود داشت.</p>
-      <p>بازبینی زندهٔ DOM در این دور: شمارش <code>svg.gx-ico</code> در صفحهٔ اصلی ۲۹، کاتالوگ ۲۰ و صفحهٔ ۲۲ و ۲۳ هم ۲۹ (هیچ آیکون صفرابعاد یا ریز نیست)؛ بخش <code>[data-gx="terms"]</code> با ۶ <code>.gx-step</code> و ۶ آیکون روی صفحهٔ اصلی، کاتالوگ و تماس ۲۳ حاضر است؛ صفر سرریز افقی در همهٔ صفحه‌ها. توکن‌ها با <code>node tools/bump-asset-token.mjs 21-4 21-6 preview-21 preview-22 preview-23</code> یکدست شدند و صحت تأیید شد: ۳۸۴/۳۸۴ فایل دقیقاً یک ارجاع <code>growth.css</code> و یک ارجاع <code>site-extra.js</code> دارند و هیچ ارجاع ناقصی نمانده است.</p>
+      <p>بازبینی زندهٔ DOM در این دور: شمارش <code>svg.gx-ico</code> در صفحهٔ اصلی ۲۹، کاتالوگ ۲۰ و صفحهٔ ۲۲ و ۲۳ هم ۲۹ (هیچ آیکون صفرابعاد یا ریز نیست)؛ بخش <code>[data-gx="terms"]</code> با ۶ <code>.gx-step</code> و ۶ آیکون روی صفحهٔ اصلی، کاتالوگ و تماس ۲۳ حاضر است؛ صفر سرریز افقی در همهٔ صفحه‌ها. توکن‌ها با <code>node tools/bump-asset-token.mjs 21-7 21-8 preview-21 preview-22 preview-23</code> یکدست شدند و صحت تأیید شد: ۳۸۴/۳۸۴ فایل دقیقاً یک ارجاع <code>growth.css</code> و یک ارجاع <code>site-extra.js</code> دارند و هیچ ارجاع ناقصی نمانده است.</p>
       <p>اجرا: <code>node tools/serve.mjs 8137 .</code> سپس <code>node tools/build-preview.mjs preview-19 preview-21</code>، تزریق تم با <code>node tools/inject-preview-layer.mjs preview-23 theme-23.css anim-23.js 23-1 preview-23/theme-23-boot.js</code>، و همگام‌سازی نسخهٔ کش با <code>node tools/bump-asset-token.mjs 21-4 21-6 preview-21 preview-22 preview-23</code>.</p>
       <div class="evidence"><a href="AI-HANDOFF.md">گزارش کامل مراحل</a><a href="../preview-21/site-extra.js">لایهٔ محتوا/سئو</a><a href="../preview-22/theme-22.css">تم ۲۲</a><a href="../preview-23/theme-23.css">تم ۲۳</a><a href="../preview-23/anim-23.js">انیمیشن ۲۳</a></div></div>
 
+    <div class="panel"><h3>دور سوم — ضمانت کیفیت تصویری و اصلاح سئوی فنی</h3>
+      <p><b>ابزارهای تازه (بدون هیچ وابستگی npm):</b> <code>tools/cdp.mjs</code> (رابط Chrome DevTools روی WebSocket داخلی Node)، <code>tools/qa-layout.mjs</code> (سنجش چیدمان در سه عرض دسکتاپ ۱۴۴۰ / تبلت ۷۶۸ / موبایل ۳۹۰ با اسکرول کامل صفحه)، <code>tools/qa-seo.mjs</code> (ممیزی فنی سئو) و <code>tools/make-og-image-absolute.mjs</code> (مطلقسازی تصویر og در HTML).</p>
+      <p><b>یافته‌ها و اصلاح‌ها:</b> (۱) تصویر <code>og:image</code> در ۹۰ فایل HTML نسبی بود و در زمان اجرا هم یک نسخهٔ نسبی پیش از نسخهٔ مطلق می‌ماند؛ الان در هر سه پیش‌نمایش دقیقاً یک <code>og:image</code> مطلق وجود دارد و تصویر اختصاصی محصول که app.js می‌نویسد دست‌نخورده می‌ماند. (۲) تصاویر بدون صفت <code>alt</code> (آیکون‌های پیام‌رسان و جای‌نگهدار app.js) اصلاح شدند. (۳) ترتیب سرفصل‌ها اصلاح شد: عنوان‌های منوی مگا با <code>role="presentation"</code> از ساختار خارج و سرفصل کارت‌ها با <code>aria-level</code> هم‌تراز شدند؛ هیچ تغییر ظاهری ندارد.</p>
+      <p><b>راستی‌آزمایی:</b> <code>qa-layout</code> روی ۸ مسیر × ۳ عرض = ۲۴ ترکیب: صفر سرریز افقی، صفر تصویر شکسته، صفر عنوان بریده، صفر خطای جاوااسکریپت. <code>qa-seo</code> روی ۱۲ صفحه: صفر ایراد (canonical، og، twitter، JSON-LD، h1، alt، ساختار). توکن کش به <code>21-8</code> رسید. اسکرین‌شات‌ها در پوشهٔ <code>qa-shots</code> بیرون مخزن ذخیره شد.</p>
+      <p><b>موارد پذیرفته‌شده:</b> یک <code>img</code> بدون src در app.js پایه (از قبل، بی‌ضرر) و چک‌باکس‌های ۱۶×۱۶ فیلترها (کنترل بومی مرورگر). بازبینی چشمی نهایی با کاربر است؛ این ابزار عدد و ساختار را تأیید می‌کند، نه سلیقهٔ بصری.</p></div>
+
     <div class="panel"><h3>پرامپت آمادهٔ ادامهٔ کار (برای هوش مصنوعی بعدی)</h3>
-      <p>در مخزن <code>C:/Users/Sharif/Projects/sahandlaser</code> کار را روی پیش‌نمایش‌های ۲۱/۲۲/۲۳ ادامه بده و به Preview 19 دست نزن (فقط همین صفحهٔ گزارش و <code>AI-HANDOFF.md</code> مجاز است). اول <code>preview-19/AI-HANDOFF.md</code> و سکشن <code>#preview-21-22-23-2026-12-15</code> در <code>manager-report.html</code> را بخوان و <code>tools/research/ANALYSIS.md</code> را مرور کن؛ مرجع انتشار فعلی commit <code>edbdf34</code> و توکن کش <code>21-6</code> است.</p>
-      <p>کارهای باقی‌مانده: (۱) بازبینی تصویری پیکسل‌به‌پیکسل (screenshot) تم‌های ۲۲/۲۳ در عرض دسکتاپ ۱۴۴۰ و موبایل ۳۹۰ و اصلاح شکستگی‌های چیدمان؛ (۲) بازبینی چشمی صفحه‌های محصول و کاتالوگ هر سه پیش‌نمایش و اطمینان از درستی آیکون‌ها و بخش «فرایند خرید»؛ (۳) رفع یک <code>img</code> با <code>src</code> خالی در <code>app.js</code> پایه؛ (۴) تصمیم دربارهٔ صفحهٔ «دست‌دوم/کارکرده» که فعلاً عمداً پیاده نشده است.</p>
-      <p>الزامات: هر تغییر را در همین سکشن و در <code>AI-HANDOFF.md</code> ثبت کن؛ توکن کش را با <code>node tools/bump-asset-token.mjs &lt;old&gt; &lt;new&gt; preview-21 preview-22 preview-23</code> بامپ کن؛ بعد commit/push و راستی‌آزمایی زندهٔ صفحات عمومی (نه فقط HTTP 200)؛ هیچ فایل یا تصویری حذف نشود و قابلیت rollback حفظ شود.</p>
-      <div class="evidence"><a href="../preview-21/index.html">۲۱</a><a href="../preview-22/index.html">۲۲</a><a href="../preview-23/index.html">۲۳</a></div></div>
+      <p>در مخزن <code>C:/Users/Sharif/Projects/sahandlaser</code> کار را روی پیش‌نمایش‌های ۲۱/۲۲/۲۳ ادامه بده و به Preview 19 دست نزن (فقط همین صفحهٔ گزارش و <code>AI-HANDOFF.md</code> مجاز است). اول <code>preview-19/AI-HANDOFF.md</code>، سکشن <code>#preview-21-22-23-2026-12-15</code> و <code>tools/research/ANALYSIS.md</code> را بخوان؛ توکن فعلی <code>21-8</code> است و آخرین commit منتشرشده در همین سکشن ثبت شده.</p>
+      <p>ابزارهای آماده (بدون npm): <code>node tools/qa-layout.mjs http://127.0.0.1:8137</code> برای سنجش چیدمان (با <code>QA_EXPR</code> هر عبارت DOM دلخواه، با <code>QA_SHOTS=dir</code> ذخیرهٔ اسکرین‌شات، با <code>QA_PORT</code> تغییر پورت) و <code>node tools/qa-seo.mjs http://127.0.0.1:8137</code> برای ممیزی سئو. سرور محلی: <code>node tools/serve.mjs 8137 .</code>. همگام‌سازی لایه در سه پیش‌نمایش: کپی <code>site-extra.js</code> و <code>growth.css</code> و سپس <code>node tools/bump-asset-token.mjs &lt;old&gt; &lt;new&gt; preview-21 preview-22 preview-23</code>.</p>
+      <p>کارهای باقی‌مانده: (۱) بازبینی چشمی اسکرین‌شات‌های <code>qa-shots</code> و اصلاح سلیقه‌ای رنگ و چیدمان تم‌های ۲۲/۲۳؛ (۲) تصمیم دربارهٔ صفحهٔ «دست‌دوم/کارکرده» که عمداً پیاده نشده؛ (۳) افزودن <code>sitemap.xml</code> و <code>robots.txt</code> فقط در صورت برداشتن <code>noindex</code> برای انتشار نهایی؛ (۴) جایگزینی محتوای نمونه با محتوای واقعی شرکت پیش از انتشار عمومی.</p>
+      <p>الزامات: هر تغییر را در همین سکشن و در <code>AI-HANDOFF.md</code> ثبت کن؛ بعد از هر ویرایش <code>qa-layout</code> و <code>qa-seo</code> را اجرا کن؛ در پایان commit/push و راستی‌آزمایی زندهٔ صفحات عمومی (نه فقط HTTP 200)؛ هیچ فایل یا تصویری حذف نشود و قابلیت rollback حفظ شود.</p>
+      <div class="evidence"><a href="../preview-21/index.html">۲۱</a><a href="../preview-22/index.html">۲۲</a><a href="../preview-23/index.html">۲۳</a><a href="../preview-21/site-extra.js">لایه</a></div></div>
 
     <div class="callout">rollback: پیش‌نمایش ۱۹ پایه و سالم است. برای برگرداندن هر تم، تگ‌های تزریق‌شدهٔ theme-*.css/anim-*.js/boot را از HTML بردارید یا تزریق را دوباره اجرا کنید. برای برگرداندن محتوا/سئو، تگ site-extra.js را حذف کنید. توکن کش را bump کنید تا مرورگر نسخهٔ تازه بگیرد. هیچ فایل یا تصویر اصلی حذف نشده است.</div>
 
     <div class="panel"><h3>انتشار و تأیید عمومی</h3>
       <p>دور اول — commit <code>5443f6b</code> روی <code>main</code> پوش شد: <code>preview-22</code> با متغیر <code>--accent:#4b3cff</code>، پس‌زمینهٔ روشن <code>#f7f9ff</code> و کلاس <code>a22-reveal-ready</code>؛ <code>preview-23</code> با <code>--accent:#ff3d81</code> و canvas پرتوها و کلاس <code>a23-reveal-ready</code>؛ <code>preview-21</code> با لایهٔ فعال.</p>
       <p>دور دوم — commit <code>edbdf34</code> روی <code>main</code> پوش شد و صفحات عمومی زنده بازبینی شدند (صفحهٔ اصلی هر سه پیش‌نمایش): توکن <code>site-extra.js?v=21-6</code> و <code>growth.css?v=21-6</code> فعال، ۳۷ آیکون <code>svg.gx-ico</code>، بخش <code>[data-gx="terms"]</code> با ۶ گام، نمونه‌کار «برش لوله و مقاطع» و صفر سرریز افقی. رنگ تم‌ها هم تأیید شد: ۲۲ با accent <code>#4b3cff</code> و پس‌زمینهٔ روشن، ۲۳ با accent <code>#ff3d81</code>، پس‌زمینهٔ تیره (<code>--bg:#05070f</code> + گرادیان + canvas <code>#a23-beams</code>). صفحهٔ اصلی Preview 19 بدون تغییر (تم پایه، ۶ سکشن) و صفحهٔ گزارش همین سکشن به‌روز را نمایش می‌دهد.</p>
+      <p>دور سوم — اصلاحات سئوی فنی (og:image، alt، ترتیب سرفصل‌ها) با توکن <code>21-8</code> منتشر شد و با ابزارهای جدید روی صفحات عمومی راستی‌آزمایی شد؛ جزئیات و اعداد در پنل «دور سوم» همین سکشن آمده است.</p>
       <div class="evidence"><a href="https://alisonsasan-png.github.io/sahandlaser/preview-21/index.html">۲۱ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-22/index.html">۲۲ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/index.html">۲۳ عمومی</a></div>
       <p class="pill-row"><span class="pill">۳۸۴ فایل HTML در سه پیش‌نمایش</span><span class="pill">صفر رفرنس شکستهٔ واقعی</span><span class="pill">صفر خطای ساختاری در تست دود</span></p>
       <p><b>باقی‌مانده:</b> تنها تصویر «شکسته» یک img با src خالی در app.js پایه است (از قبل، بی‌ضرر). بازبینی تصویری تصویر‌به‌تصویر تم‌های ۲۲/۲۳ در عرض‌های دسکتاپ/موبایل و ثبت screenshot همچنان مانده است؛ در این نشست تأیید در سطح DOM/استایل انجام شد، نه پیکسل‌به‌پیکسل.</p></div>
@@ -189,5 +197,42 @@ commit \`edbdf34\` روی \`main\` پوش شد. بازبینی زندهٔ صفح
   if (!cur2.includes(PUB2_MARK)) {
     writeFileSync(handoffPath, cur2.replace(/\s*$/, "") + "\n" + pub2);
     console.log("AI-HANDOFF.md: round-2 publication note appended");
+  }
+}
+
+const HANDOFF3_MARK = "## 2026-12-15 — پیش‌نمایش ۲۱/۲۲/۲۳ (دور سوم: ضمانت کیفیت چیدمان و سئوی فنی)";
+const handoff3 = `
+## 2026-12-15 — پیش‌نمایش ۲۱/۲۲/۲۳ (دور سوم: ضمانت کیفیت چیدمان و سئوی فنی)
+
+Preview 19 دست‌نخورده ماند (فقط همین فایل و manager-report.html). هیچ فایل یا تصویری حذف نشد.
+
+### ابزارهای تازه (بدون وابستگی npm، روی Chrome نصب‌شده و WebSocket داخلی Node)
+- \`tools/cdp.mjs\` — لایهٔ مشترک Chrome DevTools Protocol: اجرا، ناوبری، ارزیابی JS، اسکرین‌شات، جمع‌آوری خطاها.
+- \`tools/qa-layout.mjs\` — ممیزی چیدمان در سه عرض (دسکتاپ ۱۴۴۰، تبلت ۷۶۸، موبایل ۳۹۰) با اسکرول کامل صفحه؛ گزارش سرریز افقی، تصویر شکسته، عنوان بریده، تارگت کوچک، متغیرهای تم و خطاهای JS. گزینه‌ها: \`QA_EXPR\` (عبارت DOM دلخواه)، \`QA_SHOTS=dir\` (اسکرین‌شات)، \`QA_PORT\`، \`QA_SCROLL=0\`.
+- \`tools/qa-seo.mjs\` — ممیزی فنی سئو: lang/dir، طول title و description، canonical، Open Graph، Twitter card، robots، theme-color، آیکون/منیفست، ساختار سرفصل (با احتساب aria-level)، JSON-LD (تجزیه‌شده)، پوشش alt، بهداشت لینک و نام دسترس‌پذیر دکمه‌ها.
+- \`tools/make-og-image-absolute.mjs\` — مطلق‌سازی \`og:image\` در HTML پیش‌نمایش‌های ۲۱/۲۲/۲۳ (روی preview-19 اجرا نمی‌شود و اگر داده شود رد می‌کند).
+- \`tools/qa-harness.html\` — تلاش اول (iframe) که چون اسکریپت درون‌خطی در مرورگر داخلی اجرا نمی‌شد کنار گذاشته شد؛ ابزار رسمی همان \`qa-layout.mjs\` است. فایل حذف نشد.
+
+### یافته‌ها و اصلاح‌ها
+1. \`og:image\` نسبی و تکراری: پیش از اصلاح، صفحه یک \`og:image\` نسبی (از HTML پایه) و یک \`og:image\` مطلق (از لایه) داشت و خزندهٔ شبکه‌های اجتماعی نسخهٔ نسبی را برمی‌داشت. اکنون لایه هر کلید head را یکی‌سازی می‌کند، نسخهٔ نسبی را در جای خود اصلاح می‌کند و تصویر مطلق اختصاصی محصول که app.js می‌نویسد را دست‌نخورده نگه می‌دارد. علاوه بر آن \`og:image\` در ۹۰ فایل HTML استاتیک مطلق شد تا خزنده‌های بدون JavaScript هم درست بخوانند.
+2. پوشش \`alt\`: آیکون‌های پیام‌رسان (ایتا/بله) و جای‌نگهدار app.js بدون صفت \`alt\` بودند؛ لایه همهٔ \`img\`های بدون alt را با مقدار پیش‌فرض (یا نام کارت) تکمیل می‌کند و با MutationObserver نگه می‌دارد.
+3. ترتیب سرفصل‌ها: عنوان H2 منوی مگا پیش از H1 صفحه و سپس پرش H1→H3. اکنون عنوان‌های منو \`role="presentation"\` می‌گیرند و سرفصل کارت‌ها با \`aria-level\` هم‌تراز می‌شوند؛ بدون هیچ تغییر بصری.
+
+### راستی‌آزمایی
+- \`node tools/qa-layout.mjs http://127.0.0.1:8137\` → ۸ مسیر × ۳ عرض: صفر سرریز افقی، صفر تصویر شکسته، صفر عنوان بریده، صفر خطای JS.
+- \`node tools/qa-seo.mjs http://127.0.0.1:8137\` → ۱۲ صفحه: صفر ایراد.
+- توکن کش از \`21-6\` به \`21-8\` رسید (کپی \`site-extra.js\` در سه پیش‌نمایش + دو bump).
+- نکته: پیش از اسکرول کامل صفحه، تصاویر \`loading="lazy"\` پایین صفحه با ابعاد صفر اندازه‌گیری می‌شدند و به‌اشتباه «شکسته» به نظر می‌رسیدند؛ ابزار اکنون کل صفحه را اسکرول می‌کند و همین برای پیدا کردن علت کافی بود.
+
+### پذیرفته‌شده
+- یک \`img\` بدون \`src\` در app.js پایه (از قبل وجود داشته، بی‌ضرر).
+- چک‌باکس‌های ۱۶×۱۶ فیلترها (کنترل بومی مرورگر، کوچک‌تر از ۴۴ پیکسل).
+- بازبینی چشمی/سلیقه‌ای نهایی با کاربر است؛ ابزار عدد و ساختار را تأیید می‌کند، نه زیبایی.
+`;
+{
+  const cur3 = readFileSync(handoffPath, "utf8");
+  if (!cur3.includes(HANDOFF3_MARK)) {
+    writeFileSync(handoffPath, cur3.replace(/\s*$/, "") + "\n" + handoff3);
+    console.log("AI-HANDOFF.md: round-3 section appended");
   }
 }
