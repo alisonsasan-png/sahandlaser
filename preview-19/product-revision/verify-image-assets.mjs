@@ -53,10 +53,34 @@ const categoryOverrides = Object.fromEntries(
     ([, code, category]) => [code, category]),
 );
 
-const specOverrides = Object.fromEntries(
-  Array.from(specOverrideBlock[1].matchAll(/'([^']+)'\s*:\s*\[([\s\S]*?)\n\s*\]/g),
-    ([, code, entries]) => [code, Array.from(entries.matchAll(/\[\s*'([^']+)'\s*,\s*'([^']+)'\s*\]/g), ([, label, value]) => [label, value])]),
-);
+function parseSpecOverrides(block) {
+  const overrides = {};
+  const keyPattern = /'([^']+)'\s*:\s*\[/g;
+  let match = keyPattern.exec(block);
+  while (match !== null) {
+    const code = match[1];
+    const start = block.indexOf('[', match.index);
+    let depth = 0;
+    let end = start;
+    for (; end < block.length; end += 1) {
+      if (block[end] === '[') depth += 1;
+      else if (block[end] === ']') {
+        depth -= 1;
+        if (depth === 0) break;
+      }
+    }
+    const body = block.slice(start, end + 1);
+    overrides[code] = Array.from(
+      body.matchAll(/\[\s*'([^']*)'\s*,\s*'([^']*)'\s*\]/g),
+      ([, label, value]) => [label, value],
+    );
+    keyPattern.lastIndex = end + 1;
+    match = keyPattern.exec(block);
+  }
+  return overrides;
+}
+
+const specOverrides = parseSpecOverrides(specOverrideBlock[1]);
 
 function assetPathFromUrl(assetUrl, baseDirectory = previewDirectory) {
   const pathname = decodeURIComponent(assetUrl.split(/[?#]/, 1)[0]);
