@@ -1429,3 +1429,11 @@ commit `eb7733a` روی `main` پوش شد. راستی‌آزمایی زنده �
 - Cache: `site-extra.js?` + `growth.css?` token `21-20` → `21-21` across 512 HTML files.
 - Verified: `laser-cutting` → marking/service/manufacturing; `laser-welding` → marking-advantages/cleaning/edge-quality (distinct per article). `qa-layout` ALL CLEAN on article + articles at 3 widths.
 - Rollback: remove the `insert(site, "related", …)` line and `relatedArticles()`, set the token back to `21-20`. No files deleted; preview-19 untouched except this report + handoff.
+
+## 2026-12-15 (round 16) — فایل‌های مرجع ماشین‌خوان (llms.txt / RSS)
+
+- Request: «به ترتیب شروع کن انجام بده» — keep improving preview-23 (ordered backlog).
+- Change: new `tools/build-reference.mjs` generates, per preview 21-24, `llms.txt` (link-first index: contact, key pages, 8 categories with counts, 97 products, 20 articles), `llms-full.txt` (full product specs + selection criteria + article text), and `feed.xml` (RSS 2.0 of the 20 articles). It also injects one `<link rel="alternate" type="application/rss+xml" href="…feed.xml">` into the `<head>` of every 128 HTML files per preview (relative path correct for subdirs).
+- Cache: `site-extra.js`/`growth.css` token unchanged (`21-21`) — those files were not touched. New files are cache-safe (no `?v=`).
+- Verified: tool is idempotent (second run links 0, byte-identical output); `feed.xml` parses as XML; exactly one RSS `<link>` per page. `qa-layout` ALL CLEAN on index/articles/article?laser-cutting/products × 3 widths; `qa-seo` ALL SEO CHECKS CLEAN.
+- Rollback: delete the three generated files per preview and remove the injected `<link>` (or revert the commit). No source files deleted; preview-19 untouched except this report + handoff.

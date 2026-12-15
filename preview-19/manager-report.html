@@ -662,5 +662,31 @@
       <p>فراخوانی <code>insert(site, "related", …)</code> و تابع <code>relatedArticles()</code> را بردارید و توکن را به <code>21-20</code> برگردانید. هیچ فایلی حذف نشد و Preview 19 دست‌نخورده ماند.</p>
     </div>
   </section>
+<section class="wrap section" id="preview-21-22-23-24-round16-2026-12-15">
+    <div class="section-head"><div><div class="kicker">ROUND 16 &middot; 2026-12-15</div><h2>دور شانزدهم — فایل‌های مرجع ماشین‌خوان (مرجع هوش مصنوعی + فید RSS)</h2></div><p class="section-intro">سایت حالا برای هوش مصنوعی و ابزارهای خودکار هم قابل‌خواندن است: یک فهرست خلاصه و لینک‌محور (<code>llms.txt</code>)، یک نسخهٔ متنی کامل از محصولات و مقاله‌ها (<code>llms-full.txt</code>) و یک فید RSS از مقالات (<code>feed.xml</code>). این کار به «مرجع علمی بودن» سایت و دیده‌شدن در موتورهای پاسخ‌گو کمک می‌کند. Preview 19 دست‌نخورده است (جز همین گزارش و <code>AI-HANDOFF.md</code>).</p></div>
+
+    <div class="panel"><h3>۱) تغییر</h3>
+      <p>ابزار جدید <code>tools/build-reference.mjs</code> از <code>preview-23/data.js</code> سه فایل می‌سازد و در چهار پیش‌نمایش ۲۱ تا ۲۴ می‌نویسد:</p>
+      <ul>
+        <li><code>llms.txt</code> — خلاصهٔ سایت، تماس، صفحات کلیدی، دسته‌بندی‌ها (با شمارش)، فهرست ۹۷ محصول و ۲۰ مقاله به‌صورت لینک.</li>
+        <li><code>llms-full.txt</code> — متن کامل: مشخصات و معیارهای انتخاب هر محصول و متن مقاله‌ها (حدود ۱۰۰ کیلوبایت).</li>
+        <li><code>feed.xml</code> — فید RSS 2.0 از ۲۰ مقاله (RSS برای بازنشر و ابزارهای خوانندهٔ فید).</li>
+      </ul>
+      <p>همچنین یک <code>&lt;link rel="alternate" type="application/rss+xml"&gt;</code> به <code>&lt;head&gt;</code> همهٔ ۱۲۸ فایل HTML هر پیش‌نمایش اضافه می‌شود (مسیر نسبی درست برای زیرپوشه‌ها).</p>
+    </div>
+
+    <div class="panel"><h3>۲) فایل‌ها و توکن کش</h3>
+      <p>فایل‌های جدید: <code>preview-{21,22,23,24}/llms.txt</code>، <code>llms-full.txt</code>، <code>feed.xml</code> و ابزار <code>tools/build-reference.mjs</code>. توکن کش <code>site-extra.js</code>/<code>growth.css</code> بدون تغییر (<code>21-21</code>) چون به این فایل‌ها دست نزده‌ایم.</p>
+    </div>
+
+    <div class="panel"><h3>۳) راستی‌آزمایی (QA)</h3>
+      <p>اجرای دوبارهٔ ابزار خروجی یکسان می‌دهد (idempotent، بدون تکرار لینک)؛ <code>feed.xml</code> با XML parser معتبر است؛ در هر صفحه دقیقاً یک لینک RSS هست. <code>qa-layout</code> روی <code>index</code>، <code>articles</code>، <code>article?id=laser-cutting</code> و <code>products</code> در سه عرض: ALL CLEAN. <code>qa-seo</code> روی همان صفحات: ALL SEO CHECKS CLEAN.</p>
+      <div class="evidence"><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/llms.txt">llms.txt</a> · <a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/feed.xml">feed.xml</a></div>
+    </div>
+
+    <div class="panel"><h3>۴) راه بازگشت (Rollback)</h3>
+      <p>فایل‌های <code>llms.txt</code>، <code>llms-full.txt</code> و <code>feed.xml</code> را بردارید و لینک <code>rss+xml</code> را از <code>&lt;head&gt;</code> حذف کنید (یا <code>git revert</code> همان commit). هیچ فایل اصلی حذف نشد و Preview 19 دست‌نخورده مانده است.</p>
+    </div>
+  </section>
 </body>
 </html>
