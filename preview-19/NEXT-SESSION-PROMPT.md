@@ -181,3 +181,7 @@ nd Base64-decoded copy are byte-identical. A deterministic white-square candidat
 در CP-TRA، لوگوی قدیمی و تیتر داخل منبع اصلی `CP-TRA.png` هستند؛ از روی آن‌ها نتیجه نگیر که کد overlay جداگانه اضافه کرده و فعلاً تصویر را عوض نکن. تصویر FS006 عمومی بارگذاری می‌شود اما تیتر تبلیغاتی دارد؛ نامزد رسمی دقیق آن هنوز کیفیت/قاب کافی ندارد و در quarantine است. رکورد و rollback در `AI-HANDOFF.md` و `product-revision/CATEGORY-IMAGE-ROLLBACK.json` ثبت شده‌اند.
 
 ادامهٔ لازم: انتشار اصلاح قاب و QA دیداری عمومی در هر ۸ دسته؛ سپس تطبیق واقعی SKU و اصلاح تصاویر با منبع معتبر، بررسی صفحات جزئیات و خانواده، کنترل تصاویر منوی میانی، مشخصات خالی و نقشه‌های مفقود، و بررسی عمیق SEO. موارد باز قبلی همچنان برقرارند؛ اعداد/مدل‌ها را حدس نزن. تغییرات فقط زیر `preview-19/`، فایل‌های اصلی و کاربر را حفظ کن، و rollback هر تغییر را ثبت کن.
+﻿
+## بزرگ‌تر کردن تصویر محصول در کارت‌ها — ۱۵ دسامبر ۲۰۲۶
+- کلید واحد در preview-19/app.js: const cardArtPadding = 2; (متغیر --card-art-pad). کاهش = محصول درشت‌تر.
+- rollback: مقدار را ۱۲–۱۴ کنید و کش را با node preview-19/product-revision/bump-app-cache.mjs <token> بالا ببرید؛ یا rollback-preview19.mjs last.
