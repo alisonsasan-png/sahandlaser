@@ -1464,3 +1464,12 @@ commit `eb7733a` روی `main` پوش شد. راستی‌آزمایی زنده �
 - Key insight: the earlier manual list of 23 'image-less' codes was stale — all 23 are covered by `imageOverrides`. Two 'broken drawing' hits were false positives (one covered by `drawingOverrides`, one a percent-encoded Persian filename needing decode).
 - Remaining: 78 products lack dimension drawings — build only where real dimensions exist; otherwise keep the request CTA.
 - Rollback: tool + JSON are additive; delete them or revert the commit. No site files touched; preview-19 untouched except this report + handoff.
+
+## 2026-12-15 (round 20) — خزش کامل لینک‌ها و رفع دو باگ
+
+- Request: «به ترتیب شروع کن انجام بده» — ordered backlog, item: quality/link integrity.
+- New read-only tool `tools/crawl-links.mjs [pv]`: walks all 128 HTML files of a preview, extracts every href/src, honours `<base href>` (used by `products/*.html` and `services/*.html`), decodes percent-encoding, and reports missing local targets.
+- Bug 1 fixed: round-16 RSS `<link>` used `../feed.xml` on pages with `<base href="../">`, escaping the preview dir. `tools/build-reference.mjs` now emits bare `feed.xml` when a `<base>` exists; re-ran → 105 files corrected per preview.
+- Bug 2 fixed: `manager-report.html` copies in previews 21-24 linked to `product-revision/…` (only exists in preview-19). New `tools/fix-report-links.mjs` rewrites 22 links to `../preview-19/product-revision/…`.
+- Result: 0 broken links across 128 pages × 4 previews (2326 links each). `qa-seo` clean on `products/CC001.html` + `index.html`.
+- Rollback: both fixes are href-only; revert the commit. No files deleted; preview-19 untouched except this report + handoff.

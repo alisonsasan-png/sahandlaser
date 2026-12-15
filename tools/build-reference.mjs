@@ -197,7 +197,11 @@ function injectFeedLink(dir) {
       changed += injectFeedLink(p);
     } else if (e.name.endsWith(".html")) {
       const s = readFileSync(p, "utf8");
-      const depth = relative(dir_base(dir), p).split(/[\\/]/).length - 1;
+      // Pages with <base href="../"> resolve relative URLs from the preview
+      // root already, so they must use a bare "feed.xml" (a "../" prefix would
+      // escape the preview directory).
+      const hasBase = /<base[^>]+href\s*=\s*"[^"]*"/i.test(s);
+      const depth = hasBase ? 0 : relative(dir_base(dir), p).split(/[\\/]/).length - 1;
       const href = "../".repeat(depth) + "feed.xml";
       const tag =
         '<link rel="alternate" type="application/rss+xml" title="مقاله‌های فنی سهند لیزر" href="' +
