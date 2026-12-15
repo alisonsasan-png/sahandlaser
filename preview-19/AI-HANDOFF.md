@@ -1342,3 +1342,13 @@ commit `eb7733a` روی `main` پوش شد. راستی‌آزمایی زنده �
 - Verified (CDP, local server, 1440x900): preview-23 index `load` 5858 -> ~400 ms, total 6.7 MB -> ~1.1 MB; WL-004 ~326 ms/811 KB; ML-001 ~279 ms/790 KB; MK-FIBER-GENERIC ~323 ms/812 KB; products?cat=welding ~487 ms/890 KB; preview-21/22/24 index ~338/378/386 ms at ~1.0 MB. 0 broken images on every page (only a pre-existing `img` with empty `src`).
 - Rollback: drop the `optimizeImage()` call in `versionedImageUrl` and the `isSvgSrc()` conditions in `app.js` (or empty `OPT_MAP`), and set `app.js?v=` back to `19-image-corrections-20261215d`. No files deleted; preview-19 untouched.
 - Still open: owner visual spot-check on a few sample pages; 18 images under 150 KB intentionally left as-is.
+
+## 2026-12-16 (round 7) — واژه‌نامهٔ فنی کامل و دسته‌بندی‌شده
+
+- Request: "قسمت واژه‌نامهٔ فنی ناقصه، کاملش کن". The technical glossary on the atlas/articles/index routes had only 12 terms.
+- Change: `preview-{21,22,23,24}/site-extra.js` (kept byte-identical) — `glossary()` now renders `GLOSSARY_GROUPS`: **99 terms in 7 groups** (منبع/توان/پالس، اپتیک و پرتو، برش، جوش لیزری، حکاکی و مارکینگ، تمیزکاری لیزری، مکانیک/کنترل/ایمنی). Each group renders `<h3 class="gx-gloss-head">` + the existing `<dl class="gx-gloss-list">` card grid.
+- Side fix: the scroll-reveal `IntersectionObserver` used `threshold: 0.06`, which a section taller than the viewport (the expanded glossary on phones, ~11900px) can never satisfy → permanently invisible. Threshold changed to `0` with the same `rootMargin: "0px 0px -8% 0px"`, so tall sections reveal on entry. Affects all `.gx-section/.gx-card/.gx-doc/.gx-gloss-list > div` reveals; small cards behave the same.
+- CSS: `preview-{21,22,23,24}/growth.css` (byte-identical) gains `.gx-gloss-group` margin and `.gx-gloss-head` (flex, accent dot) styling.
+- Cache: `site-extra.js?` and `growth.css?` token `21-13` → `21-14` across 512 HTML files in the four previews.
+- Verified: `qa-layout` 18 combos (6 pages x 3 widths) ALL CLEAN (0 overflow / 0 broken / 0 clipped / 0 JS errors); `qa-seo` 4 pages clean; CDP confirmed 7 groups / 99 terms, correct grid columns (3/2/1) and visible card content.
+- Rollback: restore the flat `GLOSSARY` array and the old `glossary()` renderer, then set the token back to `21-13`. No files deleted; preview-19 untouched.

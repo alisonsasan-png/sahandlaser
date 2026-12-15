@@ -132,6 +132,25 @@
 }
 
 /* glossary ------------------------------------------------------------------- */
+.gx-gloss-group { margin-top: 26px; }
+.gx-gloss-group:first-of-type { margin-top: 6px; }
+.gx-gloss-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: .95rem;
+  letter-spacing: .03em;
+  color: var(--ink, #eaf3fa);
+}
+.gx-gloss-head::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent, #22d3ee);
+  box-shadow: 0 0 10px var(--accent, #22d3ee);
+}
 .gx-gloss-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; }
 .gx-gloss-list > div { border: 1px solid var(--line, #2b3a48); border-radius: 9px; background: var(--surface, #141d27); padding: 16px; }
 .gx-gloss-list dt { color: var(--accent, #22d3ee); font-weight: 700; margin-bottom: 6px; }
