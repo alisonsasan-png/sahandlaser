@@ -1,0 +1,322 @@
+/* Preview 24 — "Lava Forge" theme.
+ * Volcanic basalt studio with a molten-lava backdrop and forged golden frames.
+ * Loaded last, so it re-skins the whole site through the shared CSS variables.
+ */
+
+/* Loaded last. The html-prefixed selectors outrank the base
+ * `html[data-theme=dark]` block in sahand.css, otherwise those base values
+ * would win the cascade and this theme would never apply. */
+html:root,
+html[data-theme="dark"] {
+  --bg: #0d0705;
+  --surface: #1d100add;
+  --surface-2: #2a150c;
+  --ink: #fff3e6;
+  --muted: #cfab90;
+  --line: #43261a;
+  --accent: #ff6a1a;
+  --accent-2: #ffc93c;
+  --accent-3: #ff2f0a;
+  --on-accent: #1a0a03;
+  --radius: 16px;
+  --space: 88px;
+  --max: 1360px;
+  --clr-cyan: var(--accent-2);
+  --clr-cyan-light: color-mix(in srgb, var(--accent-2) 68%, #fff);
+  --clr-amber: var(--accent-3);
+  --clr-cream: var(--bg);
+  --clr-concrete: var(--surface-2);
+  --clr-text: var(--muted);
+  --clr-ink: var(--ink);
+  --clr-line: var(--line);
+  --clr-dark: var(--bg);
+  --clr-charcoal: var(--surface);
+  --dark: var(--bg);
+  --ff-heading: Sahand, 'Segoe UI', sans-serif;
+  --ff-body: Sahand, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  --bg: #fff6ef;
+  --surface: #ffffffdd;
+  --surface-2: #ffe9d8;
+  --ink: #2a130a;
+  --muted: #7a4a2d;
+  --line: #f0d3bd;
+  --accent: #e2551a;
+  --accent-2: #b8770a;
+  --accent-3: #c2290a;
+  --on-accent: #ffffff;
+  --clr-cyan: var(--accent-2);
+  --clr-cyan-light: color-mix(in srgb, var(--accent-2) 68%, #fff);
+  --clr-amber: var(--accent-3);
+  --clr-cream: var(--bg);
+  --clr-concrete: var(--surface-2);
+  --clr-text: var(--muted);
+  --clr-ink: var(--ink);
+  --clr-line: var(--line);
+  --clr-dark: var(--bg);
+  --clr-charcoal: var(--surface);
+  --dark: var(--bg);
+  color-scheme: light;
+}
+
+html body.theme-12,
+html body.theme-11 {
+  background:
+    radial-gradient(1100px 640px at 86% -8%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 60%),
+    radial-gradient(900px 560px at 4% 4%, color-mix(in srgb, var(--accent-3) 20%, transparent), transparent 58%),
+    linear-gradient(180deg, #14080a 0%, var(--bg) 42%, #100705 100%);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+/* flowing lava field ------------------------------------------------------------ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -30% -20%;
+  z-index: -2;
+  pointer-events: none;
+  opacity: .5;
+  filter: blur(46px) saturate(1.25);
+  background-image:
+    radial-gradient(closest-side, color-mix(in srgb, var(--accent) 55%, transparent), transparent 72%),
+    radial-gradient(closest-side, color-mix(in srgb, var(--accent-3) 45%, transparent), transparent 72%),
+    radial-gradient(closest-side, color-mix(in srgb, var(--accent-2) 40%, transparent), transparent 74%);
+  background-size: 46% 42%, 40% 38%, 34% 32%;
+  background-repeat: no-repeat;
+  background-position: 18% 22%, 78% 34%, 52% 82%;
+  animation: a24-flow 46s ease-in-out infinite alternate;
+}
+@keyframes a24-flow {
+  0%   { background-position: 12% 18%, 82% 30%, 48% 84%; transform: scale(1) rotate(0deg); }
+  50%  { background-position: 34% 40%, 62% 60%, 30% 62%; transform: scale(1.08) rotate(2deg); }
+  100% { background-position: 58% 26%, 40% 74%, 70% 44%; transform: scale(1.03) rotate(-2deg); }
+}
+
+/* molten fissure --------------------------------------------------------------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  z-index: 95;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent-3), var(--accent-2), transparent);
+  box-shadow: 0 0 28px 5px color-mix(in srgb, var(--accent) 55%, transparent);
+  animation: a24-fissure 8s ease-in-out infinite;
+}
+@keyframes a24-fissure {
+  0%, 100% { opacity: .35; transform: scaleX(.72); }
+  45% { opacity: 1; transform: scaleX(1); }
+  70% { opacity: .6; transform: scaleX(.86); }
+}
+
+/* forged frame surfaces -------------------------------------------------------- */
+.site-header, .header-wrap, .topbar {
+  background: color-mix(in srgb, var(--bg) 80%, transparent) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+  backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--accent-2) 50%, transparent), 0 18px 50px #00000059;
+}
+.topbar { background: #150806 !important; }
+.topbar p, .topbar a { color: #ffe4cf !important; }
+.site-header .brand-text, .identity { color: var(--ink) !important; }
+.site-header .icon-button, .icon-button {
+  background: color-mix(in srgb, var(--surface-2) 70%, transparent) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 10px;
+}
+.nav-links a, #main-nav a { color: var(--ink) !important; }
+.nav-links a:hover, #main-nav a:hover { color: var(--accent-2) !important; text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 55%, transparent); }
+.nav-links a[aria-current], #main-nav a[aria-current] { color: var(--accent) !important; }
+.mega-panel {
+  background: color-mix(in srgb, var(--bg) 93%, transparent) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius);
+  color: var(--ink) !important;
+  box-shadow: 0 30px 90px #000000a6, inset 0 0 0 1px color-mix(in srgb, var(--accent-2) 20%, transparent);
+}
+.mega-links a:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+.section, .gx-section { background: transparent; position: relative; }
+.gx-section:nth-of-type(even) { background: color-mix(in srgb, var(--surface-2) 30%, transparent); }
+
+/* the "قاب" (frame): gold hairline inset + sheen that travels the frame on hover */
+.product-card, .category-tile, .service-card, .article-card,
+.gx-card, .gx-case, .gx-faq-item, .gx-doc, .gx-gloss-list > div,
+.gx-calc, .gx-checklist li, .project-card, .portfolio-category {
+  position: relative;
+  background: color-mix(in srgb, var(--surface) 92%, transparent) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--accent-2) 16%, transparent), 0 18px 44px #00000059;
+  transition: transform .3s cubic-bezier(.2, .7, .3, 1), box-shadow .3s, border-color .3s;
+}
+.product-card::before, .category-tile::before, .service-card::before, .article-card::before,
+.gx-card::before, .gx-case::before, .gx-doc::before, .project-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent-2) 34%, transparent);
+  border-radius: calc(var(--radius) - 5px);
+  pointer-events: none;
+}
+.product-card::after, .category-tile::after, .service-card::after, .article-card::after,
+.gx-card::after, .gx-case::after, .gx-doc::after, .project-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: var(--radius);
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(115deg, transparent 16%, var(--accent-2) 46%, var(--accent-3) 54%, transparent 84%);
+  background-size: 240% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity .35s ease;
+}
+.product-card:hover, .category-tile:hover, .service-card:hover, .gx-card:hover, .gx-case:hover, .project-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-2) 34%, transparent), 0 26px 70px color-mix(in srgb, var(--accent-3) 26%, transparent);
+}
+.product-card:hover::after, .category-tile:hover::after, .service-card:hover::after, .article-card:hover::after,
+.gx-card:hover::after, .gx-case:hover::after, .gx-doc:hover::after, .project-card:hover::after {
+  opacity: 1;
+  animation: a24-sheen 1.7s ease-in-out infinite;
+}
+@keyframes a24-sheen {
+  0% { background-position: 180% 0; }
+  100% { background-position: -80% 0; }
+}
+
+/* image frame ------------------------------------------------------------------ */
+.product-picture, .image-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent-2) 30%, var(--line)) !important;
+  border-radius: calc(var(--radius) - 4px);
+}
+.product-picture::after, .image-frame::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 30%;
+  top: -34%;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent) 26%, transparent), transparent);
+  pointer-events: none;
+  animation: a24-heat 5.4s ease-in-out infinite;
+}
+@keyframes a24-heat {
+  0%, 55% { transform: translateY(0); opacity: 0; }
+  64% { opacity: .9; }
+  100% { transform: translateY(480%); opacity: 0; }
+}
+
+/* buttons ---------------------------------------------------------------------- */
+.button, .btn, .header-quote, .nav-consult { border-radius: 10px !important; font-weight: 700; }
+.button.primary, .btn-primary, .header-quote, .nav-consult, .gx-sticky button {
+  background: linear-gradient(120deg, var(--accent-3), var(--accent) 46%, var(--accent-2)) !important;
+  border-color: transparent !important;
+  color: var(--on-accent) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-2) 40%, transparent), 0 16px 42px color-mix(in srgb, var(--accent-3) 32%, transparent);
+}
+.button.primary:hover, .btn-primary:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.button.secondary {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: 1px solid color-mix(in srgb, var(--accent-2) 46%, var(--line)) !important;
+}
+.button.secondary:hover { box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 28%, transparent); }
+
+/* typography ------------------------------------------------------------------- */
+h1, h2, .section-title, .hero__title { letter-spacing: -.02em; text-shadow: 0 0 36px color-mix(in srgb, var(--accent-3) 20%, transparent); }
+.eyebrow, .section-label, .gx-tag, .gx-num { color: var(--accent-2); letter-spacing: .14em; }
+.gx-num { color: var(--accent); }
+.gx-head .eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 30px; height: 2px; margin-inline-start: 10px; vertical-align: middle;
+  background: linear-gradient(90deg, var(--accent-3), var(--accent-2));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+/* hero ------------------------------------------------------------------------- */
+.hero, .sahand-hero, .portfolio-hero, .buying-hero { background: transparent !important; color: var(--ink) !important; }
+.hero h1, .sahand-hero h1, .portfolio-hero h1 {
+  background: linear-gradient(100deg, var(--accent-2) 2%, var(--accent) 30%, var(--ink) 58%, var(--accent-3) 96%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: a24-molten 12s ease-in-out infinite alternate;
+}
+@keyframes a24-molten {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+.hero p, .hero-sub, .hero-desc { color: var(--muted) !important; }
+
+/* footer ----------------------------------------------------------------------- */
+.site-footer, .contact-band { background: #140805 !important; color: #ffe6d2 !important; border-top: 1px solid var(--line); }
+.site-footer h3, .site-footer a, .site-footer p, .contact-band h2, .contact-band p { color: #ffe6d2 !important; }
+.site-footer a:hover { color: var(--accent-2) !important; }
+
+/* forms / tables --------------------------------------------------------------- */
+input, select, textarea {
+  background: color-mix(in srgb, var(--bg) 70%, transparent) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 10px;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.gx-table th { background: color-mix(in srgb, var(--surface-2) 62%, transparent); color: var(--ink); }
+.gx-table td { color: var(--muted); }
+.gx-calc-out b { color: var(--accent-2); }
+.gx-sticky { background: color-mix(in srgb, var(--bg) 90%, transparent); border-top-color: var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, .hero h1, .sahand-hero h1, .portfolio-hero h1,
+  .product-picture::after, .image-frame::after { animation: none; }
+}
+
+/* scroll-reveal + frame draw (driven by anim-24.js) ---------------------------- */
+.a24-reveal-ready .section,
+.a24-reveal-ready .gx-section,
+.a24-reveal-ready .product-card,
+.a24-reveal-ready .category-tile,
+.a24-reveal-ready .service-card,
+.a24-reveal-ready .article-card,
+.a24-reveal-ready .gx-card,
+.a24-reveal-ready .gx-case,
+.a24-reveal-ready .gx-doc,
+.a24-reveal-ready .project-card,
+.a24-reveal-ready .gx-trust > .shell > div {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.a24-in {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: opacity .7s ease var(--a24-delay, 0ms), transform .7s cubic-bezier(.2, .7, .3, 1) var(--a24-delay, 0ms);
+}
+/* the golden frame hairlines "draw" themselves on reveal */
+.a24-reveal-ready .product-card::before,
+.a24-reveal-ready .service-card::before,
+.a24-reveal-ready .article-card::before,
+.a24-reveal-ready .gx-card::before,
+.a24-reveal-ready .gx-case::before,
+.a24-reveal-ready .gx-doc::before,
+.a24-reveal-ready .project-card::before {
+  clip-path: inset(0 100% 100% 0);
+  transition: clip-path 1s ease var(--a24-delay, 0ms);
+}
+.a24-in::before { clip-path: inset(0 0 0 0) !important; }
+

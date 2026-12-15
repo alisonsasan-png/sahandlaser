@@ -48,8 +48,15 @@ function walk(dir) {
 }
 
 if (existsSync(dstDir)) {
-  console.error(`${dst} already exists; refusing to overwrite.`);
-  process.exit(1);
+  // Refuse to clobber a real preview, but allow seeding a folder that only
+  // holds new theme files (no HTML copied yet) — e.g. preview-24/theme-24.css.
+  const hasHtml = readdirSync(dstDir, { withFileTypes: true }).some(
+    (e) => e.isFile() && e.name.endsWith(".html")
+  );
+  if (hasHtml) {
+    console.error(`${dst} already exists; refusing to overwrite.`);
+    process.exit(1);
+  }
 }
 mkdirSync(dstDir, { recursive: true });
 walk(srcDir);

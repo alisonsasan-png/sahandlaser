@@ -30,9 +30,17 @@ const section = `<section class="wrap section" id="${SECTION_ID}">
       <p>کل این دور در <code>preview-21/22/23/site-extra.js</code> (تابع <code>headEntries</code>) و <code>tools/cdp.mjs</code> خلاصه می‌شود. برای بازگشت، بلوک <code>CANONICAL_ALIAS</code> و محاسبهٔ <code>canonicalPath</code> را از <code>headEntries</code> بردارید تا canonical هر صفحه به حالت «خودآدرس» برگردد، سپس token دارایی را از <code>21-9</code> به <code>21-8</code> برگردانید و پوشه‌ها را دوباره منتشر کنید. هیچ تصویر، فایل محصول یا صفحهٔ Preview 19 در این دور تغییر نکرد.</p>
     </div>
 
+    <div class="panel"><h3>Preview 24 — تم جدید «گدازه / قاب» (Lava Forge)</h3>
+      <p>پیش‌نمایش ۲۴ به‌عنوان چهارمین تم ساخته شد و مثل ۲۱/۲۲/۲۳ کل محتوا و لایهٔ سئو را از ۲۱ به ارث می‌برد. این تم دقیقاً ایدهٔ درخواستی است: زمینهٔ سنگ آتشفشانی تیره، گدازهٔ متحرک (سه لکهٔ نوری بزرگ که در پس‌زمینه جابه‌جا و نفس می‌کشند)، شکاف گدازه‌ای متحرک در بالای صفحه، ذرات اخگر روی canvas (<code>#a24-embers</code>)، و «قاب» طلایی آهنگری‌شده روی همهٔ کارت‌ها: خط مویی طلایی داخل کارت + درخشش فلزی که هنگام هاور روی قاب می‌دود.</p>
+      <p>پرونده‌ها: <code>preview-24/theme-24.css</code>، <code>preview-24/anim-24.js</code>، <code>preview-24/theme-24-boot.js</code> (همه با توکن <code>?v=24-3</code> که با <code>tools/inject-preview-layer.mjs</code> در ۱۲۸ فایل HTML تزریق شده‌اند). رنگ‌های تم: نارنجی گدازه <code>#ff6a1a</code>، طلایی مذاب <code>#ffc93c</code>، قرمز اخگر <code>#ff2f0a</code> — کاملاً متفاوت با ۲۲ (روشن/بنفش) و ۲۳ (صورتی/فیروزه‌ای).</p>
+      <p>نکتهٔ فنی: در نسخهٔ اول، ظاهر شدن تدریجی بخش‌ها فقط به <code>IntersectionObserver</code> تکیه داشت که در برخی شرایط (تسک طولانی یا موتورهایی که اعلان‌ها را دیر می‌رسانند) می‌توانست محتوا را نامرئی بگذارد؛ یک «جاروب» مستقل و کم‌هزینه روی رویداد scroll/resize اضافه شد. نتیجهٔ سنجش: پس از یک پیمایش کامل، ۲۱ از ۲۱ بخش نمایان شدند و هیچ عنصر درون‌قابی نامرئی نماند.</p>
+      <p>QA: <code>qa-layout</code> روی ۴ صفحه × ۳ عرض = ۱۲ ترکیب تازه (به‌علاوهٔ ۶ ترکیب اولیه) همه پاک؛ <code>qa-seo</code> روی ۳ صفحه پاک. هیچ فایلی حذف نشد و Preview 19 و ۲۱/۲۲/۲۳ دست‌نخورده‌اند.</p>
+      <div class="evidence"><a href="https://alisonsasan-png.github.io/sahandlaser/preview-24/index.html">۲۴ عمومی</a></div>
+    </div>
+
     <div class="panel"><h3>باقی‌مانده</h3>
-      <p>۱) <code>sitemap.xml</code> و <code>robots.txt</code> ساخته نشد، چون هر سه پیش‌نمایش عمداً <code>noindex,follow</code> هستند؛ این کار باید هم‌زمان با حذف noindex و انتشار نهایی انجام شود. ۲) بازبینی پیکسل‌به‌پیکسل تصاویر (تأیید زیبایی‌شناسی) بر عهدهٔ کارفرماست. ۳) ساخت Preview 24 با تم جدید «گدازه/قاب» در انتظار شروع است.</p>
-      <div class="evidence"><a href="https://alisonsasan-png.github.io/sahandlaser/preview-21/index.html">۲۱ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-22/index.html">۲۲ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/index.html">۲۳ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-19/manager-report.html#preview-21-22-23-2026-12-15">سکشن دور ۱ تا ۳</a></div>
+      <p>۱) <code>sitemap.xml</code> و <code>robots.txt</code> ساخته نشد، چون همهٔ پیش‌نمایش‌ها عمداً <code>noindex,follow</code> هستند؛ این کار باید هم‌زمان با حذف noindex و انتشار نهایی انجام شود. ۲) بازبینی پیکسل‌به‌پیکسل تصاویر و ارزیابی زیبایی‌شناسی تم‌ها بر عهدهٔ کارفرماست (من در این محیط تصویر نمی‌بینم؛ فقط می‌توانم معیارهای DOM/استایل را بسنجم). ۳) در ۲۴، اگر «گدازه» بیش از حد پرتحرک بود، فقط <code>anim-24.js</code> را حذف کنید تا تم بماند و حرکت برود.</p>
+      <div class="evidence"><a href="https://alisonsasan-png.github.io/sahandlaser/preview-21/index.html">۲۱ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-22/index.html">۲۲ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/index.html">۲۳ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-24/index.html">۲۴ عمومی</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-19/manager-report.html#preview-21-22-23-2026-12-15">سکشن دور ۱ تا ۳</a></div>
     </div>
   </section>
 `;
@@ -53,12 +61,19 @@ if (existsSync(handoffPath)) {
     "- Duplicate-URL fix: in `preview-21/22/23/site-extra.js` (`headEntries`) the query route `product.html?code=XXX` now declares canonical + `og:url` = `products/XXX.html`; `media.html` and `films.html` share canonical `films.html` (via `CANONICAL_ALIAS`).",
     "- Tooling fix: `tools/cdp.mjs` `newSession()` now uses `PUT /json/new` (Chrome 111+ requires PUT; GET returns 405 → the Invalid URL error).",
     "- Verified with headless Chrome: canonicals correct in all three previews; `qa-layout` 24 combos clean; `qa-seo` 12 pages clean. Asset token bumped `21-8` → `21-9`.",
+    "- Preview 24 built: the requested lava/frame theme (`preview-24/theme-24.css`, `anim-24.js`, `theme-24-boot.js`, token `24-3` injected into 128 HTML files by `tools/inject-preview-layer.mjs`). Accents #ff6a1a / #ffc93c / #ff2f0a, animated lava backdrop, ember canvas `#a24-embers`, forged-gold card frames. Reveal is IO + a scroll/resize sweep fallback; verified 21/21 sections reveal after a full scroll. `qa-layout` 18 combos + `qa-seo` 3 pages clean.",
+    "- `tools/build-preview.mjs` now allows seeding a target folder that holds only new theme files (no HTML yet), which is how preview-24 was created without moving files.",
     "- Rollback: remove the `CANONICAL_ALIAS`/canonicalPath block from `headEntries`, set token back to `21-8`, republish. No files were deleted; Preview 19 untouched.",
-    "- Still open: `sitemap.xml`/`robots.txt` deliberately deferred (previews are `noindex,follow`); pixel-level visual review by the owner; Preview 24 lava/frame theme not started."
+    "- Still open: `sitemap.xml`/`robots.txt` deliberately deferred (previews are `noindex,follow`); pixel-level visual review by the owner. Rollback for 24: delete the three theme files + remove their injected tags (`tools/inject-preview-layer.mjs` strips them on re-run), or just drop the `anim-24.js` tag to keep the theme without motion."
   ].join("\n");
-  if (!handoff.includes(HANDOFF_MARK)) {
-    handoff = handoff.replace(/\s*$/, "\n") + entry + "\n";
-    writeFileSync(handoffPath, handoff);
+  // Idempotent: drop a previously written round-4 block (up to the next "## "
+  // heading) so re-running refreshes the text instead of duplicating it.
+  const start = handoff.indexOf(HANDOFF_MARK);
+  if (start !== -1) {
+    const next = handoff.indexOf("\n## ", start + HANDOFF_MARK.length);
+    handoff = next === -1 ? handoff.slice(0, start) : handoff.slice(0, start) + handoff.slice(next + 1);
   }
+  handoff = handoff.replace(/\s*$/, "\n") + entry + "\n";
+  writeFileSync(handoffPath, handoff);
 }
 console.log("round-4 report + handoff written");
