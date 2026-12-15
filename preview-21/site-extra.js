@@ -1256,6 +1256,26 @@
     };
   }
 
+  // Related-reading block on article pages: three sibling articles, rotated by
+  // position so every article links to a different set. Improves internal
+  // linking (SEO) and keeps readers on the site.
+  function relatedArticles() {
+    const all = window.SAHAND_DATA?.articles || [];
+    const id = new URLSearchParams(location.search).get("id");
+    const i = all.findIndex((a) => a.id === id);
+    if (i < 0 || all.length < 4) return "";
+    const picks = [1, 2, 3].map((k) => all[(i + k) % all.length]).filter(Boolean);
+    return `<section class="gx-section gx-related" data-gx="related"><div class="shell">
+      ${heading("KEEP READING", "مقالات مرتبط", "ادامهٔ مطالعه در دانش لیزر.", "book")}
+      <div class="gx-related-grid">${picks
+        .map((a) => {
+          const lead = (a.paragraphs || []).find((p) => p.length > 60) || (a.paragraphs || [])[0] || "";
+          return `<a class="gx-doc" href="article.html?id=${esc(a.id)}"><b>${esc(a.title)}</b><span>${esc(lead.slice(0, 110))}…</span><i>ادامهٔ مقاله</i></a>`;
+        })
+        .join("")}</div>
+    </div></section>`;
+  }
+
   function productGraph() {
     const code = new URLSearchParams(location.search).get("code") || (location.pathname.match(/\/products\/([^/]+)\.html$/) || [])[1];
     const name = document.querySelector(".detail-copy h1, .product-detail h1")?.textContent?.trim();
@@ -1334,6 +1354,7 @@
       insert(site, "glossary", glossary());
       const art = articleGraph();
       if (art) graph.push(art);
+      if (r === "article") insert(site, "related", relatedArticles());
     } else if (r === "downloads") {
       insert(site, "downloads", downloads());
       insert(site, "standards", standards());

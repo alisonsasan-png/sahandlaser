@@ -1421,3 +1421,11 @@ commit `eb7733a` روی `main` پوش شد. راستی‌آزمایی زنده �
 - Also normalized the one stray whitespace line so all four `app.js` are textually identical (a 3-byte CRLF difference remains in preview-23; git treats them as equal).
 - Verified: search counts — laser 68, welding 13, fiber 14, cleaning 5, marking 9, raycus 12, «برش» 42, nonsense 0 with the empty state. `qa-layout` ALL CLEAN on catalog / `?q=laser` / index at 3 widths.
 - Rollback: restore the old filter expression, drop `CAT_EN`, set the `app.js` token back to `19-image-corrections-20261216b`. No files deleted; preview-19 untouched except this report + handoff.
+
+## 2026-12-15 (round 15) — مقالات مرتبط در صفحات مقاله
+
+- Request: «به ترتیب شروع کن انجام بده» — continued site-quality work (internal linking / SEO / UX).
+- Change: `preview-{21,22,23,24}/site-extra.js` adds `relatedArticles()` — three sibling articles picked by `(i + k) % n` so each article links to a different set; rendered as `.gx-doc` cards in a new `.gx-related-grid`. Inserted only on the `article` route, before the footer. `growth.css` gains `.gx-related-grid` styles.
+- Cache: `site-extra.js?` + `growth.css?` token `21-20` → `21-21` across 512 HTML files.
+- Verified: `laser-cutting` → marking/service/manufacturing; `laser-welding` → marking-advantages/cleaning/edge-quality (distinct per article). `qa-layout` ALL CLEAN on article + articles at 3 widths.
+- Rollback: remove the `insert(site, "related", …)` line and `relatedArticles()`, set the token back to `21-20`. No files deleted; preview-19 untouched except this report + handoff.

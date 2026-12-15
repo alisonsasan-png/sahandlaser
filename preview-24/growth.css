@@ -375,6 +375,12 @@
 .topbar a,
 .utility a { display: inline-flex; align-items: center; }
 
+.gx-related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 22px; }
+.gx-related-grid .gx-doc { display: grid; gap: 8px; }
+.gx-related-grid .gx-doc b { color: var(--ink, #eaf3fa); font-size: 1rem; line-height: 1.8; }
+.gx-related-grid .gx-doc span { color: var(--muted, #9eb1c2); font-size: .88rem; line-height: 1.9; }
+.gx-related-grid .gx-doc i { color: var(--accent, #22d3ee); font-style: normal; font-size: .84rem; }
+
 .gx-ds-page {
   box-sizing: border-box;
   width: 100%;
