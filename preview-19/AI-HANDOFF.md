@@ -1445,3 +1445,22 @@ commit `eb7733a` روی `main` پوش شد. راستی‌آزمایی زنده �
 - Cache: `site-extra.js?v=` + `growth.css?v=` token `21-21` → `21-22` across 512 HTML files (via `tools/preview-sync.cjs 21-21 21-22`).
 - Verified: 4 cards on `product.html?code=CT-001` (source+head+parts+consumables), `products/CT-001.html` (dir-aware link `/../products/FS001.html`), `product.html?code=SRC-RAY-C3000S`, `products/WL-002.html` (preview-21) — no empty cards, no JS errors. Generated hrefs return HTTP 200. `qa-layout` ALL CLEAN (product?CT-001, products/ML-001 × 3 widths); `qa-seo` ALL SEO CHECKS CLEAN.
 - Rollback: remove the `insert(site, "complementary", …)` line + the three helpers, set the token back to `21-21` (or revert the commit). No files deleted; preview-19 untouched except this report + handoff.
+
+## 2026-12-15 (round 18) — سنجش کارایی و preconnect
+
+- Request: «به ترتیب شروع کن انجام بده» — ordered backlog, item: performance.
+- Measured (local, 1440x900): index DOM ~791ms/load ~863ms, 30 req, ~1.1MB raw; products?cat=cutting ~278/394ms; product?CT-001 ~257/291ms; articles ~296/328ms. Heaviest: app.js 189KB, data.js 167KB, site-extra.js 109KB, hero webp 111KB, font 49KB. All scripts `defer`; images lazy+async. GitHub Pages gzips, so wire size ~1/4.
+- Change: new `tools/add-preconnect.mjs` injects one `<link rel="preconnect" href="https://sahandlaser.com" crossorigin data-gx-preconnect="media">` into the head of all 512 HTML files (idempotent).
+- Reverted experiment: `content-visibility:auto` on `.gx-section` was tried and removed — document height jumped 11739→15426px while scrolling (scrollbar jank) because section heights vary 339–4542px. `growth.css` restored; QA ALL CLEAN after revert.
+- Cache: `site-extra.js?v=`/`growth.css?v=` token `21-22` → `21-24` (final state after the revert re-sync).
+- Optional next (needs owner approval): build-time minification of app.js/site-extra.js/data.js (~50-60% smaller) while keeping readable sources.
+- Rollback: remove the preconnect link (marked `data-gx-preconnect="media"`) or revert the commit. No files deleted; preview-19 untouched except this report + handoff.
+
+## 2026-12-15 (round 19) — ممیزی یکپارچگی تصاویر و نقشه‌ها
+
+- Request: «به ترتیب شروع کن انجام بده» — ordered backlog, item: incomplete/missing product images.
+- New read-only tool `tools/audit-assets.mjs` → writes `tools/research/asset-audit.json`. It validates, for all 97 products: page exists, `image` resolves (local/remote), `imageOverrides` target resolves, `drawingOverrides`/`drawings` resolve (with percent-decoding), and article text completeness.
+- Result: 97/97 pages exist; 97/97 products render an image (81 via `imageOverrides`); 0 missing images; 19 products have dimension drawings (22 healthy views); 0 broken drawings; 78 products without drawings (honest «درخواست نقشهٔ فنی» CTA stays); 20/20 articles have usable text.
+- Key insight: the earlier manual list of 23 'image-less' codes was stale — all 23 are covered by `imageOverrides`. Two 'broken drawing' hits were false positives (one covered by `drawingOverrides`, one a percent-encoded Persian filename needing decode).
+- Remaining: 78 products lack dimension drawings — build only where real dimensions exist; otherwise keep the request CTA.
+- Rollback: tool + JSON are additive; delete them or revert the commit. No site files touched; preview-19 untouched except this report + handoff.

@@ -713,5 +713,62 @@
       <p>فراخوانی <code>insert(site, "complementary", …)</code> و توابع <code>complementaryProducts()</code>/<code>COMPLEMENT</code>/<code>rootPrefix()</code> را بردارید و توکن را به <code>21-21</code> برگردانید (یا همان commit را revert کنید). هیچ فایلی حذف نشد و Preview 19 دست‌نخورده مانده است.</p>
     </div>
   </section>
+<section class="wrap section" id="preview-21-22-23-24-round18-2026-12-15">
+    <div class="section-head"><div><div class="kicker">ROUND 18 &middot; 2026-12-15</div><h2>دور هجدهم — سنجش کارایی و بهینه‌سازی اتصال</h2></div><p class="section-intro">به‌جای حدس زدن دربارهٔ «کندی»، کارایی با ابزار اندازه‌گیری شد: تعداد درخواست‌ها، حجم هر نوع فایل و زمان DOM/load در چهار صفحهٔ کلیدی. نتیجه: صفحه‌ها در محیط محلی بین ۰٫۲۶ تا ۰٫۸۶ ثانیه بارگذاری می‌شوند و سنگین‌ترین اقلام، سه فایل جاوااسکریپت (app.js، data.js، site-extra.js) هستند. یک بهینه‌سازی کم‌ریسک هم اعمال شد: <code>preconnect</code> به میزبان تصاویر بیرونی. یک آزمایش <code>content-visibility</code> هم انجام و به‌دلیل پرش ارتفاع صفحه <b>بازگردانده شد</b> (در گزارش ثبت شده).</p></div>
+
+    <div class="panel"><h3>۱) اندازه‌گیری (محلی، ۱۴۴۰×۹۰۰)</h3>
+      <table class="gx-ds-table" style="max-width:640px"><thead><tr><th>صفحه</th><th>DOM</th><th>load</th><th>درخواست</th><th>حجم خام</th></tr></thead><tbody>
+        <tr><td>index.html</td><td>~۰٫۷۹s</td><td>~۰٫۸۶s</td><td>۳۰</td><td>~۱٫۱MB</td></tr>
+        <tr><td>products.html?cat=cutting</td><td>~۰٫۲۸s</td><td>~۰٫۳۹s</td><td>۲۹</td><td>~۱٫۰MB</td></tr>
+        <tr><td>product.html?code=CT-001</td><td>~۰٫۲۶s</td><td>~۰٫۲۹s</td><td>۲۴</td><td>~۰٫۸۵MB</td></tr>
+        <tr><td>articles.html</td><td>~۰٫۳۰s</td><td>~۰٫۳۳s</td><td>۲۳</td><td>~۰٫۸MB</td></tr>
+      </tbody></table>
+      <p>سنگین‌ترین اقلام: <code>app.js</code> (~۱۸۹KB)، <code>data.js</code> (~۱۶۷KB)، <code>site-extra.js</code> (~۱۰۹KB)، تصویر hero (~۱۱۱KB)، فونت Vazirmatn (~۴۹KB). همهٔ اسکریپت‌ها <code>defer</code> هستند و تصاویر پایین صفحه <code>loading="lazy"</code> + <code>decoding="async"</code> دارند؛ GitHub Pages این فایل‌ها را gzip می‌کند، پس حجم انتقال واقعی حدود یک‌چهارم اعداد خام است.</p>
+    </div>
+
+    <div class="panel"><h3>۲) تغییر اعمال‌شده</h3>
+      <p>ابزار <code>tools/add-preconnect.mjs</code> یک <code>&lt;link rel="preconnect" href="https://sahandlaser.com" crossorigin&gt;</code> به <code>&lt;head&gt;</code> هر ۱۲۸ فایل HTML در چهار پیش‌نمایش اضافه می‌کند (یک‌بار؛ idempotent). لوگوی مشتریان، عکس نمونه‌کارها و پوستر برخی فیلم‌ها از همین میزبان می‌آیند و این کار یک رفت‌وبرگشت TLS را ذخیره می‌کند.</p>
+    </div>
+
+    <div class="panel"><h3>۳) آزمایشی که بازگردانده شد</h3>
+      <p><code>content-visibility:auto</code> روی بخش‌های تزریقی آزمایش شد؛ چون ارتفاع این بخش‌ها بین ۳۳۹ تا ۴۵۴۲ پیکسل متغیر است، ارتفاع سند هنگام اسکرول از ۱۱۷۳۹ به ۱۵۴۲۶ می‌پرید (پرش نوار اسکرول). به‌همین‌دلیل کامل حذف شد و <code>growth.css</code> به حالت قبل برگشت. QA پس از بازگردانی: ALL CLEAN.</p>
+    </div>
+
+    <div class="panel"><h3>۴) گام بعدی اختیاری (نیازمند تأیید)</h3>
+      <p>برای کاهش بیشتر حجم، می‌توان <code>app.js</code>/<code>site-extra.js</code>/<code>data.js</code> را در زمان انتشار مینیفای کرد (حدود ۵۰–۶۰٪ کاهش). چون فایل‌های منبع باید برای ویرایش‌های بعدی خوانا بمانند، این کار به‌صورت مرحلهٔ build جداگانه و با تأیید مالک انجام می‌شود.</p>
+    </div>
+
+    <div class="panel"><h3>۵) راه بازگشت (Rollback)</h3>
+      <p>حذف تگ <code>preconnect</code> (دارای نشانهٔ <code>data-gx-preconnect="media"</code>) یا <code>git revert</code> همان commit. هیچ فایلی حذف نشد؛ Preview 19 دست‌نخورده ماند.</p>
+    </div>
+  </section>
+<section class="wrap section" id="preview-21-22-23-24-round19-2026-12-15">
+    <div class="section-head"><div><div class="kicker">ROUND 19 &middot; 2026-12-15</div><h2>دور نوزدهم — ممیزی یکپارچگی تصاویر، نقشه‌ها و صفحات</h2></div><p class="section-intro">یک ابزار خودکار نوشته شد که تمام ۹۷ محصول را بررسی می‌کند: وجود صفحهٔ محصول، وجود تصویر واقعی (با احتساب نقشهٔ <code>imageOverrides</code> که در زمان نمایش برنده می‌شود)، وجود همهٔ نقشه‌های ابعادی (با احتساب <code>drawingOverrides</code>) و کامل بودن متن ۲۰ مقاله. نتیجه: هیچ تصویر یا نقشهٔ شکسته‌ای باقی نمانده است.</p></div>
+
+    <div class="panel"><h3>۱) نتیجهٔ ممیزی</h3>
+      <table class="gx-ds-table" style="max-width:560px"><tbody>
+        <tr><th>محصولات</th><td>۹۷ — همه دارای صفحهٔ مستقل</td></tr>
+        <tr><th>تصویر قابل نمایش</th><td>۹۷ از ۹۷ (۸۱ مورد از طریق <code>imageOverrides</code>)</td></tr>
+        <tr><th>تصویر گم‌شده</th><td>۰</td></tr>
+        <tr><th>نقشهٔ ابعادی موجود</th><td>۱۹ محصول / ۲۲ نمای سالم</td></tr>
+        <tr><th>نقشهٔ شکسته</th><td>۰</td></tr>
+        <tr><th>محصول بدون نقشهٔ ابعادی</th><td>۷۸ (دکمهٔ «درخواست نقشهٔ فنی» فعال است)</td></tr>
+        <tr><th>مقاله‌ها</th><td>۲۰ — همه دارای متن قابل استفاده</td></tr>
+      </tbody></table>
+      <p>نکتهٔ مهم: پیش از این، فهرست‌های دستی ۲۳ کد را «بدون تصویر» نشان می‌دادند؛ ممیزی نشان داد همهٔ آن‌ها از طریق نقشهٔ override تصویر استاندارد دارند و فقط مسیر پایهٔ <code>data.js</code> قدیمی بود. دو مورد «نقشهٔ شکسته» هم مثبت کاذب بود: یکی از <code>drawingOverrides</code> پوشش می‌گرفت و دیگری نام فایل فارسیِ percent-encoded داشت که باید decode شود.</p>
+    </div>
+
+    <div class="panel"><h3>۲) ابزار</h3>
+      <p><code>node tools/audit-assets.mjs</code> — فقط‌خواندنی؛ خروجی را در <code>tools/research/asset-audit.json</code> می‌نویسد و خلاصه را چاپ می‌کند. برای هر محصول: کد، دسته، وجود صفحه، وضعیت تصویر (محلی/بیرونی/گم‌شده)، مسیر override، تعداد نقشه و نقشه‌های شکسته. پس از هر تغییر تصویری می‌توان دوباره اجرا کرد.</p>
+    </div>
+
+    <div class="panel"><h3>۳) کار باقی‌مانده (نیازمند دادهٔ واقعی)</h3>
+      <p>۷۸ محصول نقشهٔ ابعادی ندارند. ساخت نقشه فقط با ابعاد واقعی مجاز است؛ برای مدل‌هایی که ابعادشان در کاتالوگ/یادداشت‌ها موجود است می‌توان نقشهٔ سه‌نما ساخت و بقیه با دکمهٔ «درخواست نقشهٔ فنی» می‌مانند.</p>
+    </div>
+
+    <div class="panel"><h3>۴) راه بازگشت (Rollback)</h3>
+      <p>این دور فقط ابزار و گزارش اضافه کرده و به فایل‌های سایت دست نزده است؛ برای بازگشت کافی است <code>tools/audit-assets.mjs</code> و <code>tools/research/asset-audit.json</code> حذف شوند یا commit revert شود.</p>
+    </div>
+  </section>
 </body>
 </html>
