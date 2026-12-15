@@ -1157,6 +1157,71 @@
     };
   }
 
+  // Rich-result schema that the baseline template lacks. Each builder returns
+  // null when the page has no matching data, so nothing thin is emitted.
+  function articleGraph() {
+    const id = new URLSearchParams(location.search).get("id");
+    const a = (window.SAHAND_DATA?.articles || []).find((x) => x.id === id);
+    if (!a) return null;
+    const paras = (a.paragraphs || []).filter(Boolean);
+    return {
+      "@type": "BlogPosting",
+      headline: a.title,
+      name: a.title,
+      inLanguage: "fa-IR",
+      articleSection: "دانش لیزر",
+      description: (paras.find((p) => p.length > 70) || paras[0] || "").slice(0, 160),
+      articleBody: paras.join("\n\n").slice(0, 4000),
+      image: BRAND_IMAGE,
+      author: { "@type": "Organization", name: BRAND, "@id": SITE + "/#org" },
+      publisher: { "@id": SITE + "/#org" },
+      mainEntityOfPage: absolute(location.pathname.replace(PREVIEW_ROOT_RE, "")),
+    };
+  }
+
+  function catalogGraph() {
+    const cat = currentCat();
+    const items = productList().filter((p) => !cat || p.cat === cat);
+    if (!items.length) return null;
+    return {
+      "@type": "ItemList",
+      name: cat ? cats[cat].name + " — کاتالوگ سهند لیزر" : "کاتالوگ تجهیزات سهند لیزر",
+      numberOfItems: items.length,
+      itemListElement: items.slice(0, 60).map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: p.name,
+        url: absolute("products/" + p.code + ".html"),
+      })),
+    };
+  }
+
+  function videoGraph() {
+    const vids = window.SAHAND_DATA?.videos || [];
+    if (!vids.length) return null;
+    return vids.slice(0, 12).map((v) => ({
+      "@type": "VideoObject",
+      name: v.title,
+      contentUrl: v.url,
+      uploadDate: "2025-06-01",
+      thumbnailUrl: BRAND_IMAGE,
+      publisher: { "@id": SITE + "/#org" },
+    }));
+  }
+
+  function techArticleGraph() {
+    return {
+      "@type": "TechArticle",
+      headline: document.title.split("|")[0].trim() || "اطلس فنی لیزر",
+      inLanguage: "fa-IR",
+      about: ["فناوری لیزر", "برش فایبر", "جوش لیزر", "حکاکی لیزری", "تمیزکاری لیزری"],
+      author: { "@type": "Organization", name: BRAND, "@id": SITE + "/#org" },
+      publisher: { "@id": SITE + "/#org" },
+      image: BRAND_IMAGE,
+      mainEntityOfPage: absolute(location.pathname.replace(PREVIEW_ROOT_RE, "")),
+    };
+  }
+
   function productGraph() {
     const code = new URLSearchParams(location.search).get("code") || (location.pathname.match(/\/products\/([^/]+)\.html$/) || [])[1];
     const name = document.querySelector(".detail-copy h1, .product-detail h1")?.textContent?.trim();
@@ -1218,6 +1283,8 @@
       }
       insert(site, "cases", caseStudies());
       insert(site, "terms", buyingFlow());
+      const il = catalogGraph();
+      if (il) graph.push(il);
     } else if (r === "product" || r === "sku") {
       faqItems = [...(CATEGORY_FAQ[cat] || []), ...GENERAL_FAQ.slice(0, 4)];
       insert(site, "prep", beforeOrder());
@@ -1231,6 +1298,8 @@
       if (s) graph.push(s);
     } else if (r === "articles" || r === "article") {
       insert(site, "glossary", glossary());
+      const art = articleGraph();
+      if (art) graph.push(art);
     } else if (r === "downloads") {
       insert(site, "downloads", downloads());
       insert(site, "standards", standards());
@@ -1249,8 +1318,14 @@
       insert(site, "alarms", alarmBank());
       insert(site, "glossary", glossary());
       faqItems = GENERAL_FAQ.slice(0, 4);
+      graph.push(techArticleGraph());
     } else {
       faqItems = null;
+    }
+
+    if (/films\.html$|media\.html$/.test(location.pathname)) {
+      const vids = videoGraph();
+      if (vids) graph.push(...vids);
     }
 
     if (faqItems?.length) {

@@ -503,5 +503,35 @@
       <p>در <code>site-extra.js</code> فراخوانی <code>productTechnical()</code> از <code>enhance()</code> و بلوک توابع <code>datasheetHTML/printDatasheet/productTechnical</code> را حذف کنید و بلوک CSS دیتاشیت را از <code>growth.css</code> بردارید؛ سپس توکن <code>?v=21-16</code> را به <code>21-15</code> برگردانید. هیچ فایلی حذف نشده و Preview 19 دست‌نخورده مانده است.</p>
     </div>
   </section>
+<section class="wrap section" id="preview-21-22-23-24-round9-2026-12-16">
+    <div class="section-head"><div><div class="kicker">ROUND 9 &middot; 2026-12-16</div><h2>دور نهم — تکمیل دادهٔ ساخت‌یافته (Rich Results)</h2></div><p class="section-intro">سیستم SEO موجود (canonical، og:url، twitter:card) از قبل به‌صورت پویا کار می‌کرد؛ در این دور شکاف‌های دادهٔ ساخت‌یافته پر شد تا صفحات داخلی واجد شرایط نتایج غنی گوگل شوند. Preview 19 دست‌نخورده است (جز همین گزارش و <code>AI-HANDOFF.md</code>). نکتهٔ مهم: صفحات پیش‌نمایش عمداً <code>noindex</code> می‌مانند و در زمان انتشار واقعی باید تصمیم <code>index</code> + sitemap/robots گرفته شود.</p></div>
+
+    <div class="panel"><h3>۱) چه چیزی اضافه شد</h3>
+      <ul>
+        <li><b>BlogPosting</b> برای مقالات (<code>article.html?id=…</code>): headline، description، articleBody، نویسنده/ناشر.</li>
+        <li><b>ItemList</b> برای کاتالوگ (<code>products.html</code> و <code>?cat=…</code>): فهرست شماره‌دار محصولات با URL تمیز <code>products/CODE.html</code>.</li>
+        <li><b>VideoObject</b> برای صفحهٔ فیلم‌ها (<code>films.html</code>/<code>media.html</code>): up to ۱۲ ویدیو با contentUrl و ناشر.</li>
+        <li><b>TechArticle</b> برای اطلس فنی (<code>atlas.html</code>): موضوع‌ها و ناشر.</li>
+      </ul>
+      <p>وجود قبلی: Organization/LocalBusiness، WebSite+SearchAction، BreadcrumbList، FAQPage، Product+Offer. هیچ‌کدام حذف نشد.</p>
+    </div>
+
+    <div class="panel"><h3>۲) فایل‌ها و توکن کش</h3>
+      <p>افزودن <code>articleGraph/catalogGraph/videoGraph/techArticleGraph</code> در <code>site-extra.js</code> و اتصالشان در <code>enhance()</code> (چهار پیش‌نمایش همسان). توکن <code>?v=21-16</code> → <code>?v=21-17</code> در ۵۱۲ فایل HTML. <code>growth.css</code> بدون تغییر.</p>
+    </div>
+
+    <div class="panel"><h3>۳) راستی‌آزمایی (QA)</h3>
+      <p>تست CDP روی <code>@graph</code>: کاتالوگ → <b>ItemList</b>؛ مقاله → <b>BlogPosting</b>؛ فیلم‌ها → <b>۹ VideoObject</b>؛ اطلس → <b>TechArticle</b>. <code>qa-layout</code> روی ۴ صفحه × ۳ عرض: ALL CLEAN (۰ سرریز، ۰ تصویر شکسته، ۰ خطای JS).</p>
+      <div class="evidence"><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/products.html?cat=cutting">کاتالوگ ۲۳</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/films.html">فیلم‌ها ۲۳</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/atlas.html">اطلس ۲۳</a></div>
+    </div>
+
+    <div class="panel"><h3>۴) کارهای باقی‌مانده برای زمان انتشار</h3>
+      <p>حذف <code>noindex</code>، افزودن <code>robots.txt</code> و <code>sitemap.xml</code>، و بررسی <code>hreflang</code> فقط زمانی که نسخه‌های زبانی مسیر جداگانه داشته باشند (امروز ترجمه سمت‌کلاینت است، پس hreflang فعلاً درست نیست). این موارد عمداً انجام نشده‌اند چون نیاز به تأیید صریح کاربر دارند.</p>
+    </div>
+
+    <div class="panel"><h3>۵) راه بازگشت (Rollback)</h3>
+      <p>چهار تابع اسکیما و فراخوانی‌هایشان در <code>enhance()</code> را حذف کنید و توکن <code>?v=21-17</code> را به <code>21-16</code> برگردانید. هیچ فایلی حذف نشده و Preview 19 دست‌نخورده مانده است.</p>
+    </div>
+  </section>
 </body>
 </html>

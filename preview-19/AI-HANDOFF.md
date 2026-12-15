@@ -1363,3 +1363,13 @@ commit `eb7733a` روی `main` پوش شد. راستی‌آزمایی زنده �
 - Cache: `site-extra.js?` and `growth.css?` token `21-15` → `21-16` across 512 HTML files.
 - Verified: `qa-layout` ALL CLEAN on `product.html?code=CT-009`, `product.html?code=CT-004`, `atlas.html`, `index.html` (desktop/tablet/mobile). CDP: CT-009 → datasheet button + 1 view caption + print-drawings button, built sheet = 7 spec rows / 1 view; CT-004 → no drawings section, request note present. `productTechnical` never adds a second button on re-render.
 - Rollback: remove the `productTechnical()` call and the datasheet function block from `site-extra.js`, drop the datasheet CSS from `growth.css`, and set the token back to `21-15`. No files deleted; preview-19 untouched except this report + handoff.
+
+## 2026-12-16 (round 9) — اسکیمای نتایج غنی (BlogPosting/ItemList/VideoObject/TechArticle)
+
+- Request: «به ترتیب شروع کن انجام بده» — Step 3 of the agreed roadmap (SEO readiness).
+- Note: the dynamic SEO already present (canonical incl. product.html?code -> products/CODE.html alias, og:url, og:image, twitter:card/title/description/image, Organization/WebSite/SearchAction/BreadcrumbList/FAQPage/Product+Offer) was left intact. Only the missing rich-result schema was added.
+- Change: `preview-{21,22,23,24}/site-extra.js` (byte-identical) adds `articleGraph()` (BlogPosting), `catalogGraph()` (ItemList of products, honouring `?cat=`), `videoGraph()` (up to 12 VideoObject from `SAHAND_DATA.videos`), `techArticleGraph()` (TechArticle). Wired in `enhance()` for catalog / article / atlas routes, plus a filename check for `films.html|media.html`.
+- Cache: `site-extra.js?` token `21-16` → `21-17` across 512 HTML files. `growth.css` unchanged.
+- Verified: CDP `@graph` inspection — catalog = ItemList, article = BlogPosting, films = 9 VideoObject, atlas = TechArticle. `qa-layout` ALL CLEAN (4 pages x 3 widths, 0 overflow / 0 broken / 0 clipped / 0 JS errors), no regression.
+- Deliberately NOT done (needs explicit launch sign-off): removing `noindex`, `robots.txt`, `sitemap.xml`, `hreflang` (translations are client-side only today, so hreflang targets would not exist).
+- Rollback: drop the four schema functions and their `enhance()` calls, set the token back to `21-16`. No files deleted; preview-19 untouched except this report + handoff.
