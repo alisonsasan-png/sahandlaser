@@ -157,6 +157,38 @@
 .gx-gloss-list dd { margin: 0; color: var(--muted, #9eb1c2); font-size: .9rem; line-height: 1.9; }
 
 /* documents ------------------------------------------------------------------ */
+.gx-tb-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 22px; }
+.gx-tb-jump a {
+  border: 1px solid var(--line, #2b3a48);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: .85rem;
+  color: var(--muted, #9eb1c2);
+  text-decoration: none;
+  transition: border-color .2s, color .2s;
+}
+.gx-tb-jump a:hover { border-color: var(--accent, #22d3ee); color: var(--ink, #eaf3fa); }
+.gx-tb-group { margin-top: 26px; scroll-margin-top: 96px; }
+.gx-tb-group:first-of-type { margin-top: 8px; }
+.gx-tb-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: .95rem;
+  color: var(--ink, #eaf3fa);
+}
+.gx-tb-item summary { font-weight: 600; }
+.gx-tb-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 4px 2px 2px;
+}
+.gx-tb-body b { display: block; margin-bottom: 6px; color: var(--ink, #eaf3fa); font-size: .86rem; }
+.gx-tb-body ul, .gx-tb-body ol { margin: 0; padding-inline-start: 18px; color: var(--muted, #9eb1c2); font-size: .88rem; line-height: 1.95; }
+@media (max-width: 760px) { .gx-tb-body { grid-template-columns: 1fr; } }
+
 .gx-doc {
   display: grid;
   gap: 6px;
