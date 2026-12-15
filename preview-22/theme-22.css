@@ -1,0 +1,286 @@
+/* Preview 22 — "Aurora Light" theme.
+ * A bright, editorial take on the same content: soft aurora gradients,
+ * frosted glass surfaces, rounded geometry and a light laser sweep.
+ * Loaded last, so it re-skins the whole site through the shared CSS variables.
+ */
+
+/* Loaded last. The html-prefixed selectors outrank the base
+ * `html[data-theme=dark]` block in sahand.css, otherwise those base values
+ * would win the cascade and this theme would never apply. */
+html:root,
+html[data-theme="light"] {
+  --bg: #f7f9ff;
+  --surface: #ffffff;
+  --surface-2: #eef3ff;
+  --ink: #101a3a;
+  --muted: #5c6787;
+  --line: #dde4f6;
+  --accent: #4b3cff;
+  --accent-2: #00b8d4;
+  --accent-3: #12c2a0;
+  --on-accent: #ffffff;
+  --radius: 18px;
+  --space: 84px;
+  --max: 1340px;
+  --clr-cyan: var(--accent-2);
+  --clr-cyan-light: color-mix(in srgb, var(--accent-2) 68%, #fff);
+  --clr-amber: var(--accent-3);
+  --clr-cream: var(--bg);
+  --clr-concrete: var(--surface-2);
+  --clr-text: var(--muted);
+  --clr-ink: var(--ink);
+  --clr-line: var(--line);
+  --clr-dark: var(--ink);
+  --clr-charcoal: var(--surface);
+  --dark: var(--ink);
+  --ff-heading: Sahand, 'Segoe UI', sans-serif;
+  --ff-body: Sahand, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  --bg: #0c1024;
+  --surface: #151a35;
+  --surface-2: #1c2246;
+  --ink: #eef1ff;
+  --muted: #a9b2d6;
+  --line: #2c3564;
+  --accent: #8b7bff;
+  --accent-2: #22d3ee;
+  --accent-3: #34e0bd;
+  --on-accent: #0b0f24;
+  --clr-cyan: var(--accent-2);
+  --clr-cyan-light: color-mix(in srgb, var(--accent-2) 68%, #fff);
+  --clr-amber: var(--accent-3);
+  --clr-cream: var(--bg);
+  --clr-concrete: var(--surface-2);
+  --clr-text: var(--muted);
+  --clr-ink: var(--ink);
+  --clr-line: var(--line);
+  --clr-dark: var(--ink);
+  --clr-charcoal: var(--surface);
+  --dark: var(--ink);
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; }
+html body.theme-12,
+html body.theme-11 {
+  background:
+    radial-gradient(1100px 620px at 88% -8%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%),
+    radial-gradient(900px 520px at 4% 8%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 60%),
+    radial-gradient(760px 480px at 60% 108%, color-mix(in srgb, var(--accent-3) 12%, transparent), transparent 62%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--ink);
+}
+/* slow-drifting aurora blobs ------------------------------------------------- */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: .32;
+  pointer-events: none;
+  animation: a22-drift 26s ease-in-out infinite alternate;
+}
+body::before { inset: -14vmax auto auto -10vmax; background: radial-gradient(circle, var(--accent), transparent 68%); }
+body::after { inset: auto -12vmax -16vmax auto; background: radial-gradient(circle, var(--accent-2), transparent 68%); animation-duration: 32s; animation-direction: alternate-reverse; }
+@keyframes a22-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(4vmax, 3vmax, 0) scale(1.16); }
+}
+
+/* surfaces -------------------------------------------------------------------- */
+.site-header,
+.header-wrap,
+.topbar {
+  background: color-mix(in srgb, var(--surface) 84%, transparent) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+  backdrop-filter: blur(18px) saturate(1.25);
+  box-shadow: 0 12px 40px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.topbar { background: var(--ink) !important; }
+.topbar p, .topbar a { color: #eef1ff !important; }
+.site-header .brand-text, .identity { color: var(--ink) !important; }
+.site-header .icon-button, .icon-button {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+  border-radius: 12px;
+}
+.nav-links a, #main-nav a { color: var(--ink) !important; }
+.nav-links a[aria-current], #main-nav a[aria-current] { color: var(--accent) !important; }
+.mega-panel {
+  background: color-mix(in srgb, var(--surface) 96%, transparent) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius);
+  color: var(--ink) !important;
+  box-shadow: 0 30px 80px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.section, .gx-section { background: transparent; }
+.gx-section:nth-of-type(even) { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+
+/* cards ------------------------------------------------------------------------ */
+.product-card,
+.category-tile,
+.service-card,
+.article-card,
+.gx-card,
+.gx-case,
+.gx-faq-item,
+.gx-doc,
+.gx-gloss-list > div,
+.gx-calc,
+.gx-checklist li,
+.panel,
+.project-card,
+.portfolio-category {
+  background: color-mix(in srgb, var(--surface) 92%, transparent) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 14px 40px color-mix(in srgb, var(--accent) 7%, transparent);
+  transition: transform .32s cubic-bezier(.2, .7, .3, 1), box-shadow .32s, border-color .32s;
+}
+.product-card:hover,
+.category-tile:hover,
+.service-card:hover,
+.gx-card:hover,
+.gx-case:hover,
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line)) !important;
+  box-shadow: 0 26px 60px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* laser sweep on product art ------------------------------------------------ */
+.product-picture, .image-frame { position: relative; overflow: hidden; }
+.product-picture::after, .image-frame::after {
+  content: "";
+  position: absolute;
+  inset-inline: -30%;
+  top: -40%;
+  height: 60%;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--accent-2) 26%, transparent), transparent);
+  transform: translateY(-120%);
+  opacity: 0;
+  pointer-events: none;
+  animation: a22-sweep 5.6s ease-in-out infinite;
+}
+@keyframes a22-sweep {
+  0%, 62% { transform: translateY(-120%); opacity: 0; }
+  70% { opacity: .9; }
+  100% { transform: translateY(320%); opacity: 0; }
+}
+
+/* buttons ---------------------------------------------------------------------- */
+.button, .btn, .header-quote, .nav-consult {
+  border-radius: 12px !important;
+  font-weight: 700;
+  letter-spacing: 0;
+  transition: transform .22s, box-shadow .22s, filter .22s;
+}
+.button.primary, .btn-primary, .header-quote, .nav-consult, .gx-sticky button {
+  background-image: linear-gradient(120deg, var(--accent), var(--accent-2)) !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  color: var(--on-accent) !important;
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--accent) 28%, transparent);
+  position: relative;
+  overflow: hidden;
+}
+.button.primary:hover, .btn-primary:hover, .header-quote:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.button.secondary, .button.secondary:hover {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+}
+
+/* headings --------------------------------------------------------------------- */
+h1, h2, .section-title, .hero__title, .gx-head h2 {
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+.eyebrow, .section-label, .gx-tag, .gx-num {
+  color: var(--accent);
+  letter-spacing: .1em;
+}
+.eyebrow::before, .section-label::before, .gx-head .eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 3px;
+  border-radius: 3px;
+  margin-inline-end: 10px;
+  vertical-align: middle;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  background-size: 200% 100%;
+  animation: a22-shimmer 3.4s linear infinite;
+}
+@keyframes a22-shimmer {
+  from { background-position: 0% 0; }
+  to { background-position: 200% 0; }
+}
+
+/* hero ------------------------------------------------------------------------- */
+.hero, .sahand-hero, .portfolio-hero, .buying-hero {
+  background: transparent !important;
+  color: var(--ink) !important;
+}
+.hero h1, .sahand-hero h1, .portfolio-hero h1 {
+  background: linear-gradient(96deg, var(--ink) 12%, var(--accent) 48%, var(--accent-2) 78%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero .eyebrow, .hero-sub, .hero-desc, .hero p { color: var(--muted) !important; }
+
+/* footer ----------------------------------------------------------------------- */
+.site-footer, .contact-band {
+  background: color-mix(in srgb, var(--ink) 96%, transparent) !important;
+  color: #e9ecff !important;
+  border-top: 1px solid var(--line);
+}
+.site-footer h3, .site-footer a, .site-footer p, .contact-band h2, .contact-band p { color: #e9ecff !important; }
+.site-footer .brand-mark { color: var(--accent-2) !important; }
+
+/* misc ------------------------------------------------------------------------- */
+input, select, textarea {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px;
+}
+.gx-sticky { background: color-mix(in srgb, var(--surface) 90%, transparent); }
+.gx-table th { background: var(--surface-2); }
+.gx-faq-item[open] { box-shadow: 0 18px 44px color-mix(in srgb, var(--accent) 12%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, .product-picture::after, .image-frame::after, .eyebrow::before { animation: none; }
+}
+
+/* scroll-reveal (driven by anim-22.js) ---------------------------------------- */
+.a22-reveal-ready .section,
+.a22-reveal-ready .gx-section,
+.a22-reveal-ready .product-card,
+.a22-reveal-ready .category-tile,
+.a22-reveal-ready .service-card,
+.a22-reveal-ready .article-card,
+.a22-reveal-ready .gx-card,
+.a22-reveal-ready .gx-case,
+.a22-reveal-ready .gx-doc,
+.a22-reveal-ready .project-card,
+.a22-reveal-ready .gx-trust > .shell > div {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.a22-in {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: opacity .6s ease var(--a22-delay, 0ms), transform .6s cubic-bezier(.2, .7, .3, 1) var(--a22-delay, 0ms);
+}

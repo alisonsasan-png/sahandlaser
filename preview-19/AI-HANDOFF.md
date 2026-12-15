@@ -1209,3 +1209,34 @@ commit `fc2f55fb24e0a4229a137dbd1d7336477ab71709` و Pages action `49183561964` 
 - تست: node --check preview-19/app.js سبز؛ verify-image-assets.mjs ۹۷ محصول، صفر مسیر خراب، صفر تصویر تکراری، صفر محصول بدون مشخصات (۴۴ فایل آرشیوی نامتعارف همچنان بدون ارجاع و حفظ‌شده)؛ git diff --check بدون خطا.
 - rollback سریع: مقدار cardArtPadding را به ۱۲–۱۴ برگردانید و کش را bump کنید؛ یا node preview-19/product-revision/rollback-preview19.mjs last.
 - محدودیت: بزرگ‌نمایی فقط از سمت فاصلهٔ قاب است؛ اگر فایل تصویر حاشیهٔ سفیدِ داخلی زیادی داشته باشد، خودِ پیکسل محصول نیاز به crop مجدد دارد (کار باقی‌مانده).
+
+## 2026-12-15 — پیش‌نمایش ۲۱/۲۲/۲۳: تحقیق بازار، سئو و سه تم کامل
+
+پیش‌نمایش‌های ۲۱ (مبنا + لایهٔ محتوا/سئو)، ۲۲ (تم روشن Aurora Light) و ۲۳ (تم تیرهٔ Neon Beam) بر پایهٔ Preview 19 ساخته شدند. خودِ Preview 19 دست‌نخورده ماند؛ فقط این فایل و manager-report.html به‌روزرسانی شدند.
+
+### گام‌ها
+1. تحقیق: ۳۶ سایت رقیب ایرانی/خارجی با tools/research/search.mjs و tools/research/audit.mjs خزش شد (۳۲ پاسخ، ۴ خطای دسترسی). خروجی: tools/research/competitors.json و tools/research/urls.txt.
+2. استخراج و دسته‌بندی: عنوان/توضیح، canonical، hreflang، OG/Twitter، JSON-LD، H1–H3، فرم‌ها، تماس/واتساپ و الگوهای مشترک (FAQPage/Product/AggregateRating، وبلاگ/دانش، مقایسهٔ مدل، ماشین‌حساب هزینه، دیتاشیت، گارانتی/استاندارد، تماس شناور).
+3. بررسی سئو: شکاف‌های سئوی ما نسبت به رقبا شناسایی و در گام ۴ پوشش داده شد.
+4. تکمیل سایت ما: سکشن‌های trust/cases/standards/downloads/glossary/calculator/price/prep/faq و سبد شناور موبایل، به‌همراه لایهٔ سئو (canonical، og کامل، twitter، گراف JSON-LD شامل Organization+LocalBusiness، WebSite، BreadcrumbList، FAQPage و Product در صفحات محصول). robots=noindex,follow حفظ شد.
+
+### نحوهٔ اجرا
+- سرور محلی: node tools/serve.mjs 8137 .
+- ساخت کلون: node tools/build-preview.mjs preview-19 preview-21
+- تزریق لایه: node tools/inject-preview-layer.mjs <preview> <css> <js> <token> [boot.js]
+- بررسی دارایی‌ها: node tools/check-preview-assets.mjs preview-22 preview-19
+- ترمیم رفرنس‌های خراب: node tools/fix-asset-refs.mjs 21-4 growth.css site-extra.js preview-21 preview-22 preview-23
+- ثبت همین گزارش: node tools/append-report-section.mjs
+
+### باگ‌های رفع‌شده
+- تم‌های ۲۲/۲۳ اعمال نمی‌شدند: html[data-theme=dark] در sahand.css برنده می‌شد → سلکتور تم به html:root/html[data-theme=…] ارتقا یافت و متغیرهای قدیمی نگاشت شد.
+- body.theme-12 پس‌زمینهٔ تم را می‌پوشاند → html body.theme-12.
+- canonical/og:url در ۲۲/۲۳ به preview-21 اشاره می‌کرد → تشخیص پوشهٔ پیش‌نمایش از location.
+- حذف نام فایل از رفرنس‌ها هنگام bump توکن → ترمیم با tools/fix-asset-refs.mjs (۳۸۴ فایل، صفر باقیمانده).
+- محتوای site-extra.js به‌جای هاردکد preview-21 اکنون پیش‌نمایش‌آگنوستیک است.
+
+### تست‌ها
+node --check روی anim-22/anim-23/site-extra سبز؛ check-preview-assets صفر رفرنس شکستهٔ واقعی؛ تست دود مرورگر روی ۱۴ مسیر در هر پیش‌نمایش با canonical/OG/JSON-LD درست و صفر خطای ساختاری.
+
+### rollback
+Preview 19 پایه است و دست‌نخورده. برگرداندن تم: حذف تگ‌های theme-*.css/anim-*.js/boot از HTML یا تزریق دوباره. برگرداندن محتوا/سئو: حذف تگ site-extra.js. سپس bump توکن. هیچ فایل یا تصویر اصلی حذف نشده است.

@@ -1,0 +1,107 @@
+// Record the Preview 21/22/23 research + build report in Preview 19's report page
+// (manager-report.html) and handoff log (AI-HANDOFF.md).
+// Idempotent: re-running only prepends the nav link once and skips existing sections.
+// Usage: node tools/append-report-section.mjs
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+
+const ROOT = process.cwd();
+const reportPath = join(ROOT, "preview-19", "manager-report.html");
+const handoffPath = join(ROOT, "preview-19", "AI-HANDOFF.md");
+const SECTION_ID = "preview-21-22-23-2026-12-15";
+const HANDOFF_MARK = "## 2026-12-15 — پیش‌نمایش ۲۱/۲۲/۲۳";
+
+const section = `<section class="wrap section" id="${SECTION_ID}">
+    <div class="section-head"><div><div class="kicker">NEW PREVIEWS &middot; 2026-12-15</div><h2>پیش‌نمایش ۲۱، ۲۲ و ۲۳ — تحقیق بازار، سئو و سه تم کامل</h2></div><p class="section-intro">بر پایهٔ Preview 19 ساخته شد؛ خودِ ۱۹ دست‌نخورده ماند و فقط همین صفحهٔ گزارش و AI-HANDOFF به‌روزرسانی شد.</p></div>
+
+    <div class="panel"><h3>گام ۱ تا ۳ — تحقیق رقبا، دسته‌بندی و بررسی سئو</h3>
+      <p>۳۶ سایت رقیب ایرانی و خارجی با دو ابزار <code>tools/research/search.mjs</code> (جستجوی DuckDuckGo) و <code>tools/research/audit.mjs</code> خزش شد؛ ۳۲ مورد پاسخ داد و ۴ مورد (bystronic، raycuslaser، maxphotonics، yihailasers/fa) با خطای دسترسی/شبکه ثبت شد. خروجی خام در <code>tools/research/competitors.json</code> و فهرست منابع در <code>tools/research/urls.txt</code> است.</p>
+      <p>برای هر رقیب عنوان، توضیح، canonical، hreflang، OG/Twitter، گراف JSON-LD، ساختار H1–H3، فرم‌ها و شماره‌های تماس استخراج و دسته‌بندی شد. الگوهای مشترک مبنای تکمیل سایت ما شد: FAQPage و Product و AggregateRating در داده‌ساختاریافته، hreflang چندزبانه (تا ۱۰۵ مورد)، مرکز دانش/بلاگ، مقایسهٔ مدل، ماشین‌حساب هزینه، دانلود دیتاشیت، تضمین/گارانتی و استانداردها و دکمهٔ شناور تماس/واتساپ.</p></div>
+
+    <div class="panel"><h3>گام ۴ — تکمیل اطلاعات سایت ما</h3>
+      <p>سکشن‌های افزوده در پیش‌نمایش ۲۱ (و به همین شکل در ۲۲ و ۲۳): اعتماد/گارانتی، نمونه‌کارها، استانداردها، دانلودها، واژه‌نامه، ماشین‌حساب برش (فقط برآورد نسبی؛ عدد قطعی ادعا نمی‌شود)، راهنمای خرید/آماده‌سازی، پرسش‌های متداول و سبد شناور موبایل.</p>
+      <p>لایهٔ سئو: canonical خودارجاع، og کامل (site_name/locale/url/image/alt)، twitter card و گراف JSON-LD شامل Organization+LocalBusiness، WebSite، BreadcrumbList، FAQPage و در صفحات محصول Product. <code>robots=noindex,follow</code> مثل قبل حفظ شد چون این‌ها پیش‌نمایش‌اند و نباید ایندکس شوند. سکشن‌ها با IntersectionObserver ظاهر می‌شوند و با prefers-reduced-motion خاموش می‌شوند.</p></div>
+
+    <div class="status-grid">
+      <div class="panel"><div class="status-top"><h3>Preview 21 — مبنا + لایهٔ محتوا/سئو</h3><span class="tag done">آماده</span></div>
+        <p>کلون فقط‌کد از ۱۹ با بازنویسی مسیر دارایی‌ها به <code>../preview-19/assets/</code>. توکن کش لایه: <code>21-4</code>. سکشن‌ها، ماشین‌حساب، FAQ و گراف JSON-LD در ۱۲۸ فایل HTML فعال است.</p>
+        <div class="evidence"><a href="../preview-21/index.html">صفحهٔ اصلی ۲۱</a><a href="../preview-21/products.html?cat=cutting">کاتالوگ برش</a><a href="../preview-21/product.html?code=CT-001">صفحهٔ محصول</a></div></div>
+      <div class="panel"><div class="status-top"><h3>Preview 22 — تم Aurora Light</h3><span class="tag done">آماده</span></div>
+        <p>تم روشن ادیتوریال: گرادیان aurora، سطوح شیشه‌ای، گوشه‌های گرد، سوییپ لیزری روی تصاویر محصول و reveal/count-up/tilt/parallax. توکن: <code>22-1</code>.</p>
+        <div class="evidence"><a href="../preview-22/index.html">صفحهٔ اصلی ۲۲</a><a href="../preview-22/products.html?cat=welding">کاتالوگ جوش</a></div></div>
+      <div class="panel"><div class="status-top"><h3>Preview 23 — تم Neon Beam</h3><span class="tag done">آماده</span></div>
+        <p>استودیوی تیره: گرید پرسپکتیو متحرک، پرتوی متحرک، canvas پرتوها (a23-beams)، تایپ هیرو با caret، tilt و count-up. توکن: <code>23-1</code>.</p>
+        <div class="evidence"><a href="../preview-23/index.html">صفحهٔ اصلی ۲۳</a><a href="../preview-23/products.html?cat=cleaning">کاتالوگ تمیزکاری</a></div></div>
+      <div class="panel"><div class="status-top"><h3>Preview 19</h3><span class="tag plan">دست‌نخورده</span></div>
+        <p>هیچ فایل سایت ۱۹ تغییر نکرد؛ فقط همین گزارش و AI-HANDOFF به‌روزرسانی شدند. تصاویر و فایل‌های اصلی هیچ‌کدام حذف نشدند.</p>
+        <div class="evidence"><a href="AI-HANDOFF.md">AI-HANDOFF</a><a href="product-revision/CATEGORY-IMAGE-ROLLBACK.json">manifest/rollback تصاویر</a></div></div>
+    </div>
+
+    <div class="panel"><h3>باگ‌های پیدا و رفع‌شده در این نشست</h3>
+      <p>۱) تم‌های ۲۲/۲۳ اصلاً اعمال نمی‌شدند چون <code>html[data-theme=dark]</code> در sahand.css با specificity بالاتر برنده می‌شد؛ سلکتورهای تم به <code>html:root, html[data-theme=&hellip;]</code> ارتقا یافت و متغیرهای قدیمی (<code>--clr-cyan</code> و هم‌خانواده) هم نگاشت شدند. ۲) قاعدهٔ <code>body.theme-12{background:var(--bg)}</code> پس‌زمینهٔ تم را می‌پوشاند؛ به <code>html body.theme-12</code> تغییر کرد. ۳) canonical/og:url در ۲۲ و ۲۳ به مسیر preview-21 اشاره می‌کرد چون لایه روی preview-21 هاردکد شده بود؛ اکنون پوشهٔ پیش‌نمایش از <code>location</code> تشخیص داده می‌شود. ۴) یک bump توکن نادرست نام فایل را از رفرنس‌ها حذف کرده بود که با <code>tools/fix-asset-refs.mjs</code> ترمیم شد (۳۸۴ فایل، صفر باقیمانده).</p></div>
+
+    <div class="panel"><h3>تست‌ها و روش اجرا</h3>
+      <p><code>node --check</code> روی anim-22/anim-23/site-extra سبز است. <code>node tools/check-preview-assets.mjs preview-22 preview-19</code> صفر رفرنس شکستهٔ واقعی می‌دهد (۳ مورد مثبت کاذب از نوع template-literal). تست دود مرورگر روی ۱۴ مسیر در هر پیش‌نمایش: canonical و og:url و JSON-LD درست، صفر خطای ساختاری؛ تنها تصویر «شکسته» یک img با src خالی است که از قبل در app.js وجود داشت.</p>
+      <p>اجرا: <code>node tools/serve.mjs 8137 .</code> سپس <code>node tools/build-preview.mjs preview-19 preview-21</code>، و تزریق تم با <code>node tools/inject-preview-layer.mjs preview-23 theme-23.css anim-23.js 23-1 preview-23/theme-23-boot.js</code>.</p>
+      <div class="evidence"><a href="AI-HANDOFF.md">گزارش کامل مراحل</a><a href="../preview-21/site-extra.js">لایهٔ محتوا/سئو</a><a href="../preview-22/theme-22.css">تم ۲۲</a><a href="../preview-23/theme-23.css">تم ۲۳</a><a href="../preview-23/anim-23.js">انیمیشن ۲۳</a></div></div>
+
+    <div class="callout">rollback: پیش‌نمایش ۱۹ پایه و سالم است. برای برگرداندن هر تم، تگ‌های تزریق‌شدهٔ theme-*.css/anim-*.js/boot را از HTML بردارید یا تزریق را دوباره اجرا کنید. برای برگرداندن محتوا/سئو، تگ site-extra.js را حذف کنید. توکن کش را bump کنید تا مرورگر نسخهٔ تازه بگیرد. هیچ فایل یا تصویر اصلی حذف نشده است.</div>
+  </section>`;
+
+if (!existsSync(reportPath)) {
+  console.error("manager-report.html not found");
+  process.exit(1);
+}
+
+let html = readFileSync(reportPath, "utf8");
+if (!html.includes(`id="${SECTION_ID}"`)) {
+  html = html.replace("</body>", `${section}\n</body>`);
+  if (!html.includes(`href="#${SECTION_ID}"`)) {
+    html = html.replace('<a href="#savings">', `<a href="#${SECTION_ID}">پیش‌نمایش ۲۱–۲۳</a><a href="#savings">`);
+  }
+  writeFileSync(reportPath, html);
+  console.log("manager-report.html: section added");
+} else {
+  console.log("manager-report.html: already present");
+}
+
+const handoff = `
+## 2026-12-15 — پیش‌نمایش ۲۱/۲۲/۲۳: تحقیق بازار، سئو و سه تم کامل
+
+پیش‌نمایش‌های ۲۱ (مبنا + لایهٔ محتوا/سئو)، ۲۲ (تم روشن Aurora Light) و ۲۳ (تم تیرهٔ Neon Beam) بر پایهٔ Preview 19 ساخته شدند. خودِ Preview 19 دست‌نخورده ماند؛ فقط این فایل و manager-report.html به‌روزرسانی شدند.
+
+### گام‌ها
+1. تحقیق: ۳۶ سایت رقیب ایرانی/خارجی با tools/research/search.mjs و tools/research/audit.mjs خزش شد (۳۲ پاسخ، ۴ خطای دسترسی). خروجی: tools/research/competitors.json و tools/research/urls.txt.
+2. استخراج و دسته‌بندی: عنوان/توضیح، canonical، hreflang، OG/Twitter، JSON-LD، H1–H3، فرم‌ها، تماس/واتساپ و الگوهای مشترک (FAQPage/Product/AggregateRating، وبلاگ/دانش، مقایسهٔ مدل، ماشین‌حساب هزینه، دیتاشیت، گارانتی/استاندارد، تماس شناور).
+3. بررسی سئو: شکاف‌های سئوی ما نسبت به رقبا شناسایی و در گام ۴ پوشش داده شد.
+4. تکمیل سایت ما: سکشن‌های trust/cases/standards/downloads/glossary/calculator/price/prep/faq و سبد شناور موبایل، به‌همراه لایهٔ سئو (canonical، og کامل، twitter، گراف JSON-LD شامل Organization+LocalBusiness، WebSite، BreadcrumbList، FAQPage و Product در صفحات محصول). robots=noindex,follow حفظ شد.
+
+### نحوهٔ اجرا
+- سرور محلی: node tools/serve.mjs 8137 .
+- ساخت کلون: node tools/build-preview.mjs preview-19 preview-21
+- تزریق لایه: node tools/inject-preview-layer.mjs <preview> <css> <js> <token> [boot.js]
+- بررسی دارایی‌ها: node tools/check-preview-assets.mjs preview-22 preview-19
+- ترمیم رفرنس‌های خراب: node tools/fix-asset-refs.mjs 21-4 growth.css site-extra.js preview-21 preview-22 preview-23
+- ثبت همین گزارش: node tools/append-report-section.mjs
+
+### باگ‌های رفع‌شده
+- تم‌های ۲۲/۲۳ اعمال نمی‌شدند: html[data-theme=dark] در sahand.css برنده می‌شد → سلکتور تم به html:root/html[data-theme=…] ارتقا یافت و متغیرهای قدیمی نگاشت شد.
+- body.theme-12 پس‌زمینهٔ تم را می‌پوشاند → html body.theme-12.
+- canonical/og:url در ۲۲/۲۳ به preview-21 اشاره می‌کرد → تشخیص پوشهٔ پیش‌نمایش از location.
+- حذف نام فایل از رفرنس‌ها هنگام bump توکن → ترمیم با tools/fix-asset-refs.mjs (۳۸۴ فایل، صفر باقیمانده).
+- محتوای site-extra.js به‌جای هاردکد preview-21 اکنون پیش‌نمایش‌آگنوستیک است.
+
+### تست‌ها
+node --check روی anim-22/anim-23/site-extra سبز؛ check-preview-assets صفر رفرنس شکستهٔ واقعی؛ تست دود مرورگر روی ۱۴ مسیر در هر پیش‌نمایش با canonical/OG/JSON-LD درست و صفر خطای ساختاری.
+
+### rollback
+Preview 19 پایه است و دست‌نخورده. برگرداندن تم: حذف تگ‌های theme-*.css/anim-*.js/boot از HTML یا تزریق دوباره. برگرداندن محتوا/سئو: حذف تگ site-extra.js. سپس bump توکن. هیچ فایل یا تصویر اصلی حذف نشده است.
+`;
+
+let md = existsSync(handoffPath) ? readFileSync(handoffPath, "utf8") : "";
+if (!md.includes(HANDOFF_MARK)) {
+  writeFileSync(handoffPath, md.replace(/\s*$/, "") + "\n" + handoff);
+  console.log("AI-HANDOFF.md: section appended");
+} else {
+  console.log("AI-HANDOFF.md: already present");
+}
