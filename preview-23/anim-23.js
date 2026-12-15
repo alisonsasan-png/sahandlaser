@@ -137,16 +137,53 @@
 
   function appArt(kind) {
     if (kind === "weld") {
-      return '<span class="a23-art a23-art--weld"><span class="w-seam"></span><span class="w-head"></span><span class="w-sp"></span><span class="w-sp"></span><span class="w-sp"></span><span class="w-sp"></span></span>';
+      // torch draws a molten seam; a bright pool glows under it and sparks fly off
+      const sparks = [
+        [-18, -12, 0], [-26, -9, 0.28], [-13, -16, 0.56],
+        [-30, -15, 0.84], [-20, -20, 1.12], [-24, -11, 1.4],
+      ]
+        .map(([x, y, d]) => `<span class="w-sp" style="--x:${x}px;--y:${y}px;--d:${d}s"></span>`)
+        .join("");
+      return '<span class="a23-art a23-art--weld"><span class="w-seam"></span><span class="w-glow"></span><span class="w-pool"></span><span class="w-sparks">' + sparks + '</span><span class="w-head"></span></span>';
     }
     if (kind === "cut") {
-      return '<span class="a23-art a23-art--cut"><span class="c-plate"></span><span class="c-beam"></span><span class="c-head"></span></span>';
+      // nozzle + plasma beam ride the sheet, spatter falls, a kerf is left behind
+      const sparks = [
+        [-9, 20, 0], [-4, 26, 0.35], [-13, 22, 0.7], [-2, 30, 1.05],
+      ]
+        .map(([x, y, d]) => `<span class="c-sp" style="--x:${x}px;--y:${y}px;--d:${d}s"></span>`)
+        .join("");
+      return '<span class="a23-art a23-art--cut"><span class="c-plate"></span><span class="c-kerf"></span><span class="c-sparks">' + sparks + '</span><span class="c-beam"></span><span class="c-nozzle"></span><span class="c-head"></span></span>';
     }
     if (kind === "mark") {
-      const cells = Array.from({ length: 16 }, (_, i) => '<span style="--i:' + i + '"></span>').join("");
-      return '<span class="a23-art a23-art--mark">' + cells + "</span>";
+      // a travelling head writes a 8x3 dot-matrix mark, cell by cell
+      const cells = Array.from({ length: 24 }, (_, i) => '<span style="--i:' + i + '"></span>').join("");
+      return '<span class="a23-art a23-art--mark">' + cells + '<span class="m-head"></span></span>';
     }
-    return '<span class="a23-art a23-art--clean"><span class="cl-dirt"></span><span class="cl-sweep"></span></span>';
+    // a bright sweep lifts the grime left-to-right and dust puffs rise off it
+    const puffs = [
+      [4, 0], [-3, 0.6], [8, 1.1], [0, 1.6],
+    ]
+      .map(([x, d]) => `<span class="cl-puff" style="--x:${x}px;--d:${d}s"></span>`)
+      .join("");
+    return '<span class="a23-art a23-art--clean"><span class="cl-dirt"></span><span class="cl-sweep"></span><span class="cl-puffs">' + puffs + '</span></span>';
+  }
+
+  // Which laser application is the current page about? Category pages and product
+  // detail pages must show only the matching scene, never all four at once.
+  function activeCat() {
+    const hasApp = (c) => APPS.some(([k]) => k === c);
+    const q = /[?&]cat=([a-z]+)/i.exec(location.search);
+    if (q && hasApp(q[1].toLowerCase())) return q[1].toLowerCase();
+    const code = /[?&]code=([A-Za-z0-9&_-]+)/i.exec(location.search);
+    if (code && window.SAHAND_DATA && window.SAHAND_DATA.products) {
+      const p = window.SAHAND_DATA.products.find((x) => x.code === code[1]);
+      if (p && hasApp(p.cat)) return p.cat;
+    }
+    const fromBody = [...document.body.classList]
+      .map((c) => (/^cat-(.+)$/.exec(c) || [])[1])
+      .find((c) => c && hasApp(c));
+    return fromBody || null;
   }
 
   function appsStrip() {
@@ -154,14 +191,16 @@
     if (!site || document.getElementById("a23-apps")) return;
     const header = site.querySelector(".site-header") || site.querySelector("header");
     if (!header) return;
+    const cat = activeCat();
+    const list = cat ? APPS.filter(([c]) => c === cat) : APPS;
     const strip = document.createElement("section");
     strip.id = "a23-apps";
-    strip.className = "a23-apps-wrap";
-    strip.setAttribute("aria-label", "چهار کاربرد اصلی لیزر صنعتی");
+    strip.className = "a23-apps-wrap" + (cat ? " a23-apps-wrap--single" : "");
+    strip.setAttribute("aria-label", cat ? "کاربرد لیزر مرتبط با این دسته" : "چهار کاربرد اصلی لیزر صنعتی");
     strip.innerHTML =
-      '<div class="shell"><div class="a23-apps">' +
-      APPS.map(([cat, name, desc, kind]) =>
-        '<a class="a23-app" href="products.html?cat=' + cat + '">' + appArt(kind) +
+      '<div class="shell"><div class="a23-apps' + (cat ? " a23-apps--single" : "") + '">' +
+      list.map(([c, name, desc, kind]) =>
+        '<a class="a23-app" href="products.html?cat=' + c + '">' + appArt(kind) +
         "<b>" + name + "</b><small>" + desc + "</small></a>"
       ).join("") +
       "</div></div>";
@@ -288,8 +327,8 @@
   function enhance() {
     const root = document.getElementById("site");
     if (!root || !root.children.length) return;
-    appsStrip();
     markCats(root);
+    appsStrip();
     reveal(root);
     counters(root);
     tilt(root);
