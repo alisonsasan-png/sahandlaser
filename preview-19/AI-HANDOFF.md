@@ -1437,3 +1437,11 @@ commit `eb7733a` روی `main` پوش شد. راستی‌آزمایی زنده �
 - Cache: `site-extra.js`/`growth.css` token unchanged (`21-21`) — those files were not touched. New files are cache-safe (no `?v=`).
 - Verified: tool is idempotent (second run links 0, byte-identical output); `feed.xml` parses as XML; exactly one RSS `<link>` per page. `qa-layout` ALL CLEAN on index/articles/article?laser-cutting/products × 3 widths; `qa-seo` ALL SEO CHECKS CLEAN.
 - Rollback: delete the three generated files per preview and remove the injected `<link>` (or revert the commit). No source files deleted; preview-19 untouched except this report + handoff.
+
+## 2026-12-15 (round 17) — تکمیل خط تولید در صفحات محصول
+
+- Request: «به ترتیب شروع کن انجام بده» — ordered backlog, item: internal linking / UX.
+- Change: `preview-{21,22,23,24}/site-extra.js` gains `COMPLEMENT`, `rootPrefix()` and `complementaryProducts()`; the `product`/`sku` route now inserts a `data-gx="complementary"` section (retitled «تکمیل خط تولید») with 4 linked cards: three complementary-category products (source/head/parts/consumables, deterministic pick by index) plus one same-category sibling. Reuses `.gx-related-grid`/`.gx-doc` (no CSS change). Links are dir-aware (`products/X.html` at root, `../products/X.html` in subdirs).
+- Cache: `site-extra.js?v=` + `growth.css?v=` token `21-21` → `21-22` across 512 HTML files (via `tools/preview-sync.cjs 21-21 21-22`).
+- Verified: 4 cards on `product.html?code=CT-001` (source+head+parts+consumables), `products/CT-001.html` (dir-aware link `/../products/FS001.html`), `product.html?code=SRC-RAY-C3000S`, `products/WL-002.html` (preview-21) — no empty cards, no JS errors. Generated hrefs return HTTP 200. `qa-layout` ALL CLEAN (product?CT-001, products/ML-001 × 3 widths); `qa-seo` ALL SEO CHECKS CLEAN.
+- Rollback: remove the `insert(site, "complementary", …)` line + the three helpers, set the token back to `21-21` (or revert the commit). No files deleted; preview-19 untouched except this report + handoff.

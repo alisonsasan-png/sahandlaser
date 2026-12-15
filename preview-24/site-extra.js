@@ -1276,6 +1276,52 @@
     </div></section>`;
   }
 
+  // Cross-category cross-sell on product pages: a machine is never bought alone
+  // (source + head + chiller + nozzle must match), so we link each product to a
+  // small, deterministic set of complementary parts plus one sibling model.
+  // Pure internal links from real data — nothing is invented.
+  const COMPLEMENT = {
+    cutting: ["source", "head", "parts", "consumables"],
+    welding: ["source", "head", "parts", "consumables"],
+    marking: ["source", "head", "parts"],
+    cleaning: ["source", "head", "parts"],
+    source: ["head", "parts", "consumables"],
+    head: ["source", "parts", "consumables"],
+    parts: ["source", "head", "consumables"],
+    consumables: ["source", "head", "parts"],
+  };
+  const rootPrefix = () => {
+    const p = location.pathname.replace(PREVIEW_ROOT_RE, "");
+    return "../".repeat((p.match(/\//g) || []).length);
+  };
+
+  function complementaryProducts() {
+    const p = currentProduct();
+    if (!p) return "";
+    const all = productList();
+    const idx = all.indexOf(p);
+    if (idx < 0) return "";
+    const picks = [];
+    (COMPLEMENT[p.cat] || []).slice(0, 3).forEach((c, ci) => {
+      const list = all.filter((x) => x.cat === c && x.code !== p.code);
+      if (list.length) picks.push(list[(idx + ci * 3) % list.length]);
+    });
+    const same = all.filter((x) => x.cat === p.cat && x.code !== p.code);
+    if (same.length) picks.push(same[(idx + 2) % same.length]);
+    if (!picks.length) return "";
+    const rel = rootPrefix();
+    return `<section class="gx-section gx-related" data-gx="complementary"><div class="shell">
+      ${heading("BUILD THE LINE", "تکمیل خط تولید", "اجزای مکمل و مدل‌های جایگزین همین دستگاه؛ انتخاب نهایی پس از بررسی فنی انجام می‌شود.", "layers")}
+      <div class="gx-related-grid">${picks
+        .map((x) => {
+          const label = (cats[x.cat] && cats[x.cat].short) || x.cat;
+          const sum = String(x.summary || "").replace(/\s+/g, " ").trim();
+          return `<a class="gx-doc" href="${rel}products/${esc(x.code)}.html"><b>${esc(x.name)}</b><span>${esc(label)} · ${esc(sum.slice(0, 96))}…</span><i>مشاهدهٔ محصول</i></a>`;
+        })
+        .join("")}</div>
+    </div></section>`;
+  }
+
   function productGraph() {
     const code = new URLSearchParams(location.search).get("code") || (location.pathname.match(/\/products\/([^/]+)\.html$/) || [])[1];
     const name = document.querySelector(".detail-copy h1, .product-detail h1")?.textContent?.trim();
@@ -1342,6 +1388,8 @@
     } else if (r === "product" || r === "sku") {
       faqItems = [...(CATEGORY_FAQ[cat] || []), ...GENERAL_FAQ.slice(0, 4)];
       insert(site, "prep", beforeOrder());
+      const comp = complementaryProducts();
+      if (comp) insert(site, "complementary", comp);
       insert(site, "terms", buyingFlow());
       const p = productGraph();
       if (p) graph.push(p);
