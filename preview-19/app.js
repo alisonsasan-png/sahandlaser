@@ -44,6 +44,10 @@
   const imageOverrides = {
     'CN001': 'assets/repaired/parts-clean/CN001-clean-v2.svg',
     // TODO: Restore only after a code-specific catalog source verifies each model.
+    'CT-004': 'assets/repaired/parts-clean/CT-004-clean.png',
+    'CT-009': 'assets/repaired/cutting-logo-refresh-20261213/CT-009-clean-v1.svg',
+    'CT-010': 'assets/repaired/parts-clean/CT-010-clean.png',
+    'CT-013': 'assets/repaired/parts-clean/CT-013-clean.svg',
     'CN006': 'assets/repaired/parts-clean/CN006-clean-v2.svg',
     'CN007': 'assets/repaired/parts-clean/CN007-clean-v2.svg',
     'CN013': 'assets/repaired/parts-clean/CN013-product-only-v2.svg',
@@ -126,6 +130,7 @@
   };
   const productCardImageOverrides = {
     'SRC-RAY-C4000S': 'assets/repaired/category-logo-refresh/SRC-RAY-C4000S-HP-card-clean-v2.png',
+    'CT-013': 'assets/repaired/parts-clean/CT-013-card-clean-v2.png',
     'ML-007': 'assets/repaired/ML-007-photo-clean-v1.svg',
     'CP-CERAMIC': 'assets/repaired/parts-clean/CP-CERAMIC-card-product-only-v1.svg',
     'CN001': 'assets/repaired/parts-clean/CN001-clean-v2-card-product-only-v1.svg',
@@ -278,6 +283,14 @@
       detailDescription: 'برای انتخاب پیکربندی مدل 4020، جنس و ضخامت ورق را به واحد فنی اعلام کنید تا توان سورس و تجهیزات متناسب با سفارش مشخص شود.'
     }
   };
+  // Rollback switch for the CT image de-duplication fix. Set to false to instantly
+  // restore the previous shared CT-004/CT-010 and CT-009/CT-013 images, then bump the
+  // app cache token. No files are deleted; both variants stay in the repository.
+  const ctImageDeduplicationEnabled = true;
+  if (!ctImageDeduplicationEnabled) {
+    for (const code of ['CT-004', 'CT-009', 'CT-010', 'CT-013']) delete imageOverrides[code];
+    delete productCardImageOverrides['CT-013'];
+  }
   for (const product of window.SAHAND_DATA.products) {
     if (imageOverrides[product.code]) product.image = imageOverrides[product.code];
     if (drawingOverrides[product.code]) product.drawings = drawingOverrides[product.code];

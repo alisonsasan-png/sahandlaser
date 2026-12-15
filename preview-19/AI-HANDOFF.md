@@ -1,3 +1,13 @@
+### 2026-12-15 — رفع تصویر تکراری و زیرساخت بازگشت سریع
+
+- تصویر تکراری CT-004/CT-010 و CT-009/CT-013 رفع شد. چهار محصول به تصویر اختصاصی خودشان وصل شدند: `CT-004` → `assets/repaired/parts-clean/CT-004-clean.png`، `CT-009` → `assets/repaired/cutting-logo-refresh-20261213/CT-009-clean-v1.svg`، `CT-010` → `assets/repaired/parts-clean/CT-010-clean.png`، `CT-013` → `assets/repaired/parts-clean/CT-013-clean.svg` و کارت `CT-013` → `assets/repaired/parts-clean/CT-013-card-clean-v2.png`. همهٔ این فایل‌ها از قبل در مخزن بودند و هیچ فایل جدیدی ساخته یا حذف نشد.
+- نتیجهٔ verifier پس از تغییر: ۹۷ محصول؛ صفر مسیر شکسته؛ **صفر تصویر مؤثر تکراری**؛ صفر محصول بدون مشخصات.
+- **کلید بازگشت فوری تصاویر:** در `preview-19/app.js` مقدار `const ctImageDeduplicationEnabled = true;` را به `false` تغییر دهید و cache را bump کنید. با این کار نگاشت چهار تصویر CT و کارت CT-013 حذف و تصاویر اشتراکی قبلی برمی‌گردند؛ هیچ فایلی حذف نمی‌شود.
+- **اسکریپت بازگشت:** `node preview-19/product-revision/rollback-preview19.mjs list` فهرست تگ‌ها و commitها را نشان می‌دهد؛ `... last` آخرین commit را با revert منتشر می‌کند؛ `... to preview19-stable-2026-12-15` کل پوشهٔ `preview-19` را به وضعیت سالم برمی‌گرداند و منتشر می‌کند. اسکریپت پیش از اجرا از پاک‌بودن working tree مطمئن می‌شود.
+- تگ وضعیت سالم: `preview19-stable-2026-12-15` روی commit `22733d9` (آخرین وضعیت منتشرشده پیش از این تغییر).
+- cache token به `19-image-corrections-20261215c` رسید.
+- Rollback تصاویر بدون Git: `ctImageDeduplicationEnabled=false` + bump cache. Rollback کامل: `rollback-preview19.mjs to preview19-stable-2026-12-15`.
+
 ### 2026-12-15 — مشخصات اختصاصی، اصلاح ابزار تأیید و یافتهٔ تصاویر تکراری
 
 - ۱۳ محصولی که فقط مشخصات عمومیِ «کد/دسته/نام» داشتند اکنون ردیف‌های اختصاصی دارند: CT-008، CT-009، CT-012، CT-013، WL-006، WL-007، WL-008، WL-009، WL-010، ML-004، ML-006، ML-007، ML-008. برچسب‌ها ساختاری و برگرفته از نام/دستهٔ محصول‌اند؛ هیچ عدد حدسی درج نشد.

@@ -1,3 +1,10 @@
+# بازگشت سریع (مهم)
+
+- بازگشت کامل و فوری: `node preview-19/product-revision/rollback-preview19.mjs to preview19-stable-2026-12-15`
+- بازگشت آخرین تغییر: `node preview-19/product-revision/rollback-preview19.mjs last`
+- بازگشت فقط تصاویر CT: در `preview-19/app.js` مقدار `ctImageDeduplicationEnabled` را `false` کنید و cache را bump کنید.
+- نقطه‌های بازگشت با تگ `preview19-*` ثبت می‌شوند؛ پیش از هر تغییر پرمخاطره یک تگ تازه بسازید.
+
 # پرامپت ادامهٔ کار Preview 19 — ۱۵ دسامبر ۲۰۲۶
 
 ## وضعیت فعلی
