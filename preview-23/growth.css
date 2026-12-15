@@ -330,3 +330,81 @@
 .gx-ref-cta-grid b { color: var(--ink, #eaf3fa); font-size: 1rem; }
 .gx-ref-cta-grid span { color: var(--muted, #9eb1c2); font-size: .86rem; line-height: 1.75; }
 .gx-ref-cta .button-row { margin-top: 24px; }
+
+/* ------------------------------------------- per-product datasheet + print --- */
+/* On screen the print sheet is never shown; it is built on demand. */
+#gx-datasheet { display: none; }
+
+.drawing-grid button { display: flex; flex-direction: column; gap: 8px; }
+.gx-view-cap {
+  display: block;
+  padding: 8px 10px 10px;
+  color: var(--muted, #9eb1c2);
+  font-size: .82rem;
+  text-align: center;
+  background: #fff;
+}
+.gx-view-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.gx-view-request {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line, #2b3a48);
+  border-radius: 10px;
+  color: var(--muted, #9eb1c2);
+  font-size: .9rem;
+  line-height: 1.9;
+}
+.gx-link-btn {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent, #22d3ee);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.gx-ds-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 34px 38px 30px;
+  background: #ffffff;
+  color: #16202b;
+  font-family: Sahand, "Segoe UI", sans-serif;
+  line-height: 1.9;
+}
+.gx-ds-page h1, .gx-ds-page h2, .gx-ds-page b, .gx-ds-page strong { color: #101a24; }
+.gx-ds-page h2 { font-size: 1.05rem; margin: 22px 0 10px; border-bottom: 2px solid #101a24; padding-bottom: 6px; }
+.gx-ds-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; border-bottom: 3px solid #101a24; padding-bottom: 14px; }
+.gx-ds-logo { width: 128px; max-height: 54px; object-fit: contain; }
+.gx-ds-title { text-align: center; }
+.gx-ds-title b { display: block; font-size: 1.15rem; }
+.gx-ds-title span { font-size: .72rem; letter-spacing: .14em; color: #6b7b8a; direction: ltr; }
+.gx-ds-code { font-weight: 700; font-size: .95rem; background: #101a24; color: #fff; padding: 6px 12px; border-radius: 4px; }
+.gx-ds-name { font-size: 1.5rem; margin: 20px 0 6px; }
+.gx-ds-summary { color: #48576a; margin: 0 0 8px; }
+.gx-ds-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.gx-ds-table th, .gx-ds-table td { border: 1px solid #c6d0da; padding: 8px 11px; font-size: .9rem; text-align: start; vertical-align: top; }
+.gx-ds-table th { background: #eef3f7; width: 34%; font-weight: 700; }
+.gx-ds-list { margin: 8px 0 0; padding-inline-start: 20px; color: #33414e; }
+.gx-ds-list li { margin-bottom: 5px; }
+.gx-ds-views { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 10px; }
+.gx-ds-views figure { margin: 0; border: 1px solid #c6d0da; border-radius: 6px; padding: 8px; background: #fff; }
+.gx-ds-views img { width: 100%; height: auto; display: block; }
+.gx-ds-views figcaption { text-align: center; font-size: .8rem; color: #6b7b8a; margin-top: 6px; }
+.gx-ds-foot { margin-top: 26px; border-top: 1px solid #c6d0da; padding-top: 12px; display: grid; gap: 8px; color: #48576a; font-size: .84rem; }
+.gx-ds-foot b { color: #101a24; }
+.gx-ds-foot span { display: block; }
+.gx-ds-note { font-size: .78rem; color: #6b7b8a; }
+
+@media print {
+  body.gx-printing > *:not(#gx-datasheet) { display: none !important; }
+  body.gx-printing #gx-datasheet { display: block !important; }
+  body.gx-printing { background: #fff !important; }
+  #gx-datasheet .gx-ds-page { max-width: none; padding: 0; }
+  @page { margin: 14mm; }
+}

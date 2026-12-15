@@ -1352,3 +1352,14 @@ commit `eb7733a` روی `main` پوش شد. راستی‌آزمایی زنده �
 - Cache: `site-extra.js?` and `growth.css?` token `21-13` → `21-14` across 512 HTML files in the four previews.
 - Verified: `qa-layout` 18 combos (6 pages x 3 widths) ALL CLEAN (0 overflow / 0 broken / 0 clipped / 0 JS errors); `qa-seo` 4 pages clean; CDP confirmed 7 groups / 99 terms, correct grid columns (3/2/1) and visible card content.
 - Rollback: restore the flat `GLOSSARY` array and the old `glossary()` renderer, then set the token back to `21-13`. No files deleted; preview-19 untouched.
+
+## 2026-12-16 (round 8) — دیتاشیت فنی محصول و نمای ابعادی
+
+- Request: «به ترتیب شروع کن انجام بده» — Step 2 of the agreed roadmap: a printable per-product datasheet, dimension-view captions, and an honest request-CTA for models without a drawing.
+- Change: `preview-{21,22,23,24}/site-extra.js` (byte-identical) adds `productList/currentCode/currentProduct/specRows/datasheetHTML/printDatasheet/productTechnical`. `productTechnical()` is now called from `enhance()` (idempotent via `data-gx-*` guards; re-runs on the app.js MutationObserver).
+- Datasheet: white A4 `.gx-ds-page` built from the real product record — logo, bilingual title, code, name, summary, specs table (`p.specs` + code + category), applications, embedded `p.drawings` figures, footer with brand/phone/address/disclaimer + Jalali date. `printDatasheet()` appends `#gx-datasheet`, adds `body.gx-printing`, calls `window.print()`, cleans up on `afterprint`.
+- Honesty rule: when a model has no `drawings[]`, no fake drawing is produced; a `.gx-view-request` note with a «درخواست نقشهٔ فنی» button reuses the existing `[data-quote]` dialog.
+- CSS: `preview-{21,22,23,24}/growth.css` (byte-identical) gains datasheet styles (`.gx-ds-*`), `.gx-view-cap`, `.gx-view-actions`, `.gx-view-request`, `.gx-link-btn`, and an `@media print` block hiding everything except `#gx-datasheet`. `#gx-datasheet` is `display:none` on screen.
+- Cache: `site-extra.js?` and `growth.css?` token `21-15` → `21-16` across 512 HTML files.
+- Verified: `qa-layout` ALL CLEAN on `product.html?code=CT-009`, `product.html?code=CT-004`, `atlas.html`, `index.html` (desktop/tablet/mobile). CDP: CT-009 → datasheet button + 1 view caption + print-drawings button, built sheet = 7 spec rows / 1 view; CT-004 → no drawings section, request note present. `productTechnical` never adds a second button on re-render.
+- Rollback: remove the `productTechnical()` call and the datasheet function block from `site-extra.js`, drop the datasheet CSS from `growth.css`, and set the token back to `21-15`. No files deleted; preview-19 untouched except this report + handoff.

@@ -477,5 +477,31 @@
       <p>در <code>site-extra.js</code> آرایهٔ <code>GLOSSARY_GROUPS</code> را با نسخهٔ تختِ قبلی <code>GLOSSARY</code> جایگزین و رندرر <code>glossary()</code> را به حالت قبل برگردانید؛ سپس توکن <code>?v=21-14</code> را به <code>21-13</code> برگردانید. هیچ فایلی حذف نشد و Preview 19 دست‌نخورده ماند.</p>
     </div>
   </section>
+<section class="wrap section" id="preview-21-22-23-24-round8-2026-12-16">
+    <div class="section-head"><div><div class="kicker">ROUND 8 &middot; 2026-12-16</div><h2>دور هشتم — برگهٔ مشخصات فنی (دیتاشیت) قابل چاپ برای هر محصول</h2></div><p class="section-intro">برای هر محصول یک «برگهٔ مشخصات فنی» قابل چاپ/ذخیره به PDF ساخته شد که مستقیم از رکورد واقعی محصول (مشخصات، کاربرد، نمای ابعادی) تغذیه می‌شود. هیچ داده‌ای جعل نشده: اگر مدلی نقشهٔ ابعادی نداشته باشد، به‌جای ساخت نقشهٔ الکی، دکمهٔ «درخواست نقشهٔ فنی» نشان داده می‌شود. Preview 19 دست‌نخورده است (جز همین گزارش و <code>AI-HANDOFF.md</code>).</p></div>
+
+    <div class="panel"><h3>۱) چه چیزی اضافه شد</h3>
+      <ul>
+        <li><b>دکمهٔ «چاپ / ذخیرهٔ دیتاشیت»</b> در ردیف دکمه‌های هر صفحهٔ محصول (کنار «استعلام این محصول»). با کلیک، یک برگهٔ A4 سفید ساخته و پنجرهٔ چاپ باز می‌شود.</li>
+        <li><b>محتوای دیتاشیت:</b> لوگو، عنوان دوزبانه (فارسی/انگلیسی)، کد محصول، نام، خلاصه، جدول مشخصات (ادغام <code>specs</code> واقعی + کد + دستهٔ محصول)، فهرست کاربردها، نقشه‌های ابعادی موجود، و پانویس (برند، تلفن، نشانی، سلب‌مسئولیت و تاریخ شمسی).</li>
+        <li><b>زیرنویس نمای ابعادی:</b> روی هر نقشه در بخش «drawings-section» برچسب «نمای N» اضافه شد و دکمهٔ «چاپ نقشه‌های ابعادی» زیر آن قرار گرفت.</li>
+        <li><b>مدل‌های بدون نقشه:</b> به‌جای نقاشی الکی، یک یادداشت صادقانه + دکمهٔ «درخواست نقشهٔ فنی» که همان دیالوگ استعلام موجود را باز می‌کند.</li>
+      </ul>
+      <p class="pill-row"><span class="pill">۹۷ محصول</span><span class="pill">۲۱ دارای نقشه</span><span class="pill">۹۵+ صفحهٔ محصول</span></p>
+    </div>
+
+    <div class="panel"><h3>۲) فایل‌ها و توکن کش</h3>
+      <p><code>site-extra.js</code> و <code>growth.css</code> در چهار پیش‌نمایش ۲۱/۲۲/۲۳/۲۴ بایت‌به‌بایت یکسان‌اند. توکن <code>?v=21-15</code> روی <code>site-extra.js</code> و <code>growth.css</code> به <code>?v=21-16</code> در هر ۵۱۲ فایل HTML چهار پیش‌نمایش به‌روزرسانی شد تا بازدیدکننده نسخهٔ قدیمی را نبیند. CSS شامل بلوک <code>@media print</code> است که هنگام چاپ همه‌چیز جز برگهٔ دیتاشیت را پنهان می‌کند.</p>
+    </div>
+
+    <div class="panel"><h3>۳) راستی‌آزمایی (QA)</h3>
+      <p><code>qa-layout</code> روی ۴ صفحه × ۳ عرض (۱۲ ترکیب): <b>صفر سرریز، صفر تصویر شکسته، صفر تیتر بریده، صفر خطای JS — ALL CLEAN</b>. تست CDP: روی <code>CT-009</code> (دارای نقشه) دکمهٔ دیتاشیت + نمای N + دکمهٔ چاپ نقشه دیده شد و برگه ۷ ردیف مشخصات و ۱ نمای ابعادی ساخت؛ روی <code>CT-004</code> (بدون نقشه) یادداشت «درخواست نقشهٔ فنی» ظاهر شد. <code>qa-seo</code> بدون تغییر منفی.</p>
+      <div class="evidence"><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/product.html?code=CT-009">محصول دارای نقشه ۲۳</a><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/product.html?code=CT-004">محصول بدون نقشه ۲۳</a></div>
+    </div>
+
+    <div class="panel"><h3>۴) راه بازگشت (Rollback)</h3>
+      <p>در <code>site-extra.js</code> فراخوانی <code>productTechnical()</code> از <code>enhance()</code> و بلوک توابع <code>datasheetHTML/printDatasheet/productTechnical</code> را حذف کنید و بلوک CSS دیتاشیت را از <code>growth.css</code> بردارید؛ سپس توکن <code>?v=21-16</code> را به <code>21-15</code> برگردانید. هیچ فایلی حذف نشده و Preview 19 دست‌نخورده مانده است.</p>
+    </div>
+  </section>
 </body>
 </html>

@@ -458,6 +458,124 @@
   <p class="gx-note">برای مدل‌های کنترلر رایج، متن هشدار روی نمایشگر همان گروه را نشان می‌دهد؛ اگر متن یا کد هشدار را برای ما بفرستید، به همین جدول اضافه می‌شود.</p>
 </div></section>`;
 
+  // ------------------------------------------------- per-product datasheet ---
+  // A print/save-to-PDF datasheet built from the real product record (specs,
+  // applications, dimension views). Nothing is invented: when a model has no
+  // dimension drawing yet, we offer to request one instead of drawing a fake.
+  const productList = () => (window.SAHAND_DATA && window.SAHAND_DATA.products) || [];
+  const currentCode = () =>
+    new URLSearchParams(location.search).get("code") ||
+    (location.pathname.match(/\/products\/([^/]+)\.html$/) || [])[1] ||
+    "";
+  const currentProduct = () => {
+    const code = currentCode();
+    return code ? productList().find((p) => p.code === code) || null : null;
+  };
+
+  const specRows = (p) => {
+    const rows = Array.isArray(p.specs) ? p.specs.slice() : [];
+    const has = (k) => rows.some(([a]) => String(a).includes(k));
+    if (!has("کد")) rows.unshift(["کد محصول", p.code]);
+    if (!has("دسته")) rows.splice(1, 0, ["دسته‌بندی", (cats[p.cat] && cats[p.cat].name) || p.cat]);
+    return rows;
+  };
+
+  const datasheetHTML = (p) => {
+    const rows = specRows(p);
+    const apps = Array.isArray(p.applications) ? p.applications : [];
+    const drawings = Array.isArray(p.drawings) ? p.drawings : [];
+    const date = new Intl.DateTimeFormat("fa-IR").format(new Date());
+    return `<div class="gx-ds-page">
+      <header class="gx-ds-head">
+        <img class="gx-ds-logo" src="../preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg" alt="${esc(BRAND)}">
+        <div class="gx-ds-title"><b>برگهٔ مشخصات فنی</b><span>Product Datasheet</span></div>
+        <div class="gx-ds-code" dir="ltr">${esc(p.code)}</div>
+      </header>
+      <h1 class="gx-ds-name">${esc(p.name)}</h1>
+      <p class="gx-ds-summary">${esc(p.summary || "")}</p>
+      <h2>مشخصات</h2>
+      <table class="gx-ds-table"><tbody>${rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
+      ${apps.length ? `<h2>کاربرد</h2><ul class="gx-ds-list">${apps.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : ""}
+      ${drawings.length ? `<h2>نقشه و نمای ابعادی</h2><div class="gx-ds-views">${drawings.map((u, i) => `<figure><img src="${esc(u)}" alt="نمای ابعادی ${esc(p.name)}"><figcaption>نمای ${i + 1}</figcaption></figure>`).join("")}</div>` : ""}
+      <footer class="gx-ds-foot">
+        <div><b>${esc(BRAND)}</b><span>${esc(TEL_FA)} — اصفهان، خیابان خیام، خیابان عطاءالملک، بلوک ۲۴، پلاک ۳۳</span></div>
+        <div class="gx-ds-note">مقادیر این برگه راهنماست و ممکن است بدون اطلاع تغییر کند؛ پیش از خرید، مشخصات نهایی را تأیید کنید. تاریخ: ${esc(date)}</div>
+      </footer>
+    </div>`;
+  };
+
+  let printing = false;
+  const printDatasheet = (p) => {
+    if (!p || printing) return;
+    printing = true;
+    const host = document.createElement("div");
+    host.id = "gx-datasheet";
+    host.setAttribute("aria-hidden", "true");
+    host.innerHTML = datasheetHTML(p);
+    document.body.appendChild(host);
+    document.body.classList.add("gx-printing");
+    const cleanup = () => {
+      document.body.classList.remove("gx-printing");
+      host.remove();
+      printing = false;
+      window.removeEventListener("afterprint", cleanup);
+    };
+    window.addEventListener("afterprint", cleanup);
+    try {
+      window.print();
+    } finally {
+      setTimeout(cleanup, 1200);
+    }
+  };
+
+  // Augment the product page: a datasheet button in every row, captions on the
+  // dimension views, and an honest request-CTA when a model has no drawing yet.
+  const productTechnical = () => {
+    const p = currentProduct();
+    if (!p) return;
+    const row = document.querySelector(".detail-copy .button-row");
+    if (row && !row.querySelector("[data-gx-datasheet]")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "button secondary";
+      btn.dataset.gxDatasheet = p.code;
+      btn.textContent = "چاپ / ذخیرهٔ دیتاشیت";
+      btn.addEventListener("click", () => printDatasheet(currentProduct()));
+      row.appendChild(btn);
+    }
+    const section = document.querySelector(".drawings-section");
+    if (section) {
+      section.querySelectorAll(".drawing-grid button").forEach((b, i) => {
+        if (b.dataset.gxView) return;
+        b.dataset.gxView = String(i + 1);
+        const cap = document.createElement("span");
+        cap.className = "gx-view-cap";
+        cap.textContent = "نمای " + (i + 1);
+        b.appendChild(cap);
+      });
+      if (!section.querySelector("[data-gx-draw-print]")) {
+        const wrap = document.createElement("div");
+        wrap.className = "gx-view-actions";
+        wrap.innerHTML = `<button type="button" class="button secondary" data-gx-draw-print>چاپ نقشه‌های ابعادی</button>`;
+        wrap.querySelector("[data-gx-draw-print]").addEventListener("click", () => printDatasheet(currentProduct()));
+        section.appendChild(wrap);
+      }
+    } else {
+      const info = document.querySelector(".product-information") || document.querySelector(".detail-copy");
+      if (info && !document.querySelector("[data-gx-draw-missing]")) {
+        const box = document.createElement("p");
+        box.className = "gx-view-request";
+        box.dataset.gxDrawMissing = p.code;
+        box.innerHTML = `نقشهٔ ابعادی این مدل هنوز منتشر نشده است. <button type="button" class="gx-link-btn" data-gx-ask-drawing>درخواست نقشهٔ فنی</button>`;
+        box.querySelector("[data-gx-ask-drawing]").addEventListener("click", () => {
+          const trigger = document.querySelector("[data-quote]");
+          if (trigger) trigger.click();
+        });
+        info.appendChild(box);
+      }
+    }
+  };
+
   const downloads = () => `
 <section class="gx-section gx-downloads" data-gx="downloads"><div class="shell">
   ${heading("DOCUMENTS", "کاتالوگ و مستندات", "برای بررسی دقیق‌تر، این اقلام را دریافت کنید.", "download")}
@@ -1144,6 +1262,7 @@
     stickyBar();
     addFooterReference();
     addCalculatorHandlers(site);
+    productTechnical();
     animate(site);
   }
 
