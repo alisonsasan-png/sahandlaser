@@ -366,6 +366,15 @@
   cursor: pointer;
 }
 
+/* WCAG 2.5.8 (AA) target-size minimum: keep small text links reachable at
+   >=24px. padding-block (not min-height) so it also applies to inline links. */
+.topbar a,
+.utility a,
+.site-footer .footer-grid > div > a,
+.gx-link { padding-block: 3px; }
+.topbar a,
+.utility a { display: inline-flex; align-items: center; }
+
 .gx-ds-page {
   box-sizing: border-box;
   width: 100%;

@@ -563,5 +563,25 @@
       <p>برای بازگشت به حالت پیش از این دور: بلوک <code>CANON_QUERY</code> را از <code>headEntries()</code> بردارید و توکن را به <code>21-17</code> برگردانید. برای غیرفعال‌کردن انتشار فقط <code>node tools/seo-launch.mjs preview</code> را اجرا کنید. هیچ فایلی حذف نشد و Preview 19 دست‌نخورده ماند.</p>
     </div>
   </section>
+<section class="wrap section" id="preview-21-22-23-24-round11-2026-12-15">
+    <div class="section-head"><div><div class="kicker">ROUND 11 &middot; 2026-12-15</div><h2>دور یازدهم — اندازهٔ هدف لمسی (دسترس‌پذیری)</h2></div><p class="section-intro">در بازرسی خودکار، ۱۲+ لینک متنی (لینک‌های پاورقی، شمارهٔ تماس نوار بالا، و لینک «دیدن تجهیزات این کاربرد») ارتفاع ۲۱ پیکسلی داشتند؛ کمتر از حداقل ۲۴ پیکسل استاندارد WCAG 2.5.8 (سطح AA). با افزودن فاصلهٔ عمودی لینک‌های متنی، همهٔ اهداف لمسی حالا ≥۲۴px هستند. Preview 19 دست‌نخورده است (جز همین گزارش و <code>AI-HANDOFF.md</code>).</p></div>
+
+    <div class="panel"><h3>۱) تغییر</h3>
+      <p>در <code>growth.css</code> قاعدهٔ <code>padding-block: 3px</code> برای <code>.topbar a</code>، <code>.utility a</code>، <code>.site-footer .footer-grid &gt; div &gt; a</code> و <code>.gx-link</code> اضافه شد؛ دو مورد اول <code>inline-flex</code> شدند تا فاصله روی لینک‌های درون‌خطی هم اثر کند.</p>
+    </div>
+
+    <div class="panel"><h3>۲) فایل‌ها و توکن کش</h3>
+      <p>تنها <code>growth.css</code> در چهار پیش‌نمایش تغییر کرد (همسان). توکن <code>?v=21-18</code> → <code>?v=21-19</code> در ۵۱۲ فایل HTML. <code>site-extra.js</code> بدون تغییر.</p>
+    </div>
+
+    <div class="panel"><h3>۳) راستی‌آزمایی (QA)</h3>
+      <p>سنجش CDP روی موبایل (390px): <code>below24 = 0</code> (قبلاً ۱۲+ مورد زیر ۲۴px بود). حداقل ارتفاع: پاورقی ۲۷px، لینک کاربرد ۲۸.۵px، نوار بالا ۲۶.۵px. <code>qa-layout</code> روی خانه و اطلس در سه عرض: ALL CLEAN (۰ سرریز، ۰ تصویر شکسته، ۰ خطای JS).</p>
+      <div class="evidence"><a href="https://alisonsasan-png.github.io/sahandlaser/preview-23/index.html">خانه ۲۳</a></div>
+    </div>
+
+    <div class="panel"><h3>۴) راه بازگشت (Rollback)</h3>
+      <p>قاعدهٔ <code>padding-block</code> و <code>inline-flex</code> را از <code>growth.css</code> بردارید و توکن را به <code>21-18</code> برگردانید. هیچ فایلی حذف نشد و Preview 19 دست‌نخورده ماند.</p>
+    </div>
+  </section>
 </body>
 </html>

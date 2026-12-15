@@ -1384,3 +1384,12 @@ commit `eb7733a` روی `main` پوش شد. راستی‌آزمایی زنده �
 - Cache: `site-extra.js?` token `21-17` → `21-18` across 512 HTML files.
 - Verified: CDP canonical checks — two different articles now have two distinct canonicals; service?id / products?cat self-canonical; product?code → products/CODE.html; media → films. `qa-seo` ALL CLEAN (6 pages). `qa-layout` clean on article + index (the pre-existing overflow on the internal `manager-report.html` page is unrelated to this round — only a `<meta name="robots">` line was added to it).
 - Rollback: remove the `CANON_QUERY` block from `headEntries()` and set the token back to `21-17`; run `node tools/seo-launch.mjs preview` to un-launch. No files deleted; preview-19 untouched except this report + handoff.
+
+## 2026-12-15 (round 11) — رعایت حداقل اندازهٔ هدف لمسی (WCAG 2.5.8)
+
+- Request: «به ترتیب شروع کن انجام بده» — continuing site-quality work after the SEO round.
+- Defect: mobile audit found 12+ text links at 21px height (footer nav links, topbar phone, and the `.gx-link` "دیدن تجهیزات این کاربرد" links), below the WCAG 2.5.8 (AA) 24px minimum target size.
+- Change: `preview-{21,22,23,24}/growth.css` (byte-identical) adds `padding-block: 3px` to `.topbar a`, `.utility a`, `.site-footer .footer-grid > div > a`, `.gx-link`; topbar/utility links become `inline-flex` so the padding applies to inline anchors.
+- Cache: `growth.css?` + `site-extra.js?` token `21-18` → `21-19` across 512 HTML files. `site-extra.js` unchanged.
+- Verified: CDP at 390px — `below24 = 0` (was 12+); min heights footer 27px, `.gx-link` 28.5px, topbar 26.5px. `qa-layout` ALL CLEAN on index + atlas at 3 widths.
+- Rollback: remove the padding/inline-flex block from `growth.css`, set the token back to `21-18`. No files deleted; preview-19 untouched except this report + handoff.
