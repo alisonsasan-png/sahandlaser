@@ -14,7 +14,9 @@ import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const PREVIEWS = ["21", "22", "23", "24"];
+// Default launch set is 21-24; pass a preview number as argv[3] to target one
+// (e.g. `sitemap 20` for the SPA preview that reuses preview-19/data.js).
+const PREVIEWS = process.argv[3] ? [process.argv[3]] : ["21", "22", "23", "24"];
 const BASE = "https://alisonsasan-png.github.io/sahandlaser";
 
 const NOINDEX = '<meta name="robots" content="noindex,follow">';
@@ -74,7 +76,9 @@ const XML = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 async function loadData(n) {
   globalThis.window = globalThis.window || {};
   globalThis.window.SAHAND_DATA = undefined;
-  await import(pathToFileURL(join(ROOT, `preview-${n}`, "data.js")).href);
+  let file = join(ROOT, `preview-${n}`, "data.js");
+  if (!existsSync(file)) file = join(ROOT, "preview-19", "data.js");
+  await import(pathToFileURL(file).href);
   return globalThis.window.SAHAND_DATA || {};
 }
 
@@ -102,6 +106,9 @@ async function buildSitemap(n) {
   }
   const cats = new Set((D.products || []).map((p) => p.cat).filter(Boolean));
   for (const c of [...cats].sort()) urls.push(`${BASE}/preview-${n}/products.html?cat=${c}`);
+  // The SPA preview (20) renders products via product.html?code=, not static
+  // /products/<code>.html files, so add those canonical URLs explicitly.
+  if (n === "20") for (const p of D.products || []) urls.push(`${BASE}/preview-20/product.html?code=${p.code}`);
   for (const a of D.articles || []) urls.push(`${BASE}/preview-${n}/article.html?id=${a.id}`);
 
   const { mtime } = statSync(join(dir, "index.html"));

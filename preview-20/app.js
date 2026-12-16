@@ -206,6 +206,9 @@
     const specs = [...new Set(selected.flatMap(product => (product.specs || []).map(spec => spec[0])))];
     return `<main id="main">${pageHero('PRODUCT COMPARISON','مقایسهٔ محصولات','فقط اطلاعات ثبت‌شده برای هر مدل نمایش داده می‌شود؛ خانهٔ خالی یعنی در دادهٔ موجود مشخصه‌ای ثبت نشده است.',[{name:'مقایسه'}])}<section class="section section-white"><div class="container"><div class="compare-scroll"><table class="compare-table"><thead><tr><th>مدل</th>${selected.map(product => `<th><a href="product.html?code=${encodeURIComponent(product.code)}">${E(product.code)}<br>${E(product.name)}</a><br><button class="button button-outline button-small" data-remove-compare="${E(product.code)}" type="button">حذف از مقایسه</button></th>`).join('')}</tr></thead><tbody><tr><th>خانواده</th>${selected.map(product => `<td>${E(categoryById(product.cat).name)}</td>`).join('')}</tr><tr><th>کاربرد ثبت‌شده</th>${selected.map(product => `<td>${E((product.applications || []).join('؛ ') || 'ثبت نشده')}</td>`).join('')}</tr>${specs.map(key => `<tr><th>${E(key)}</th>${selected.map(product => `<td>${E((product.specs || []).find(spec => spec[0] === key)?.[1] || 'ثبت نشده')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p style="margin-top:13px">مقایسهٔ نهایی باید بر اساس مشخصات سازنده و سازگاری با سامانهٔ شما انجام شود.</p></div></section></main>`;
   }
+  function atlasPage() {
+    return `<main id="main">${pageHero('TECHNICAL ATLAS / LASER ENGINEERING','اطلس فنی لیزر','مرجع فنی سهند لیزر: فیزیک پرتو، جدول‌های راهنمای فرایند، انتخاب گاز کمکی، مقایسهٔ فناوری‌ها، ایمنی و استانداردها، به‌همراه واژه‌نامهٔ فنی.',[{name:'اطلس فنی'}])}<section class="section section-white"><div class="container"><p>این صفحه یک مرجع فنی برای انتخاب و بهره‌برداری از تجهیزات لیزر صنعتی است. اعداد و جدول‌های زیر راهنمای اولیه‌اند و سفارش نهایی باید با بررسی فنی تأیید شود.</p></div></section></main>`;
+  }
   function renderRoute() {
     const route = pageName();
     const pages = {
@@ -214,7 +217,7 @@
       chooser: chooserPage, about: aboutPage, contact: contactPage,
       articles: articlesPage, article: articlePage, gallery: galleryPage,
       showroom: showroomPage, brands: brandsPage, downloads: downloadsPage,
-      basket: basketPage, compare: comparePage
+      basket: basketPage, compare: comparePage, atlas: atlasPage
     };
     const render = pages[route] || homePage;
     ROOT.innerHTML = `${nav()}${render()}${footer()}`;

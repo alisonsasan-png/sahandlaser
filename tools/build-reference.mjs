@@ -15,6 +15,9 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BASE = "https://alisonsasan-png.github.io/sahandlaser";
+// Product URL scheme differs per preview: 21-24 use static /products/<code>.html,
+// preview-20 is an SPA that renders product.html?code=<code>.
+let PRODUCT_PATH = (code) => "products/" + code + ".html";
 const ARG = process.argv[2];
 const PREVIEWS = ARG ? [ARG] : ["21", "22", "23", "24"];
 
@@ -34,7 +37,10 @@ const TEL = "+983131320012";
 const ADDRESS = "اصفهان، خیابان خیام، خیابان عطاءالملک، بلوک ۲۴، پلاک ۳۳";
 
 function loadData(preview) {
-  const raw = readFileSync(join(ROOT, "preview-" + preview, "data.js"), "utf8");
+  let file = join(ROOT, "preview-" + preview, "data.js");
+  // preview-19/20 are SPAs; preview-20 has no data.js of its own and reuses 19.
+  if (!existsSync(file)) file = join(ROOT, "preview-19", "data.js");
+  const raw = readFileSync(file, "utf8");
   const js = raw.replace(/^\uFEFF/, "").replace("window.SAHAND_DATA", "SAHAND_DATA");
   // eslint-disable-next-line no-new-func
   return new Function(js + ";return SAHAND_DATA;")();
@@ -94,7 +100,7 @@ function buildLlms(site, data) {
     if (!list.length) continue;
     L.push("### " + fa);
     for (const p of list) {
-      L.push("- " + p.code + " — " + clean(p.name) + " — " + site + "/products/" + p.code + ".html");
+      L.push("- " + p.code + " — " + clean(p.name) + " — " + site + "/" + PRODUCT_PATH(p.code));
     }
   }
   L.push("");
@@ -129,7 +135,7 @@ function buildLlmsFull(site, data) {
     L.push("");
     for (const p of list) {
       L.push("#### " + p.code + " — " + clean(p.name));
-      L.push("URL: " + site + "/products/" + p.code + ".html");
+      L.push("URL: " + site + "/" + PRODUCT_PATH(p.code));
       if (p.summary) L.push("خلاصه: " + clean(p.summary));
       if (Array.isArray(p.specs) && p.specs.length) {
         for (const s of p.specs) {
@@ -227,7 +233,8 @@ function dir_base(_inner) {
 
 function build(preview) {
   const root = join(ROOT, "preview-" + preview);
-  if (!existsSync(join(root, "data.js"))) return null;
+  if (!existsSync(join(root, "data.js")) && !existsSync(join(ROOT, "preview-19", "data.js"))) return null;
+  PRODUCT_PATH = (code) => (preview === "20" ? "product.html?code=" + code : "products/" + code + ".html");
   const site = BASE + "/preview-" + preview;
   const data = loadData(preview);
   const buildDate = new Date().toUTCString();
