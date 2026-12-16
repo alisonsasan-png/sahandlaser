@@ -106,9 +106,11 @@ async function buildSitemap(n) {
   }
   const cats = new Set((D.products || []).map((p) => p.cat).filter(Boolean));
   for (const c of [...cats].sort()) urls.push(`${BASE}/preview-${n}/products.html?cat=${c}`);
-  // The SPA preview (20) renders products via product.html?code=, not static
-  // /products/<code>.html files, so add those canonical URLs explicitly.
-  if (n === "20") for (const p of D.products || []) urls.push(`${BASE}/preview-20/product.html?code=${p.code}`);
+  // SPA-only previews (20 and the early 3-10 concepts) render products via
+  // product.html?code=, not static /products/<code>.html files, so add those
+  // canonical URLs explicitly.
+  if (n === "20" || !existsSync(productsDir))
+    for (const p of D.products || []) urls.push(`${BASE}/preview-${n}/product.html?code=${p.code}`);
   for (const a of D.articles || []) urls.push(`${BASE}/preview-${n}/article.html?id=${a.id}`);
 
   const { mtime } = statSync(join(dir, "index.html"));

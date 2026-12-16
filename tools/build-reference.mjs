@@ -234,7 +234,11 @@ function dir_base(_inner) {
 function build(preview) {
   const root = join(ROOT, "preview-" + preview);
   if (!existsSync(join(root, "data.js")) && !existsSync(join(ROOT, "preview-19", "data.js"))) return null;
-  PRODUCT_PATH = (code) => (preview === "20" ? "product.html?code=" + code : "products/" + code + ".html");
+  // Previews without a static products/ folder (SPA-only, e.g. 20 and the
+  // early 3-10 concepts) render products through product.html?code=<code>.
+  const hasStaticProducts = existsSync(join(root, "products"));
+  PRODUCT_PATH = (code) =>
+    preview === "20" || !hasStaticProducts ? "product.html?code=" + code : "products/" + code + ".html";
   const site = BASE + "/preview-" + preview;
   const data = loadData(preview);
   const buildDate = new Date().toUTCString();
