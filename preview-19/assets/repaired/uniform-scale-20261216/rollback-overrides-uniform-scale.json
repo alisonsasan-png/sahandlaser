@@ -394,83 +394,83 @@
   "preview-19:card": {
     "CN001": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/parts-clean/CN001-clean-v2-card-product-only-v1.svg"
+      "from": "assets/repaired/uniform-scale-20261216/CN001.jpg"
     },
     "CN002": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/imported-photo-20261216/CN002.jpg"
+      "from": "assets/repaired/uniform-scale-20261216/CN002.jpg"
     },
     "CN003": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/parts-clean/CN003-clean-v2-card-product-only-v1.svg"
+      "from": "assets/repaired/uniform-scale-20261216/CN003.jpg"
     },
     "CN004": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/imported-photo-20261216/CN004.jpg"
+      "from": "assets/repaired/uniform-scale-20261216/CN004.jpg"
     },
     "CN006": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/parts-clean/CN006-clean-v2-card-product-only-v1.svg"
+      "from": "assets/repaired/uniform-scale-20261216/CN006.jpg"
     },
     "CN007": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/parts-clean/CN007-clean-v2-card-product-only-v1.svg"
+      "from": "assets/repaired/uniform-scale-20261216/CN007.jpg"
     },
     "CN008": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/parts-clean/CN008-clean-v2-card-product-only-v1.svg"
+      "from": "assets/repaired/uniform-scale-20261216/CN008.jpg"
     },
     "CN009": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/parts-clean/CN009-clean-v2-card-product-only-v1.svg"
+      "from": "assets/repaired/uniform-scale-20261216/CN009.jpg"
     },
     "CN010": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/imported-photo-20261216/CN010.jpg"
+      "from": "assets/repaired/uniform-scale-20261216/CN010.jpg"
     },
     "CN011": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/parts-clean/CN011-clean-v2-card-product-only-v1.svg"
+      "from": "assets/repaired/uniform-scale-20261216/CN011.jpg"
     },
     "CN012": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/logo-standardized/CN012-card-product-only-v1.svg"
+      "from": "assets/repaired/uniform-scale-20261216/CN012.jpg"
     },
     "CN013": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/parts-clean/CN013-product-only-v2.svg"
+      "from": "assets/repaired/uniform-scale-20261216/CN013.jpg"
     },
     "CP-CERAMIC": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/parts-clean/CP-CERAMIC-card-product-only-v1.svg"
+      "from": "assets/repaired/uniform-scale-20261216/CP-CERAMIC.jpg"
     },
     "CP-LENS-BLT": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/logo-standardized/CP-LENS-BLT-card-product-only-v1.svg"
+      "from": "assets/repaired/uniform-scale-20261216/CP-LENS-BLT.jpg"
     },
     "CP-LENS-RAY": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/imported-photo-20261216/CP-LENS-RAY.jpg"
+      "from": "assets/repaired/uniform-scale-20261216/CP-LENS-RAY.jpg"
     },
     "CP-LENS-WSX": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/imported-photo-20261216/CP-LENS-WSX.jpg"
+      "from": "assets/repaired/uniform-scale-20261216/CP-LENS-WSX.jpg"
     },
     "CP-TRA": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/imported-photo-20261216/CP-TRA.jpg"
+      "from": "assets/repaired/uniform-scale-20261216/CP-TRA.jpg"
     },
     "CT-013": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/parts-clean/CT-013-card-clean-v2.png"
+      "from": "assets/repaired/uniform-scale-20261216/CT-013.jpg"
     },
     "ML-007": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/imported-photo-20261216/ML-007.jpg"
+      "from": "assets/repaired/uniform-scale-20261216/ML-007.jpg"
     },
     "SRC-RAY-C4000S": {
       "kind": "productCardImageOverrides",
-      "from": "assets/repaired/imported-photo-20261216/SRC-RAY-C4000S.jpg"
+      "from": "assets/repaired/uniform-scale-20261216/SRC-RAY-C4000S.jpg"
     }
   },
   "preview-21": {
@@ -866,83 +866,83 @@
   "preview-21:card": {
     "CN001": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN001-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN001.jpg"
     },
     "CN002": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN002.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN002.jpg"
     },
     "CN003": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN003-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN003.jpg"
     },
     "CN004": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN004.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN004.jpg"
     },
     "CN006": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN006-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN006.jpg"
     },
     "CN007": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN007-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN007.jpg"
     },
     "CN008": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN008-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN008.jpg"
     },
     "CN009": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN009-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN009.jpg"
     },
     "CN010": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN010.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN010.jpg"
     },
     "CN011": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN011-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN011.jpg"
     },
     "CN012": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/logo-standardized/CN012-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN012.jpg"
     },
     "CN013": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN013-product-only-v2.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN013.jpg"
     },
     "CP-CERAMIC": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CP-CERAMIC-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-CERAMIC.jpg"
     },
     "CP-LENS-BLT": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/logo-standardized/CP-LENS-BLT-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-BLT.jpg"
     },
     "CP-LENS-RAY": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-LENS-RAY.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-RAY.jpg"
     },
     "CP-LENS-WSX": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-LENS-WSX.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-WSX.jpg"
     },
     "CP-TRA": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-TRA.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-TRA.jpg"
     },
     "CT-013": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CT-013-card-clean-v2.png"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CT-013.jpg"
     },
     "ML-007": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/ML-007.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/ML-007.jpg"
     },
     "SRC-RAY-C4000S": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/SRC-RAY-C4000S.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/SRC-RAY-C4000S.jpg"
     }
   },
   "preview-22": {
@@ -1338,83 +1338,83 @@
   "preview-22:card": {
     "CN001": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN001-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN001.jpg"
     },
     "CN002": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN002.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN002.jpg"
     },
     "CN003": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN003-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN003.jpg"
     },
     "CN004": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN004.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN004.jpg"
     },
     "CN006": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN006-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN006.jpg"
     },
     "CN007": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN007-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN007.jpg"
     },
     "CN008": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN008-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN008.jpg"
     },
     "CN009": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN009-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN009.jpg"
     },
     "CN010": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN010.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN010.jpg"
     },
     "CN011": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN011-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN011.jpg"
     },
     "CN012": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/logo-standardized/CN012-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN012.jpg"
     },
     "CN013": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN013-product-only-v2.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN013.jpg"
     },
     "CP-CERAMIC": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CP-CERAMIC-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-CERAMIC.jpg"
     },
     "CP-LENS-BLT": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/logo-standardized/CP-LENS-BLT-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-BLT.jpg"
     },
     "CP-LENS-RAY": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-LENS-RAY.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-RAY.jpg"
     },
     "CP-LENS-WSX": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-LENS-WSX.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-WSX.jpg"
     },
     "CP-TRA": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-TRA.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-TRA.jpg"
     },
     "CT-013": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CT-013-card-clean-v2.png"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CT-013.jpg"
     },
     "ML-007": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/ML-007.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/ML-007.jpg"
     },
     "SRC-RAY-C4000S": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/SRC-RAY-C4000S.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/SRC-RAY-C4000S.jpg"
     }
   },
   "preview-23": {
@@ -1810,83 +1810,83 @@
   "preview-23:card": {
     "CN001": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN001-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN001.jpg"
     },
     "CN002": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN002.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN002.jpg"
     },
     "CN003": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN003-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN003.jpg"
     },
     "CN004": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN004.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN004.jpg"
     },
     "CN006": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN006-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN006.jpg"
     },
     "CN007": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN007-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN007.jpg"
     },
     "CN008": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN008-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN008.jpg"
     },
     "CN009": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN009-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN009.jpg"
     },
     "CN010": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN010.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN010.jpg"
     },
     "CN011": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN011-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN011.jpg"
     },
     "CN012": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/logo-standardized/CN012-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN012.jpg"
     },
     "CN013": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN013-product-only-v2.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN013.jpg"
     },
     "CP-CERAMIC": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CP-CERAMIC-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-CERAMIC.jpg"
     },
     "CP-LENS-BLT": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/logo-standardized/CP-LENS-BLT-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-BLT.jpg"
     },
     "CP-LENS-RAY": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-LENS-RAY.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-RAY.jpg"
     },
     "CP-LENS-WSX": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-LENS-WSX.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-WSX.jpg"
     },
     "CP-TRA": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-TRA.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-TRA.jpg"
     },
     "CT-013": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CT-013-card-clean-v2.png"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CT-013.jpg"
     },
     "ML-007": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/ML-007.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/ML-007.jpg"
     },
     "SRC-RAY-C4000S": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/SRC-RAY-C4000S.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/SRC-RAY-C4000S.jpg"
     }
   },
   "preview-24": {
@@ -2282,83 +2282,83 @@
   "preview-24:card": {
     "CN001": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN001-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN001.jpg"
     },
     "CN002": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN002.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN002.jpg"
     },
     "CN003": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN003-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN003.jpg"
     },
     "CN004": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN004.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN004.jpg"
     },
     "CN006": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN006-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN006.jpg"
     },
     "CN007": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN007-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN007.jpg"
     },
     "CN008": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN008-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN008.jpg"
     },
     "CN009": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN009-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN009.jpg"
     },
     "CN010": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN010.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN010.jpg"
     },
     "CN011": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN011-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN011.jpg"
     },
     "CN012": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/logo-standardized/CN012-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN012.jpg"
     },
     "CN013": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN013-product-only-v2.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN013.jpg"
     },
     "CP-CERAMIC": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CP-CERAMIC-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-CERAMIC.jpg"
     },
     "CP-LENS-BLT": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/logo-standardized/CP-LENS-BLT-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-BLT.jpg"
     },
     "CP-LENS-RAY": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-LENS-RAY.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-RAY.jpg"
     },
     "CP-LENS-WSX": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-LENS-WSX.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-WSX.jpg"
     },
     "CP-TRA": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-TRA.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-TRA.jpg"
     },
     "CT-013": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CT-013-card-clean-v2.png"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CT-013.jpg"
     },
     "ML-007": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/ML-007.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/ML-007.jpg"
     },
     "SRC-RAY-C4000S": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/SRC-RAY-C4000S.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/SRC-RAY-C4000S.jpg"
     }
   },
   "preview-25": {
@@ -2754,83 +2754,83 @@
   "preview-25:card": {
     "CN001": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN001-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN001.jpg"
     },
     "CN002": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN002.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN002.jpg"
     },
     "CN003": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN003-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN003.jpg"
     },
     "CN004": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN004.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN004.jpg"
     },
     "CN006": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN006-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN006.jpg"
     },
     "CN007": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN007-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN007.jpg"
     },
     "CN008": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN008-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN008.jpg"
     },
     "CN009": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN009-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN009.jpg"
     },
     "CN010": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN010.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN010.jpg"
     },
     "CN011": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN011-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN011.jpg"
     },
     "CN012": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/logo-standardized/CN012-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN012.jpg"
     },
     "CN013": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN013-product-only-v2.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN013.jpg"
     },
     "CP-CERAMIC": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CP-CERAMIC-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-CERAMIC.jpg"
     },
     "CP-LENS-BLT": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/logo-standardized/CP-LENS-BLT-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-BLT.jpg"
     },
     "CP-LENS-RAY": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-LENS-RAY.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-RAY.jpg"
     },
     "CP-LENS-WSX": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-LENS-WSX.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-WSX.jpg"
     },
     "CP-TRA": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-TRA.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-TRA.jpg"
     },
     "CT-013": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CT-013-card-clean-v2.png"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CT-013.jpg"
     },
     "ML-007": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/ML-007.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/ML-007.jpg"
     },
     "SRC-RAY-C4000S": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/SRC-RAY-C4000S.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/SRC-RAY-C4000S.jpg"
     }
   },
   "preview-26": {
@@ -3226,83 +3226,83 @@
   "preview-26:card": {
     "CN001": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN001-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN001.jpg"
     },
     "CN002": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN002.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN002.jpg"
     },
     "CN003": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN003-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN003.jpg"
     },
     "CN004": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN004.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN004.jpg"
     },
     "CN006": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN006-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN006.jpg"
     },
     "CN007": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN007-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN007.jpg"
     },
     "CN008": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN008-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN008.jpg"
     },
     "CN009": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN009-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN009.jpg"
     },
     "CN010": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CN010.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN010.jpg"
     },
     "CN011": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN011-clean-v2-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN011.jpg"
     },
     "CN012": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/logo-standardized/CN012-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN012.jpg"
     },
     "CN013": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CN013-product-only-v2.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CN013.jpg"
     },
     "CP-CERAMIC": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CP-CERAMIC-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-CERAMIC.jpg"
     },
     "CP-LENS-BLT": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/logo-standardized/CP-LENS-BLT-card-product-only-v1.svg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-BLT.jpg"
     },
     "CP-LENS-RAY": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-LENS-RAY.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-RAY.jpg"
     },
     "CP-LENS-WSX": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-LENS-WSX.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-LENS-WSX.jpg"
     },
     "CP-TRA": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/CP-TRA.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CP-TRA.jpg"
     },
     "CT-013": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/parts-clean/CT-013-card-clean-v2.png"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/CT-013.jpg"
     },
     "ML-007": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/ML-007.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/ML-007.jpg"
     },
     "SRC-RAY-C4000S": {
       "kind": "productCardImageOverrides",
-      "from": "../preview-19/assets/repaired/imported-photo-20261216/SRC-RAY-C4000S.jpg"
+      "from": "../preview-19/assets/repaired/uniform-scale-20261216/SRC-RAY-C4000S.jpg"
     }
   }
 }

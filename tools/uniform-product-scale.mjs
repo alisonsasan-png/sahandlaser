@@ -59,32 +59,40 @@ function parseMap(name) {
   return o;
 }
 const ov = parseMap("imageOverrides");
+const cardOv = parseMap("productCardImageOverrides");
+const CARD_CODES = new Set(Object.keys(cardOv));
 const data = JSON.parse(
   fs.readFileSync(path.join(PREVIEW, "data.js"), "utf8").replace(/^[\s\S]*?=\s*/, "").replace(/;\s*$/, "")
 );
 
-// Always re-read the pristine source: if the effective image was already
-// produced by this tool, walk back to the round-25 rollback map, else use the
-// original repo asset.
+// Always re-read the pristine source. If the effective image is already one of
+// our own outputs (uniform-scale), jump back to the *previous* override value
+// recorded in this tool's rollback file; if that is itself a standard-canvas
+// output, walk one more level back to the true pre-processing source.
 function sourceFor(product, rel) {
+  const mk = (p) => path.join(ROOT, p.replace(/^\.\.\//, ""));
   const isOwnOutput = rel && /assets\/repaired\/uniform-scale-/.test(rel);
   if (isOwnOutput) {
-    const rbFile = path.join(
-      PREVIEW,
-      "assets/repaired/standard-canvas-20261216/rollback-overrides-standard-canvas.json"
-    );
-    if (fs.existsSync(rbFile)) {
+    const readFrom = (file) => {
       try {
-        const j = JSON.parse(fs.readFileSync(rbFile, "utf8"));
+        const j = JSON.parse(fs.readFileSync(file, "utf8"));
         const bucket = j["preview-19"] || {};
         const e = bucket[product.code];
         const from = e && typeof e === "object" ? e.from : e;
-        if (from) return path.join(PREVIEW, from);
-      } catch {}
-    }
-    return path.join(ROOT, (product.image || "").replace(/^\.\.\//, ""));
+        return from || null;
+      } catch {
+        return null;
+      }
+    };
+    const prev = readFrom(path.join(OUTDIR, "rollback-overrides-uniform-scale.json"));
+    if (prev) return path.join(PREVIEW, prev);
+    const lower = readFrom(
+      path.join(PREVIEW, "assets/repaired/standard-canvas-20261216/rollback-overrides-standard-canvas.json")
+    );
+    if (lower) return path.join(PREVIEW, lower);
+    return mk(product.image || "");
   }
-  return rel ? path.join(PREVIEW, rel) : path.join(ROOT, (product.image || "").replace(/^\.\.\//, ""));
+  return rel ? path.join(PREVIEW, rel) : mk(product.image || "");
 }
 
 if (!DRY) fs.mkdirSync(OUTDIR, { recursive: true });
@@ -100,7 +108,13 @@ for (const p of data.products) {
     rows.push({ code: p.code, status: "missing", src: abs });
     continue;
   }
-  const flat = await sharp(abs).resize(CANVAS, CANVAS, { fit: "fill" }).flatten({ background: "#ffffff" }).toBuffer();
+  let flat;
+  try {
+    flat = await sharp(abs).resize(CANVAS, CANVAS, { fit: "fill" }).flatten({ background: "#ffffff" }).toBuffer();
+  } catch (e) {
+    rows.push({ code: p.code, status: "read-error", src: abs, err: String(e && e.message) });
+    continue;
+  }
   const { data: px, info } = await sharp(flat).raw().toBuffer({ resolveWithObject: true });
   const ch = info.channels;
   let minX = CANVAS,
@@ -161,6 +175,20 @@ for (const p of data.products) {
       ])
       .jpeg({ quality: 92, mozjpeg: true })
       .toFile(out);
+    // Mid-menu / card images stay product-only (no logo) per the round-24/25
+    // decision, but must still be the same size and framing as the main image.
+    // We simply blank the logo rectangle (which is pure white underneath, since
+    // the logo was stamped on a fresh white canvas).
+    if (CARD_CODES.has(p.code)) {
+      const patch = Buffer.from('<svg width="206" height="82"><rect width="206" height="82" fill="#ffffff"/></svg>');
+      await sharp({ create: { width: CANVAS, height: CANVAS, channels: 3, background: "#ffffff" } })
+        .composite([
+          { input: product, left: px2, top: py2 },
+          { input: patch, left: 30, top: 18 },
+        ])
+        .jpeg({ quality: 92, mozjpeg: true })
+        .toFile(path.join(OUTDIR, `${p.code}-card.jpg`));
+    }
   }
 }
 
