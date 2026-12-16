@@ -840,8 +840,13 @@
     <div class="panel"><h3>۶) راه بازگشت (Rollback)</h3>
       <p>کل این دور افزودنی است: <code>preview-19/site-extra.js</code>، <code>preview-19/growth.css</code>، چهار فایل مرجع ماشین‌خوان و دو تگ در هر صفحه. برای بازگشت کامل: <code>git revert</code> همان commit، یا حذف دو تگ <code>growth.css</code>/<code>site-extra.js</code> از صفحات و پاک‌کردن فایل‌های افزوده. هیچ فایل یا تصویر اصلی حذف نشد. تنها تغییر غیرافزودنی، افزودن <code>&lt;/noscript&gt;</code> گم‌شده در <code>product.html</code> است.</p></div>
 
-    <div class="panel"><h3>۷) کارهای باقی‌مانده مرتبط</h3>
-      <p>همین انتقال باید برای پیش‌نمایش‌های ۲، ۳، ۴، ۵، ۶، ۷، ۸، ۹، ۱۰، ۱۱، ۱۲، ۱۳، ۱۴، ۱۶، ۱۷ و ۱۸ هم انجام شود (۲۰ قبلاً انجام شده). پیش از هر پیش‌نمایش، سازگاری <code>#site</code>، <code>.shell</code>، <code>[data-quote]</code> و متغیرهای تم بررسی و در صورت نیاز یک بلوک «integration» کوچک به <code>growth.css</code> آن افزوده شود. جزئیات سایر کارهای باز در <code>NEXT-STEPS.md</code> است.</p></div>
+    <div class="panel"><h3>۷) گسترش به بقیهٔ پیش‌نمایش‌ها</h3>
+      <p>همین لایه در همان دور به پیش‌نمایش‌های دیگری هم که معماری هم‌خانواده با ۱۹ دارند منتقل شد و منتشر شد:</p>
+      <ul>
+        <li><b>۱۱، ۱۲، ۱۳، ۱۸</b> (دارای پوشهٔ <code>products/</code> و <code>#site</code>): کپی بایت‌به‌بایت لایه + لینک در ۱۲۷–۱۲۸ صفحه، توکن‌های <code>11.1.0/12.1.0/13.1.0/18.1.0</code>. راستی‌آزمایی: خانه و محصول در دسکتاپ و موبایل — صفر سرریز، صفر خطای JS؛ کنتراست ۶٫۳۹ تا ۱۶٫۱۵؛ خزش هر چهار پیش‌نمایش صفر لینک شکسته.</li>
+        <li><b>۳ تا ۱۰</b> (SPA بدون پوشهٔ <code>products/</code>): همین لایه، اما لینک محصولات مکمل به‌جای <code>products/CODE.html</code> از <code>product.html?code=CODE</code> استفاده می‌کند. ابزارهای <code>build-reference.mjs</code> و <code>seo-launch.mjs</code> هم برای هر پیش‌نمایشی که پوشهٔ <code>products/</code> ندارد همین قاعده را گرفتند. توکن‌های <code>3.1.0</code> تا <code>10.1.0</code>. راستی‌آزمایی: صفر سرریز، صفر خطای JS، لینک مکمل <code>product.html?code=FS001</code>، خزش صفر لینک شکسته.</li>
+      </ul>
+      <p><b>باقی‌مانده:</b> پیش‌نمایش‌های <b>۲</b>، <b>۱۴</b>، <b>۱۶</b> و <b>۱۷</b> صفحه‌های تک‌فایلی یا ایستا هستند (بدون <code>#site</code> و بدون <code>data.js</code>)؛ لایهٔ <code>site-extra.js</code> با آن‌ها کار نمی‌کند و لازم است یک آداپتور جداگانه برای هدف‌گیری <code>main</code>/<code>.wrap</code> نوشته شود. جزئیات سایر کارهای باز در <code>NEXT-STEPS.md</code> است.</p></div>
   </section>
 </body>
 </html>

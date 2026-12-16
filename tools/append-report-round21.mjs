@@ -54,8 +54,13 @@ const section = `<section class="wrap section" id="${SECTION_ID}">
     <div class="panel"><h3>۶) راه بازگشت (Rollback)</h3>
       <p>کل این دور افزودنی است: <code>preview-19/site-extra.js</code>، <code>preview-19/growth.css</code>، چهار فایل مرجع ماشین‌خوان و دو تگ در هر صفحه. برای بازگشت کامل: <code>git revert</code> همان commit، یا حذف دو تگ <code>growth.css</code>/<code>site-extra.js</code> از صفحات و پاک‌کردن فایل‌های افزوده. هیچ فایل یا تصویر اصلی حذف نشد. تنها تغییر غیرافزودنی، افزودن <code>&lt;/noscript&gt;</code> گم‌شده در <code>product.html</code> است.</p></div>
 
-    <div class="panel"><h3>۷) کارهای باقی‌مانده مرتبط</h3>
-      <p>همین انتقال باید برای پیش‌نمایش‌های ۲، ۳، ۴، ۵، ۶، ۷، ۸، ۹، ۱۰، ۱۱، ۱۲، ۱۳، ۱۴، ۱۶، ۱۷ و ۱۸ هم انجام شود (۲۰ قبلاً انجام شده). پیش از هر پیش‌نمایش، سازگاری <code>#site</code>، <code>.shell</code>، <code>[data-quote]</code> و متغیرهای تم بررسی و در صورت نیاز یک بلوک «integration» کوچک به <code>growth.css</code> آن افزوده شود. جزئیات سایر کارهای باز در <code>NEXT-STEPS.md</code> است.</p></div>
+    <div class="panel"><h3>۷) گسترش به بقیهٔ پیش‌نمایش‌ها</h3>
+      <p>همین لایه در همان دور به پیش‌نمایش‌های دیگری هم که معماری هم‌خانواده با ۱۹ دارند منتقل شد و منتشر شد:</p>
+      <ul>
+        <li><b>۱۱، ۱۲، ۱۳، ۱۸</b> (دارای پوشهٔ <code>products/</code> و <code>#site</code>): کپی بایت‌به‌بایت لایه + لینک در ۱۲۷–۱۲۸ صفحه، توکن‌های <code>11.1.0/12.1.0/13.1.0/18.1.0</code>. راستی‌آزمایی: خانه و محصول در دسکتاپ و موبایل — صفر سرریز، صفر خطای JS؛ کنتراست ۶٫۳۹ تا ۱۶٫۱۵؛ خزش هر چهار پیش‌نمایش صفر لینک شکسته.</li>
+        <li><b>۳ تا ۱۰</b> (SPA بدون پوشهٔ <code>products/</code>): همین لایه، اما لینک محصولات مکمل به‌جای <code>products/CODE.html</code> از <code>product.html?code=CODE</code> استفاده می‌کند. ابزارهای <code>build-reference.mjs</code> و <code>seo-launch.mjs</code> هم برای هر پیش‌نمایشی که پوشهٔ <code>products/</code> ندارد همین قاعده را گرفتند. توکن‌های <code>3.1.0</code> تا <code>10.1.0</code>. راستی‌آزمایی: صفر سرریز، صفر خطای JS، لینک مکمل <code>product.html?code=FS001</code>، خزش صفر لینک شکسته.</li>
+      </ul>
+      <p><b>باقی‌مانده:</b> پیش‌نمایش‌های <b>۲</b>، <b>۱۴</b>، <b>۱۶</b> و <b>۱۷</b> صفحه‌های تک‌فایلی یا ایستا هستند (بدون <code>#site</code> و بدون <code>data.js</code>)؛ لایهٔ <code>site-extra.js</code> با آن‌ها کار نمی‌کند و لازم است یک آداپتور جداگانه برای هدف‌گیری <code>main</code>/<code>.wrap</code> نوشته شود. جزئیات سایر کارهای باز در <code>NEXT-STEPS.md</code> است.</p></div>
   </section>
 `;
 
@@ -80,7 +85,8 @@ if (existsSync(handoffPath)) {
     "- Machine-readable files generated with the shared tools: `llms.txt` (21.7KB), `llms-full.txt` (100.5KB), `feed.xml` (RSS of 20 articles), `sitemap.xml` (149 URLs), and one `rss+xml` `<link>` per public page. `noindex,follow` kept.",
     "- Verified: `qa-layout` 8 pages x 3 viewports ALL CLEAN (0 overflow / 0 broken / 0 JS errors); `qa-seo` 5 pages ALL CLEAN; `crawl-links 19` 128 pages / 2095 links with 1 pre-existing broken link in `manager-report.html` (`&hellip;`, present in HEAD too); contrast of `gx-*` blocks 8.8-16.2 (dark) and 6.67-13.77 (light). Live DOM: index = 9 injected hosts + 46 icons, product = prep/complementary/terms/faq + datasheet button, static `products/CT-001.html` = 4 hosts.",
     "- Rollback: fully additive. `git revert` the commit, or drop the two tags per page and delete the added files. Only non-additive edit is the missing `</noscript>` in `product.html`. No files deleted.",
-    "- Still open: port the same layer to previews 2-18 (20 already done), after checking each preview's `#site` / `.shell` / `[data-quote]` / theme variables and adding a small integration block where needed.",
+    "- Ported and published the same layer in this round to previews 3-13 and 18 as well: 11/12/13/18 (static `products/` folder) byte-identical; 3-10 (SPA-only, no `products/` folder) with complementary links switched to `product.html?code=`; `build-reference.mjs`/`seo-launch.mjs` now pick the query product scheme for any preview without a static `products/` folder. Verified each: 0 overflow, 0 JS errors, sections present, 0 broken links (`crawl-links`).",
+    "- Still open: previews 2, 14, 16, 17 are single-file / static-HTML previews with no `#site` and no `data.js`, so `site-extra.js` cannot boot there; they would need a separate adapter that targets `main`/`.wrap`. All SPA previews (3-13, 18-26) now carry the layer.",
     ""
   ].join("\n");
   const markIdx = handoff.lastIndexOf("\n" + HANDOFF_MARK);
