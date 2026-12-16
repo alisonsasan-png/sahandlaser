@@ -1530,3 +1530,13 @@ Build: node tools/build-25-26.mjs 25 or 26. This overwrites generated pages from
 - Result: 97/97 product images are exactly 1200x1200 with white corners and the logo at the top-left (`node tools/_verify-std.mjs` -> 0 failing; size/logo audit -> no deviations).
 - Rollback: `git revert` this commit; previous values in `assets/repaired/standard-canvas-20261216/rollback-overrides-standard-canvas.json`.
 - Note: card/menu images (productCardImageOverrides) are intentionally product-only (no logo) per the earlier request that the mid-menu must show the product itself without an extra logo; all 20 cards are already 1200x1200.
+
+## 2026-12-16 (round 26) — uniform product scale (longest side = 1000px)
+
+- Problem: even after the round-25 canvas normalization, the product content inside the 1200x1200 canvas ranged from 503px to 1169px, so products looked different sizes in the grid and in the mid-menu cards.
+- Fix: new tool `tools/uniform-product-scale.mjs` finds each image's content bbox (ignoring the logo box), crops it, scales the LONGEST side to 1000px (upscale cap 2.05x), centres it on a fresh 1200x1200 white canvas (top margin >= 130 so it never touches the logo) and re-stamps the logo at x=36, y=26. All 97 products re-emitted to `preview-19/assets/repaired/uniform-scale-20261216/<CODE>.jpg`.
+- Mid-menu cards: 20 product-only variants `<CODE>-card.jpg` (same framing, logo box blanked to white) are wired into `productCardImageOverrides` via `tools/wire-uniform-card-images.mjs`, keeping the round-24/25 decision that mid-menu images show the product itself without an extra logo.
+- Cache: the `app.js` cache token bumped from `19-image-corrections-20261215d` to `19-uniform-scale-20261216` in 23 HTML files (preview-19 and 21..26).
+- Verified: `node tools/verify-uniform-images.mjs` -> 0 problems (97 main images 1200x1200 with white corners + logo, longest side 976..999, top margin >= 120; 20 card images without logo). `node tools/_verify-std.mjs` -> 97/97, 0 failing. `node tools/qa-layout.mjs` over 8 category pages + 2 product pages x 3 viewports -> ALL CLEAN.
+- Rollback: `git revert` the two round-26 commits; override map in `assets/repaired/uniform-scale-20261216/rollback-overrides-uniform-scale.json` (keys `<preview>:card` hold the previous card overrides). Restore the cache token afterwards.
+- Source resolution note: `uniform-product-scale.mjs` never reads its own output; it walks back through the uniform-scale rollback file, then the round-25 standard-canvas rollback, then the original repo asset.

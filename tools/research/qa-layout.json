@@ -1,1823 +1,229 @@
 [
   {
-    "page": "preview-19/products.html?cat=cutting",
+    "page": "preview-19/manager-report.html",
     "viewport": "desktop",
     "w": 1440,
     "h": 900,
-    "title": "برش لیزر فایبر | سهند لیزر",
+    "title": "گزارش مدیریتی | سهند لیزر",
     "clientW": 1425,
     "overflowX": 0,
     "offenders": [],
     "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 6,
+    "emptySrcImgs": 0,
+    "smallImgs": 0,
     "clippedText": [],
     "clippedBoxes": 0,
     "smallTargets": [
       {
         "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "91x28"
+        "txt": "گزارش امروز",
+        "box": "56x22"
       },
       {
         "tag": "A",
-        "txt": "همهٔ محصولات",
-        "box": "280x23"
+        "txt": "۱۲ دسامبر",
+        "box": "47x22"
       },
       {
         "tag": "A",
-        "txt": "راهنمای انتخاب",
-        "box": "280x23"
+        "txt": "وضعیت",
+        "box": "38x22"
       },
       {
         "tag": "A",
-        "txt": "خانه",
-        "box": "24x22"
+        "txt": "مسیر طراحی",
+        "box": "59x22"
       },
       {
         "tag": "A",
-        "txt": "جزئیات محصول",
-        "box": "80x20"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
+        "txt": "برنامهٔ اجرا",
+        "box": "47x22"
       },
       {
         "tag": "A",
-        "txt": "جزئیات محصول",
-        "box": "80x20"
+        "txt": "هوش مصنوعی",
+        "box": "71x22"
       },
       {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
+        "tag": "A",
+        "txt": "پیش‌نمایش ۲۱–۲۳",
+        "box": "90x22"
+      },
+      {
+        "tag": "A",
+        "txt": "صرفه‌جویی",
+        "box": "52x22"
       }
     ],
     "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "122x44"
+      "src": "http://127.0.0.1:8137/preview-19/assets/logo.png",
+      "nat": "1941x544",
+      "box": "46x46"
     },
     "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
+      "accent": "",
+      "bgVar": "#080d18",
+      "bodyBg": "rgb(8, 13, 24)",
+      "dataTheme": ""
     },
     "layer": {
-      "siteExtra": true,
-      "icons": 28,
-      "terms": true,
+      "siteExtra": false,
+      "icons": 0,
+      "terms": false,
       "themeCss": false
     },
     "jsErrors": [],
-    "consoleErrors": []
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
   },
   {
-    "page": "preview-19/products.html?cat=cutting",
+    "page": "preview-19/manager-report.html",
     "viewport": "tablet",
     "w": 768,
     "h": 1024,
-    "title": "برش لیزر فایبر | سهند لیزر",
+    "title": "گزارش مدیریتی | سهند لیزر",
     "clientW": 768,
     "overflowX": 0,
     "offenders": [],
     "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 6,
+    "emptySrcImgs": 0,
+    "smallImgs": 0,
     "clippedText": [],
     "clippedBoxes": 0,
     "smallTargets": [
       {
         "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "91x28"
+        "txt": "گزارش امروز",
+        "box": "56x22"
       },
       {
         "tag": "A",
-        "txt": "خانه",
-        "box": "24x22"
+        "txt": "۱۲ دسامبر",
+        "box": "47x22"
       },
       {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
+        "tag": "A",
+        "txt": "وضعیت",
+        "box": "38x22"
       },
       {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
+        "tag": "A",
+        "txt": "مسیر طراحی",
+        "box": "59x22"
       },
       {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
+        "tag": "A",
+        "txt": "برنامهٔ اجرا",
+        "box": "47x22"
       },
       {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
+        "tag": "A",
+        "txt": "هوش مصنوعی",
+        "box": "71x22"
       },
       {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
+        "tag": "A",
+        "txt": "پیش‌نمایش ۲۱–۲۳",
+        "box": "90x22"
       },
       {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
+        "tag": "A",
+        "txt": "صرفه‌جویی",
+        "box": "52x22"
       }
     ],
     "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "122x44"
+      "src": "http://127.0.0.1:8137/preview-19/assets/logo.png",
+      "nat": "1941x544",
+      "box": "46x46"
     },
     "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
+      "accent": "",
+      "bgVar": "#080d18",
+      "bodyBg": "rgb(8, 13, 24)",
+      "dataTheme": ""
     },
     "layer": {
-      "siteExtra": true,
-      "icons": 28,
-      "terms": true,
+      "siteExtra": false,
+      "icons": 0,
+      "terms": false,
       "themeCss": false
     },
     "jsErrors": [],
     "consoleErrors": []
   },
   {
-    "page": "preview-19/products.html?cat=cutting",
+    "page": "preview-19/manager-report.html",
     "viewport": "mobile",
     "w": 390,
     "h": 844,
-    "title": "برش لیزر فایبر | سهند لیزر",
+    "title": "گزارش مدیریتی | سهند لیزر",
     "clientW": 390,
     "overflowX": 0,
     "offenders": [],
     "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 8,
+    "emptySrcImgs": 0,
+    "smallImgs": 0,
     "clippedText": [],
     "clippedBoxes": 0,
     "smallTargets": [
       {
         "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "86x26"
+        "txt": "گزارش روز",
+        "box": "61x25"
       },
       {
         "tag": "A",
-        "txt": "خانه",
-        "box": "22x20"
+        "txt": "چهار محصول اصلی",
+        "box": "120x25"
       },
       {
         "tag": "A",
-        "txt": "دستگاه برش لیزر فایب",
-        "box": "220x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
+        "txt": "CLEAN-GENERIC",
+        "box": "123x25"
       },
       {
         "tag": "A",
-        "txt": "دستگاه برش لیزر تک‌م",
-        "box": "266x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
+        "txt": "گزارش روز",
+        "box": "61x25"
       },
       {
         "tag": "A",
-        "txt": "دستگاه برش لیزر فایب",
-        "box": "274x23"
+        "txt": "گزارش روز",
+        "box": "61x25"
       },
       {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
+        "tag": "A",
+        "txt": "مدرک QA عمومی",
+        "box": "109x25"
+      },
+      {
+        "tag": "A",
+        "txt": "NEXT-SESSION-PROMPT.",
+        "box": "156x18"
+      },
+      {
+        "tag": "A",
+        "txt": "مشاهدهٔ ۲۵",
+        "box": "75x25"
       }
     ],
     "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "103x37"
+      "src": "http://127.0.0.1:8137/preview-19/assets/logo.png",
+      "nat": "1941x544",
+      "box": "46x46"
     },
     "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
+      "accent": "",
+      "bgVar": "#080d18",
+      "bodyBg": "rgb(8, 13, 24)",
+      "dataTheme": ""
     },
     "layer": {
-      "siteExtra": true,
-      "icons": 28,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/products.html?cat=welding",
-    "viewport": "desktop",
-    "w": 1440,
-    "h": 900,
-    "title": "جوش لیزر | سهند لیزر",
-    "clientW": 1425,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 6,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "91x28"
-      },
-      {
-        "tag": "A",
-        "txt": "همهٔ محصولات",
-        "box": "280x23"
-      },
-      {
-        "tag": "A",
-        "txt": "راهنمای انتخاب",
-        "box": "280x23"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "24x22"
-      },
-      {
-        "tag": "A",
-        "txt": "جزئیات محصول",
-        "box": "80x20"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "دستگاه جوش لیزر Air-",
-        "box": "199x26"
-      },
-      {
-        "tag": "A",
-        "txt": "جزئیات محصول",
-        "box": "80x20"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "122x44"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/products.html?cat=welding",
-    "viewport": "tablet",
-    "w": 768,
-    "h": 1024,
-    "title": "جوش لیزر | سهند لیزر",
-    "clientW": 768,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 6,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "91x28"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "24x22"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "122x44"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/products.html?cat=welding",
-    "viewport": "mobile",
-    "w": 390,
-    "h": 844,
-    "title": "جوش لیزر | سهند لیزر",
-    "clientW": 390,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 8,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "86x26"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "22x20"
-      },
-      {
-        "tag": "A",
-        "txt": "دستگاه جوش لیزر Smar",
-        "box": "270x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "دستگاه جوش لیزر Air-",
-        "box": "174x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "دستگاه جوش لیزر Air ",
-        "box": "231x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "103x37"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/products.html?cat=marking",
-    "viewport": "desktop",
-    "w": 1440,
-    "h": 900,
-    "title": "حکاکی و مارکینگ | سهند لیزر",
-    "clientW": 1425,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 6,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "91x28"
-      },
-      {
-        "tag": "A",
-        "txt": "همهٔ محصولات",
-        "box": "280x23"
-      },
-      {
-        "tag": "A",
-        "txt": "راهنمای انتخاب",
-        "box": "280x23"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "24x22"
-      },
-      {
-        "tag": "A",
-        "txt": "دستگاه فایبر مارکینگ",
-        "box": "192x26"
-      },
-      {
-        "tag": "A",
-        "txt": "جزئیات محصول",
-        "box": "80x20"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "دستگاه فایبر مارکینگ",
-        "box": "192x26"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "122x44"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/products.html?cat=marking",
-    "viewport": "tablet",
-    "w": 768,
-    "h": 1024,
-    "title": "حکاکی و مارکینگ | سهند لیزر",
-    "clientW": 768,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 6,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "91x28"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "24x22"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "122x44"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/products.html?cat=marking",
-    "viewport": "mobile",
-    "w": 390,
-    "h": 844,
-    "title": "حکاکی و مارکینگ | سهند لیزر",
-    "clientW": 390,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 8,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "86x26"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "22x20"
-      },
-      {
-        "tag": "A",
-        "txt": "دستگاه فایبر مارکینگ",
-        "box": "168x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "دستگاه فایبر مارکینگ",
-        "box": "168x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "دستگاه فایبر مارکینگ",
-        "box": "176x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "103x37"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/products.html?cat=cleaning",
-    "viewport": "desktop",
-    "w": 1440,
-    "h": 900,
-    "title": "تمیزکاری لیزری | سهند لیزر",
-    "clientW": 1425,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 6,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "91x28"
-      },
-      {
-        "tag": "A",
-        "txt": "همهٔ محصولات",
-        "box": "280x23"
-      },
-      {
-        "tag": "A",
-        "txt": "راهنمای انتخاب",
-        "box": "280x23"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "24x22"
-      },
-      {
-        "tag": "A",
-        "txt": "جزئیات محصول",
-        "box": "80x20"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "جزئیات محصول",
-        "box": "80x20"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "122x44"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/products.html?cat=cleaning",
-    "viewport": "tablet",
-    "w": 768,
-    "h": 1024,
-    "title": "تمیزکاری لیزری | سهند لیزر",
-    "clientW": 768,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 6,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "91x28"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "24x22"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "دیدن تجهیزات این کار",
-        "box": "305x29"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "122x44"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/products.html?cat=cleaning",
-    "viewport": "mobile",
-    "w": 390,
-    "h": 844,
-    "title": "تمیزکاری لیزری | سهند لیزر",
-    "clientW": 390,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 8,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "86x26"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "22x20"
-      },
-      {
-        "tag": "A",
-        "txt": "دستگاه تمیزکاری لیزر",
-        "box": "208x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "دستگاه تمیزکاری لیزر",
-        "box": "211x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "دستگاه تمیزکاری لیزر",
-        "box": "219x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "103x37"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/products.html?cat=source",
-    "viewport": "desktop",
-    "w": 1440,
-    "h": 900,
-    "title": "سورس لیزر | سهند لیزر",
-    "clientW": 1425,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 6,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "91x28"
-      },
-      {
-        "tag": "A",
-        "txt": "همهٔ محصولات",
-        "box": "280x23"
-      },
-      {
-        "tag": "A",
-        "txt": "راهنمای انتخاب",
-        "box": "280x23"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "24x22"
-      },
-      {
-        "tag": "A",
-        "txt": "جزئیات محصول",
-        "box": "80x20"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "جزئیات محصول",
-        "box": "80x20"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "122x44"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/products.html?cat=source",
-    "viewport": "tablet",
-    "w": 768,
-    "h": 1024,
-    "title": "سورس لیزر | سهند لیزر",
-    "clientW": 768,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 6,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "91x28"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "24x22"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "122x44"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/products.html?cat=source",
-    "viewport": "mobile",
-    "w": 390,
-    "h": 844,
-    "title": "سورس لیزر | سهند لیزر",
-    "clientW": 390,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 8,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "86x26"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "22x20"
-      },
-      {
-        "tag": "A",
-        "txt": "سورس لیزر 30 وات پال",
-        "box": "254x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "سورس لیزر 50 وات پال",
-        "box": "254x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "سورس لیزر Raycus RFL",
-        "box": "187x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "103x37"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/products.html?cat=head",
-    "viewport": "desktop",
-    "w": 1440,
-    "h": 900,
-    "title": "هد و کنترلر | سهند لیزر",
-    "clientW": 1425,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 6,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "91x28"
-      },
-      {
-        "tag": "A",
-        "txt": "همهٔ محصولات",
-        "box": "280x23"
-      },
-      {
-        "tag": "A",
-        "txt": "راهنمای انتخاب",
-        "box": "280x23"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "24x22"
-      },
-      {
-        "tag": "A",
-        "txt": "هد برش ریتولز مدل BT",
-        "box": "187x26"
-      },
-      {
-        "tag": "A",
-        "txt": "جزئیات محصول",
-        "box": "80x20"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "هد برش RayTools BM10",
-        "box": "179x26"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "122x44"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/products.html?cat=head",
-    "viewport": "tablet",
-    "w": 768,
-    "h": 1024,
-    "title": "هد و کنترلر | سهند لیزر",
-    "clientW": 768,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 6,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "91x28"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "24x22"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "122x44"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/products.html?cat=head",
-    "viewport": "mobile",
-    "w": 390,
-    "h": 844,
-    "title": "هد و کنترلر | سهند لیزر",
-    "clientW": 390,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 8,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "86x26"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "22x20"
-      },
-      {
-        "tag": "A",
-        "txt": "هد برش ریتولز مدل BT",
-        "box": "164x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "هد برش RayTools BM10",
-        "box": "157x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "هد برش فایبر RayTool",
-        "box": "187x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "103x37"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/product.html?code=ML-001",
-    "viewport": "desktop",
-    "w": 1440,
-    "h": 900,
-    "title": "دستگاه فایبر مارکینگ 30 وات | سهند لیزر",
-    "clientW": 1425,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 6,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "91x28"
-      },
-      {
-        "tag": "A",
-        "txt": "همهٔ محصولات",
-        "box": "280x23"
-      },
-      {
-        "tag": "A",
-        "txt": "راهنمای انتخاب",
-        "box": "280x23"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "24x22"
-      },
-      {
-        "tag": "A",
-        "txt": "حکاکی و مارکینگ",
-        "box": "630x22"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "BUTTON",
-        "txt": "درخواست نقشهٔ فنی",
-        "box": "114x27"
-      },
-      {
-        "tag": "A",
-        "txt": "دستگاه فایبر مارکینگ",
-        "box": "192x26"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "122x44"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/product.html?code=ML-001",
-    "viewport": "tablet",
-    "w": 768,
-    "h": 1024,
-    "title": "دستگاه فایبر مارکینگ 30 وات | سهند لیزر",
-    "clientW": 768,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 6,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "91x28"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "24x22"
-      },
-      {
-        "tag": "A",
-        "txt": "حکاکی و مارکینگ",
-        "box": "348x22"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "BUTTON",
-        "txt": "درخواست نقشهٔ فنی",
-        "box": "114x27"
-      },
-      {
-        "tag": "A",
-        "txt": "جزئیات محصول",
-        "box": "80x20"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "جزئیات محصول",
-        "box": "80x20"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "122x44"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/product.html?code=ML-001",
-    "viewport": "mobile",
-    "w": 390,
-    "h": 844,
-    "title": "دستگاه فایبر مارکینگ 30 وات | سهند لیزر",
-    "clientW": 390,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 8,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "86x26"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "22x20"
-      },
-      {
-        "tag": "A",
-        "txt": "حکاکی و مارکینگ",
-        "box": "358x22"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "دستگاه حکاکی لیزر UV",
-        "box": "129x23"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "103x37"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/product.html?code=MK-FIBER-GENERIC",
-    "viewport": "desktop",
-    "w": 1440,
-    "h": 900,
-    "title": "دستگاه حکاکی فایبر سهند لیزر | سهند لیزر",
-    "clientW": 1425,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 6,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "91x28"
-      },
-      {
-        "tag": "A",
-        "txt": "همهٔ محصولات",
-        "box": "280x23"
-      },
-      {
-        "tag": "A",
-        "txt": "راهنمای انتخاب",
-        "box": "280x23"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "24x22"
-      },
-      {
-        "tag": "A",
-        "txt": "حکاکی و مارکینگ",
-        "box": "630x22"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "دستگاه فایبر مارکینگ",
-        "box": "192x26"
-      },
-      {
-        "tag": "A",
-        "txt": "جزئیات محصول",
-        "box": "80x20"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "122x44"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/product.html?code=MK-FIBER-GENERIC",
-    "viewport": "tablet",
-    "w": 768,
-    "h": 1024,
-    "title": "دستگاه حکاکی فایبر سهند لیزر | سهند لیزر",
-    "clientW": 768,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 6,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "91x28"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "24x22"
-      },
-      {
-        "tag": "A",
-        "txt": "حکاکی و مارکینگ",
-        "box": "348x22"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "جزئیات محصول",
-        "box": "80x20"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "جزئیات محصول",
-        "box": "80x20"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "122x44"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
-      "themeCss": false
-    },
-    "jsErrors": [],
-    "consoleErrors": []
-  },
-  {
-    "page": "preview-19/product.html?code=MK-FIBER-GENERIC",
-    "viewport": "mobile",
-    "w": 390,
-    "h": 844,
-    "title": "دستگاه حکاکی فایبر سهند لیزر | سهند لیزر",
-    "clientW": 390,
-    "overflowX": 0,
-    "offenders": [],
-    "brokenImgs": [],
-    "emptySrcImgs": 1,
-    "smallImgs": 8,
-    "clippedText": [],
-    "clippedBoxes": 0,
-    "smallTargets": [
-      {
-        "tag": "A",
-        "txt": "031 3132 0012",
-        "box": "86x26"
-      },
-      {
-        "tag": "A",
-        "txt": "خانه",
-        "box": "22x20"
-      },
-      {
-        "tag": "A",
-        "txt": "حکاکی و مارکینگ",
-        "box": "358x22"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "INPUT",
-        "txt": "",
-        "box": "16x16"
-      },
-      {
-        "tag": "A",
-        "txt": "دستگاه حکاکی لیزر UV",
-        "box": "129x23"
-      }
-    ],
-    "hero": {
-      "src": "1:8137/preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg",
-      "nat": "437x153",
-      "box": "103x37"
-    },
-    "theme": {
-      "accent": "#22d3ee",
-      "bgVar": "#10171d",
-      "bodyBg": "rgb(16, 23, 29)",
-      "dataTheme": "dark"
-    },
-    "layer": {
-      "siteExtra": true,
-      "icons": 19,
-      "terms": true,
+      "siteExtra": false,
+      "icons": 0,
+      "terms": false,
       "themeCss": false
     },
     "jsErrors": [],

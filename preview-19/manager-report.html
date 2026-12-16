@@ -21,6 +21,10 @@
     @media(max-width:900px){.hero{grid-template-columns:1fr .7fr;gap:14px}.stats{grid-template-columns:repeat(2,1fr)}.ai-grid{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(2,1fr)}.timeline:before{display:none}}
     @media(max-width:640px){.wrap{width:min(100% - 24px,520px)}.topbar-inner{height:60px}.nav{display:none}.hero{display:block;padding:42px 0 15px;min-height:0}.hero-art{min-height:275px;margin-top:8px}.halo{width:245px;height:245px}.core{width:150px;height:150px}.core span{font-size:36px}.top-date{font-size:9px}.section{padding:28px 0}.section-head{display:block}.section-intro{margin-top:7px}.status-grid,.calc,.decision{grid-template-columns:1fr}.timeline,.roadmap,.ai-grid{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:15px}.stat .num{font-size:27px}.calc-form{gap:9px}.panel{padding:17px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+    /* round-26: keep long code strings and decorative orbs from causing horizontal scroll */
+    code{overflow-wrap:anywhere;word-break:break-word}
+    html{overflow-x:clip}
+    body{overflow-x:clip}
   </style>
 </head>
 <body>
@@ -1002,6 +1006,40 @@
 
     <div class="panel"><h3>۴) راه بازگشت</h3>
       <p>نقشهٔ «مسیر قبلی ← جدید» در <code>assets/repaired/standard-canvas-20261216/rollback-overrides-standard-canvas.json</code> و کل دور در یک کامیت؛ با <code>git revert</code> برمی‌گردد.</p></div>
+  </section>
+<section class="wrap section" id="preview-19-uniform-scale-2026-12-16">
+    <div class="section-head"><div><div class="kicker">PRODUCT IMAGES &middot; 2026-12-16</div><h2>یکسان‌سازی اندازهٔ محصول در تصاویر (ضلع بلند ۱۰۰۰ پیکسل)</h2></div><p class="section-intro">دور قبل همهٔ تصاویر به بوم یکسان ۱۲۰۰×۱۲۰۰ منتقل شدند، ولی اندازهٔ خودِ محصول داخل بوم بین ۵۰۳ تا ۱۱۶۹ پیکسل فرق داشت؛ محصول‌های کوچک ریز و بزرگ‌ها درشت دیده می‌شدند. این دور اندازهٔ محصول را در کل کاتالوگ یکسان می‌کند.</p></div>
+
+    <div class="panel"><h3>۱) مسئله</h3>
+      <ul>
+        <li>کادر محتوای تصاویر (بدون ناحیهٔ لوگو) بین <b>۵۰۳ تا ۱۱۶۹ پیکسل</b> بود؛ میانهٔ ۹۵۱.</li>
+        <li>در نتیجه در شبکهٔ کاتالوگ و «در همین خانواده»، بعضی محصول‌ها خیلی ریز و بعضی چسبیده به لبه دیده می‌شدند.</li>
+      </ul></div>
+
+    <div class="panel"><h3>۲) کاری که انجام شد</h3>
+      <ul>
+        <li>ابزار تازه: <code>tools/uniform-product-scale.mjs</code> — کادر محتوای هر تصویر را پیدا می‌کند (ناحیهٔ لوگو را نادیده می‌گیرد)، آن را می‌برد و ضلع بلندش را به <b>۱۰۰۰ پیکسل</b> می‌رساند (سقف بزرگ‌نمایی ۲٫۰۵×)، وسط بوم سفید ۱۲۰۰×۱۲۰۰ می‌گذارد (حاشیهٔ بالای ۱۳۰ تا با لوگو تلاقی نکند) و <b>لوگو را در ۳۶,۲۶ دوباره مهر می‌زند</b>.</li>
+        <li>هر ۹۷ تصویر محصول بازتولید شد در <code>preview-19/assets/repaired/uniform-scale-20261216/&lt;CODE&gt;.jpg</code>.</li>
+        <li>برای نگه‌داشتن تصمیم قبلی (منوی میانی بدون لوگوی اضافه)، <b>۲۰ نسخهٔ کارتی</b> هم ساخته شد: <code>&lt;CODE&gt;-card.jpg</code> با همان برش و اندازه ولی بدون لوگو (ابزار <code>tools/wire-uniform-card-images.mjs</code>).</li>
+        <li>نگاشت‌های <code>imageOverrides</code> و <code>productCardImageOverrides</code> در <code>preview-19</code> و <code>preview-21..26</code> به‌روزرسانی شدند.</li>
+        <li>توکن cache در ۲۳ فایل HTML از <code>19-image-corrections-20261215d</code> به <code>19-uniform-scale-20261216</code> تغییر کرد تا مرورگرها تصاویر تازه را بگیرند.</li>
+        <li>هیچ فایل قدیمی حذف یا بازنویسی نشد؛ همهٔ تصاویر قبلی سرِ جای خودشان هستند.</li>
+      </ul></div>
+
+    <div class="panel"><h3>۳) راستی‌آزمایی</h3>
+      <table><thead><tr><th>سنجه</th><th>نتیجه</th></tr></thead><tbody>
+        <tr><td>اندازهٔ بوم همهٔ تصاویر محصول</td><td><b>۹۷/۹۷ = ۱۲۰۰×۱۲۰۰</b></td></tr>
+        <tr><td>ضلع بلند محتوا (هدف ۱۰۰۰)</td><td>کمینه ۹۷۶ / میانه ۹۸۸ / بیشینه ۹۹۹ — هیچ انحراف بیش از ۳۰</td></tr>
+        <tr><td>گوشه‌های سفید</td><td>۹۷/۹۷</td></tr>
+        <tr><td>لوگو در بالا-چپ</td><td>۹۷/۹۷</td></tr>
+        <tr><td>تصاویر کارتی بدون لوگو</td><td>۲۰/۲۰</td></tr>
+        <tr><td><code>node tools/verify-uniform-images.mjs</code></td><td>problems: 0</td></tr>
+        <tr><td><code>node tools/_verify-std.mjs</code></td><td>۹۷/۹۷ سالم، ۰ خطا</td></tr>
+        <tr><td><code>node tools/qa-layout.mjs</code></td><td>cutting/welding/marking/cleaning/source/head/consumables/parts + دو صفحهٔ محصول × ۳ ویوپورت → ALL CLEAN</td></tr>
+      </tbody></table></div>
+
+    <div class="panel"><h3>۴) راه بازگشت</h3>
+      <p>با <code>git revert</code> روی دو کامیت این دور (uniform scale و card images) همه‌چیز برمی‌گردد. نقشهٔ «مسیر قبلی ← جدید» در <code>assets/repaired/uniform-scale-20261216/rollback-overrides-uniform-scale.json</code> است. پس از بازگشت، توکن cache را دوباره به <code>19-image-corrections-20261215d</code> برگردانید.</p></div>
   </section>
 </body>
 </html>
