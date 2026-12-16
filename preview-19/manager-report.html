@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-<head>
+<head><link rel="alternate" type="application/rss+xml" title="مقاله‌های فنی سهند لیزر" href="feed.xml">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#080d18">
@@ -801,5 +801,47 @@
 <p>پشتیبان از نقطهٔ 49ea45c شامل ۶۷۷۵ فایل با تطبیق SHA-256. در میان ۱۸۳۵ فایل تصویری خارج از وابستگی‌ها ۲۸۲ گروه یکسان شناسایی شد. ۱۶۲ کپی (۱۸۲۱۰۴۲۰ بایت) به آرشیو منتقل شد: ۲۶ فایل قرنطینهٔ ثبت‌شده و ۱۳۶ فایل محلی بهینه‌سازی. SVGها و موارد مشکوک نگه داشته شدند. راه بازگشت: فایل‌های پوشهٔ archive را با حفظ مسیر به مخزن کپی کنید. مبنای بازگردانی archived.json است، نه فهرست اولیهٔ restore-map.json.</p>
 <p>فردا، ۱۷ دسامبر ۲۰۲۶: ابتدا ۲۵ و ۲۶ را در موبایل و دسکتاپ مقایسه کن. فرم استعلام، مقایسه، تغییر زبان، چاپ، لینک‌های پویا و رنگ دو تم را بررسی کن. تصاویر را با مدل واقعی تطبیق بده. از میان ۷۸ محصول بدون نقشه، دستگاه‌ها را مقدم بدان و فقط با اندازهٔ مستند نقشه بساز. منابع مقاله‌ها، لینک دانلود و موجودی واقعی را پیش از انتشار نهایی کنترل کن. نسخهٔ منتخب را پس از تأیید مالک برای ایندکس آماده کن.</p>
 </section>
+<section class="wrap section" id="preview-19-content-layer-2026-12-16">
+    <div class="section-head"><div><div class="kicker">CONTENT LAYER &middot; 2026-12-16</div><h2>انتقال لایهٔ محتوای فنی و مرجع به پیش‌نمایش ۱۹</h2></div><p class="section-intro">درخواست: «اطلاعاتی که به پیش‌نمایش‌های ۲۲ و ۲۴ اضافه شد را به بقیهٔ پیش‌نمایش‌ها هم اضافه کن». مبنا: پیش‌نمایش ۲۳. این دور فقط افزودنی است و هیچ فایل یا طرحی حذف نشد.</p></div>
+
+    <div class="panel"><h3>۱) چه چیزی منتقل شد</h3>
+      <p>پیش‌نمایش‌های ۲۱ تا ۲۶ از قبل «لایهٔ مشترک» (<code>site-extra.js</code> + <code>growth.css</code>) را داشتند: اطلس/مرجع فنی، واژه‌نامهٔ ۹۹ اصطلاحی، پرسش‌های متداول عمومی و دسته‌ای، نمونه‌کارها، فرایند خرید، استانداردها، برآورد برش، مقالات مرتبط، «تکمیل خط تولید»، دیتاشیت چاپی هر محصول، نوار شناور تماس و اسکیمای غنی. پیش‌نمایش ۱۹ (که خود به‌تنهایی دارای اطلس، نمایشگاه و فیلم‌خانه است) این لایه را نداشت.</p>
+      <p>لایهٔ ۲۳ بایت‌به‌بایت به ۱۹ منتقل شد (<code>preview-19/site-extra.js</code> و <code>preview-19/growth.css</code>). این لایه خودشناس است: پیش‌نمایش را از <code>location.pathname</code> می‌خواند، از <code>window.SAHAND_DATA</code> و <code>#site</code> استفاده می‌کند و رنگ‌ها را از متغیرهای <code>:root</code> می‌گیرد؛ چون پیش‌نمایش ۱۹ همان متغیرها (<code>--bg/--surface/--ink/--muted/--line/--accent</code>) و همان <code>.shell</code> را دارد، بدون بازنویسی تم سازگار شد. بلوک انتهای <code>growth.css</code> («Preview 19 integration») فقط عرض محتوای بخش‌های تزریقی را با شِل خود ۱۹ هم‌تراز می‌کند.</p>
+      <p>در همین دور یک نشتی واقعی در <code>product.html</code> رفع شد: تگ <code>&lt;noscript&gt;</code> بسته نشده بود (در نسخهٔ مخزن هم ناقص بود) و باعث می‌شد هرچه پیش از <code>&lt;/body&gt;</code> بیاید داخل متن خام noscript بیفتد. حالا <code>&lt;/noscript&gt;</code> درست سر جایش است.</p></div>
+
+    <div class="panel"><h3>۲) بخش‌های تزریق‌شده به تفکیک مسیر</h3>
+      <ul>
+        <li><b>خانهٔ ۱۹</b> (۹ بخش): ردیف اعتماد، دانش/علم لیزر، نمونه‌کارها، فرایند خرید، استانداردها، دانلودها، واژه‌نامه، دعوت به مرجع فنی، پرسش‌های متداول.</li>
+        <li><b>کاتالوگ</b> (<code>products.html?cat=…</code>): برآورد برش + عوامل قیمت (فقط cutting/همه)، نمونه‌کارها، فرایند خرید، پرسش‌های متداول دسته‌ای + عمومی، اسکیمای <code>ItemList</code>.</li>
+        <li><b>صفحهٔ محصول</b> (<code>product.html?code=…</code> و <code>products/CODE.html</code>): چک‌لیست آماده‌سازی، تکمیل خط تولید، فرایند خرید، پرسش‌های متداول، دکمه و دیتاشیت چاپی، اسکیمای <code>Product</code>.</li>
+        <li><b>اطلس</b> (<code>atlas.html</code>): اسناد مرجع فنی (فیزیک پرتو، جذب، برش، جوش، حکاکی، تمیزکاری، ایمنی…) + عیب‌یابی + بانک آلارم + واژه‌نامه + اسکیمای <code>TechArticle</code>. این‌ها زیر اطلس تعاملی خود ۱۹ می‌آیند و با آن هم‌پوشانی ندارند.</li>
+        <li><b>مقالات و مقاله</b>: واژه‌نامه + مقالات مرتبط + اسکیمای <code>BlogPosting</code>.</li>
+        <li><b>خدمات/درباره/تماس/دانلود</b>: استانداردها، فرایند خرید، نمونه‌کارها و اسکیمای <code>Service/ContactPage</code>.</li>
+      </ul>
+      <p>علاوه بر آن، <code>navAtlas()</code> در صورت نبود، «اطلس فنی» را به ناوبری اصلی و پاورقی اضافه می‌کند و <code>stickyBar()</code> نوار تماس شناور را در موبایل نشان می‌دهد.</p></div>
+
+    <div class="panel"><h3>۳) فایل‌های مرجع ماشین‌خوان</h3>
+      <p>با همان ابزارهای مشترک برای ۱۹ ساخته شد: <code>preview-19/llms.txt</code> (۲۱٫۷KB)، <code>preview-19/llms-full.txt</code> (۱۰۰٫۵KB)، <code>preview-19/feed.xml</code> (RSS ۲۰ مقاله)، <code>preview-19/sitemap.xml</code> (۱۴۹ نشانی) و یک <code>&lt;link rel="alternate" type="application/rss+xml"&gt;</code> در سر همهٔ صفحات عمومی.</p>
+      <p>دستورها: <code>node tools/build-reference.mjs 19</code> و <code>node tools/seo-launch.mjs sitemap 19</code>. متای <code>noindex,follow</code> دست‌نخورده ماند (پیش‌نمایش است، منتشرشدهٔ نهایی نه).</p></div>
+
+    <div class="panel"><h3>۴) ابزار تازهٔ انتقال (برای بقیهٔ پیش‌نمایش‌ها)</h3>
+      <p><code>tools/link-layer.mjs &lt;preview&gt; [token]</code> — <code>growth.css</code> و <code>site-extra.js</code> را به همهٔ صفحات HTML یک پیش‌نمایش اضافه می‌کند؛ افزودنی و idempotent است، مسیر نسبی با احترام به <code>&lt;base&gt;</code> و عمق پوشه ساخته می‌شود، تگ‌ها پیش از آخرین <code>&lt;/body&gt;</code> درج می‌شوند و صفحهٔ گزارش (<code>manager-report.html</code>) کنار گذاشته می‌شود. اجرای نمونه: <code>node tools/link-layer.mjs 19 19.1.0</code> — ۱۲۷ صفحه، صفر تغییر در اجرای دوم.</p>
+      <p>ترتیب درج: <code>data.js → config.js → app.js → languages.js</code> (در <code>&lt;head&gt;</code>) و سپس <code>site-extra.js</code> با <code>defer</code> در پایان <code>&lt;body&gt;</code>، تا بعد از <code>app.js</code> اجرا شود.</p></div>
+
+    <div class="panel"><h3>۵) راستی‌آزمایی و اعداد</h3>
+      <table><thead><tr><th>ابزار</th><th>دامنه</th><th>نتیجه</th></tr></thead><tbody>
+        <tr><td><code>qa-layout</code></td><td>۸ مسیر × ۳ عرض (۱۴۴۰/۷۶۸/۳۹۰)</td><td>ALL CLEAN — صفر سرریز افقی، صفر تصویر شکسته، صفر خطای JS</td></tr>
+        <tr><td><code>qa-seo</code></td><td>۵ صفحه (خانه، محصول، اطلس، مقالات، کاتالوگ)</td><td>ALL SEO CHECKS CLEAN</td></tr>
+        <tr><td><code>crawl-links</code></td><td>۱۲۸ صفحه، ۲۰۹۵ لینک</td><td>۱ لینک شکستهٔ <b>از قبل موجود</b> در <code>manager-report.html</code> (<code>href="&amp;hellip;"</code> — در نسخهٔ مخزن هم هست)، نامرتبط با این دور</td></tr>
+        <tr><td>سنجش کنتراست</td><td>کلاس‌های <code>gx-*</code></td><td>تم تیره ۸٫۸ تا ۱۶٫۲، تم روشن ۶٫۶۷ تا ۱۳٫۷۷ — بالاتر از AA</td></tr>
+      </tbody></table>
+      <p>بازبینی زندهٔ DOM: خانهٔ ۱۹ → ۹ میزبان تزریقی و ۴۶ آیکون؛ <code>product.html?code=CT-001</code> → <code>prep</code>، <code>complementary</code>، <code>terms</code>، <code>faq</code> + دکمهٔ دیتاشیت؛ <code>products/CT-001.html</code> (صفحهٔ ثابت زیرپوشه) هم همان بخش‌ها را می‌گیرد. صفر خطای جاوااسکریپت.</p></div>
+
+    <div class="panel"><h3>۶) راه بازگشت (Rollback)</h3>
+      <p>کل این دور افزودنی است: <code>preview-19/site-extra.js</code>، <code>preview-19/growth.css</code>، چهار فایل مرجع ماشین‌خوان و دو تگ در هر صفحه. برای بازگشت کامل: <code>git revert</code> همان commit، یا حذف دو تگ <code>growth.css</code>/<code>site-extra.js</code> از صفحات و پاک‌کردن فایل‌های افزوده. هیچ فایل یا تصویر اصلی حذف نشد. تنها تغییر غیرافزودنی، افزودن <code>&lt;/noscript&gt;</code> گم‌شده در <code>product.html</code> است.</p></div>
+
+    <div class="panel"><h3>۷) کارهای باقی‌مانده مرتبط</h3>
+      <p>همین انتقال باید برای پیش‌نمایش‌های ۲، ۳، ۴، ۵، ۶، ۷، ۸، ۹، ۱۰، ۱۱، ۱۲، ۱۳، ۱۴، ۱۶، ۱۷ و ۱۸ هم انجام شود (۲۰ قبلاً انجام شده). پیش از هر پیش‌نمایش، سازگاری <code>#site</code>، <code>.shell</code>، <code>[data-quote]</code> و متغیرهای تم بررسی و در صورت نیاز یک بلوک «integration» کوچک به <code>growth.css</code> آن افزوده شود. جزئیات سایر کارهای باز در <code>NEXT-STEPS.md</code> است.</p></div>
+  </section>
 </body>
 </html>
