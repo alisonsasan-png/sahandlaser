@@ -27,6 +27,8 @@
 | --- | --- | --- |
 | Critical | تصاویر شکسته: ۱۲ تصویر گالری با مسیر `../assets/...` و ۳ تصویر محصول `CC001–CC003` با مسیر نادرست | ✅ رفع شد |
 | Critical | صفحهٔ `catalog-data.html` با متن mojibake (تخریب انکودینگ) | ✅ بازیابی شد |
+| Critical | ۱۴ تصویر محصول که به‌جای دادهٔ باینری، متن base64 ذخیره شده بودند (تصویر خراب در صفحهٔ محصول) | ✅ ترمیم شد |
+| Medium | `js/app.js` پیشوند `../` را به URLهای مطلق تصویر می‌چسباند و باعث ۴۰۴ در کارت‌های «مدل‌های مرتبط» می‌شد | ✅ رفع شد |
 | High | متاتگ‌های SEO ناقص: فقط ۲ صفحه canonical داشتند؛ ۰ صفحه OG/Twitter؛ ۱۲۶ صفحه بدون JSON-LD | ✅ رفع شد |
 | High | توضیحات متا کوتاه/خالی در ۳۸ صفحه | ✅ رفع شد |
 | High | خطای کنسول `favicon.ico 404` در همهٔ صفحات | ✅ رفع شد |
@@ -98,6 +100,7 @@ Lighthouse (headless Chrome) روی سرور محلی، قبل و بعد از ت
 ### Performance (مرحله ۵)
 
 - افزودن `width`/`height` به ۷۸ تصویر محلی (کاهش CLS؛ رفع `unsized-images`).
+- تصاویر سنگین محلی (حداقل ۱۰۰KB) به شکل `<picture>` با نسخهٔ WebP سرو می‌شوند (~۵.۳ مگابایت صرفه‌جویی)؛ ابزار `tools/webpify.mjs` و اسکریپت `npm run assets:webp` (اجرای مجدد بی‌خطر/idempotent).
 - `preconnect`/`dns-prefetch` به `sahandlaser.com` برای تصاویر بیرونی.
 - تصاویر زیر صفحه `loading="lazy"` دارند؛ اسکریپت‌ها با `defer`/آخر بدنه بارگذاری می‌شوند.
 - تصویر Open Graph بهینه (PNG فشرده) و فاویکون سبک (SVG).
@@ -142,7 +145,7 @@ Lighthouse (headless Chrome) روی سرور محلی، قبل و بعد از ت
    زمان اجرا پر می‌شود) و یکسان‌سازی با استاندارد «پس‌زمینهٔ سفید + لوگو».
 3. تصمیم دربارهٔ `catalog-data.html`: صفحه‌ای یتیم و `noindex` که به `common.css`/`theme.css`
    ناموجود در ریشه ارجاع می‌دهد (باید یا CSS آن اضافه شود یا از Production خارج شود).
-4. انتقال تدریجی تصاویر JPG سنگین به WebP برای بهبود بیشتر Performance.
+4. افزودن تصویر محلی برای محصول `CN001` که فعلاً فقط به URL خارجی `sahandlaser.com` ارجاع می‌دهد (تصویر خارجی در دسترس نیست).
 
 ### بازگشت (Rollback)
 
@@ -151,7 +154,8 @@ Lighthouse (headless Chrome) روی سرور محلی، قبل و بعد از ت
   کامیت‌های همین شاخه/PR.
 - هیچ فایل یا تصویری حذف نشده است؛ تمام تغییرات افزایشی و قابل بازگشت‌اند.
 - اسکریپت‌های `tools/*.mjs` ترتیب اجرای دوبارهٔ تغییرات را مستند می‌کنند:
-  `npm run seo && npm run sitemap && npm run assets:paths && npm run assets:size`.
+  `npm run seo && npm run sitemap && npm run assets:paths && npm run assets:size`
+  و `npm run assets:webp && npm run assets:repair`..
 
 ### دستورات تست
 
@@ -159,5 +163,28 @@ Lighthouse (headless Chrome) روی سرور محلی، قبل و بعد از ت
 npm run lint     # بررسی نحوی JS
 npm run build    # گیت کیفیت استاتیک (SEO/a11y/لینک/sitemap)
 npm test         # هر دو
-npm run serve    # سرو محلی روی http://localhost:8080
+npm run assets:webp    # ساخت/به‌روزرسانی نسخهٔ WebP تصاویر سنگین
+npm run assets:repair  # ترمیم تصاویر base64-شدهٔ خراب (idempotent)
+npm run serve          # سرو محلی روی http://localhost:8080
 ```
+
+## مرحله ۹ (تکمیلی) — Performance تصاویر و ترمیم تصاویر خراب
+
+### Performance — نسخهٔ WebP
+
+- ابزار `tools/webpify.mjs` هر `<img>` محلی با حجم ≥۱۰۰KB را داخل `<picture><source type="image/webp">` می‌پیچد و نسخهٔ `.webp` را می‌سازد؛ مرورگر WebP را دانلود می‌کند و در غیر آن به JPEG/PNG اصلی برمی‌گردد.
+- نتیجه: ۳۹ فایل WebP ساخته شد و ۴۲ تصویر در ۳۰ صفحه پیچیده شد (~۵.۳ مگابایت صرفه‌جویی). هیچ فایلی حذف نشد؛ نسخهٔ اصلی به‌عنوان fallback باقی است.
+- اجرای مجدد: `npm run assets:webp` (idempotent).
+
+### ترمیم تصاویر خراب (base64)
+
+- ۱۴ فایل `.jpg` در `assets/images/catalog/` به‌جای دادهٔ باینری، متن base64 (شروع با `/9j/`) ذخیره شده بودند و در مرورگر تصویر خراب نشان می‌دادند.
+- ابزار `tools/repair-b64-images.mjs` آن‌ها را به JPEG واقعی برمی‌گرداند؛ نسخهٔ اصلی زیر `tools/research/backup-b64-images/` بکاپ شده است. اجرای مجدد: `npm run assets:repair`.
+- فهرست ترمیم‌شده: `CL-003`, `CLEAN-GENERIC`, `CN002`, `CN004`, `CN010`, `CP-LENS-RAY`, `CP-LENS-WSX`, `FS001`, `ML-003`, `WL-006`, `WL-007`, `WL-008`, `WL-009`, `WL-010`.
+- علاوه بر آن، `js/app.js` اصلاح شد تا پیشوند مسیر (`../`) فقط به مسیرهای نسبی اضافه شود و URLهای مطلق/`data:` دست‌نخورده بمانند (رفع ۴۰۴ در کارت‌های مدل مرتبط).
+
+### تست‌های این مرحله
+
+- `tools/qa-layout.mjs` روی صفحات اصلاح‌شده: overflow صفر، تصویر شکسته صفر، خطای JS صفر.
+- `npm test` (lint + verify-site): سبز؛ ۱۲۸ صفحه تأیید شد.
+- سرور محلی با `node tools/serve.mjs 8137 .` برای بازبینی بصری.
