@@ -1522,3 +1522,11 @@ Build: node tools/build-25-26.mjs 25 or 26. This overwrites generated pages from
 - New distinct real photos: CN002 (RayTools TRA nozzle, raypek.com), CN004 (single-layer nozzle, fonlandlaser.com), CN010 (TRA nozzle for BM114S, micyjz.com). Same file paths, so no override edits were needed.
 - Verified: all 37 composites pass the white-corner + logo check; `node tools/qa-layout.mjs` over cat=consumables and the CN002/CN010 product pages x 3 viewports -> ALL CLEAN.
 - Rollback: `git revert` this commit; previous image bytes remain in git history.
+
+## 2026-12-16 (round 25) — یکسان‌سازی اندازهٔ تصاویر همهٔ محصولات
+
+- Problem: product images used 7 different canvas sizes (1200x1200 x78, 1254x1254 x7, 1250x1250 x5, 1120x1408 x4, plus 1216x1280 / 1184x1344 / 1664x928), so products appeared at different scales in the catalogue grid.
+- Fix: new tool `tools/normalize-product-canvas.mjs` fits each image onto a 1200x1200 white canvas (aspect preserved; wide images are top-aligned so the existing top-left logo stays in the top-left region). 19 products rewritten as `preview-19/assets/repaired/standard-canvas-20261216/<CODE>.jpg`; overrides updated across preview-19 and 21..26; nothing overwritten or deleted.
+- Result: 97/97 product images are exactly 1200x1200 with white corners and the logo at the top-left (`node tools/_verify-std.mjs` -> 0 failing; size/logo audit -> no deviations).
+- Rollback: `git revert` this commit; previous values in `assets/repaired/standard-canvas-20261216/rollback-overrides-standard-canvas.json`.
+- Note: card/menu images (productCardImageOverrides) are intentionally product-only (no logo) per the earlier request that the mid-menu must show the product itself without an extra logo; all 20 cards are already 1200x1200.

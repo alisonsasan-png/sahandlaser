@@ -971,5 +971,37 @@
     <div class="panel"><h3>۴) راه بازگشت</h3>
       <p>این دور هم کامیت مستقل دارد؛ <code>git revert</code> آن را برمی‌گرداند و مسیر همهٔ overrideها تغییر نکرده است. تصاویر قبلی این سه محصول در تاریخچهٔ گیت موجودند.</p></div>
   </section>
+<section class="wrap section" id="preview-19-uniform-canvas-2026-12-16">
+    <div class="section-head"><div><div class="kicker">PRODUCT IMAGES &middot; 2026-12-16</div><h2>یک‌اندازه‌سازی تصاویر: همه روی بومِ ۱۲۰۰×۱۲۰۰</h2></div><p class="section-intro">در گرید کاتالوگ، تصاویری با بوم‌های مختلف (۱۲۵۴×۱۲۵۴، ۱۲۵۰×۱۲۵۰، ۱۱۲۰×۱۴۰۸، ۱۶۶۴×۹۲۸ و …) باعث می‌شد اندازهٔ دیده‌شدن محصول‌ها فرق کند. همه به یک بومِ واحد منتقل شدند.</p></div>
+
+    <div class="panel"><h3>۱) قبل از اصلاح</h3>
+      <table><thead><tr><th>بوم</th><th>تعداد</th></tr></thead><tbody>
+        <tr><td dir="ltr">1200×1200</td><td>۷۸</td></tr>
+        <tr><td dir="ltr">1254×1254</td><td>۷</td></tr>
+        <tr><td dir="ltr">1250×1250</td><td>۵</td></tr>
+        <tr><td dir="ltr">1120×1408</td><td>۴</td></tr>
+        <tr><td dir="ltr">1216×1280 / 1184×1344 / 1664×928</td><td>۳</td></tr>
+      </tbody></table></div>
+
+    <div class="panel"><h3>۲) کاری که انجام شد</h3>
+      <ul>
+        <li>یک ابزار تازه: <code>tools/normalize-product-canvas.mjs</code> — تصویر فعلی هر محصول را می‌گیرد و آن را روی بومِ سفیدِ <b>۱۲۰۰×۱۲۰۰</b> می‌نشاند (نسبت تصویر حفظ می‌شود).</li>
+        <li>تصاویر پهن (مثل <code>CT-012</code> با ۱۶۶۴×۹۲۸) بالاجین می‌شوند تا ارمِ موجودِ بالای تصویر در همان ناحیهٔ بالا-چپِ بومِ تازه باقی بماند.</li>
+        <li>۱۹ محصولِ دارای بومِ ناهمگون اصلاح شدند و فایل‌های جدید در <code>assets/repaired/standard-canvas-20261216/</code> قرار گرفتند (هیچ فایل قدیمی حذف یا بازنویسی نشد).</li>
+        <li>ورودی‌های <code>imageOverrides</code> و <code>productCardImageOverrides</code> در <code>preview-19</code> و <code>preview-21..26</code> به فایل‌های تازه اشاره می‌کنند.</li>
+      </ul></div>
+
+    <div class="panel"><h3>۳) راستی‌آزمایی</h3>
+      <table><thead><tr><th>سنجه</th><th>نتیجه</th></tr></thead><tbody>
+        <tr><td>اندازهٔ بومِ همهٔ تصاویر محصولات</td><td><b>۹۷/۹۷ = ۱۲۰۰×۱۲۰۰</b></td></tr>
+        <tr><td>گوشه‌های سفید</td><td>۹۷/۹۷ (کمینهٔ روشنایی گوشه ≥ ۲۵۰)</td></tr>
+        <tr><td>ارم در بالا-چپ</td><td>۹۷/۹۷</td></tr>
+        <tr><td><code>node tools/_verify-std.mjs</code></td><td>۹۷/۹۷ سالم، ۰ خطا</td></tr>
+        <tr><td><code>node tools/qa-layout.mjs</code></td><td>۴ صفحه × ۳ عرض → ALL CLEAN</td></tr>
+      </tbody></table></div>
+
+    <div class="panel"><h3>۴) راه بازگشت</h3>
+      <p>نقشهٔ «مسیر قبلی ← جدید» در <code>assets/repaired/standard-canvas-20261216/rollback-overrides-standard-canvas.json</code> و کل دور در یک کامیت؛ با <code>git revert</code> برمی‌گردد.</p></div>
+  </section>
 </body>
 </html>
