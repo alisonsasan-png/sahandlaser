@@ -156,6 +156,7 @@ function buildBlock(posix, s) {
     MARK,
     `<link rel="canonical" href="${esc(url)}">`,
     `<link rel="icon" type="image/svg+xml" href="${depth}assets/favicon.svg">`,
+    `<meta name="referrer" content="strict-origin-when-cross-origin">`,
     `<link rel="preconnect" href="https://sahandlaser.com" crossorigin>`,
     `<link rel="dns-prefetch" href="https://sahandlaser.com">`,
     robotsMeta,

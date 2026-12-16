@@ -12,7 +12,8 @@
     "seo": "node tools/seo-enhance.mjs",
     "assets:og": "node tools/og-cover.mjs",
     "assets:size": "node tools/img-size.mjs",
-    "assets:paths": "node tools/fix-broken-paths.mjs"
+    "assets:paths": "node tools/fix-broken-paths.mjs",
+    "security": "node tools/harden-security.mjs"
   },
   "engines": {
     "node": ">=18"

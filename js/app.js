@@ -1,4 +1,17 @@
 (function(){
+  // Image fallback: markup uses data-fallback instead of inline onerror (CSP-friendlier).
+  function applyFallback(img){
+    if(!img || img.tagName!=='IMG' || !img.dataset || !img.dataset.fallback) return;
+    if(img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied='1';
+    img.src=img.dataset.fallback;
+  }
+  document.addEventListener('error', function(e){ applyFallback(e.target); }, true);
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('img[data-fallback]').forEach(function(img){
+      if(img.complete && img.naturalWidth===0) applyFallback(img);
+    });
+  });
   // Inline quote modal for product pages.
   document.querySelectorAll('a.btn-primary[href*="contact.html?p="]').forEach(function(trigger){
     trigger.addEventListener('click', function(e){
