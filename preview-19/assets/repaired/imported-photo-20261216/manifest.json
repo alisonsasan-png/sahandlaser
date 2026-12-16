@@ -1,9 +1,156 @@
 {
-  "generatedAt": "2026-12-16T10:39:48.816Z",
+  "generatedAt": "2026-12-16T10:44:43.146Z",
+  "note": "standardized imported-part photos: white 1200x1200 canvas + Sahand logo top-left",
   "items": [
     {
-      "code": "CP-LENS-BLT",
-      "status": "not-found"
+      "code": "CH-HANLI-12000",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CH-HANLI-12000.jpg",
+      "origin": "archive:Hanli HL-12000 - CH-HANLI-12000.jpg"
+    },
+    {
+      "code": "CH-HANLI-6000",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CH-HANLI-6000.jpg",
+      "origin": "archive:Hanli HL-6000 - CH-HANLI-6000.jpg"
+    },
+    {
+      "code": "CH-S&A-12000",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CH-S&A-12000.jpg",
+      "origin": "web:https://shopcdnpro.grainajz.com/category/356725/1955/75127d64b767ddbed9ad0daa70dfb54c/CWFL-12000.png"
+    },
+    {
+      "code": "CH-S&A-20000",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CH-S&A-20000.jpg",
+      "origin": "web:https://industrial-fan.com/image/cache/catalog/chiller/laser/cwfl-20000-800x800.png"
+    },
+    {
+      "code": "CH-S&A-6000",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CH-S&A-6000.jpg",
+      "origin": "web:https://shopcdnpro.grainajz.com/category/356725/1955/373180c3d05bf71420f6a225de33b452/CWFL-6000.png"
+    },
+    {
+      "code": "CL-003",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CL-003.jpg",
+      "origin": "archive:CL-003-decoded-v1.jpg"
+    },
+    {
+      "code": "CN002",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CN002.jpg",
+      "origin": "archive:CN002-decoded-v1.jpg"
+    },
+    {
+      "code": "CN004",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CN004.jpg",
+      "origin": "archive:CN004-decoded-v1.jpg"
+    },
+    {
+      "code": "CN010",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CN010.jpg",
+      "origin": "archive:CN010-decoded-v1.jpg"
+    },
+    {
+      "code": "CP-LENS-RAY",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CP-LENS-RAY.jpg",
+      "origin": "archive:CP-LENS-RAY-decoded-v1.jpg"
+    },
+    {
+      "code": "CP-LENS-WSX",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CP-LENS-WSX.jpg",
+      "origin": "archive:CP-LENS-WSX-decoded-v1.jpg"
+    },
+    {
+      "code": "CP-RAY-BM110",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CP-RAY-BM110.jpg",
+      "origin": "web:https://raysoar.cn/wp-content/uploads/2022/12/raytools-laser-cutting-head-bm110-6-768x768.jpg"
+    },
+    {
+      "code": "CP-RAY-BM114E",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CP-RAY-BM114E.jpg",
+      "origin": "web:https://5.imimg.com/data5/SELLER/Default/2023/10/353608027/PC/LI/XE/113332112/raytools-bm114e-ethercat-smart-laser-cutting-head-1000x1000.jpg"
+    },
+    {
+      "code": "CP-RAY-BM115E",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CP-RAY-BM115E.jpg",
+      "origin": "web:https://5.imimg.com/data5/GLADMIN/Default/2022/4/HD/JJ/CD/92863266/raytool-cutting-head-bm115e-1000x1000.jpg"
+    },
+    {
+      "code": "CP-RAY-BM116E",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CP-RAY-BM116E.jpg",
+      "origin": "web:https://product.hstatic.net/1000180878/product/bm116_raytools_cutting_head_28bb1d370ce841898f2c23f4da069b18_master.jpg"
+    },
+    {
+      "code": "CP-RAY-BT220",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CP-RAY-BT220.jpg",
+      "origin": "web:https://raysoar.cn/wp-content/uploads/2024/07/bt220-15-600x600.png"
+    },
+    {
+      "code": "CP-RAY-BT240",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CP-RAY-BT240.jpg",
+      "origin": "web:https://raysoar.cn/wp-content/uploads/2022/12/raytools-laser-cutting-head-bt240-3.jpg"
+    },
+    {
+      "code": "CP-SMC-ITV1050",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CP-SMC-ITV1050.jpg",
+      "origin": "web:https://wowelectricals.com/wp-content/uploads/2024/08/SMC-ITV1050-31F2BN3.jpg"
+    },
+    {
+      "code": "CP-SMC-ITV2050",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CP-SMC-ITV2050.jpg",
+      "origin": "web:https://www.nexinstrument.com/assets/images/smc series itv2000.jpg"
+    },
+    {
+      "code": "CP-TRA",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CP-TRA.jpg",
+      "origin": "web:https://raysoar.cn/wp-content/uploads/2023/11/TRA-120800100B.png"
+    },
+    {
+      "code": "CTRL-FSCUT2000C",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CTRL-FSCUT2000C.jpg",
+      "origin": "web:https://hl-yeah.com/wp-content/uploads/2023/06/%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F%E5%A5%97%E8%A3%85-FSCUT2000C-BMC1604-_01.jpg"
+    },
+    {
+      "code": "CTRL-FSCUT2000E",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CTRL-FSCUT2000E.jpg",
+      "origin": "web:https://5.imimg.com/data5/SELLER/Default/2026/4/603043403/OI/FM/TH/2009427/cypcut-laser-controller-fscut2000e-blt310-1000x1000.jpg"
+    },
+    {
+      "code": "CTRL-FSCUT4000E",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/CTRL-FSCUT4000E.jpg",
+      "origin": "web:https://raysoar.cn/wp-content/uploads/2024/04/fscut4000e-600x600.png"
+    },
+    {
+      "code": "FS001",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/FS001.jpg",
+      "origin": "archive:FS001-decoded-v1.jpg"
+    },
+    {
+      "code": "ML-003",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/ML-003.jpg",
+      "origin": "archive:ML-003-decoded-v1.jpg"
     },
     {
       "code": "ML-006",
@@ -22,6 +169,64 @@
       "status": "ok",
       "file": "preview-19/assets/repaired/imported-photo-20261216/ML-008.jpg",
       "origin": "web:https://www.mactron-tech.com/wp-content/uploads/sites/6/2017/09/mopa-fiber-laser-marking-machine-system-20w.jpg"
+    },
+    {
+      "code": "SRC-RAY-C3000S",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/SRC-RAY-C3000S.jpg",
+      "origin": "web:https://raysoar.cn/wp-content/uploads/2022/12/rfl-c3000s-690x1024.png"
+    },
+    {
+      "code": "SRC-RAY-C4000S",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/SRC-RAY-C4000S.jpg",
+      "origin": "web:https://www.yupeclaser.eu/wp-content/uploads/2024/07/Single-Module-CW-Fiber-Lasers-C4000S-CE-Product-Details-3.webp"
+    },
+    {
+      "code": "SRC-RAY-C6000S",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/SRC-RAY-C6000S.jpg",
+      "origin": "web:https://shopcdnalpha.grainajz.com/category/356725/1955/90b0c99a2e2846a01e2371a0b3f47381/RFL-C6000S-CE.jpg"
+    },
+    {
+      "code": "SRC-RAY-QCW150",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/SRC-RAY-QCW150.jpg",
+      "origin": "web:https://iororwxhnkmlll5p.leadongcdn.com/cloud/ljBplKkrlnSRjjorinjpio/RFL-QCW1500-800-800.png"
+    },
+    {
+      "code": "WL-006",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/WL-006.jpg",
+      "origin": "archive:WL-006-decoded-v1.jpg"
+    },
+    {
+      "code": "WL-007",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/WL-007.jpg",
+      "origin": "archive:WL-007-decoded-v1.jpg"
+    },
+    {
+      "code": "WL-008",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/WL-008.jpg",
+      "origin": "archive:WL-008-decoded-v1.jpg"
+    },
+    {
+      "code": "WL-009",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/WL-009.jpg",
+      "origin": "archive:WL-009-decoded-v1.jpg"
+    },
+    {
+      "code": "WL-010",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/WL-010.jpg",
+      "origin": "archive:WL-010-decoded-v1.jpg"
+    },
+    {
+      "code": "CP-LENS-BLT",
+      "status": "not-found"
     },
     {
       "code": "MK-FIBER-GENERIC",

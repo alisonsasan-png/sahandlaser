@@ -877,5 +877,72 @@
     <div class="panel"><h3>۴) راه بازگشت (Rollback)</h3>
       <p>همهٔ تغییرها افزودنی/بازنویسیِ همان فایل‌های ردیابی‌شده‌اند: <code>git revert 872f153</code> کل دور را برمی‌گرداند. هیچ فایل یا عکسی حذف نشد؛ دو فایل جدید فقط اضافه شده‌اند.</p></div>
   </section>
+<section class="wrap section" id="preview-19-imported-parts-photos-2026-12-16">
+    <div class="section-head"><div><div class="kicker">IMPORTED PARTS &middot; 2026-12-16</div><h2>عکس واقعی برای قطعات وارداتی: پس‌زمینه سفید + ارم سهند لیزر (بالا-چپ)</h2></div><p class="section-intro">درخواست: «دستگاه‌ها اختصاصی‌اند ولی قطعات وارداتی‌اند؛ محصولاتی که عکس ندارند را از اینترنت پیدا کن، پس‌زمینه را سفید کن و ارم سهند لیزر بالا-چپ باشد.»</p></div>
+
+    <div class="panel"><h3>۱) کاری که انجام شد</h3>
+      <ul>
+        <li>یک پایپ‌لاین بازاستفاده‌پذیر ساخته شد: <code>tools/fetch-product-photos.mjs</code> — برای هر محصول، اول آرشیو خود مخزن (عکس هم‌نام) و در غیر آن جست‌وجوی تصویر وب را بررسی می‌کند، هر نامزد را اعتبارسنجی می‌کند (قابل‌رمزگشایی، حداقل اندازه، نسبت‌ابعاد معقول، حاشیهٔ روشن) و در نهایت یک کارت <b>۱۲۰۰×۱۲۰۰ با پس‌زمینهٔ سفید و ارم بالا-چپ</b> می‌سازد.</li>
+        <li>ارم در مختصات <code>x=36, y=26</code> با عرض ۲۰۰ پیکسل قرار می‌گیرد (بدون نوشتهٔ دیگر روی تصویر). منبع ارم: <code>preview-19/assets/logo-sahand-red.jpg</code>.</li>
+        <li><b>37 محصول</b> با عکس استاندارد ساخته شد: 16 مورد از آرشیو مخزن و 21 مورد از وب.</li>
+        <li>اتصال <code>imageOverrides</code> و <code>productCardImageOverrides</code> در <code>preview-19/app.js</code> و <code>preview-21..26/app.js</code> به فایل‌های جدید به‌روزرسانی شد (اسکریپت <code>tools/wire-imported-photos.mjs</code>).</li>
+        <li>اصلاح جانبی مهم: <code>ML-007</code> قبلاً کارتِ خالی داشت؛ علت، دادهٔ PNG خرابِ درون SVG بود. اکنون عکس واقعی ثبت شد.</li>
+        <li>هیچ فایل قبلی حذف نشد؛ مقادیر پیشین همهٔ overrideها در <code>rollback-overrides-20261216.json</code> ثبت شده است.</li>
+      </ul></div>
+
+    <div class="panel"><h3>۲) فهرست محصولات اصلاح‌شده</h3>
+      <table><thead><tr><th>کد</th><th>منبع</th><th>مبدأ</th></tr></thead><tbody>
+        <tr><td dir="ltr"><code>CH-HANLI-12000</code></td><td>آرشیو</td><td dir="ltr">آرشیو مخزن</td></tr>
+        <tr><td dir="ltr"><code>CH-HANLI-6000</code></td><td>آرشیو</td><td dir="ltr">آرشیو مخزن</td></tr>
+        <tr><td dir="ltr"><code>CH-S&A-12000</code></td><td>وب</td><td dir="ltr">shopcdnpro.grainajz.com</td></tr>
+        <tr><td dir="ltr"><code>CH-S&A-20000</code></td><td>وب</td><td dir="ltr">industrial-fan.com</td></tr>
+        <tr><td dir="ltr"><code>CH-S&A-6000</code></td><td>وب</td><td dir="ltr">shopcdnpro.grainajz.com</td></tr>
+        <tr><td dir="ltr"><code>CL-003</code></td><td>آرشیو</td><td dir="ltr">آرشیو مخزن</td></tr>
+        <tr><td dir="ltr"><code>CN002</code></td><td>آرشیو</td><td dir="ltr">آرشیو مخزن</td></tr>
+        <tr><td dir="ltr"><code>CN004</code></td><td>آرشیو</td><td dir="ltr">آرشیو مخزن</td></tr>
+        <tr><td dir="ltr"><code>CN010</code></td><td>آرشیو</td><td dir="ltr">آرشیو مخزن</td></tr>
+        <tr><td dir="ltr"><code>CP-LENS-RAY</code></td><td>آرشیو</td><td dir="ltr">آرشیو مخزن</td></tr>
+        <tr><td dir="ltr"><code>CP-LENS-WSX</code></td><td>آرشیو</td><td dir="ltr">آرشیو مخزن</td></tr>
+        <tr><td dir="ltr"><code>CP-RAY-BM110</code></td><td>وب</td><td dir="ltr">raysoar.cn</td></tr>
+        <tr><td dir="ltr"><code>CP-RAY-BM114E</code></td><td>وب</td><td dir="ltr">5.imimg.com</td></tr>
+        <tr><td dir="ltr"><code>CP-RAY-BM115E</code></td><td>وب</td><td dir="ltr">5.imimg.com</td></tr>
+        <tr><td dir="ltr"><code>CP-RAY-BM116E</code></td><td>وب</td><td dir="ltr">product.hstatic.net</td></tr>
+        <tr><td dir="ltr"><code>CP-RAY-BT220</code></td><td>وب</td><td dir="ltr">raysoar.cn</td></tr>
+        <tr><td dir="ltr"><code>CP-RAY-BT240</code></td><td>وب</td><td dir="ltr">raysoar.cn</td></tr>
+        <tr><td dir="ltr"><code>CP-SMC-ITV1050</code></td><td>وب</td><td dir="ltr">wowelectricals.com</td></tr>
+        <tr><td dir="ltr"><code>CP-SMC-ITV2050</code></td><td>وب</td><td dir="ltr">nexinstrument.com</td></tr>
+        <tr><td dir="ltr"><code>CP-TRA</code></td><td>وب</td><td dir="ltr">raysoar.cn</td></tr>
+        <tr><td dir="ltr"><code>CTRL-FSCUT2000C</code></td><td>وب</td><td dir="ltr">hl-yeah.com</td></tr>
+        <tr><td dir="ltr"><code>CTRL-FSCUT2000E</code></td><td>وب</td><td dir="ltr">5.imimg.com</td></tr>
+        <tr><td dir="ltr"><code>CTRL-FSCUT4000E</code></td><td>وب</td><td dir="ltr">raysoar.cn</td></tr>
+        <tr><td dir="ltr"><code>FS001</code></td><td>آرشیو</td><td dir="ltr">آرشیو مخزن</td></tr>
+        <tr><td dir="ltr"><code>ML-003</code></td><td>آرشیو</td><td dir="ltr">آرشیو مخزن</td></tr>
+        <tr><td dir="ltr"><code>ML-006</code></td><td>وب</td><td dir="ltr">kasulaser.com</td></tr>
+        <tr><td dir="ltr"><code>ML-007</code></td><td>آرشیو</td><td dir="ltr">آرشیو مخزن</td></tr>
+        <tr><td dir="ltr"><code>ML-008</code></td><td>وب</td><td dir="ltr">mactron-tech.com</td></tr>
+        <tr><td dir="ltr"><code>SRC-RAY-C3000S</code></td><td>وب</td><td dir="ltr">raysoar.cn</td></tr>
+        <tr><td dir="ltr"><code>SRC-RAY-C4000S</code></td><td>وب</td><td dir="ltr">yupeclaser.eu</td></tr>
+        <tr><td dir="ltr"><code>SRC-RAY-C6000S</code></td><td>وب</td><td dir="ltr">shopcdnalpha.grainajz.com</td></tr>
+        <tr><td dir="ltr"><code>SRC-RAY-QCW150</code></td><td>وب</td><td dir="ltr">iororwxhnkmlll5p.leadongcdn.com</td></tr>
+        <tr><td dir="ltr"><code>WL-006</code></td><td>آرشیو</td><td dir="ltr">آرشیو مخزن</td></tr>
+        <tr><td dir="ltr"><code>WL-007</code></td><td>آرشیو</td><td dir="ltr">آرشیو مخزن</td></tr>
+        <tr><td dir="ltr"><code>WL-008</code></td><td>آرشیو</td><td dir="ltr">آرشیو مخزن</td></tr>
+        <tr><td dir="ltr"><code>WL-009</code></td><td>آرشیو</td><td dir="ltr">آرشیو مخزن</td></tr>
+        <tr><td dir="ltr"><code>WL-010</code></td><td>آرشیو</td><td dir="ltr">آرشیو مخزن</td></tr>
+      </tbody></table></div>
+
+    <div class="panel"><h3>۳) راستی‌آزمایی</h3>
+      <table><thead><tr><th>سنجه</th><th>دامنه</th><th>نتیجه</th></tr></thead><tbody>
+        <tr><td>تصویر استاندارد ساخته‌شده</td><td>37 فایل ۱۲۰۰×۱۲۰۰</td><td>گوشه‌ها سفید (۲۵۵)، ارم در ناحیهٔ بالا-چپ، محتوای محصول موجود</td></tr>
+        <tr><td>رندر کل کاتالوگ</td><td>۹۷ محصول — <code>node tools/_verify-std.mjs</code></td><td>۹۷/۹۷ سالم، ۰ خطا</td></tr>
+        <tr><td><code>node tools/qa-layout.mjs</code></td><td>۷ صفحه × ۳ عرض نمایش</td><td>ALL CLEAN — صفر سرریز، صفر تصویر شکسته، صفر خطای JS</td></tr>
+      </tbody></table></div>
+
+    <div class="panel"><h3>۴) راه بازگشت (Rollback)</h3>
+      <p>کل این دور با یک کامیت ثبت شده است؛ <code>git revert &lt;commit&gt;</code> کافی است. علاوه بر این، نگاشت دقیق «مسیر قبلی ← مسیر جدید» در <code>preview-19/assets/repaired/imported-photo-20261216/rollback-overrides-20261216.json</code> نگهداری می‌شود تا هر محصول به‌صورت تکی هم قابل برگشت باشد.</p></div>
+
+    <div class="panel"><h3>۵) باقی‌مانده</h3>
+      <p>دو مورد که منبع تمیزی پیدا نشد و دست‌نخورده ماندند: <code>CP-LENS-BLT</code> (محافظ لنز برند BLT) و <code>MK-FIBER-GENERIC</code>. برای این‌ها می‌توان از کاتالوگ محلی روی دسکتاپ یا عکس ارسالی شما استفاده کرد.</p></div>
+  </section>
 </body>
 </html>

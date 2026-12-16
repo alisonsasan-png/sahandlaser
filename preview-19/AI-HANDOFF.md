@@ -1504,3 +1504,13 @@ Build: node tools/build-25-26.mjs 25 or 26. This overwrites generated pages from
 - Fix: inlined 98 external refs across 50 SVGs as `data:` URIs (recursive-safe, one level only; refs were png/jpg/webp). Same fix for `preview-19/assets/product-main/ML-005-dimensions.svg`. Standardized `CT-002` and `CT-005` (white bg + logo) as `assets/repaired/standardized-20261216/CT-00{2,5}.svg` and added `imageOverrides` entries in `preview-19/app.js` and `preview-21..26/app.js`. No files deleted; legacy `logo-standardized/*` duplicates left untouched.
 - Verified: 97/97 product images render with white background + logo (canvas pixel sampling, `tools/_verify-std.mjs`); 0 blank, 0 missing logo. `qa-layout` 4 pages x 3 viewports ALL CLEAN. Live GitHub Pages samples confirmed (CN011 20.9%, CL-001 56.3% content + logo).
 - Rollback: `git revert 872f153` (fully tracked; only two new files added).
+
+## 2026-12-16 (round 23) — عکس واقعی قطعات وارداتی (پس‌زمینه سفید + ارم)
+
+- Request: «قطعات و اینا وارداتی‌اند؛ محصولاتی که عکس ندارند را در اینترنت پیدا کن، پس‌زمینه را سفید کن و ارم سهند لیزر بالا-چپ باشد.»
+- Built a reusable pipeline: `tools/fetch-product-photos.mjs` (repo-archive first, then Bing image search; validates decodable/size/aspect/white-surround; composes 1200x1200 white card + Sahand logo at x=36,y=26). Wiring done by `tools/wire-imported-photos.mjs` (preview-19 bare path, preview-21..26 `../preview-19/` prefix).
+- Standardized 37 products (16 from the repo archive, 21 from the web) into `preview-19/assets/repaired/imported-photo-20261216/<CODE>.jpg`: S&A/Hanli chillers (6000/12000/20000 + 6000/12000), SMC ITV1050/2050, Raycus C3000S/C4000S/C6000S/QCW150, RayTools BM110/BM114E/BM115E/BM116E/BT220/BT240, FSCUT2000C/2000E/4000E, TRA, lens protectors, nozzles CN002/004/010, FS001, ML-003/006/007/008, CL-003, WL-006..010.
+- Also fixed a real bug: ML-007 rendered a blank card because its SVG embedded a corrupt PNG; it now uses a real photo.
+- Previous override values recorded in `preview-19/assets/repaired/imported-photo-20261216/rollback-overrides-20261216.json`; nothing deleted. Whole round reverts with `git revert <commit>`.
+- Verified: 97/97 product images render white bg + logo (`node tools/_verify-std.mjs` — 0 failing); `node tools/qa-layout.mjs` over 7 pages x 3 viewports ALL CLEAN.
+- Not done (no clean source found): `CP-LENS-BLT`, `MK-FIBER-GENERIC`.
