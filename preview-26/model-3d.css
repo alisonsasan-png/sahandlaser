@@ -1,0 +1,175 @@
+/* ---------------------------------------------------------------------------
+ * Preview 26 — interactive 3D machine viewer
+ * ------------------------------------------------------------------------- */
+
+.model3d-section .model3d-lead {
+  max-width: 68ch;
+  color: var(--muted, #9aabc2);
+  line-height: 1.9;
+}
+
+.model3d-frame {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 1.1rem 0 .9rem;
+  border: 1px solid rgba(120, 160, 200, .28);
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #eef3f9 0%, #dde6f0 100%);
+  box-shadow: 0 24px 60px rgba(4, 10, 20, .28), inset 0 1px 0 rgba(255, 255, 255, .6);
+  aspect-ratio: 16 / 10;
+}
+
+[data-theme="dark"] .model3d-frame {
+  background: linear-gradient(180deg, #131c2b 0%, #0b1220 100%);
+  border-color: rgba(98, 226, 229, .22);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+.model3d-canvas,
+.model3d-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+  cursor: grab;
+}
+.model3d-canvas canvas:active { cursor: grabbing; }
+
+.model3d-toolbar {
+  position: absolute;
+  inset-inline-start: 12px;
+  inset-block-start: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  z-index: 3;
+  max-width: calc(100% - 24px);
+}
+
+.model3d-btn {
+  appearance: none;
+  border: 1px solid rgba(70, 110, 150, .35);
+  background: rgba(255, 255, 255, .82);
+  color: #16233a;
+  font: inherit;
+  font-size: .74rem;
+  line-height: 1;
+  padding: .5rem .62rem;
+  border-radius: 11px;
+  min-height: 34px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.model3d-btn:hover { background: #fff; border-color: #ff4859; }
+.model3d-btn[aria-pressed="true"] {
+  background: #ff4859;
+  border-color: #ff4859;
+  color: #fff;
+}
+.model3d-btn:focus-visible { outline: 3px solid #62e2e5; outline-offset: 2px; }
+
+[data-theme="dark"] .model3d-btn {
+  background: rgba(18, 28, 44, .82);
+  border-color: rgba(120, 170, 220, .35);
+  color: #dfeaf7;
+}
+[data-theme="dark"] .model3d-btn:hover { background: rgba(28, 44, 66, .95); border-color: #ff4859; }
+
+.model3d-badge {
+  position: absolute;
+  inset-inline-end: 12px;
+  inset-block-start: 12px;
+  z-index: 3;
+  background: rgba(255, 255, 255, .86);
+  color: #16233a;
+  border: 1px solid rgba(70, 110, 150, .3);
+  border-radius: 11px;
+  padding: .5rem .66rem;
+  font-size: .72rem;
+  line-height: 1.7;
+  text-align: start;
+  max-width: 46%;
+}
+[data-theme="dark"] .model3d-badge {
+  background: rgba(14, 22, 36, .86);
+  color: #dfeaf7;
+  border-color: rgba(120, 170, 220, .3);
+}
+.model3d-badge b { color: #ff4859; font-weight: 700; }
+
+.model3d-hint {
+  position: absolute;
+  inset-inline-start: 12px;
+  inset-block-end: 10px;
+  z-index: 3;
+  font-size: .7rem;
+  color: #3f556f;
+  background: rgba(255, 255, 255, .7);
+  border-radius: 9px;
+  padding: .35rem .55rem;
+}
+[data-theme="dark"] .model3d-hint { color: #a9bdd6; background: rgba(10, 18, 30, .7); }
+
+.model3d-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  font-size: .85rem;
+  color: #3f556f;
+  background: inherit;
+}
+[data-theme="dark"] .model3d-loading { color: #a9bdd6; }
+.model3d-frame.is-ready .model3d-loading { display: none; }
+
+.model3d-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1.5rem;
+  z-index: 4;
+  color: #3f556f;
+  font-size: .85rem;
+}
+
+.model3d-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .9rem;
+  list-style: none;
+  padding: 0;
+  margin: .6rem 0 0;
+  font-size: .74rem;
+  color: var(--muted, #9aabc2);
+}
+.model3d-legend li { display: flex; align-items: center; gap: .35rem; }
+.model3d-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.model3d-note {
+  margin-top: .55rem;
+  font-size: .72rem;
+  color: var(--muted, #9aabc2);
+}
+
+@media (max-width: 700px) {
+  .model3d-frame { aspect-ratio: 1 / 1; border-radius: 16px; }
+  .model3d-badge { max-width: 60%; font-size: .66rem; padding: .4rem .5rem; }
+  .model3d-btn { font-size: .68rem; min-height: 32px; padding: .45rem .5rem; }
+  .model3d-hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .model3d-btn { transition: none; }
+}

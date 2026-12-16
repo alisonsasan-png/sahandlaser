@@ -1290,18 +1290,34 @@
     parts: ["source", "head", "consumables"],
     consumables: ["source", "head", "parts"],
   };
-
+  const rootPrefix = () => {
+    const p = location.pathname.replace(PREVIEW_ROOT_RE, "");
+    return "../".repeat((p.match(/\//g) || []).length);
+  };
 
   function complementaryProducts() {
     const p = currentProduct();
     if (!p) return "";
     const all = productList();
-    const picks = (COMPLEMENT[p.cat] || []).filter(key => all.some(item => item.cat === key));
+    const idx = all.indexOf(p);
+    if (idx < 0) return "";
+    const picks = [];
+    (COMPLEMENT[p.cat] || []).slice(0, 3).forEach((c, ci) => {
+      const list = all.filter((x) => x.cat === c && x.code !== p.code);
+      if (list.length) picks.push(list[(idx + ci * 3) % list.length]);
+    });
+    const same = all.filter((x) => x.cat === p.cat && x.code !== p.code);
+    if (same.length) picks.push(same[(idx + 2) % same.length]);
     if (!picks.length) return "";
+    const rel = rootPrefix();
     return `<section class="gx-section gx-related" data-gx="complementary"><div class="shell">
-      ${heading("BUILD THE LINE", "تکمیل خط تولید", "برای بررسی سازگاری، مدل و توان دستگاه را با کارشناس تطبیق دهید.", "layers")}
+      ${heading("BUILD THE LINE", "تکمیل خط تولید", "اجزای مکمل و مدل‌های جایگزین همین دستگاه؛ انتخاب نهایی پس از بررسی فنی انجام می‌شود.", "layers")}
       <div class="gx-related-grid">${picks
-        .map(key => '<a class="gx-doc" href="products.html?cat='+key+'"><b>'+esc(cats[key].name)+'</b><span>بررسی خانوادهٔ محصولات</span></a>')
+        .map((x) => {
+          const label = (cats[x.cat] && cats[x.cat].short) || x.cat;
+          const sum = String(x.summary || "").replace(/\s+/g, " ").trim();
+          return `<a class="gx-doc" href="${rel}products/${esc(x.code)}.html"><b>${esc(x.name)}</b><span>${esc(label)} · ${esc(sum.slice(0, 96))}…</span><i>مشاهدهٔ محصول</i></a>`;
+        })
         .join("")}</div>
     </div></section>`;
   }
@@ -1340,7 +1356,7 @@
     if (!site || !site.children.length) return;
     clearInjected();
     const r = route();
-    const cat = currentProduct()?.cat || currentCat();
+    const cat = currentCat();
     seo();
     fixAlts(document);
     fixNames(document);
@@ -1426,7 +1442,7 @@
     addFooterReference();
     addCalculatorHandlers(site);
     productTechnical();
-    if (!document.documentElement.classList.contains("still")) animate(site);
+    animate(site);
   }
 
   // -------------------------------------------------------------- animation ---
