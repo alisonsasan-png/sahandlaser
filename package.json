@@ -13,6 +13,8 @@
     "assets:og": "node tools/og-cover.mjs",
     "assets:size": "node tools/img-size.mjs",
     "assets:paths": "node tools/fix-broken-paths.mjs",
+    "assets:webp": "node tools/webpify.mjs",
+    "assets:repair": "node tools/repair-b64-images.mjs",
     "security": "node tools/harden-security.mjs"
   },
   "engines": {
