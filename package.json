@@ -1,0 +1,23 @@
+{
+  "name": "sahandlaser-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static production website for Sahand Laser (فناوران پرتو لیزر سهند). No runtime dependencies.",
+  "scripts": {
+    "lint": "node tools/lint.mjs",
+    "build": "node tools/verify-site.mjs",
+    "test": "node tools/lint.mjs && node tools/verify-site.mjs",
+    "serve": "node tools/serve.mjs 8080 .",
+    "sitemap": "node tools/gen-sitemap.mjs",
+    "seo": "node tools/seo-enhance.mjs",
+    "assets:og": "node tools/og-cover.mjs",
+    "assets:size": "node tools/img-size.mjs",
+    "assets:paths": "node tools/fix-broken-paths.mjs",
+    "assets:webp": "node tools/webpify.mjs",
+    "assets:repair": "node tools/repair-b64-images.mjs",
+    "security": "node tools/harden-security.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

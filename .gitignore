@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+tools/perf/node_modules/
+
+# Local QA / Lighthouse artifacts (regenerated locally, not part of the site)
+tools/research/lh/
+tools/research/lh2/
+tools/research/lh3/
+tools/research/lh4/
+tools/research/backup-b64-images/
+
+# Local scratch / archives
+*.zip
+company-connect-pilot/

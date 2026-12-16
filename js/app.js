@@ -1,4 +1,17 @@
 (function(){
+  // Image fallback: markup uses data-fallback instead of inline onerror (CSP-friendlier).
+  function applyFallback(img){
+    if(!img || img.tagName!=='IMG' || !img.dataset || !img.dataset.fallback) return;
+    if(img.dataset.fallbackApplied) return;
+    img.dataset.fallbackApplied='1';
+    img.src=img.dataset.fallback;
+  }
+  document.addEventListener('error', function(e){ applyFallback(e.target); }, true);
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('img[data-fallback]').forEach(function(img){
+      if(img.complete && img.naturalWidth===0) applyFallback(img);
+    });
+  });
   // Inline quote modal for product pages.
   document.querySelectorAll('a.btn-primary[href*="contact.html?p="]').forEach(function(trigger){
     trigger.addEventListener('click', function(e){
@@ -99,12 +112,14 @@
     'WL-010':'assets/images/catalog/WL-002_0057.jpg',
   };
   var prefix = location.pathname.indexOf('/products/') >= 0 ? '../' : '';
+  // Only prefix page-relative paths; absolute URLs and data URIs must pass through untouched.
+  function resolveAsset(file){ return /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(file) ? file : prefix + file; }
   document.querySelectorAll('.pcard .thumb').forEach(function(t){
     var code = t.querySelector('.code'); if(!code) return;
     var img = new Image();
     img.onload = function(){ t.innerHTML=''; img.alt=''; t.appendChild(img); };
     var file = productImages[code.textContent.trim()]; if(!file) return;
-    img.src = prefix + file;
+    img.src = resolveAsset(file);
   });
   // Product detail hero image: detail pages use .detail .big instead of .pcard .thumb.
   var detailBox = document.querySelector('.detail .big');
@@ -117,7 +132,7 @@
       var detailImg = new Image();
       detailImg.alt = detailCode;
       detailImg.onload = function(){ detailBox.innerHTML=''; detailBox.appendChild(detailImg); };
-      detailImg.src = prefix + detailFile;
+      detailImg.src = resolveAsset(detailFile);
     }
   }
   // product list: search + category filter
