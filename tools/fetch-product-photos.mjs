@@ -101,11 +101,11 @@ const TARGETS = {
   "CL-003":        { tokens: [], queries: [], archive: "preview-19/assets/repaired/catalog-recovery-20261213/CL-003-decoded-v1.jpg" },
   "CP-LENS-RAY":   { tokens: ["raytools", "ray"], queries: ["RayTools protective lens fiber laser"], archive: "preview-19/assets/repaired/catalog-recovery-20261213/CP-LENS-RAY-decoded-v1.jpg" },
   "CP-LENS-WSX":   { tokens: ["wsx"], queries: ["WSX laser protective lens"], archive: "preview-19/assets/repaired/catalog-recovery-20261213/CP-LENS-WSX-decoded-v1.jpg" },
-  "CN002":         { tokens: [], queries: [], archive: "preview-19/assets/repaired/catalog-recovery-20261213/CN002-decoded-v1.jpg" },
-  "CN004":         { tokens: [], queries: [], archive: "preview-19/assets/repaired/catalog-recovery-20261213/CN004-decoded-v1.jpg" },
-  "CN010":         { tokens: [], queries: [], archive: "preview-19/assets/repaired/catalog-recovery-20261213/CN010-decoded-v1.jpg" },
-  "WL-006":        { tokens: [], queries: [], archive: "preview-19/assets/repaired/catalog-recovery-20261213/WL-006-decoded-v1.jpg" },
-  "WL-007":        { tokens: [], queries: [], archive: "preview-19/assets/repaired/catalog-recovery-20261213/WL-007-decoded-v1.jpg" },
+  "CN002":         { webFirst: true, pinned: "https://www.raypek.com/cdn/shop/files/BM111BM1113DTRANozzleAssembly1000x1000.png?v=1779695267", tokens: ["tra", "nozzle"], queries: ["RayTools TRA nozzle laser cutting"], archive: "preview-19/assets/repaired/catalog-recovery-20261213/CN002-decoded-v1.jpg" },
+  "CN004":         { webFirst: true, pinned: "https://fonlandlaser.com/cdn/shop/files/Single_Layer.jpg?v=1741931904", tokens: ["nozzle", "single", "raytools"], queries: ["RayTools single layer laser nozzle"], archive: "preview-19/assets/repaired/catalog-recovery-20261213/CN004-decoded-v1.jpg" },
+  "CN010":         { webFirst: true, tokens: ["tra", "bm114", "nozzle"], queries: ["RayTools TRA nozzle BM114S laser head", "Raytools nozzle for BM114S cutting head", "RayTools TRA nozzle D32 BM114"], archive: "preview-19/assets/repaired/catalog-recovery-20261213/CN010-decoded-v1.jpg" },
+  "WL-006":        { webFirst: true, tokens: ["weld", "welding"], queries: ["handheld fiber laser welding machine HP series 1500W", "fiber laser welding machine handheld gun"], archive: "preview-19/assets/repaired/catalog-recovery-20261213/WL-006-decoded-v1.jpg" },
+  "WL-007":        { webFirst: true, tokens: ["weld", "welding"], queries: ["modern series fiber laser welding machine", "handheld laser welding machine portable 1000w"], archive: "preview-19/assets/repaired/catalog-recovery-20261213/WL-007-decoded-v1.jpg" },
   "WL-008":        { tokens: [], queries: [], archive: "preview-19/assets/repaired/catalog-recovery-20261213/WL-008-decoded-v1.jpg" },
   "WL-009":        { tokens: [], queries: [], archive: "preview-19/assets/repaired/catalog-recovery-20261213/WL-009-decoded-v1.jpg" },
   "WL-010":        { tokens: [], queries: [], archive: "preview-19/assets/repaired/catalog-recovery-20261213/WL-010-decoded-v1.jpg" },
@@ -300,9 +300,20 @@ async function main() {
     const out = path.join(OUTDIR, `${code}.jpg`);
     let buf = null,
       origin = null;
-    if (t.archive) {
+    if (t.archive && !t.webFirst) {
       buf = await resolveFromArchive(t.archive);
       if (buf) origin = "archive:" + path.basename(t.archive);
+    }
+    if (!buf && t.pinned) {
+      const raw = await download(t.pinned);
+      const a = raw ? await analyze(raw) : null;
+      if (raw && a) {
+        buf = raw;
+        origin = "web:" + t.pinned;
+        try {
+          fs.writeFileSync(path.join(CACHE, code + path.extname(new URL(t.pinned).pathname) || ".bin"), raw);
+        } catch {}
+      }
     }
     if (!buf && t.queries.length) {
       const web = await resolveFromWeb(t);
@@ -313,6 +324,10 @@ async function main() {
           fs.writeFileSync(path.join(CACHE, code + path.extname(new URL(web.src).pathname) || ".bin"), web.buf);
         } catch {}
       }
+    }
+    if (!buf && t.archive) {
+      buf = await resolveFromArchive(t.archive);
+      if (buf) origin = "archive:" + path.basename(t.archive);
     }
     if (!buf) {
       console.log(`${code.padEnd(18)} NOT-FOUND`);
