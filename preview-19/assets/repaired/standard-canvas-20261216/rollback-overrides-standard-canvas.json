@@ -1,0 +1,550 @@
+{
+  "generatedAt": "2026-12-16T11:25:41.382Z",
+  "note": "previous override values, for git-revert or manual restore",
+  "preview-19": {
+    "CH005": {
+      "kind": "imageOverrides",
+      "from": "assets/repaired/category-logo-refresh/CH005-BM115-clean-v1.svg"
+    },
+    "CL-001": {
+      "kind": "imageOverrides",
+      "from": "assets/repaired/cleaning-image-refresh-20261213/CL-001-clean-v2.svg"
+    },
+    "CL-002": {
+      "kind": "imageOverrides",
+      "from": "assets/repaired/cleaning-image-refresh-20261213/CL-002-clean-v2.svg"
+    },
+    "CL-004": {
+      "kind": "imageOverrides",
+      "from": "assets/repaired/cleaning-image-refresh-20261213/CL-004-clean-v2.svg"
+    },
+    "CLEAN-GENERIC": {
+      "kind": "imageOverrides",
+      "from": "assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-clean-v2.svg"
+    },
+    "CT-001": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-003": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-004": {
+      "kind": "imageOverrides",
+      "from": "assets/repaired/parts-clean/CT-004-clean.png"
+    },
+    "CT-006": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-007": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-008": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-009": {
+      "kind": "imageOverrides",
+      "from": "assets/repaired/cutting-logo-refresh-20261213/CT-009-clean-v1.svg"
+    },
+    "CT-010": {
+      "kind": "imageOverrides",
+      "from": "assets/repaired/parts-clean/CT-010-clean.png"
+    },
+    "CT-011": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-012": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "ML-001": {
+      "kind": "imageOverrides",
+      "from": "assets/repaired/ML-001-catalog-logo-small-v2.png"
+    },
+    "ML-002": {
+      "kind": "imageOverrides",
+      "from": "assets/repaired/ML-002-catalog-logo-small-v2.png"
+    },
+    "ML-004": {
+      "kind": "imageOverrides",
+      "from": "assets/repaired/ML-004-catalog-logo-small-v4.svg"
+    },
+    "ML-005": {
+      "kind": "imageOverrides",
+      "from": "assets/repaired/ML-005-catalog-logo-small-v2.png"
+    }
+  },
+  "preview-21": {
+    "CH005": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/category-logo-refresh/CH005-BM115-clean-v1.svg"
+    },
+    "CL-001": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-001-clean-v2.svg"
+    },
+    "CL-002": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-002-clean-v2.svg"
+    },
+    "CL-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-004-clean-v2.svg"
+    },
+    "CLEAN-GENERIC": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-clean-v2.svg"
+    },
+    "CT-001": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-003": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/parts-clean/CT-004-clean.png"
+    },
+    "CT-006": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-007": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-008": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-009": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cutting-logo-refresh-20261213/CT-009-clean-v1.svg"
+    },
+    "CT-010": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/parts-clean/CT-010-clean.png"
+    },
+    "CT-011": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-012": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "ML-001": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-001-catalog-logo-small-v2.png"
+    },
+    "ML-002": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-002-catalog-logo-small-v2.png"
+    },
+    "ML-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-004-catalog-logo-small-v4.svg"
+    },
+    "ML-005": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-005-catalog-logo-small-v2.png"
+    }
+  },
+  "preview-22": {
+    "CH005": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/category-logo-refresh/CH005-BM115-clean-v1.svg"
+    },
+    "CL-001": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-001-clean-v2.svg"
+    },
+    "CL-002": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-002-clean-v2.svg"
+    },
+    "CL-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-004-clean-v2.svg"
+    },
+    "CLEAN-GENERIC": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-clean-v2.svg"
+    },
+    "CT-001": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-003": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/parts-clean/CT-004-clean.png"
+    },
+    "CT-006": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-007": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-008": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-009": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cutting-logo-refresh-20261213/CT-009-clean-v1.svg"
+    },
+    "CT-010": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/parts-clean/CT-010-clean.png"
+    },
+    "CT-011": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-012": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "ML-001": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-001-catalog-logo-small-v2.png"
+    },
+    "ML-002": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-002-catalog-logo-small-v2.png"
+    },
+    "ML-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-004-catalog-logo-small-v4.svg"
+    },
+    "ML-005": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-005-catalog-logo-small-v2.png"
+    }
+  },
+  "preview-23": {
+    "CH005": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/category-logo-refresh/CH005-BM115-clean-v1.svg"
+    },
+    "CL-001": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-001-clean-v2.svg"
+    },
+    "CL-002": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-002-clean-v2.svg"
+    },
+    "CL-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-004-clean-v2.svg"
+    },
+    "CLEAN-GENERIC": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-clean-v2.svg"
+    },
+    "CT-001": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-003": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/parts-clean/CT-004-clean.png"
+    },
+    "CT-006": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-007": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-008": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-009": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cutting-logo-refresh-20261213/CT-009-clean-v1.svg"
+    },
+    "CT-010": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/parts-clean/CT-010-clean.png"
+    },
+    "CT-011": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-012": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "ML-001": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-001-catalog-logo-small-v2.png"
+    },
+    "ML-002": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-002-catalog-logo-small-v2.png"
+    },
+    "ML-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-004-catalog-logo-small-v4.svg"
+    },
+    "ML-005": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-005-catalog-logo-small-v2.png"
+    }
+  },
+  "preview-24": {
+    "CH005": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/category-logo-refresh/CH005-BM115-clean-v1.svg"
+    },
+    "CL-001": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-001-clean-v2.svg"
+    },
+    "CL-002": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-002-clean-v2.svg"
+    },
+    "CL-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-004-clean-v2.svg"
+    },
+    "CLEAN-GENERIC": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-clean-v2.svg"
+    },
+    "CT-001": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-003": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/parts-clean/CT-004-clean.png"
+    },
+    "CT-006": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-007": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-008": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-009": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cutting-logo-refresh-20261213/CT-009-clean-v1.svg"
+    },
+    "CT-010": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/parts-clean/CT-010-clean.png"
+    },
+    "CT-011": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-012": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "ML-001": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-001-catalog-logo-small-v2.png"
+    },
+    "ML-002": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-002-catalog-logo-small-v2.png"
+    },
+    "ML-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-004-catalog-logo-small-v4.svg"
+    },
+    "ML-005": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-005-catalog-logo-small-v2.png"
+    }
+  },
+  "preview-25": {
+    "CH005": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/category-logo-refresh/CH005-BM115-clean-v1.svg"
+    },
+    "CL-001": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-001-clean-v2.svg"
+    },
+    "CL-002": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-002-clean-v2.svg"
+    },
+    "CL-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-004-clean-v2.svg"
+    },
+    "CLEAN-GENERIC": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-clean-v2.svg"
+    },
+    "CT-001": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-003": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/parts-clean/CT-004-clean.png"
+    },
+    "CT-006": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-007": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-008": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-009": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cutting-logo-refresh-20261213/CT-009-clean-v1.svg"
+    },
+    "CT-010": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/parts-clean/CT-010-clean.png"
+    },
+    "CT-011": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-012": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "ML-001": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-001-catalog-logo-small-v2.png"
+    },
+    "ML-002": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-002-catalog-logo-small-v2.png"
+    },
+    "ML-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-004-catalog-logo-small-v4.svg"
+    },
+    "ML-005": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-005-catalog-logo-small-v2.png"
+    }
+  },
+  "preview-26": {
+    "CH005": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/category-logo-refresh/CH005-BM115-clean-v1.svg"
+    },
+    "CL-001": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-001-clean-v2.svg"
+    },
+    "CL-002": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-002-clean-v2.svg"
+    },
+    "CL-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CL-004-clean-v2.svg"
+    },
+    "CLEAN-GENERIC": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cleaning-image-refresh-20261213/CLEAN-GENERIC-clean-v2.svg"
+    },
+    "CT-001": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-003": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/parts-clean/CT-004-clean.png"
+    },
+    "CT-006": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-007": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-008": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-009": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/cutting-logo-refresh-20261213/CT-009-clean-v1.svg"
+    },
+    "CT-010": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/parts-clean/CT-010-clean.png"
+    },
+    "CT-011": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "CT-012": {
+      "kind": "imageOverrides",
+      "from": null
+    },
+    "ML-001": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-001-catalog-logo-small-v2.png"
+    },
+    "ML-002": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-002-catalog-logo-small-v2.png"
+    },
+    "ML-004": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-004-catalog-logo-small-v4.svg"
+    },
+    "ML-005": {
+      "kind": "imageOverrides",
+      "from": "../preview-19/assets/repaired/ML-005-catalog-logo-small-v2.png"
+    }
+  }
+}

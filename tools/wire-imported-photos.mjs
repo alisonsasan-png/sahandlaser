@@ -16,9 +16,12 @@ import fs from "fs";
 import path from "path";
 
 const REPO = "C:/Users/Sharif/Projects/sahandlaser";
-const SRCDIR = path.join(REPO, "preview-19/assets/repaired/imported-photo-20261216");
-const REL19 = "assets/repaired/imported-photo-20261216";
-const ROLLBACK = path.join(SRCDIR, "rollback-overrides-20261216.json");
+const argv = process.argv.slice(2);
+const dirArg = (argv.find((a) => a.startsWith("--dir=")) || "").split("=")[1] || "assets/repaired/imported-photo-20261216";
+const rollbackArg = (argv.find((a) => a.startsWith("--rollback=")) || "").split("=")[1];
+const REL19 = dirArg.replace(/^\/+/, "").replace(/\/+$/, "");
+const SRCDIR = path.join(REPO, "preview-19", REL19);
+const ROLLBACK = path.join(SRCDIR, rollbackArg || "rollback-overrides.json");
 
 const codes = fs
   .readdirSync(SRCDIR)

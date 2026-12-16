@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-12-16T11:29:15.248Z",
+  "items": [
+    {
+      "code": "CT-001",
+      "status": "normalized",
+      "from": "1216x1280",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/CT-001.jpg"
+    },
+    {
+      "code": "CT-003",
+      "status": "normalized",
+      "from": "1120x1408",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/CT-003.jpg"
+    },
+    {
+      "code": "CT-004",
+      "status": "normalized",
+      "from": "1254x1254",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/CT-004.jpg"
+    },
+    {
+      "code": "CT-006",
+      "status": "normalized",
+      "from": "1120x1408",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/CT-006.jpg"
+    },
+    {
+      "code": "CT-007",
+      "status": "normalized",
+      "from": "1120x1408",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/CT-007.jpg"
+    },
+    {
+      "code": "CT-008",
+      "status": "normalized",
+      "from": "1120x1408",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/CT-008.jpg"
+    },
+    {
+      "code": "CT-009",
+      "status": "normalized",
+      "from": "1250x1250",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/CT-009.jpg"
+    },
+    {
+      "code": "ML-001",
+      "status": "normalized",
+      "from": "1254x1254",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/ML-001.jpg"
+    },
+    {
+      "code": "ML-002",
+      "status": "normalized",
+      "from": "1254x1254",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/ML-002.jpg"
+    },
+    {
+      "code": "ML-004",
+      "status": "normalized",
+      "from": "1254x1254",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/ML-004.jpg"
+    },
+    {
+      "code": "ML-005",
+      "status": "normalized",
+      "from": "1254x1254",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/ML-005.jpg"
+    },
+    {
+      "code": "CL-001",
+      "status": "normalized",
+      "from": "1250x1250",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/CL-001.jpg"
+    },
+    {
+      "code": "CL-002",
+      "status": "normalized",
+      "from": "1250x1250",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/CL-002.jpg"
+    },
+    {
+      "code": "CL-004",
+      "status": "normalized",
+      "from": "1250x1250",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/CL-004.jpg"
+    },
+    {
+      "code": "CH005",
+      "status": "normalized",
+      "from": "1254x1254",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/CH005.jpg"
+    },
+    {
+      "code": "CLEAN-GENERIC",
+      "status": "normalized",
+      "from": "1250x1250",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/CLEAN-GENERIC.jpg"
+    },
+    {
+      "code": "CT-010",
+      "status": "normalized",
+      "from": "1254x1254",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/CT-010.jpg"
+    },
+    {
+      "code": "CT-011",
+      "status": "normalized",
+      "from": "1184x1344",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/CT-011.jpg"
+    },
+    {
+      "code": "CT-012",
+      "status": "normalized",
+      "from": "1664x928",
+      "file": "preview-19/assets/repaired/standard-canvas-20261216/CT-012.jpg"
+    }
+  ]
+}
