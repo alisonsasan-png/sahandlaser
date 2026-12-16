@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-16T10:39:48.816Z",
+  "items": [
+    {
+      "code": "CP-LENS-BLT",
+      "status": "not-found"
+    },
+    {
+      "code": "ML-006",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/ML-006.jpg",
+      "origin": "web:https://kasulaser.com/wp-content/uploads/2026/04/Fiber-Laser-Marking-Machine-With-Conveyor.jpg"
+    },
+    {
+      "code": "ML-007",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/ML-007.jpg",
+      "origin": "archive:MARK-DESKTOP-FIBER_0032.jpg"
+    },
+    {
+      "code": "ML-008",
+      "status": "ok",
+      "file": "preview-19/assets/repaired/imported-photo-20261216/ML-008.jpg",
+      "origin": "web:https://www.mactron-tech.com/wp-content/uploads/sites/6/2017/09/mopa-fiber-laser-marking-machine-system-20w.jpg"
+    },
+    {
+      "code": "MK-FIBER-GENERIC",
+      "status": "not-found"
+    }
+  ]
+}
