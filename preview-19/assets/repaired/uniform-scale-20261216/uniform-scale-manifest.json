@@ -1,0 +1,880 @@
+{
+  "generatedAt": "2026-12-16T11:39:47.923Z",
+  "target": 1000,
+  "maxUpscale": 2.05,
+  "items": [
+    {
+      "code": "CT-001",
+      "status": "ok",
+      "srcBBox": "1093x805",
+      "scale": 0.915,
+      "out": "1000x737",
+      "fill": 51.2,
+      "topLeftContent": false
+    },
+    {
+      "code": "CT-002",
+      "status": "ok",
+      "srcBBox": "845x503",
+      "scale": 1.183,
+      "out": "1000x595",
+      "fill": 41.3,
+      "topLeftContent": false
+    },
+    {
+      "code": "CT-003",
+      "status": "ok",
+      "srcBBox": "894x676",
+      "scale": 1.119,
+      "out": "1000x756",
+      "fill": 52.5,
+      "topLeftContent": false
+    },
+    {
+      "code": "CT-004",
+      "status": "ok",
+      "srcBBox": "1171x1055",
+      "scale": 0.854,
+      "out": "1000x901",
+      "fill": 62.6,
+      "topLeftContent": false
+    },
+    {
+      "code": "CT-005",
+      "status": "ok",
+      "srcBBox": "830x678",
+      "scale": 1.205,
+      "out": "1000x817",
+      "fill": 56.7,
+      "topLeftContent": false
+    },
+    {
+      "code": "CT-006",
+      "status": "ok",
+      "srcBBox": "867x633",
+      "scale": 1.153,
+      "out": "1000x730",
+      "fill": 50.7,
+      "topLeftContent": false
+    },
+    {
+      "code": "CT-007",
+      "status": "ok",
+      "srcBBox": "877x642",
+      "scale": 1.14,
+      "out": "1000x732",
+      "fill": 50.8,
+      "topLeftContent": false
+    },
+    {
+      "code": "CT-008",
+      "status": "ok",
+      "srcBBox": "914x820",
+      "scale": 1.094,
+      "out": "1000x897",
+      "fill": 62.3,
+      "topLeftContent": false
+    },
+    {
+      "code": "CT-009",
+      "status": "ok",
+      "srcBBox": "1112x476",
+      "scale": 0.899,
+      "out": "1000x428",
+      "fill": 29.7,
+      "topLeftContent": false
+    },
+    {
+      "code": "WL-001",
+      "status": "ok",
+      "srcBBox": "869x956",
+      "scale": 1.046,
+      "out": "909x1000",
+      "fill": 63.1,
+      "topLeftContent": false
+    },
+    {
+      "code": "WL-002",
+      "status": "ok",
+      "srcBBox": "895x1175",
+      "scale": 0.851,
+      "out": "762x1000",
+      "fill": 52.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "WL-003",
+      "status": "ok",
+      "srcBBox": "1022x851",
+      "scale": 0.978,
+      "out": "1000x833",
+      "fill": 57.8,
+      "topLeftContent": false
+    },
+    {
+      "code": "WL-004",
+      "status": "ok",
+      "srcBBox": "1013x1152",
+      "scale": 0.868,
+      "out": "879x1000",
+      "fill": 61,
+      "topLeftContent": false
+    },
+    {
+      "code": "WL-005",
+      "status": "ok",
+      "srcBBox": "974x1172",
+      "scale": 0.853,
+      "out": "831x1000",
+      "fill": 57.7,
+      "topLeftContent": false
+    },
+    {
+      "code": "WL-006",
+      "status": "ok",
+      "srcBBox": "972x614",
+      "scale": 1.029,
+      "out": "1000x632",
+      "fill": 43.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "WL-007",
+      "status": "ok",
+      "srcBBox": "972x614",
+      "scale": 1.029,
+      "out": "1000x632",
+      "fill": 43.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "WL-008",
+      "status": "ok",
+      "srcBBox": "972x614",
+      "scale": 1.029,
+      "out": "1000x632",
+      "fill": 43.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "WL-009",
+      "status": "ok",
+      "srcBBox": "972x614",
+      "scale": 1.029,
+      "out": "1000x632",
+      "fill": 43.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "WL-010",
+      "status": "ok",
+      "srcBBox": "972x614",
+      "scale": 1.029,
+      "out": "1000x632",
+      "fill": 43.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "ML-001",
+      "status": "ok",
+      "srcBBox": "497x1067",
+      "scale": 0.937,
+      "out": "466x1000",
+      "fill": 32.4,
+      "topLeftContent": false
+    },
+    {
+      "code": "ML-002",
+      "status": "ok",
+      "srcBBox": "683x1119",
+      "scale": 0.894,
+      "out": "610x1000",
+      "fill": 42.4,
+      "topLeftContent": false
+    },
+    {
+      "code": "ML-003",
+      "status": "ok",
+      "srcBBox": "972x614",
+      "scale": 1.029,
+      "out": "1000x632",
+      "fill": 43.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "ML-004",
+      "status": "ok",
+      "srcBBox": "812x1082",
+      "scale": 0.924,
+      "out": "750x1000",
+      "fill": 52.1,
+      "topLeftContent": false
+    },
+    {
+      "code": "ML-005",
+      "status": "ok",
+      "srcBBox": "892x929",
+      "scale": 1.076,
+      "out": "960x1000",
+      "fill": 66.7,
+      "topLeftContent": false
+    },
+    {
+      "code": "ML-006",
+      "status": "ok",
+      "srcBBox": "789x599",
+      "scale": 1.267,
+      "out": "1000x759",
+      "fill": 52.7,
+      "topLeftContent": false
+    },
+    {
+      "code": "ML-007",
+      "status": "ok",
+      "srcBBox": "972x652",
+      "scale": 1.029,
+      "out": "1000x671",
+      "fill": 46.6,
+      "topLeftContent": false
+    },
+    {
+      "code": "ML-008",
+      "status": "ok",
+      "srcBBox": "686x824",
+      "scale": 1.214,
+      "out": "833x1000",
+      "fill": 57.8,
+      "topLeftContent": false
+    },
+    {
+      "code": "CL-001",
+      "status": "ok",
+      "srcBBox": "1046x1084",
+      "scale": 0.923,
+      "out": "965x1000",
+      "fill": 67,
+      "topLeftContent": false
+    },
+    {
+      "code": "CL-002",
+      "status": "ok",
+      "srcBBox": "956x968",
+      "scale": 1.033,
+      "out": "988x1000",
+      "fill": 68.6,
+      "topLeftContent": false
+    },
+    {
+      "code": "CL-003",
+      "status": "ok",
+      "srcBBox": "972x614",
+      "scale": 1.029,
+      "out": "1000x632",
+      "fill": 43.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "CL-004",
+      "status": "ok",
+      "srcBBox": "618x1149",
+      "scale": 0.87,
+      "out": "538x1000",
+      "fill": 37.4,
+      "topLeftContent": false
+    },
+    {
+      "code": "CN001",
+      "status": "ok",
+      "srcBBox": "1086x882",
+      "scale": 0.921,
+      "out": "1000x812",
+      "fill": 56.4,
+      "topLeftContent": false
+    },
+    {
+      "code": "CN002",
+      "status": "ok",
+      "srcBBox": "912x912",
+      "scale": 1.096,
+      "out": "1000x1000",
+      "fill": 69.4,
+      "topLeftContent": false
+    },
+    {
+      "code": "CN003",
+      "status": "ok",
+      "srcBBox": "1081x556",
+      "scale": 0.925,
+      "out": "1000x514",
+      "fill": 35.7,
+      "topLeftContent": false
+    },
+    {
+      "code": "CN004",
+      "status": "ok",
+      "srcBBox": "774x616",
+      "scale": 1.292,
+      "out": "1000x796",
+      "fill": 55.3,
+      "topLeftContent": false
+    },
+    {
+      "code": "CN006",
+      "status": "ok",
+      "srcBBox": "868x484",
+      "scale": 1.152,
+      "out": "1000x558",
+      "fill": 38.8,
+      "topLeftContent": false
+    },
+    {
+      "code": "CN007",
+      "status": "ok",
+      "srcBBox": "874x469",
+      "scale": 1.144,
+      "out": "1000x537",
+      "fill": 37.3,
+      "topLeftContent": false
+    },
+    {
+      "code": "CN008",
+      "status": "ok",
+      "srcBBox": "477x872",
+      "scale": 1.147,
+      "out": "547x1000",
+      "fill": 38,
+      "topLeftContent": false
+    },
+    {
+      "code": "CN009",
+      "status": "ok",
+      "srcBBox": "845x841",
+      "scale": 1.183,
+      "out": "1000x995",
+      "fill": 69.1,
+      "topLeftContent": false
+    },
+    {
+      "code": "CN010",
+      "status": "ok",
+      "srcBBox": "766x768",
+      "scale": 1.302,
+      "out": "997x1000",
+      "fill": 69.2,
+      "topLeftContent": false
+    },
+    {
+      "code": "CN011",
+      "status": "ok",
+      "srcBBox": "501x875",
+      "scale": 1.143,
+      "out": "573x1000",
+      "fill": 39.8,
+      "topLeftContent": false
+    },
+    {
+      "code": "CN012",
+      "status": "ok",
+      "srcBBox": "712x574",
+      "scale": 1.404,
+      "out": "1000x806",
+      "fill": 56,
+      "topLeftContent": false
+    },
+    {
+      "code": "CN013",
+      "status": "ok",
+      "srcBBox": "990x551",
+      "scale": 1.01,
+      "out": "1000x557",
+      "fill": 38.7,
+      "topLeftContent": false
+    },
+    {
+      "code": "CC001",
+      "status": "ok",
+      "srcBBox": "922x1145",
+      "scale": 0.873,
+      "out": "805x1000",
+      "fill": 55.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "CC002",
+      "status": "ok",
+      "srcBBox": "885x1181",
+      "scale": 0.847,
+      "out": "749x1000",
+      "fill": 52,
+      "topLeftContent": false
+    },
+    {
+      "code": "CC003",
+      "status": "ok",
+      "srcBBox": "774x1046",
+      "scale": 0.956,
+      "out": "740x1000",
+      "fill": 51.4,
+      "topLeftContent": false
+    },
+    {
+      "code": "CC004",
+      "status": "ok",
+      "srcBBox": "682x1031",
+      "scale": 0.97,
+      "out": "661x1000",
+      "fill": 45.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "CC005",
+      "status": "ok",
+      "srcBBox": "799x1082",
+      "scale": 0.924,
+      "out": "738x1000",
+      "fill": 51.2,
+      "topLeftContent": false
+    },
+    {
+      "code": "CC006",
+      "status": "ok",
+      "srcBBox": "816x1170",
+      "scale": 0.855,
+      "out": "697x1000",
+      "fill": 48.4,
+      "topLeftContent": false
+    },
+    {
+      "code": "FS001",
+      "status": "ok",
+      "srcBBox": "972x614",
+      "scale": 1.029,
+      "out": "1000x632",
+      "fill": 43.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "FS002",
+      "status": "ok",
+      "srcBBox": "885x609",
+      "scale": 1.13,
+      "out": "1000x688",
+      "fill": 47.8,
+      "topLeftContent": false
+    },
+    {
+      "code": "FS003",
+      "status": "ok",
+      "srcBBox": "984x589",
+      "scale": 1.016,
+      "out": "1000x599",
+      "fill": 41.6,
+      "topLeftContent": false
+    },
+    {
+      "code": "FS004",
+      "status": "ok",
+      "srcBBox": "914x556",
+      "scale": 1.094,
+      "out": "1000x608",
+      "fill": 42.2,
+      "topLeftContent": false
+    },
+    {
+      "code": "FS005",
+      "status": "ok",
+      "srcBBox": "1006x610",
+      "scale": 0.994,
+      "out": "1000x606",
+      "fill": 42.1,
+      "topLeftContent": false
+    },
+    {
+      "code": "FS006",
+      "status": "ok",
+      "srcBBox": "890x858",
+      "scale": 1.124,
+      "out": "1000x964",
+      "fill": 66.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "FS007",
+      "status": "ok",
+      "srcBBox": "1061x679",
+      "scale": 0.943,
+      "out": "1000x640",
+      "fill": 44.4,
+      "topLeftContent": false
+    },
+    {
+      "code": "FS008",
+      "status": "ok",
+      "srcBBox": "1081x679",
+      "scale": 0.925,
+      "out": "1000x628",
+      "fill": 43.6,
+      "topLeftContent": false
+    },
+    {
+      "code": "CH001",
+      "status": "ok",
+      "srcBBox": "588x1171",
+      "scale": 0.854,
+      "out": "502x1000",
+      "fill": 34.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "CH002",
+      "status": "ok",
+      "srcBBox": "341x964",
+      "scale": 1.037,
+      "out": "354x1000",
+      "fill": 24.6,
+      "topLeftContent": false
+    },
+    {
+      "code": "CH003",
+      "status": "ok",
+      "srcBBox": "477x924",
+      "scale": 1.082,
+      "out": "516x1000",
+      "fill": 35.8,
+      "topLeftContent": false
+    },
+    {
+      "code": "CH004",
+      "status": "ok",
+      "srcBBox": "347x979",
+      "scale": 1.021,
+      "out": "354x1000",
+      "fill": 24.6,
+      "topLeftContent": false
+    },
+    {
+      "code": "CH005",
+      "status": "ok",
+      "srcBBox": "692x1128",
+      "scale": 0.887,
+      "out": "613x1000",
+      "fill": 42.6,
+      "topLeftContent": false
+    },
+    {
+      "code": "CP-SMC-ITV1050",
+      "status": "ok",
+      "srcBBox": "510x761",
+      "scale": 1.314,
+      "out": "670x1000",
+      "fill": 46.5,
+      "topLeftContent": false
+    },
+    {
+      "code": "CP-SMC-ITV2050",
+      "status": "ok",
+      "srcBBox": "344x776",
+      "scale": 1.289,
+      "out": "443x1000",
+      "fill": 30.8,
+      "topLeftContent": false
+    },
+    {
+      "code": "CP-RAY-BM110",
+      "status": "ok",
+      "srcBBox": "318x794",
+      "scale": 1.259,
+      "out": "401x1000",
+      "fill": 27.8,
+      "topLeftContent": false
+    },
+    {
+      "code": "CP-TRA",
+      "status": "ok",
+      "srcBBox": "912x912",
+      "scale": 1.096,
+      "out": "1000x1000",
+      "fill": 69.4,
+      "topLeftContent": false
+    },
+    {
+      "code": "CP-CERAMIC",
+      "status": "ok",
+      "srcBBox": "1009x790",
+      "scale": 0.991,
+      "out": "1000x783",
+      "fill": 54.4,
+      "topLeftContent": false
+    },
+    {
+      "code": "CP-LENS-BLT",
+      "status": "ok",
+      "srcBBox": "851x889",
+      "scale": 1.125,
+      "out": "957x1000",
+      "fill": 66.5,
+      "topLeftContent": false
+    },
+    {
+      "code": "CP-LENS-RAY",
+      "status": "ok",
+      "srcBBox": "972x614",
+      "scale": 1.029,
+      "out": "1000x632",
+      "fill": 43.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "CP-LENS-WSX",
+      "status": "ok",
+      "srcBBox": "972x614",
+      "scale": 1.029,
+      "out": "1000x632",
+      "fill": 43.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "CTRL-FSCUT2000C",
+      "status": "ok",
+      "srcBBox": "785x851",
+      "scale": 1.175,
+      "out": "922x1000",
+      "fill": 64,
+      "topLeftContent": false
+    },
+    {
+      "code": "CTRL-FSCUT2000E",
+      "status": "ok",
+      "srcBBox": "788x745",
+      "scale": 1.269,
+      "out": "1000x945",
+      "fill": 65.6,
+      "topLeftContent": false
+    },
+    {
+      "code": "CTRL-FSCUT4000E",
+      "status": "ok",
+      "srcBBox": "798x726",
+      "scale": 1.253,
+      "out": "1000x910",
+      "fill": 63.2,
+      "topLeftContent": false
+    },
+    {
+      "code": "SRC-RAY-C3000S",
+      "status": "ok",
+      "srcBBox": "618x862",
+      "scale": 1.16,
+      "out": "717x1000",
+      "fill": 49.8,
+      "topLeftContent": false
+    },
+    {
+      "code": "SRC-RAY-C6000S",
+      "status": "ok",
+      "srcBBox": "515x292",
+      "scale": 1.942,
+      "out": "1000x567",
+      "fill": 39.4,
+      "topLeftContent": false
+    },
+    {
+      "code": "CH-S&A-6000",
+      "status": "ok",
+      "srcBBox": "500x759",
+      "scale": 1.318,
+      "out": "659x1000",
+      "fill": 45.8,
+      "topLeftContent": false
+    },
+    {
+      "code": "CH-S&A-12000",
+      "status": "ok",
+      "srcBBox": "615x751",
+      "scale": 1.332,
+      "out": "819x1000",
+      "fill": 56.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "CH-S&A-20000",
+      "status": "ok",
+      "srcBBox": "762x807",
+      "scale": 1.239,
+      "out": "944x1000",
+      "fill": 65.6,
+      "topLeftContent": false
+    },
+    {
+      "code": "CH-HANLI-6000",
+      "status": "ok",
+      "srcBBox": "583x877",
+      "scale": 1.14,
+      "out": "665x1000",
+      "fill": 46.2,
+      "topLeftContent": false
+    },
+    {
+      "code": "CH-HANLI-12000",
+      "status": "ok",
+      "srcBBox": "572x885",
+      "scale": 1.13,
+      "out": "646x1000",
+      "fill": 44.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "MK-FIBER-GENERIC",
+      "status": "ok",
+      "srcBBox": "551x890",
+      "scale": 1.124,
+      "out": "619x1000",
+      "fill": 43,
+      "topLeftContent": false
+    },
+    {
+      "code": "WELD-1500",
+      "status": "ok",
+      "srcBBox": "1141x1041",
+      "scale": 0.876,
+      "out": "1000x912",
+      "fill": 63.3,
+      "topLeftContent": false
+    },
+    {
+      "code": "WELD-2000",
+      "status": "ok",
+      "srcBBox": "699x886",
+      "scale": 1.129,
+      "out": "789x1000",
+      "fill": 54.8,
+      "topLeftContent": false
+    },
+    {
+      "code": "WELD-3000",
+      "status": "ok",
+      "srcBBox": "908x960",
+      "scale": 1.042,
+      "out": "946x1000",
+      "fill": 65.7,
+      "topLeftContent": false
+    },
+    {
+      "code": "CLEAN-GENERIC",
+      "status": "ok",
+      "srcBBox": "795x1098",
+      "scale": 0.911,
+      "out": "724x1000",
+      "fill": 50.3,
+      "topLeftContent": false
+    },
+    {
+      "code": "CP-RAY-BM114E",
+      "status": "ok",
+      "srcBBox": "708x861",
+      "scale": 1.161,
+      "out": "822x1000",
+      "fill": 57.1,
+      "topLeftContent": false
+    },
+    {
+      "code": "CP-RAY-BM115",
+      "status": "ok",
+      "srcBBox": "415x1072",
+      "scale": 0.933,
+      "out": "387x1000",
+      "fill": 26.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "CP-RAY-BM115E",
+      "status": "ok",
+      "srcBBox": "976x856",
+      "scale": 1.025,
+      "out": "1000x877",
+      "fill": 60.9,
+      "topLeftContent": false
+    },
+    {
+      "code": "CP-RAY-BM116E",
+      "status": "ok",
+      "srcBBox": "388x897",
+      "scale": 1.115,
+      "out": "433x1000",
+      "fill": 30.1,
+      "topLeftContent": false
+    },
+    {
+      "code": "CP-RAY-BT220",
+      "status": "ok",
+      "srcBBox": "563x804",
+      "scale": 1.244,
+      "out": "700x1000",
+      "fill": 48.6,
+      "topLeftContent": false
+    },
+    {
+      "code": "CP-RAY-BT240",
+      "status": "ok",
+      "srcBBox": "836x739",
+      "scale": 1.196,
+      "out": "1000x884",
+      "fill": 61.4,
+      "topLeftContent": false
+    },
+    {
+      "code": "SRC-RAY-C4000S",
+      "status": "ok",
+      "srcBBox": "765x395",
+      "scale": 1.307,
+      "out": "1000x516",
+      "fill": 35.8,
+      "topLeftContent": false
+    },
+    {
+      "code": "SRC-RAY-QCW150",
+      "status": "ok",
+      "srcBBox": "636x742",
+      "scale": 1.348,
+      "out": "857x1000",
+      "fill": 59.5,
+      "topLeftContent": false
+    },
+    {
+      "code": "CT-010",
+      "status": "ok",
+      "srcBBox": "1097x945",
+      "scale": 0.912,
+      "out": "1000x861",
+      "fill": 59.8,
+      "topLeftContent": false
+    },
+    {
+      "code": "CT-011",
+      "status": "ok",
+      "srcBBox": "964x754",
+      "scale": 1.037,
+      "out": "1000x782",
+      "fill": 54.3,
+      "topLeftContent": false
+    },
+    {
+      "code": "CT-012",
+      "status": "ok",
+      "srcBBox": "806x502",
+      "scale": 1.241,
+      "out": "1000x623",
+      "fill": 43.3,
+      "topLeftContent": false
+    },
+    {
+      "code": "CT-013",
+      "status": "ok",
+      "srcBBox": "1057x792",
+      "scale": 0.946,
+      "out": "1000x749",
+      "fill": 52,
+      "topLeftContent": false
+    }
+  ]
+}
