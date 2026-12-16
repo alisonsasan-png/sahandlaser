@@ -1473,3 +1473,11 @@ commit `eb7733a` روی `main` پوش شد. راستی‌آزمایی زنده �
 - Bug 2 fixed: `manager-report.html` copies in previews 21-24 linked to `product-revision/…` (only exists in preview-19). New `tools/fix-report-links.mjs` rewrites 22 links to `../preview-19/product-revision/…`.
 - Result: 0 broken links across 128 pages × 4 previews (2326 links each). `qa-seo` clean on `products/CC001.html` + `index.html`.
 - Rollback: both fixes are href-only; revert the commit. No files deleted; preview-19 untouched except this report + handoff.
+
+## 2026-12-16 | Preview 25 / 26
+پیش‌نمایش ۲۵ از نسخهٔ ۲۳ ساخته شد. انیمیشن‌های چهار کاربرد فقط در خانه فعال‌اند. پیش‌نمایش ۲۶ با صفحهٔ انتخاب کاربرد، رنگ‌های سبز و آجری و امکان تغییر تم ساخته شد. در هر دو، رنگ کارت‌های فنی، برچسب نقشه و دکمه‌ها اصلاح شد. برای پرهیز از پیشنهاد قطعهٔ ناسازگار، بخش تکمیل خط به خانوادهٔ تجهیزات لینک می‌دهد. داده‌های هر ۹۷ محصول با نسخهٔ ۲۳ یکسان است.
+کنترل: خزش مسیرهای ثابت ۱۲۸ صفحه در هر نسخه بدون مقصد محلی گمشده؛ بازبینی نمونه‌ای در مرورگر شامل خانه، دسته و محصول ۲۵ و خانه و دستهٔ ۲۶. بررسی رنگ روی همهٔ صفحات و همهٔ زبان‌ها کامل نیست.
+پشتیبان از نقطهٔ 49ea45c شامل ۶۷۷۵ فایل با تطبیق SHA-256. در میان ۱۸۳۵ فایل تصویری خارج از وابستگی‌ها ۲۸۲ گروه یکسان شناسایی شد. ۱۶۲ کپی (۱۸۲۱۰۴۲۰ بایت) به آرشیو منتقل شد: ۲۶ فایل قرنطینهٔ ثبت‌شده و ۱۳۶ فایل محلی بهینه‌سازی. SVGها و موارد مشکوک نگه داشته شدند. راه بازگشت: فایل‌های پوشهٔ archive را با حفظ مسیر به مخزن کپی کنید. مبنای بازگردانی archived.json است، نه فهرست اولیهٔ restore-map.json.
+فردا، ۱۷ دسامبر ۲۰۲۶: ابتدا ۲۵ و ۲۶ را در موبایل و دسکتاپ مقایسه کن. فرم استعلام، مقایسه، تغییر زبان، چاپ، لینک‌های پویا و رنگ دو تم را بررسی کن. تصاویر را با مدل واقعی تطبیق بده. از میان ۷۸ محصول بدون نقشه، دستگاه‌ها را مقدم بدان و فقط با اندازهٔ مستند نقشه بساز. منابع مقاله‌ها، لینک دانلود و موجودی واقعی را پیش از انتشار نهایی کنترل کن. نسخهٔ منتخب را پس از تأیید مالک برای ایندکس آماده کن.
+
+Build: node tools/build-25-26.mjs 25 or 26. This overwrites generated pages from preview-23; preserve readable.css, studio.css and cover.html.inc. Run node tools/crawl-links.mjs with each number. Backup: Desktop/Sahand-20261216-49ea45c.

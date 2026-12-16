@@ -1,0 +1,23 @@
+html body .gx-view-cap{color:#30435b!important;background:#fff!important}
+html body input::placeholder{color:var(--muted)!important;opacity:1}
+html.still,html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.still :is(.gx-section,.gx-trust,.gx-case,.gx-card,.gx-doc,.gx-gloss-list>div){opacity:1!important;transform:none!important}
+html.still :is(body,.product-picture,.image-frame,.product-detail)::after,html.still body::before,html.still .product-detail::before{display:none!important}
+html[data-theme=light]{--accent:#ac1451;--accent-2:#006279;--accent-3:#774300;--muted:#384665}
+html[data-theme=dark]{--muted:#b1c1dc;--accent:#ff689b}
+html body .external-knowledge-grid article,html body .external-knowledge article,html body .external-knowledge{background:var(--surface-2)!important;color:var(--ink)!important}
+html body .external-knowledge :is(h2,h3){color:var(--ink)!important}
+html body .external-knowledge p{color:var(--muted)!important}
+html body .external-knowledge :is(.eyebrow,a){color:var(--accent-2)!important}
+html body .gx-ds-views figure figcaption,html body .drawing-grid figcaption{background:#fff!important;color:#30435b!important}
+html body .topbar{background:#101827!important}
+html body .topbar :is(a,p){color:#f6faff!important}
+html body .hero__overlay{background:linear-gradient(270deg,#030917ed,#04091480)!important}
+html body .hero :is(h1,p,.hero__tag,.portfolio-hero-links a,.btn--outline){color:white!important}
+html body .hero h1 .accent{color:#75ecff!important}
+html body .hero .btn--primary{background:#75ecff!important;color:#071a29!important}
+html body :is(.button.primary,.header-quote,.gx-sticky button){background:var(--accent)!important;color:var(--on-accent)!important}
+html body :is(.product-content,.detail-copy,.article-card,.gx-doc,.gx-card,.gx-case,.gx-gloss-list>div){color:var(--ink)}
+html body :is(.product-content,.detail-copy,.article-card,.gx-doc,.gx-card,.gx-case) p{color:var(--muted)!important}
+html body .gx-doc i{color:var(--accent-2)!important}
+html body :focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}

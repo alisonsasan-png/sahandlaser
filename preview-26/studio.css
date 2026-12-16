@@ -1,0 +1,22 @@
+html:root[data-theme=light]{--bg:#f4f4ef;--surface:#fff;--surface-2:#e5eeeb;--ink:#0c2929;--muted:#405752;--line:#c7d4cd;--accent:#ac3615;--accent-2:#006155;--radius:5px}
+html:root[data-theme=dark]{--bg:#091f20;--surface:#123031;--surface-2:#183939;--accent:#ff986a;--accent-2:#80ecd7;--radius:5px}
+html.still body.theme-12,html.still body.theme-11,html.still body{background:var(--bg)!important;color:var(--ink)}
+html.still body .site-header{background:var(--surface)!important}
+html.still body :is(h1,h2,h3,.section-title){text-shadow:none}
+html.still body :is(.product-card,.service-card,.article-card,.portfolio-category,.gx-doc,.gx-card,.gx-case,.gx-gloss-list>div){box-shadow:none!important;background:var(--surface)!important}
+.workbench{display:grid;grid-template-columns:1fr 1.12fr;gap:32px 5%;margin-block:clamp(24px,4vw,72px);align-items:center}
+.bench-intro b,.workbench small{color:var(--accent);font-size:.9rem}
+.workbench h1{font-size:clamp(2rem,3.65vw,4.6rem);line-height:1.45;margin:18px 0;color:var(--ink);font-weight:850}
+.bench-intro p{font-size:1.1rem;line-height:2;color:var(--muted);max-width:43ch}
+.bench-intro div{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.bench-intro a{color:var(--ink);font-weight:700;padding:12px 0;border-bottom:1px solid}
+.bench-intro a:first-child{background:var(--accent-2);color:var(--bg);padding:15px 22px;border:0;border-radius:5px}
+.workbench figure{margin:0;position:relative;overflow:hidden;border-radius:5px}
+.workbench img{width:100%;aspect-ratio:1.45;object-fit:cover;display:block}
+.workbench figcaption{background:#0b3030;color:#fff;display:flex;justify-content:space-between;padding:14px 20px;font-size:.85rem;align-items:center}
+.workbench figcaption span{font:12px monospace;color:#acf1de}
+.workbench nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.workbench nav a{display:flex;gap:12px;align-items:center;color:var(--ink);padding:24px 14px;font-weight:700}
+.workbench nav span{margin-inline-start:auto;color:var(--accent-2)}
+.workbench nav a:hover{background:var(--surface-2)}
+@media(max-width:850px){.workbench{grid-template-columns:1fr;gap:20px}.workbench nav{grid-template-columns:repeat(2,1fr)}.workbench nav a{font-size:.85rem;padding:15px 4px;gap:6px}.workbench nav span{display:none}.bench-intro p{font-size:1rem}.workbench h1{font-size:clamp(1.65rem,6vw,2.8rem)}.bench-intro a{font-size:.84rem}}
