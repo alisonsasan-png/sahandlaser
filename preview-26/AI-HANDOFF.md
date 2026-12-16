@@ -1221,3 +1221,8 @@ commit `fc2f55fb24e0a4229a137dbd1d7336477ab71709` و Pages action `49183561964` 
 - Fixed this round: mobile 53px horizontal overflow (removed `min-height:320px` from `.model3d-frame`, mobile `aspect-ratio: 1/1`, added `width/max-width:100%`).
 - Rollback: `git revert` this round's commit restores Preview 26 to the Preview 23 copy; previous Preview 26 studio build is archived at `_archive/preview-26-studio-20261216`. To disable only the 3D viewer, drop the `machine3d(p)` call in `preview-26/app.js`. No files deleted.
 - Remaining ideas: GLTF export of the procedural models, per-model real-photo texture, and a small `tools/qa-3d-sweep.mjs` (the sweep script used here was a temp diagnostic).
+
+## 2026-12-16 — پیش‌نمایش ۲۶ دقیقاً کپی پیش‌نمایش ۲۳
+- سه فایل بی‌ارجاعِ باقی‌مانده از نسخهٔ استودیویی قبلی (`cover.html.inc`، `readable.css`، `studio.css`) از `preview-26` حذف شدند؛ هر سه در `_archive/preview-26-studio-20261216` محفوظ‌اند و در هیچ صفحه‌ای ارجاع نداشتند.
+- نتیجهٔ مقایسهٔ فایل‌به‌فایل: preview-26 = preview-23 + تنها چهار فایل `model-3d-specs.js`، `model-3d.js`، `model-3d.css`، `assets/vendor/three.min.js`.
+- راستی‌آزمایی زنده: `node tools/qa-3d-models.mjs https://alisonsasan-png.github.io/sahandlaser` → ۴۰/۴۰ ok، صفر مشکل. تطبیق کدها: ۴۰ محصول چهار دسته (۱۳+۱۳+۹+۵) = ۴۰ مشخصات، بدون کمبود و بدون اضافه؛ صفحات consumables/parts/source/head/controller/chiller هیچ قاب سه‌بعدی ندارند.

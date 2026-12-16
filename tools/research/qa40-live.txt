@@ -1,0 +1,42 @@
+﻿CT-001            cover= 19.4%  anim=11.06%  margins l/r/t/b 26.8 21.5 27.2  6.3  ok
+CT-002            cover= 15.7%  anim=10.16%  margins l/r/t/b 29.3 17.8 31.1  6.2  ok
+CT-003            cover= 15.6%  anim= 9.56%  margins l/r/t/b 28.4 17.5 32.4  6.3  ok
+CT-004            cover=   18%  anim=11.35%  margins l/r/t/b 26.5 15.4 31.0  6.0  ok
+CT-005            cover=   18%  anim=10.90%  margins l/r/t/b 26.1 15.1 30.8  6.0  ok
+CT-006            cover= 12.4%  anim= 8.11%  margins l/r/t/b 29.1 17.7 34.5  7.0  ok
+CT-007            cover= 14.5%  anim= 8.63%  margins l/r/t/b 28.6 20.2 30.3  5.4  ok
+CT-008            cover= 24.5%  anim=17.72%  margins l/r/t/b 27.1 15.6 26.5  5.1  ok
+CT-009            cover=  8.9%  anim= 8.36%  margins l/r/t/b 35.1 25.0 30.7  5.3  ok
+CT-010            cover= 19.4%  anim= 9.90%  margins l/r/t/b 27.7 22.2 27.9  6.3  ok
+CT-011            cover= 15.2%  anim= 9.36%  margins l/r/t/b 30.0 19.0 32.7  5.9  ok
+CT-012            cover= 26.6%  anim=15.66%  margins l/r/t/b 27.3 20.5 23.4  5.3  ok
+CT-013            cover= 11.4%  anim= 8.52%  margins l/r/t/b 33.9 26.6 29.9  4.3  ok
+WL-001            cover= 16.8%  anim= 7.69%  margins l/r/t/b 30.8 20.7 30.3 12.5  ok
+WL-002            cover= 14.7%  anim= 8.50%  margins l/r/t/b 31.4 21.4 30.8  9.8  ok
+WL-003            cover= 15.4%  anim= 8.14%  margins l/r/t/b 29.8 22.0 26.6 15.8  ok
+WL-004            cover=  9.5%  anim= 7.18%  margins l/r/t/b 30.3 22.3 31.0 15.5  ok
+WL-005            cover= 14.2%  anim= 6.96%  margins l/r/t/b 32.6 26.8 25.5  7.0  ok
+WL-006            cover=   15%  anim= 8.40%  margins l/r/t/b 31.5 21.5 30.7  9.3  ok
+WL-007            cover=   17%  anim= 6.87%  margins l/r/t/b 31.5 21.3 29.9 11.6  ok
+WL-008            cover= 12.7%  anim=11.01%  margins l/r/t/b 32.9 29.8 26.3  4.5  ok
+WL-009            cover= 19.8%  anim= 5.23%  margins l/r/t/b 32.0 27.5 19.5  5.6  ok
+WL-010            cover= 18.1%  anim=13.14%  margins l/r/t/b 30.8 23.1 20.6  6.7  ok
+WELD-1500         cover= 14.9%  anim= 8.57%  margins l/r/t/b 31.1 21.2 31.0  9.9  ok
+WELD-2000         cover= 14.8%  anim= 8.49%  margins l/r/t/b 31.3 21.4 31.0  9.6  ok
+WELD-3000         cover=   15%  anim= 8.30%  margins l/r/t/b 31.7 21.9 30.5  9.1  ok
+ML-001            cover= 16.6%  anim= 5.29%  margins l/r/t/b 33.9 29.7 14.6 11.1  ok
+ML-002            cover= 16.7%  anim= 5.34%  margins l/r/t/b 33.9 30.0 14.6 10.4  ok
+ML-003            cover= 17.1%  anim= 5.50%  margins l/r/t/b 33.7 30.0 14.7  8.0  ok
+ML-004            cover=   25%  anim= 6.02%  margins l/r/t/b 32.9 28.9 13.0  8.8  ok
+ML-005            cover=  8.3%  anim= 5.66%  margins l/r/t/b 37.3 26.7 33.7 26.6  ok
+ML-006            cover= 10.4%  anim= 7.85%  margins l/r/t/b 32.6 31.5 25.5  6.0  ok
+ML-007            cover= 20.6%  anim= 8.26%  margins l/r/t/b 29.2 24.2 19.2 20.1  ok
+ML-008            cover= 16.9%  anim= 5.43%  margins l/r/t/b 33.9 30.0 14.7  9.1  ok
+MK-FIBER-GENERIC  cover= 28.7%  anim= 8.65%  margins l/r/t/b 26.7 24.0 18.9 11.3  ok
+CL-001            cover= 10.9%  anim= 8.34%  margins l/r/t/b 35.1 19.6 33.9 22.6  ok
+CL-002            cover= 11.7%  anim= 7.81%  margins l/r/t/b 30.4 17.0 27.4 11.9  ok
+CL-003            cover= 12.2%  anim= 8.00%  margins l/r/t/b 30.5 17.7 28.5 11.6  ok
+CL-004            cover= 12.5%  anim= 8.21%  margins l/r/t/b 31.0 18.6 29.9 11.0  ok
+CLEAN-GENERIC     cover= 12.1%  anim= 8.20%  margins l/r/t/b 31.0 18.2 28.5 11.1  ok
+
+total 40 problems 0
