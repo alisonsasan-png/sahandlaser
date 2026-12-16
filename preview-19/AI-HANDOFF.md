@@ -1514,3 +1514,11 @@ Build: node tools/build-25-26.mjs 25 or 26. This overwrites generated pages from
 - Previous override values recorded in `preview-19/assets/repaired/imported-photo-20261216/rollback-overrides-20261216.json`; nothing deleted. Whole round reverts with `git revert <commit>`.
 - Verified: 97/97 product images render white bg + logo (`node tools/_verify-std.mjs` — 0 failing); `node tools/qa-layout.mjs` over 7 pages x 3 viewports ALL CLEAN.
 - Not done (no clean source found): `CP-LENS-BLT`, `MK-FIBER-GENERIC`.
+
+## 2026-12-16 (round 24) — عکس اختصاصی نازل‌ها و بازرسی کامل تصاویر
+
+- Full audit of all 97 product images: no product is missing an image; every image file exists and decodes. `tools/_verify-std.mjs` -> 97/97 white bg + logo, 0 failing.
+- MD5 duplicate scan: only WL-006/WL-007 still share one archive photo (the archive holds a single image for both). Left as-is on purpose, to avoid substituting an unrelated machine photo.
+- New distinct real photos: CN002 (RayTools TRA nozzle, raypek.com), CN004 (single-layer nozzle, fonlandlaser.com), CN010 (TRA nozzle for BM114S, micyjz.com). Same file paths, so no override edits were needed.
+- Verified: all 37 composites pass the white-corner + logo check; `node tools/qa-layout.mjs` over cat=consumables and the CN002/CN010 product pages x 3 viewports -> ALL CLEAN.
+- Rollback: `git revert` this commit; previous image bytes remain in git history.
