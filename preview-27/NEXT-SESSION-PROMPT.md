@@ -22,6 +22,10 @@
 - از `git add` فقط برای مسیرهای مربوط به همان دور استفاده کن؛ فایل‌های `assets/opt/*.webp`، `_archive/`، `tools/_*`، `tools/research/model3d-sweep.json`، `company-connect-pilot*`، `preview-19/product-revision/node_modules/`، `preview-23/assets/` را commit نکن.
 - نوشتن فایل‌ها با UTF-8 بدون BOM (در PowerShell با `Set-Content -Encoding utf8NoBOM` یا از طریق Node).
 
+## پشتیبان
+پشتیبان کامل سایت در `C:\Users\Sharif\Desktop\Sahand-20261219-a474f76` موجود است (`site-a474f76.zip` + `SHA256.txt` + `RESTORE.md` + `TOMORROW.md` + `manifest.json`). راهنمای بازگشت در `RESTORE.md` آن پوشه است.
+
+
 ## دستورهای مفید
 ```
 cd C:\Users\Sharif\Projects\sahandlaser
