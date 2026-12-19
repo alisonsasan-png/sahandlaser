@@ -1902,6 +1902,154 @@
     };
   }
 
+  /* ======================================================================
+   * minimal glTF 2.0 exporter (meshes + PBR base colours, no textures)
+   * ----------------------------------------------------------------------
+   * The models are small (1k-6k vertices), so one embedded base64 buffer
+   * keeps the download a single self-contained .gltf file.
+   * ==================================================================== */
+  function exportGLTF(THREE, root, skip) {
+    root.updateMatrixWorld(true);
+    var parts = [],
+      total = 0,
+      bufferViews = [],
+      accessors = [],
+      meshes = [],
+      materials = [],
+      matIndex = {},
+      nodes = [];
+    var nm = new THREE.Matrix3(),
+      v = new THREE.Vector3(),
+      n = new THREE.Vector3();
+
+    function addView(typed, target) {
+      var p = (4 - (total % 4)) % 4;
+      if (p) {
+        parts.push(new Uint8Array(p));
+        total += p;
+      }
+      var bytes = new Uint8Array(typed.buffer, typed.byteOffset, typed.byteLength);
+      var copy = new Uint8Array(bytes.length);
+      copy.set(bytes);
+      bufferViews.push({ buffer: 0, byteOffset: total, byteLength: copy.length, target: target });
+      parts.push(copy);
+      total += copy.length;
+      return bufferViews.length - 1;
+    }
+
+    root.traverse(function (o) {
+      if (!o.isMesh || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
+      if (skip && skip.indexOf(o) !== -1) return;
+      var g = o.geometry,
+        pos = g.attributes.position,
+        nor = g.attributes.normal,
+        count = pos.count;
+      if (!count) return;
+
+      var positions = new Float32Array(count * 3);
+      var min = [Infinity, Infinity, Infinity],
+        max = [-Infinity, -Infinity, -Infinity];
+      var i;
+      for (i = 0; i < count; i++) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld);
+        positions[i * 3] = v.x;
+        positions[i * 3 + 1] = v.y;
+        positions[i * 3 + 2] = v.z;
+        if (v.x < min[0]) min[0] = v.x;
+        if (v.x > max[0]) max[0] = v.x;
+        if (v.y < min[1]) min[1] = v.y;
+        if (v.y > max[1]) max[1] = v.y;
+        if (v.z < min[2]) min[2] = v.z;
+        if (v.z > max[2]) max[2] = v.z;
+      }
+
+      var normals = null;
+      if (nor) {
+        normals = new Float32Array(count * 3);
+        nm.getNormalMatrix(o.matrixWorld);
+        for (i = 0; i < count; i++) {
+          n.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize();
+          normals[i * 3] = n.x;
+          normals[i * 3 + 1] = n.y;
+          normals[i * 3 + 2] = n.z;
+        }
+      }
+
+      var indices;
+      if (g.index) {
+        indices = new Uint32Array(g.index.count);
+        for (i = 0; i < g.index.count; i++) indices[i] = g.index.getX(i);
+      } else {
+        indices = new Uint32Array(count);
+        for (i = 0; i < count; i++) indices[i] = i;
+      }
+
+      var posView = addView(positions, 34962);
+      accessors.push({ bufferView: posView, componentType: 5126, count: count, type: "VEC3", min: min, max: max });
+      var attrs = { POSITION: accessors.length - 1 };
+      if (normals) {
+        var norView = addView(normals, 34962);
+        accessors.push({ bufferView: norView, componentType: 5126, count: count, type: "VEC3" });
+        attrs.NORMAL = accessors.length - 1;
+      }
+      var idxView = addView(indices, 34963);
+      accessors.push({ bufferView: idxView, componentType: 5125, count: indices.length, type: "SCALAR" });
+      var aIdx = accessors.length - 1;
+
+      var mat = o.material;
+      var matKey = mat && mat.uuid ? mat.uuid : "default";
+      if (matIndex[matKey] === undefined) {
+        var col = mat && mat.color ? mat.color : { r: 0.8, g: 0.82, b: 0.85 };
+        var op = mat && typeof mat.opacity === "number" ? mat.opacity : 1;
+        var m = {
+          name: (mat && mat.name) || "mat" + materials.length,
+          pbrMetallicRoughness: {
+            baseColorFactor: [col.r, col.g, col.b, op],
+            metallicFactor: mat && typeof mat.metalness === "number" ? mat.metalness : 0.2,
+            roughnessFactor: mat && typeof mat.roughness === "number" ? mat.roughness : 0.6
+          },
+          doubleSided: true
+        };
+        if (mat && mat.emissive && (mat.emissive.r || mat.emissive.g || mat.emissive.b)) {
+          m.emissiveFactor = [mat.emissive.r, mat.emissive.g, mat.emissive.b];
+        }
+        if (op < 1) m.alphaMode = "BLEND";
+        materials.push(m);
+        matIndex[matKey] = materials.length - 1;
+      }
+
+      meshes.push({
+        name: o.name || "mesh" + meshes.length,
+        primitives: [{ attributes: attrs, indices: aIdx, material: matIndex[matKey] }]
+      });
+      nodes.push({ mesh: meshes.length - 1, name: o.name || "node" + nodes.length });
+    });
+
+    if (!nodes.length) return null;
+
+    var all = new Uint8Array(total),
+      off = 0;
+    for (var k = 0; k < parts.length; k++) {
+      all.set(parts[k], off);
+      off += parts[k].length;
+    }
+    var bin = "";
+    for (var j = 0; j < all.length; j += 0x8000) {
+      bin += String.fromCharCode.apply(null, all.subarray(j, Math.min(j + 0x8000, all.length)));
+    }
+    return {
+      asset: { version: "2.0", generator: "Sahand Laser 3D viewer" },
+      scene: 0,
+      scenes: [{ nodes: nodes.map(function (_, i) { return i; }) }],
+      nodes: nodes,
+      meshes: meshes,
+      materials: materials,
+      accessors: accessors,
+      bufferViews: bufferViews,
+      buffers: [{ byteLength: total, uri: "data:application/octet-stream;base64," + btoa(bin) }]
+    };
+  }
+
   function createViewer(THREE, frame, code, spec) {
     var host = frame.querySelector(".model3d-canvas");
     var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
@@ -2060,6 +2208,12 @@
 
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var auto = !reduce;
+    function makeGLTF() {
+      var skip = (built.decals || []).map(function (d) {
+        return d.mesh;
+      });
+      return exportGLTF(THREE, built.group, skip);
+    }
 
     /* toolbar */
     var bar = frame.querySelector(".model3d-toolbar");
@@ -2105,6 +2259,52 @@
     });
     btn("بازنشانی", null, function () {
       orbit.reset();
+    });
+    /* fullscreen: the frame itself goes fullscreen, the canvas resizes and the
+     * fit is re-solved by resize() (state.userMoved is still false) */
+    var fsEl = frame;
+    var fsReq = fsEl.requestFullscreen || fsEl.webkitRequestFullscreen || fsEl.msRequestFullscreen;
+    if (fsReq) {
+      var bFull = btn("تمام‌صفحه", null, function () {
+        var cur = document.fullscreenElement || document.webkitFullscreenElement;
+        if (cur === fsEl) {
+          var ex = document.exitFullscreen || document.webkitExitFullscreen;
+          if (ex) {
+            var pe = ex.call(document);
+            if (pe && pe.catch) pe.catch(function () {});
+          }
+        } else {
+          var pr = fsReq.call(fsEl);
+          if (pr && pr.catch) pr.catch(function () {});
+        }
+      });
+      var onFs = function () {
+        var cur = document.fullscreenElement || document.webkitFullscreenElement;
+        bFull.textContent = cur === fsEl ? "خروج از تمام‌صفحه" : "تمام‌صفحه";
+        bFull.setAttribute("aria-pressed", String(cur === fsEl));
+      };
+      document.addEventListener("fullscreenchange", onFs);
+      document.addEventListener("webkitfullscreenchange", onFs);
+    }
+    /* download the model as a self-contained glTF 2.0 file */
+    btn("دانلود GLTF", null, function () {
+      try {
+        var gltf = makeGLTF();
+        if (!gltf) return;
+        var blob = new Blob([JSON.stringify(gltf)], { type: "model/gltf+json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = (code || "model") + ".gltf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 5000);
+      } catch (e) {
+        /* export is a bonus - never break the viewer */
+      }
     });
 
     /* dimension badge */
@@ -2213,6 +2413,7 @@
       size: built.size,
       _scene: scene,
       _camera: camera,
+      toGLTF: makeGLTF,
       setAzimuth: function (a) {
         orbit.setAzimuth(a);
       },

@@ -1226,3 +1226,11 @@ commit `fc2f55fb24e0a4229a137dbd1d7336477ab71709` و Pages action `49183561964` 
 - سه فایل بی‌ارجاعِ باقی‌مانده از نسخهٔ استودیویی قبلی (`cover.html.inc`، `readable.css`، `studio.css`) از `preview-26` حذف شدند؛ هر سه در `_archive/preview-26-studio-20261216` محفوظ‌اند و در هیچ صفحه‌ای ارجاع نداشتند.
 - نتیجهٔ مقایسهٔ فایل‌به‌فایل: preview-26 = preview-23 + تنها چهار فایل `model-3d-specs.js`، `model-3d.js`، `model-3d.css`، `assets/vendor/three.min.js`.
 - راستی‌آزمایی زنده: `node tools/qa-3d-models.mjs https://alisonsasan-png.github.io/sahandlaser` → ۴۰/۴۰ ok، صفر مشکل. تطبیق کدها: ۴۰ محصول چهار دسته (۱۳+۱۳+۹+۵) = ۴۰ مشخصات، بدون کمبود و بدون اضافه؛ صفحات consumables/parts/source/head/controller/chiller هیچ قاب سه‌بعدی ندارند.
+
+## 2026-12-19 — Preview 26: ابزار جاروب QA، تمام‌صفحه و خروجی GLTF
+
+- New QA tool: `tools/qa-3d-sweep.mjs` — rotates each viewer through 8 azimuths (45 deg steps), measures the strong silhouette margins per angle and exits non-zero on any clip. Result on all 40 codes: 40/40 ok, worst margin 3.7% (ML-002, CT-010), min coverage 4.8% (CT-009). Writes `tools/research/model3d-sweep.json`.
+- Viewer toolbar (preview-26/model-3d.js): added `تمام‌صفحه` (Fullscreen API on the frame, CSS `:fullscreen` in model-3d.css, ResizeObserver re-solves the fit, label toggles to `خروج از تمام‌صفحه`, promise rejections caught) and `دانلود GLTF` (self-contained glTF 2.0 export, meshes + normals + PBR base colours, decals skipped, 30-248 KB).
+- New QA tool: `tools/qa-3d-export.mjs` — checks the 8 toolbar buttons and validates the glTF structure (asset version, buffer length vs base64, bufferView bounds, accessor min/max finite). 8/8 sample models ok.
+- QA: qa-3d-models 3/3 ok (framing unchanged), qa-layout 3 pages x 3 viewports ALL CLEAN, fullscreen click in headless -> 0 JS/console errors.
+- Rollback: `git revert` this round's commit restores the 16 Dec viewer; the two QA tools are standalone and do not affect the site.

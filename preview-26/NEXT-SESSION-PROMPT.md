@@ -191,3 +191,8 @@ nd Base64-decoded copy are byte-identical. A deterministic white-square candidat
 - QA: node tools/qa-3d-models.mjs http://127.0.0.1:8137 → ۴۰/۴۰ ok. qa-layout → ALL CLEAN.
 - ادامهٔ پیشنهادی: خروجی GLTF، بافت عکس واقعی هر مدل، و تبدیل اسکریپت جاروب زاویه‌ای به tools/qa-3d-sweep.mjs.
 - rollback: git revert کامیت این دور؛ آرشیو نسخهٔ استودیویی قبلی: _archive/preview-26-studio-20261216.
+
+## Preview 26 — ابزار جاروب QA، تمام‌صفحه و خروجی GLTF — ۱۹ دسامبر ۲۰۲۶
+- ابزار دائمی: tools/qa-3d-sweep.mjs (۴۰ دستگاه × ۸ زاویه → ۴۰/۴۰ ok، کمترین حاشیه ۳.۷٪) و tools/qa-3d-export.mjs (اعتبارسنجی glTF).
+- نمایشگر: دکمه‌های «تمام‌صفحه» و «دانلود GLTF» به نوار ابزار افزوده شد (model-3d.js + model-3d.css).
+- rollback: git revert کامیت این دور.

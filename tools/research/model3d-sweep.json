@@ -1,0 +1,322 @@
+[
+  {
+    "code": "CT-001",
+    "angles": 8,
+    "worstMarginPct": 3.9,
+    "worstAzimuthDeg": 225,
+    "minCoveragePct": 11.4,
+    "problems": []
+  },
+  {
+    "code": "CT-002",
+    "angles": 8,
+    "worstMarginPct": 8,
+    "worstAzimuthDeg": 225,
+    "minCoveragePct": 8.9,
+    "problems": []
+  },
+  {
+    "code": "CT-003",
+    "angles": 8,
+    "worstMarginPct": 7.9,
+    "worstAzimuthDeg": 225,
+    "minCoveragePct": 9.1,
+    "problems": []
+  },
+  {
+    "code": "CT-004",
+    "angles": 8,
+    "worstMarginPct": 6.7,
+    "worstAzimuthDeg": 225,
+    "minCoveragePct": 10.6,
+    "problems": []
+  },
+  {
+    "code": "CT-005",
+    "angles": 8,
+    "worstMarginPct": 6.7,
+    "worstAzimuthDeg": 225,
+    "minCoveragePct": 10.6,
+    "problems": []
+  },
+  {
+    "code": "CT-006",
+    "angles": 8,
+    "worstMarginPct": 5.1,
+    "worstAzimuthDeg": 270,
+    "minCoveragePct": 7.7,
+    "problems": []
+  },
+  {
+    "code": "CT-007",
+    "angles": 8,
+    "worstMarginPct": 6,
+    "worstAzimuthDeg": 225,
+    "minCoveragePct": 9.3,
+    "problems": []
+  },
+  {
+    "code": "CT-008",
+    "angles": 8,
+    "worstMarginPct": 6.7,
+    "worstAzimuthDeg": 225,
+    "minCoveragePct": 17.2,
+    "problems": []
+  },
+  {
+    "code": "CT-009",
+    "angles": 8,
+    "worstMarginPct": 5,
+    "worstAzimuthDeg": 90,
+    "minCoveragePct": 4.8,
+    "problems": []
+  },
+  {
+    "code": "CT-010",
+    "angles": 8,
+    "worstMarginPct": 3.7,
+    "worstAzimuthDeg": 225,
+    "minCoveragePct": 11.4,
+    "problems": []
+  },
+  {
+    "code": "CT-011",
+    "angles": 8,
+    "worstMarginPct": 7.9,
+    "worstAzimuthDeg": 225,
+    "minCoveragePct": 9,
+    "problems": []
+  },
+  {
+    "code": "CT-012",
+    "angles": 8,
+    "worstMarginPct": 4,
+    "worstAzimuthDeg": 225,
+    "minCoveragePct": 18.6,
+    "problems": []
+  },
+  {
+    "code": "CT-013",
+    "angles": 8,
+    "worstMarginPct": 6.8,
+    "worstAzimuthDeg": 90,
+    "minCoveragePct": 7.5,
+    "problems": []
+  },
+  {
+    "code": "WL-001",
+    "angles": 8,
+    "worstMarginPct": 9.3,
+    "worstAzimuthDeg": 90,
+    "minCoveragePct": 9,
+    "problems": []
+  },
+  {
+    "code": "WL-002",
+    "angles": 8,
+    "worstMarginPct": 5,
+    "worstAzimuthDeg": 90,
+    "minCoveragePct": 5,
+    "problems": []
+  },
+  {
+    "code": "WL-003",
+    "angles": 8,
+    "worstMarginPct": 12.1,
+    "worstAzimuthDeg": 135,
+    "minCoveragePct": 3.2,
+    "problems": []
+  },
+  {
+    "code": "WL-004",
+    "angles": 8,
+    "worstMarginPct": 10.1,
+    "worstAzimuthDeg": 90,
+    "minCoveragePct": 7.1,
+    "problems": []
+  },
+  {
+    "code": "WL-005",
+    "angles": 8,
+    "worstMarginPct": 5,
+    "worstAzimuthDeg": 90,
+    "minCoveragePct": 4.5,
+    "problems": []
+  },
+  {
+    "code": "WL-006",
+    "angles": 8,
+    "worstMarginPct": 5,
+    "worstAzimuthDeg": 90,
+    "minCoveragePct": 4.9,
+    "problems": []
+  },
+  {
+    "code": "WL-007",
+    "angles": 8,
+    "worstMarginPct": 9,
+    "worstAzimuthDeg": 90,
+    "minCoveragePct": 8.9,
+    "problems": []
+  },
+  {
+    "code": "WL-008",
+    "angles": 8,
+    "worstMarginPct": 4.6,
+    "worstAzimuthDeg": 225,
+    "minCoveragePct": 9.2,
+    "problems": []
+  },
+  {
+    "code": "WL-009",
+    "angles": 8,
+    "worstMarginPct": 11.1,
+    "worstAzimuthDeg": 135,
+    "minCoveragePct": 16,
+    "problems": []
+  },
+  {
+    "code": "WL-010",
+    "angles": 8,
+    "worstMarginPct": 5.1,
+    "worstAzimuthDeg": 135,
+    "minCoveragePct": 10.9,
+    "problems": []
+  },
+  {
+    "code": "WELD-1500",
+    "angles": 8,
+    "worstMarginPct": 5.1,
+    "worstAzimuthDeg": 90,
+    "minCoveragePct": 5.3,
+    "problems": []
+  },
+  {
+    "code": "WELD-2000",
+    "angles": 8,
+    "worstMarginPct": 5.1,
+    "worstAzimuthDeg": 90,
+    "minCoveragePct": 5.3,
+    "problems": []
+  },
+  {
+    "code": "WELD-3000",
+    "angles": 8,
+    "worstMarginPct": 5,
+    "worstAzimuthDeg": 90,
+    "minCoveragePct": 4.9,
+    "problems": []
+  },
+  {
+    "code": "ML-001",
+    "angles": 8,
+    "worstMarginPct": 3.9,
+    "worstAzimuthDeg": 315,
+    "minCoveragePct": 10.6,
+    "problems": []
+  },
+  {
+    "code": "ML-002",
+    "angles": 8,
+    "worstMarginPct": 3.7,
+    "worstAzimuthDeg": 315,
+    "minCoveragePct": 10.8,
+    "problems": []
+  },
+  {
+    "code": "ML-003",
+    "angles": 8,
+    "worstMarginPct": 3.9,
+    "worstAzimuthDeg": 315,
+    "minCoveragePct": 11.5,
+    "problems": []
+  },
+  {
+    "code": "ML-004",
+    "angles": 8,
+    "worstMarginPct": 8.4,
+    "worstAzimuthDeg": 135,
+    "minCoveragePct": 19.7,
+    "problems": []
+  },
+  {
+    "code": "ML-005",
+    "angles": 8,
+    "worstMarginPct": 6.2,
+    "worstAzimuthDeg": 225,
+    "minCoveragePct": 6.2,
+    "problems": []
+  },
+  {
+    "code": "ML-006",
+    "angles": 8,
+    "worstMarginPct": 4.2,
+    "worstAzimuthDeg": 270,
+    "minCoveragePct": 9.2,
+    "problems": []
+  },
+  {
+    "code": "ML-007",
+    "angles": 8,
+    "worstMarginPct": 11.6,
+    "worstAzimuthDeg": 315,
+    "minCoveragePct": 14.6,
+    "problems": []
+  },
+  {
+    "code": "ML-008",
+    "angles": 8,
+    "worstMarginPct": 3.9,
+    "worstAzimuthDeg": 315,
+    "minCoveragePct": 11.3,
+    "problems": []
+  },
+  {
+    "code": "MK-FIBER-GENERIC",
+    "angles": 8,
+    "worstMarginPct": 10.5,
+    "worstAzimuthDeg": 315,
+    "minCoveragePct": 24.3,
+    "problems": []
+  },
+  {
+    "code": "CL-001",
+    "angles": 8,
+    "worstMarginPct": 7.4,
+    "worstAzimuthDeg": 225,
+    "minCoveragePct": 7.8,
+    "problems": []
+  },
+  {
+    "code": "CL-002",
+    "angles": 8,
+    "worstMarginPct": 5.1,
+    "worstAzimuthDeg": 90,
+    "minCoveragePct": 5.4,
+    "problems": []
+  },
+  {
+    "code": "CL-003",
+    "angles": 8,
+    "worstMarginPct": 5,
+    "worstAzimuthDeg": 90,
+    "minCoveragePct": 5.2,
+    "problems": []
+  },
+  {
+    "code": "CL-004",
+    "angles": 8,
+    "worstMarginPct": 5,
+    "worstAzimuthDeg": 90,
+    "minCoveragePct": 4.8,
+    "problems": []
+  },
+  {
+    "code": "CLEAN-GENERIC",
+    "angles": 8,
+    "worstMarginPct": 5,
+    "worstAzimuthDeg": 90,
+    "minCoveragePct": 5.2,
+    "problems": []
+  }
+]

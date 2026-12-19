@@ -28,6 +28,24 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .06);
 }
 
+/* fullscreen: the frame fills the screen, the canvas re-solves its fit */
+.model3d-frame:fullscreen,
+.model3d-frame:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  aspect-ratio: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.model3d-frame:fullscreen .model3d-btn,
+.model3d-frame:-webkit-full-screen .model3d-btn {
+  font-size: .82rem;
+  min-height: 38px;
+  padding: .55rem .7rem;
+}
+
 .model3d-canvas,
 .model3d-canvas canvas {
   display: block;

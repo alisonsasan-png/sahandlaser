@@ -228,17 +228,17 @@
     "consoleErrors": []
   },
   {
-    "page": "preview-26/product.html?code=WL-002",
+    "page": "preview-26/product.html?code=WL-001",
     "viewport": "desktop",
     "w": 1440,
     "h": 900,
-    "title": "دستگاه جوش لیزر Medium Series / Handheld | سهند لیزر",
+    "title": "دستگاه جوش لیزر Smart Series / Mini 4-in-1 | سهند لیزر",
     "clientW": 1425,
     "overflowX": 0,
     "offenders": [],
     "brokenImgs": [],
     "emptySrcImgs": 1,
-    "smallImgs": 10,
+    "smallImgs": 6,
     "clippedText": [],
     "clippedBoxes": 0,
     "smallTargets": [
@@ -304,11 +304,11 @@
     "consoleErrors": []
   },
   {
-    "page": "preview-26/product.html?code=WL-002",
+    "page": "preview-26/product.html?code=WL-001",
     "viewport": "tablet",
     "w": 768,
     "h": 1024,
-    "title": "دستگاه جوش لیزر Medium Series / Handheld | سهند لیزر",
+    "title": "دستگاه جوش لیزر Smart Series / Mini 4-in-1 | سهند لیزر",
     "clientW": 768,
     "overflowX": 0,
     "offenders": [],
@@ -380,11 +380,11 @@
     "consoleErrors": []
   },
   {
-    "page": "preview-26/product.html?code=WL-002",
+    "page": "preview-26/product.html?code=WL-001",
     "viewport": "mobile",
     "w": 390,
     "h": 844,
-    "title": "دستگاه جوش لیزر Medium Series / Handheld | سهند لیزر",
+    "title": "دستگاه جوش لیزر Smart Series / Mini 4-in-1 | سهند لیزر",
     "clientW": 390,
     "overflowX": 0,
     "offenders": [],
