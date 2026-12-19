@@ -1709,6 +1709,7 @@
       graph.push({ "@type": "WebPage", name: "پیشنهاد توان برش بر اساس ورق", url: absolute("power.html"), isPartOf: { "@id": SITE + "/#website" }, about: { "@id": SITE + "/#org" } });
     } else if (r === "tech") {
       const t = techData();
+      if (!t && typeof console !== "undefined" && console.warn) console.warn("[sahand] tech-data.js is not loaded on this page; add <script defer src=\"tech-data.js?v=1\"></script>");
       const gid = new URLSearchParams(location.search).get("t");
       const guide = t && t.guides && gid ? t.guides[gid] : null;
       const troot = site.querySelector("#sel-tech-root");
