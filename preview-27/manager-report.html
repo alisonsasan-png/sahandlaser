@@ -198,6 +198,14 @@ a{color:var(--cyan)}
       <li>canonical: <code>power.html</code> خودارجاع، <code>industries.html?ind=</code> → <code>industry.html?ind=</code>، <code>industry.html?ind=</code> خودارجاع</li>
     </ul>
   </section>
+  <section>
+    <h2 class="sec">اصلاح جانبی صفحات تودرتو (products/ و services/)</h2>
+    <ul class="card" style="list-style:disc;padding:16px 34px">
+      <li>۱۰۵ فایل HTML تودرتو (صفحات canonical محصولات) اسکریپت <code>selection-data.js</code> و <code>selection.css</code> را نداشتند؛ بخش‌های «اجزای دستگاه/توان/الزامات نصب» روی آن‌ها نمایش داده نمی‌شد. هر ۱۳۱ فایل HTML پیش‌نمایش ۲۷ اکنون این دو منبع را دارد.</li>
+      <li>مسیر فونت و تصویر برند در این صفحات با <code>&lt;base href="../"&gt;</code> به <code>preview-27/assets/</code> اشاره می‌کرد که وجود ندارد؛ به <code>../preview-19/assets/</code> اصلاح شد و ۴۰۴ آن‌ها برطرف شد.</li>
+      <li>تأیید: <code>products/CT-001.html</code> → ۱۱ کارت جزء + بخش توان + ۵ الزام نصب، بدون خطای کنسول و بدون ۴۰۴.</li>
+    </ul>
+  </section>
   <div class="foot">سهند لیزر — گزارش پیش‌نمایش ۲۷ · مبنا: preview-19 · تاریخ: ۱۴۰۵/۰۹/۲۸</div>
 </div>
 </body>
