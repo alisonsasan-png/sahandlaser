@@ -2330,6 +2330,35 @@
       return R;
     });
 
+    /* keyboard: the canvas is focusable; arrow keys orbit, +/- zoom and
+     * Home/0 resets — the same orbit state the pointer drives */
+    host.setAttribute("tabindex", "0");
+    host.setAttribute("role", "img");
+    host.setAttribute(
+      "aria-label",
+      "مدل سه‌بعدی " + code + " — چرخش با کلیدهای جهت‌دار، بزرگ‌نمایی با + و −، بازنشانی با Home"
+    );
+    host.addEventListener("keydown", function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      var k = e.key;
+      var handled = true;
+      if (k === "ArrowLeft") orbit.target.az -= 0.15;
+      else if (k === "ArrowRight") orbit.target.az += 0.15;
+      else if (k === "ArrowUp") orbit.target.pol = clamp(orbit.target.pol - 0.1, 0.12, Math.PI / 2 - 0.02);
+      else if (k === "ArrowDown") orbit.target.pol = clamp(orbit.target.pol + 0.1, 0.12, Math.PI / 2 - 0.02);
+      else if (k === "+" || k === "=")
+        orbit.target.dist = clamp(orbit.target.dist * 0.88, state.dist * 0.32, state.dist * 3.2);
+      else if (k === "-" || k === "_")
+        orbit.target.dist = clamp(orbit.target.dist * 1.14, state.dist * 0.32, state.dist * 3.2);
+      else if (k === "Home" || k === "0") {
+        orbit.reset();
+        state.userMoved = false;
+      } else handled = false;
+      if (!handled) return;
+      e.preventDefault();
+      if (k !== "Home" && k !== "0") state.userMoved = true;
+    });
+
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var auto = !reduce;
     function makeGLTF() {
@@ -2383,6 +2412,7 @@
     });
     btn("بازنشانی", null, function () {
       orbit.reset();
+      state.userMoved = false;
     });
     var bDims = btn("ابعاد", false, function () {
       dimsOn = !dimsOn;

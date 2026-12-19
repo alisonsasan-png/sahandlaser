@@ -399,5 +399,29 @@ try {
     <div class="panel"><h3>۵) راه بازگشت</h3>
       <p>دکمه پیش‌فرض خاموش است، پس با کامیت این دور هیچ صفحه‌ای ظاهراً تغییر نکرده است. برای حذف کامل: <code>git revert</code> کامیت <code>feat(preview-26): toggleable 3D dimension annotations</code> — تنها فایل <code>preview-26/model-3d.js</code> به حالت قبل برمی‌گردد. اسکریپت‌های <code>tools/_check-dims.mjs</code> و <code>tools/append-report-round26-dims.mjs</code> فقط ابزار QA/گزارش‌اند و روی سایت اثری ندارند.</p></div>
   </section>
+<section class="wrap section" id="preview-26-3d-kbd-2026-12-19">
+    <div class="section-head"><div><div class="kicker">PREVIEW 26 &middot; ACCESSIBILITY &middot; 2026-12-19</div><h2>دسترس‌پذیری کیبوردی نمایشگر سه‌بعدی</h2></div><p class="section-intro">نمایشگر سه‌بعدی تا این دور فقط با ماوس/لمس چرخانده می‌شد. این دور بوم نمایشگر قابل‌فوکوس شد و با کیبورد هم می‌شود مدل را چرخاند، بزرگ‌نمایی کرد و بازنشانی کرد.</p></div>
+
+    <div class="panel"><h3>۱) تغییرات</h3>
+      <ul>
+        <li><code>preview-26/model-3d.js</code>: بوم <code>.model3d-canvas</code> صاحب <code>tabindex="0"</code>، <code>role="img"</code> و <code>aria-label</code> شد («مدل سه‌بعدی CT-001 — چرخش با کلیدهای جهت‌دار، بزرگ‌نمایی با + و −، بازنشانی با Home»).</li>
+        <li>کلیدها: <b>چپ/راست</b> چرخش افقی (۰.۱۵ رادیان)، <b>بالا/پایین</b> زاویهٔ ارتفاع (۰.۱ رادیان)، <b>+ / =</b> بزرگ‌نمایی، <b>− / _</b> کوچک‌نمایی، <b>Home / 0</b> بازنشانی. کلیدهای ترکیبی با Ctrl/Alt/Meta دست‌نخورده می‌مانند و <code>preventDefault</code> فقط روی کلیدهای پشتیبانی‌شده اعمال می‌شود.</li>
+        <li>دکمهٔ «بازنشانی» و کلید Home حالا <code>state.userMoved = false</code> را هم برمی‌گردانند تا کادربندی دوربین دوباره حل شود.</li>
+        <li><code>preview-26/model-3d.css</code>: حلقهٔ فوکوس <code>.model3d-canvas:focus-visible</code> با رنگ فیروزه‌ای <code>#62e2e5</code>.</li>
+        <li><code>preview-26/app.js</code>: متن راهنمای بالای نمایشگر و متن <code>.model3d-hint</code> به‌روز شد (اشاره به کلیدهای جهت‌دار، دکمهٔ «ابعاد»، تمام‌صفحه و دانلود مدل).</li>
+        <li>توکن کش در ۲۲ فایل HTML پیش‌نمایش ۲۶ به‌روز شد: <code>app.js?v=26-dims-20261219</code> و <code>model-3d.js?v=26-2</code> / <code>model-3d.css?v=26-2</code>.</li>
+      </ul></div>
+
+    <div class="panel"><h3>۲) تست‌ها</h3>
+      <table><thead><tr><th>سنجه</th><th>نتیجه</th></tr></thead><tbody>
+        <tr><td>تست کیبورد (CT-001): فوکوس بوم، ۳× ArrowRight، ۲× +، سپس Home</td><td>دوربین از <code>[5.96, 3.72, 4.50]</code> به <code>[5.79, 3.12, 0.70]</code> رفت (چرخش + زوم) و Home به <code>[6.35, 3.72, 3.91]</code> = کادربندی اولیه برگشت؛ <code>defaultPrevented</code> درست؛ صفر خطای JS</td></tr>
+        <tr><td>ویژگی‌ها</td><td><code>tabindex="0"</code>، <code>role="img"</code>، <code>aria-label</code> فارسی، متن hint به‌روز</td></tr>
+        <tr><td><code>node tools/qa-layout.mjs</code> — product.html (CT-001) و products.html?cat=cutting × ۳ ویوپورت</td><td><b>ALL CLEAN</b>، صفر خطای JS</td></tr>
+        <tr><td><code>node tools/qa-3d-models.mjs</code> — CT-001، WL-001</td><td><b>۲/۲ ok</b> (کادربندی تغییر نکرد)</td></tr>
+      </tbody></table></div>
+
+    <div class="panel"><h3>۳) راه بازگشت</h3>
+      <p><code>git revert</code> کامیت <code>feat(preview-26): keyboard accessibility for the 3D viewer</code> — فایل‌های <code>model-3d.js</code>، <code>model-3d.css</code>، <code>app.js</code> و توکن‌های کش ۲۲ فایل HTML به حالت قبل برمی‌گردند. هیچ فایلی حذف نشده است.</p></div>
+  </section>
 </body>
 </html>

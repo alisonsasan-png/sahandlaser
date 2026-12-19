@@ -55,6 +55,7 @@
   cursor: grab;
 }
 .model3d-canvas canvas:active { cursor: grabbing; }
+.model3d-canvas:focus-visible { outline: 3px solid #62e2e5; outline-offset: -3px; }
 
 .model3d-toolbar {
   position: absolute;

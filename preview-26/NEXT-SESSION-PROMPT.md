@@ -201,3 +201,8 @@ nd Base64-decoded copy are byte-identical. A deterministic white-square candidat
 - دکمهٔ «ابعاد» به نوار ابزار نمایشگر سه‌بعدی preview-26 اضافه شد (model-3d.js): سه خط اندازه‌گیری + برچسب میلی‌متر از spec.dims، پیش‌فرض خاموش، شامل کادربندی ۲۴ زاویه‌ای.
 - QA: qa-3d-models 3/3، qa-layout ALL CLEAN، qa-3d-export 2/2 (۹ دکمه)؛ جاروب ابعاد-روشن ۴ مدل × ۶ زاویه بدون بریدگی (بدترین حاشیه ۳.۱٪).
 - rollback: git revert کامیت این دور.
+
+## Preview 26 — دسترس‌پذیری کیبوردی نمایشگر — ۱۹ دسامبر ۲۰۲۶
+- دسترس‌پذیری کیبوردی نمایشگر سه‌بعدی: tabindex/role/aria-label روی بوم، کلیدهای جهت‌دار برای چرخش، +/- برای زوم، Home برای بازنشانی، حلقهٔ فوکوس در CSS.
+- متن راهنمای app.js و hint به‌روز شد؛ توکن کش app.js/model-3d.js/model-3d.css در ۲۲ فایل HTML بالا رفت.
+- QA: تست کیبورد ok، qa-layout ALL CLEAN، qa-3d-models 2/2 ok. rollback: git revert کامیت این دور.

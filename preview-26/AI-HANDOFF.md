@@ -1244,3 +1244,13 @@ commit `fc2f55fb24e0a4229a137dbd1d7336477ab71709` و Pages action `49183561964` 
 - Measured at fixed azimuth (az0, 1035x646 canvas): coverage with dims on / off = CT-001 0.87, WL-001 0.86, CL-001 0.87, ML-002 0.98, MK-FIBER-GENERIC 0.94, CT-012 0.82, CT-009 0.74 (dist 14.01 -> 15.89); at az0+90deg ratio 1.00-1.03. Label height on screen 22-41 px. Dims-on sweep (4 models x 6 azimuths): worst margin 3.1% (ML-002), no clipping, 0 JS errors.
 - QA: qa-3d-models 3/3 ok (CT-001, WL-001, CL-001), qa-layout 2 pages x 3 viewports ALL CLEAN, qa-3d-export 2/2 ok (9 buttons). Temp QA script: `tools/_check-dims.mjs` (untracked).
 - Rollback: `git revert` this commit (only model-3d.js changes); button default off means zero visual change on any page until clicked.
+
+## 2026-12-19 — Preview 26: دسترس‌پذیری کیبوردی نمایشگر سه‌بعدی
+
+- `preview-26/model-3d.js`: `.model3d-canvas` gets `tabindex=0`, `role=img`, Persian `aria-label`; keydown handler: ArrowLeft/Right az ±0.15, ArrowUp/Down pol ±0.1 (clamped 0.12..PI/2-0.02), `+`/`=` dist*0.88, `-`/`_` dist*1.14 (clamped to state.dist*0.32..3.2), Home/0 orbit.reset() + state.userMoved=false. Ctrl/Alt/Meta combos ignored; preventDefault only for handled keys.
+- Reset button now also sets `state.userMoved = false` so resize() re-solves the fit after a reset.
+- `preview-26/model-3d.css`: `.model3d-canvas:focus-visible { outline: 3px solid #62e2e5; outline-offset: -3px; }`.
+- `preview-26/app.js`: updated the 3D lead paragraph and `.model3d-hint` text (mentions arrow keys, ابعاد, تمام‌صفحه, دانلود مدل).
+- Cache tokens bumped in all 22 preview-26 HTML files: `app.js?v=26-dims-20261219`, `model-3d.js?v=26-2`, `model-3d.css?v=26-2`.
+- Tests: keyboard test on CT-001 (focus + 3x ArrowRight + 2x '+' -> cam [5.96,3.72,4.50] -> [5.79,3.12,0.70]; Home -> [6.35,3.72,3.91] = initial fit), 0 JS errors; qa-layout 2 pages x 3 viewports ALL CLEAN; qa-3d-models 2/2 ok.
+- Rollback: `git revert` this commit.
