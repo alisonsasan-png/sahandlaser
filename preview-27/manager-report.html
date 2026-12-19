@@ -241,6 +241,19 @@ a{color:var(--cyan)}
       <li>دورهای پیشین: ۴۰ صفحه، ۰ خطای JS/کنسول، ۰ خطای ۴۰۴</li>
     </ul>
   </section>
+  <section>
+    <h2 class="sec">دور سوم (تکمیلی) — اعتبارسنجی سراسری و بستن بک‌لاگ</h2>
+    <ul class="card" style="list-style:disc;padding:16px 34px">
+      <li>۹۷ صفحهٔ محصول (<code>products/&lt;code&gt;.html</code>): ۰ خطای JS، ۰ خطای کنسول، ۰ تصویر شکسته.</li>
+      <li>۲۷ صفحهٔ سطح‌بالا: ۰ خطای JS، ۰ خطای کنسول، ۰ تصویر شکسته.</li>
+      <li>۱۰۴ تصویر یکتای محصول در ۸ دستهٔ واقعی (<code>cutting, welding, marking, cleaning, consumables, parts, source, head</code>) — همه با کد ۲۰۰.</li>
+      <li>بررسی موجودی فایل تصویر همهٔ ۹۷ محصول (فیلد <code>image</code> و <code>drawings</code>): ۰ فایل گم‌شده.</li>
+      <li>موبایل زندهٔ ۳۹۰px روی <code>tech.html</code> / <code>tech.html?t=cleaning</code> / <code>industry.html?ind=panel</code> / <code>products.html?cat=cleaning</code>: <code>doc === win === 390</code> بدون سرریز.</li>
+      <li>بررسی زنده پس از انتشار: <code>robots.txt</code>، <code>sitemap.xml</code> (۱۷۱ آدرس، شامل ۴ آدرس <code>tech.html?t=</code> و ۱۲ آدرس <code>industry.html?ind=</code>)، <code>llms.txt</code> و <code>llms-full.txt</code> همه نسخهٔ <code>preview-27</code> را نشان می‌دهند.</li>
+      <li><strong>بک‌لاگ CO₂/UV:</strong> در کاتالوگ فعلی هیچ دستگاه CO₂ وجود ندارد و تنها دستگاه UV (<code>ML-004</code>) از قبل ردیف توان دارد؛ بنابراین بند افزودن ردیف CO₂/UV به <code>powerMap</code> منتفی است. اگر بعداً دستگاه CO₂ یا سبز اضافه شد، ردیف توان با فیلد <code>kind</code> افزوده شود.</li>
+      <li><strong>باقی‌ماندهٔ واقعی:</strong> فقط ارتقای برچسب «برآورد عمومی» به «مطابق برگهٔ فنی» برای مدل‌های تأییدشدهٔ Raycus (نیازمند تأیید کاربر) و اعتبارسنجی بصری انسانی روی موبایل واقعی.</li>
+    </ul>
+  </section>
   <div class="foot">سهند لیزر — گزارش پیش‌نمایش ۲۷ · مبنا: preview-19 · تاریخ: ۱۴۰۵/۰۹/۲۸</div>
 </div>
 </body>
