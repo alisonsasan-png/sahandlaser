@@ -2613,6 +2613,7 @@
   }
 
   var visibility = null;
+  var lazyIO = null;
   function viewerObserver() {
     if (visibility || !window.IntersectionObserver) return visibility;
     visibility = new IntersectionObserver(
@@ -2637,21 +2638,44 @@
       if (loading) loading.textContent = "مدل سه‌بعدی برای این محصول ثبت نشده است.";
       return;
     }
-    if (!webglOK()) {
-      frame.innerHTML = '<div class="model3d-fallback">مرورگر شما WebGL را پشتیبانی نمی‌کند؛ برای دیدن مدل سه‌بعدی از مرورگر به‌روز استفاده کنید.</div>';
-      return;
+    /* three.js is 633 KB: fetch it only when the viewer is about to scroll
+     * into view, so the product page's first paint never waits for it */
+    var started = false;
+    function bootViewer() {
+      if (started) return;
+      started = true;
+      if (!webglOK()) {
+        frame.innerHTML = '<div class="model3d-fallback">مرورگر شما WebGL را پشتیبانی نمی‌کند؛ برای دیدن مدل سه‌بعدی از مرورگر به‌روز استفاده کنید.</div>';
+        return;
+      }
+      loadThree()
+        .then(function (THREE) {
+          createViewer(THREE, frame, code, spec);
+          addLegend(frame);
+          var io = viewerObserver();
+          if (io) io.observe(frame);
+          else frame.__model3d.start();
+        })
+        .catch(function () {
+          if (loading) loading.textContent = "بارگذاری موتور سه‌بعدی ناموفق بود. صفحه را دوباره باز کنید.";
+        });
     }
-    loadThree()
-      .then(function (THREE) {
-        createViewer(THREE, frame, code, spec);
-        addLegend(frame);
-        var io = viewerObserver();
-        if (io) io.observe(frame);
-        else frame.__model3d.start();
-      })
-      .catch(function () {
-        if (loading) loading.textContent = "بارگذاری موتور سه‌بعدی ناموفق بود. صفحه را دوباره باز کنید.";
-      });
+    if (window.IntersectionObserver) {
+      if (!lazyIO) {
+        lazyIO = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (en) {
+              if (!en.isIntersecting) return;
+              lazyIO.unobserve(en.target);
+              if (en.target.__boot3d) en.target.__boot3d();
+            });
+          },
+          { rootMargin: "900px 0px" }
+        );
+      }
+      frame.__boot3d = bootViewer;
+      lazyIO.observe(frame);
+    } else bootViewer();
   }
 
   function addLegend(frame) {

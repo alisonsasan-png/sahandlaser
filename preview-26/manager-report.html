@@ -423,5 +423,29 @@ try {
     <div class="panel"><h3>۳) راه بازگشت</h3>
       <p><code>git revert</code> کامیت <code>feat(preview-26): keyboard accessibility for the 3D viewer</code> — فایل‌های <code>model-3d.js</code>، <code>model-3d.css</code>، <code>app.js</code> و توکن‌های کش ۲۲ فایل HTML به حالت قبل برمی‌گردند. هیچ فایلی حذف نشده است.</p></div>
   </section>
+<section class="wrap section" id="preview-26-3d-lazy-2026-12-19">
+    <div class="section-head"><div><div class="kicker">PREVIEW 26 &middot; PERFORMANCE &middot; 2026-12-19</div><h2>بارگذاری تنبل three.js — صفحهٔ محصول دیگر منتظر ۶۳۳ کیلوبایت جاوااسکریپت نمی‌ماند</h2></div><p class="section-intro">پیش‌تر به‌محض باز شدن صفحهٔ محصول، اسکریپت three.js (۶۳۳ کیلوبایت) بلافاصله دانلود و اجرا می‌شد، در حالی که نمایشگر سه‌بعدی پایین‌تر از دید کاربر است. حالا این فایل فقط وقتی دانلود می‌شود که نمایشگر به ۹۰۰ پیکسلِ دید کاربر برسد.</p></div>
+
+    <div class="panel"><h3>۱) تغییر</h3>
+      <ul>
+        <li><code>preview-26/model-3d.js</code>، تابع <code>initFrame</code>: به‌جای فراخوانی فوری <code>loadThree()</code>، یک <code>IntersectionObserver</code> با <code>rootMargin: "900px 0px"</code> روی قاب نمایشگر ثبت می‌شود؛ اولین بار که قاب وارد این محدوده شود، <code>bootViewer()</code> اجرا می‌شود: بررسی WebGL، دانلود three.js، ساخت نمایشگر و اتصال observer دید (که رندر را در دید شروع/توقف می‌کند).</li>
+        <li>اگر مرورگر <code>IntersectionObserver</code> نداشته باشد، رفتار قبلی (بارگذاری فوری) حفظ می‌شود.</li>
+        <li>بررسی WebGL هم به <code>bootViewer</code> منتقل شد تا در بارگذاری اولیه حتی یک بافت WebGL هم ساخته نشود.</li>
+        <li>توکن کش <code>model-3d.js</code> در <code>product.html</code> به <code>v=26-3</code> به‌روز شد.</li>
+      </ul></div>
+
+    <div class="panel"><h3>۲) تست‌ها</h3>
+      <table><thead><tr><th>سنجه</th><th>نتیجه</th></tr></thead><tbody>
+        <tr><td>صفحهٔ محصول قبل از اسکرول (قاب در y=۳۲۲۴px)</td><td><code>window.THREE</code> تعریف نشده، <code>__model3d</code> ساخته نشده، <code>__boot3d</code> آماده — three.js دانلود نشد</td></tr>
+        <tr><td>پس از اسکرول به نمایشگر</td><td>three.js بارگذاری شد، نمایشگر ساخته شد، ۹ دکمه، صفر خطای JS/کنسول</td></tr>
+        <tr><td><code>node tools/qa-3d-models.mjs</code> — CT-001، CL-001</td><td><b>۲/۲ ok</b> (کادربندی: CT-001 پوشش ۱۹.۷٪، CL-001 پوشش ۱۱.۳٪)</td></tr>
+        <tr><td><code>node tools/qa-3d-export.mjs</code> — CT-001</td><td><b>۱/۱ ok</b>، ۹ دکمه، glTF معتبر (۵۶ KB)</td></tr>
+        <tr><td><code>node tools/qa-3d-sweep.mjs</code> — CT-001 (۸ زاویه)</td><td><b>ok</b>، بدترین حاشیه ۳.۷٪</td></tr>
+        <tr><td><code>node tools/qa-layout.mjs</code> — product.html × ۳ ویوپورت</td><td><b>ALL CLEAN</b>، صفر خطای JS</td></tr>
+      </tbody></table></div>
+
+    <div class="panel"><h3>۳) راه بازگشت</h3>
+      <p><code>git revert</code> کامیت <code>perf(preview-26): lazy-load three.js when the 3D viewer nears the viewport</code> — فقط <code>model-3d.js</code> و توکن <code>product.html</code> برمی‌گردند.</p></div>
+  </section>
 </body>
 </html>

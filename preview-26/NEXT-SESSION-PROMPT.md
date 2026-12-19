@@ -206,3 +206,7 @@ nd Base64-decoded copy are byte-identical. A deterministic white-square candidat
 - دسترس‌پذیری کیبوردی نمایشگر سه‌بعدی: tabindex/role/aria-label روی بوم، کلیدهای جهت‌دار برای چرخش، +/- برای زوم، Home برای بازنشانی، حلقهٔ فوکوس در CSS.
 - متن راهنمای app.js و hint به‌روز شد؛ توکن کش app.js/model-3d.js/model-3d.css در ۲۲ فایل HTML بالا رفت.
 - QA: تست کیبورد ok، qa-layout ALL CLEAN، qa-3d-models 2/2 ok. rollback: git revert کامیت این دور.
+
+## Preview 26 — بارگذاری تنبل three.js — ۱۹ دسامبر ۲۰۲۶
+- three.js (۶۳۳KB) حالا فقط وقتی نمایشگر به ۹۰۰px دید برسد دانلود می‌شود (IntersectionObserver در initFrame). توکن model-3d.js در product.html = v=26-3.
+- QA: qa-3d-models 2/2، qa-3d-export 1/1، qa-3d-sweep CT-001 ok، qa-layout ALL CLEAN. rollback: git revert کامیت این دور.

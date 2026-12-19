@@ -1254,3 +1254,11 @@ commit `fc2f55fb24e0a4229a137dbd1d7336477ab71709` و Pages action `49183561964` 
 - Cache tokens bumped in all 22 preview-26 HTML files: `app.js?v=26-dims-20261219`, `model-3d.js?v=26-2`, `model-3d.css?v=26-2`.
 - Tests: keyboard test on CT-001 (focus + 3x ArrowRight + 2x '+' -> cam [5.96,3.72,4.50] -> [5.79,3.12,0.70]; Home -> [6.35,3.72,3.91] = initial fit), 0 JS errors; qa-layout 2 pages x 3 viewports ALL CLEAN; qa-3d-models 2/2 ok.
 - Rollback: `git revert` this commit.
+
+## 2026-12-19 — Preview 26: بارگذاری تنبل three.js (بهبود سرعت صفحهٔ محصول)
+
+- `preview-26/model-3d.js` `initFrame()`: three.js (633 KB) is no longer fetched at page boot. A shared `lazyIO` IntersectionObserver (`rootMargin: '900px 0px'`) watches each frame; on first intersection it unobserves and calls `frame.__boot3d()` -> `bootViewer()` (webglOK check moved here, `loadThree()`, `createViewer`, `addLegend`, then the existing `viewerObserver()` start/stop). Falls back to immediate boot without IntersectionObserver.
+- Cache token in `preview-26/product.html`: `model-3d.js?v=26-3`.
+- Verified: before scrolling (frame top 3224px) `window.THREE` undefined and `__model3d` absent; after scrollIntoView -> THREE loaded, viewer built, 9 buttons, 0 JS/console errors.
+- QA: qa-3d-models 2/2 ok (CT-001, CL-001), qa-3d-export 1/1 ok (CT-001, 9 buttons, valid glTF), qa-3d-sweep CT-001 ok (worst margin 3.7%), qa-layout product.html x 3 viewports ALL CLEAN.
+- Rollback: `git revert` this commit.
