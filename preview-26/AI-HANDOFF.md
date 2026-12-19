@@ -1234,3 +1234,13 @@ commit `fc2f55fb24e0a4229a137dbd1d7336477ab71709` و Pages action `49183561964` 
 - New QA tool: `tools/qa-3d-export.mjs` — checks the 8 toolbar buttons and validates the glTF structure (asset version, buffer length vs base64, bufferView bounds, accessor min/max finite). 8/8 sample models ok.
 - QA: qa-3d-models 3/3 ok (framing unchanged), qa-layout 3 pages x 3 viewports ALL CLEAN, fullscreen click in headless -> 0 JS/console errors.
 - Rollback: `git revert` this round's commit restores the 16 Dec viewer; the two QA tools are standalone and do not affect the site.
+
+## 2026-12-19 — Preview 26: نمایش ابعاد روی مدل سه‌بعدی
+
+- Only file changed: `preview-26/model-3d.js`. New 9th toolbar button `ابعاد` (aria-pressed) toggles a Group with 3 dimension lines (X length at front edge z=sz/2+off, Z width at right edge x=sx/2+off, Y height rising from the middle of the Z line at x=xr,z=0), ticks, and canvas-sprite mm labels built from `spec.dims` (color 0x62e2e5, `depthTest:false`, renderOrder 10).
+- Labels sit BESIDE their line (gap = lblH/2 + off*0.4) so only their thickness enters the framing box. `lblH = min(big*0.058, 0.7*min(sx,sz)/maxTextAspect)` — caps labels on long thin machines (CT-009). Font 44px in a 64px-tall canvas sized to the text.
+- `distFor()` now loops pass 0 = `pts` (sampled geometry) and pass 1 = `dimPts` (line endpoints + label corners, y relative to look.y) only when `dimsOn`; `computeFit` still solves 24 azimuths, `resize()` re-solves when `!state.userMoved`.
+- Toggling the button re-solves the fit only if the user hasn't moved the camera; dims are OFF by default so all previous QA numbers are unchanged.
+- Measured at fixed azimuth (az0, 1035x646 canvas): coverage with dims on / off = CT-001 0.87, WL-001 0.86, CL-001 0.87, ML-002 0.98, MK-FIBER-GENERIC 0.94, CT-012 0.82, CT-009 0.74 (dist 14.01 -> 15.89); at az0+90deg ratio 1.00-1.03. Label height on screen 22-41 px. Dims-on sweep (4 models x 6 azimuths): worst margin 3.1% (ML-002), no clipping, 0 JS errors.
+- QA: qa-3d-models 3/3 ok (CT-001, WL-001, CL-001), qa-layout 2 pages x 3 viewports ALL CLEAN, qa-3d-export 2/2 ok (9 buttons). Temp QA script: `tools/_check-dims.mjs` (untracked).
+- Rollback: `git revert` this commit (only model-3d.js changes); button default off means zero visual change on any page until clicked.

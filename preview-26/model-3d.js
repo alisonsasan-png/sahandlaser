@@ -2119,6 +2119,126 @@
     var az0 = Math.atan2(f[0], f[2]);
     var pol0 = clamp(Math.atan2(Math.hypot(f[0], f[2]), f[1]), 0.2, Math.PI / 2 - 0.05);
     var look = new THREE.Vector3(0, built.size.y * 0.5, 0);
+
+    /* ---- dimension annotations (toggleable) ------------------------------
+     * Three dimension lines (length X, width Z, height Y) with arrow ticks and
+     * mm labels, drawn just outside the machine's box.  Their points are fed
+     * into the camera fit so turning them on never clips the frame. */
+    var dimsOn = false;
+    var dimPts = [];
+    var dimGroup = new THREE.Group();
+    dimGroup.visible = false;
+    scene.add(dimGroup);
+    (function buildDims() {
+      var sx = built.size.x,
+        sy = built.size.y,
+        sz = built.size.z;
+      var big = Math.max(sx, sy, sz);
+      var off = big * 0.025;
+      var tick = off * 0.5;
+      var font = "600 44px system-ui,Segoe UI,sans-serif";
+      var fmt = function (v) {
+        return Math.round(v).toLocaleString("en-US") + " mm";
+      };
+      /* label height: generous by default, but capped so a label never spans
+       * more than 70% of the machine's narrowest footprint axis (long, thin
+       * machines such as the pipe cutter would otherwise be pushed far back
+       * by their own annotations) */
+      var mctx = document.createElement("canvas").getContext("2d");
+      mctx.font = font;
+      var maxAsp = 1;
+      [spec.dims[0], spec.dims[1], spec.dims[2]].forEach(function (v) {
+        maxAsp = Math.max(maxAsp, (Math.ceil(mctx.measureText(fmt(v)).width) + 44) / 64);
+      });
+      var lblH = Math.min(big * 0.058, (0.7 * Math.min(sx, sz)) / maxAsp);
+      var lineMat = new THREE.LineBasicMaterial({
+        color: 0x62e2e5,
+        transparent: true,
+        opacity: 0.95,
+        toneMapped: false
+      });
+      function seg(a, b) {
+        var g = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(a[0], a[1], a[2]),
+          new THREE.Vector3(b[0], b[1], b[2])
+        ]);
+        dimGroup.add(new THREE.Line(g, lineMat));
+        dimPts.push(a[0], a[1] - look.y, a[2], b[0], b[1] - look.y, b[2]);
+      }
+      function label(text, x, y, z, axis) {
+        var c = document.createElement("canvas");
+        var g = c.getContext("2d");
+        g.font = font;
+        var tw = Math.ceil(g.measureText(text).width) + 44;
+        c.width = tw;
+        c.height = 64;
+        g = c.getContext("2d");
+        g.font = font;
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        var r = 18,
+          inset = 3;
+        g.fillStyle = "rgba(8,16,28,.82)";
+        g.beginPath();
+        g.moveTo(inset + r, inset);
+        g.lineTo(tw - inset - r, inset);
+        g.quadraticCurveTo(tw - inset, inset, tw - inset, inset + r);
+        g.lineTo(tw - inset, 64 - inset - r);
+        g.quadraticCurveTo(tw - inset, 64 - inset, tw - inset - r, 64 - inset);
+        g.lineTo(inset + r, 64 - inset);
+        g.quadraticCurveTo(inset, 64 - inset, inset, 64 - inset - r);
+        g.lineTo(inset, inset + r);
+        g.quadraticCurveTo(inset, inset, inset + r, inset);
+        g.closePath();
+        g.fill();
+        g.fillStyle = "#eaf6ff";
+        g.fillText(text, tw / 2, 34);
+        var tex = new THREE.CanvasTexture(c);
+        tex.anisotropy = 4;
+        var sp = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: tex,
+            transparent: true,
+            depthTest: false,
+            depthWrite: false,
+            toneMapped: false
+          })
+        );
+        /* label sits beside its line, so only its thickness adds to the
+         * framing box while the text stays large enough to read */
+        var hh = lblH,
+          ww = (hh * tw) / 64;
+        sp.scale.set(ww, hh, 1);
+        sp.position.set(x, y, z);
+        sp.renderOrder = 10;
+        dimGroup.add(sp);
+        var hw = ww / 2,
+          h2 = hh / 2;
+        for (var da = -1; da <= 1; da += 2)
+          for (var db = -1; db <= 1; db += 2) {
+            if (axis === "x") dimPts.push(x + da * hw, y + db * h2 - look.y, z);
+            else dimPts.push(x, y + db * h2 - look.y, z + da * hw);
+          }
+      }
+      /* length (X) along the front edge */
+      var zf = sz / 2 + off;
+      seg([-sx / 2, 0, zf], [sx / 2, 0, zf]);
+      seg([-sx / 2, 0, zf], [-sx / 2, 0, zf - tick]);
+      seg([sx / 2, 0, zf], [sx / 2, 0, zf - tick]);
+      var gap = lblH * 0.5 + off * 0.4;
+      label(fmt(spec.dims[0]), 0, 0, zf + gap, "x");
+      /* width (Z) along the right edge */
+      var xr = sx / 2 + off;
+      seg([xr, 0, -sz / 2], [xr, 0, sz / 2]);
+      seg([xr, 0, -sz / 2], [xr - tick, 0, -sz / 2]);
+      seg([xr, 0, sz / 2], [xr - tick, 0, sz / 2]);
+      label(fmt(spec.dims[1]), xr + gap, 0, 0, "z");
+      /* height (Y) rising from the middle of the width line */
+      seg([xr, 0, 0], [xr, sy, 0]);
+      seg([xr, 0, 0], [xr - tick, 0, 0]);
+      seg([xr, sy, 0], [xr - tick, sy, 0]);
+      label(fmt(spec.dims[2]), xr + gap, sy / 2, 0, "z");
+    })();
     /* Rotation-safe framing: the machine's box is projected into the camera
      * (exact perspective solve per corner) for a whole turn of azimuths, and
      * the smallest distance that keeps every corner inside the frame at
@@ -2175,15 +2295,19 @@
       _r.crossVectors(up0, _d).normalize();
       _u.crossVectors(_d, _r).normalize();
       var need = 0;
-      for (var i = 0; i < pts.length; i += 3) {
-        var px = pts[i],
-          py = pts[i + 1],
-          pz = pts[i + 2];
-        var s = px * _d.x + py * _d.y + pz * _d.z;
-        var rx = px * _r.x + py * _r.y + pz * _r.z;
-        var uy = px * _u.x + py * _u.y + pz * _u.z;
-        var dd = s + Math.max(Math.abs(rx) / (mFit * tanH), Math.abs(uy) / (mFit * tanV));
-        if (dd > need) need = dd;
+      for (var pass = 0; pass < 2; pass++) {
+        var arr = pass === 0 ? pts : dimsOn ? dimPts : null;
+        if (!arr) continue;
+        for (var i = 0; i < arr.length; i += 3) {
+          var px = arr[i],
+            py = arr[i + 1],
+            pz = arr[i + 2];
+          var s = px * _d.x + py * _d.y + pz * _d.z;
+          var rx = px * _r.x + py * _r.y + pz * _r.z;
+          var uy = px * _u.x + py * _u.y + pz * _u.z;
+          var dd = s + Math.max(Math.abs(rx) / (mFit * tanH), Math.abs(uy) / (mFit * tanV));
+          if (dd > need) need = dd;
+        }
       }
       return need + pad;
     }
@@ -2259,6 +2383,15 @@
     });
     btn("بازنشانی", null, function () {
       orbit.reset();
+    });
+    var bDims = btn("ابعاد", false, function () {
+      dimsOn = !dimsOn;
+      dimGroup.visible = dimsOn;
+      bDims.setAttribute("aria-pressed", String(dimsOn));
+      if (!state.userMoved) {
+        state.dist = computeFit(camera.aspect);
+        orbit.setDist(state.dist);
+      }
     });
     /* fullscreen: the frame itself goes fullscreen, the canvas resizes and the
      * fit is re-solved by resize() (state.userMoved is still false) */

@@ -196,3 +196,8 @@ nd Base64-decoded copy are byte-identical. A deterministic white-square candidat
 - ابزار دائمی: tools/qa-3d-sweep.mjs (۴۰ دستگاه × ۸ زاویه → ۴۰/۴۰ ok، کمترین حاشیه ۳.۷٪) و tools/qa-3d-export.mjs (اعتبارسنجی glTF).
 - نمایشگر: دکمه‌های «تمام‌صفحه» و «دانلود GLTF» به نوار ابزار افزوده شد (model-3d.js + model-3d.css).
 - rollback: git revert کامیت این دور.
+
+## Preview 26 — نمایش ابعاد روی مدل سه‌بعدی — ۱۹ دسامبر ۲۰۲۶
+- دکمهٔ «ابعاد» به نوار ابزار نمایشگر سه‌بعدی preview-26 اضافه شد (model-3d.js): سه خط اندازه‌گیری + برچسب میلی‌متر از spec.dims، پیش‌فرض خاموش، شامل کادربندی ۲۴ زاویه‌ای.
+- QA: qa-3d-models 3/3، qa-layout ALL CLEAN، qa-3d-export 2/2 (۹ دکمه)؛ جاروب ابعاد-روشن ۴ مدل × ۶ زاویه بدون بریدگی (بدترین حاشیه ۳.۱٪).
+- rollback: git revert کامیت این دور.
