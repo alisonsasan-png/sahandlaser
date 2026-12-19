@@ -325,6 +325,7 @@
     if (/applications?\.html$/.test(p) || /application\.html$/.test(p)) return "applications";
     if (/chooser\.html$/.test(p)) return "chooser";
     if (/power\.html$/.test(p)) return "power";
+    if (/tech\.html$/.test(p)) return "tech";
     if (/industry\.html$/.test(p)) return "industry";
     if (/industries\.html$/.test(p)) return "industries";
     if (/compare\.html$/.test(p)) return "compare";
@@ -893,11 +894,16 @@
     link.href = "atlas.html#gx-reference";
     link.textContent = "مرجع فنی لیزر";
     link.setAttribute("data-gx-ref-link", "1");
-    const atlas = footer.querySelector('a[href^="atlas.html"]');
-    if (atlas) atlas.after(link);
-    else {
-      const col = footer.querySelector(".footer-grid > div:nth-child(2)") || footer.querySelector(".footer-grid > div");
-      if (col) col.appendChild(link);
+    const atlasHost = footer.querySelector('a[href^="atlas.html"]') || footer.querySelector(".footer-grid > div:nth-child(2)") || footer.querySelector(".footer-grid > div");
+    if (atlasHost) atlasHost.insertAdjacentElement(atlasHost.tagName === "A" ? "afterend" : "beforeend", link);
+    if (!footer.querySelector('a[href="tech.html"]')) {
+      const tech = document.createElement("a");
+      tech.href = "tech.html";
+      tech.textContent = "مرجع علمی لیزر";
+      tech.setAttribute("data-gx-tech-link", "1");
+      const host = footer.querySelector('a[href="atlas.html#gx-reference"]') || footer.querySelector('a[data-gx-ref-link]');
+      if (host) host.insertAdjacentElement("afterend", tech);
+      else if (atlasHost) atlasHost.insertAdjacentElement(atlasHost.tagName === "A" ? "afterend" : "beforeend", tech);
     }
   }
 
@@ -935,6 +941,20 @@
     link.textContent = "اطلس فنی";
     if (/atlas\.html$/.test(location.pathname)) link.setAttribute("aria-current", "page");
     const after = nav.querySelector('a[href$="gallery.html"]');
+    const before = nav.querySelector('a[href$="contact.html"]');
+    if (after) after.insertAdjacentElement("afterend", link);
+    else if (before) before.insertAdjacentElement("beforebegin", link);
+    else nav.appendChild(link);
+  }
+
+  function navTech() {
+    const nav = document.getElementById("main-nav");
+    if (!nav || nav.querySelector('a[href="tech.html"]')) return;
+    const link = document.createElement("a");
+    link.href = "tech.html";
+    link.textContent = "مرجع فنی";
+    if (/tech\.html$/.test(location.pathname)) link.setAttribute("aria-current", "page");
+    const after = nav.querySelector('a[href$="power.html"]') || nav.querySelector('a[href="atlas.html"]') || nav.querySelector('a[href$="gallery.html"]');
     const before = nav.querySelector('a[href$="contact.html"]');
     if (after) after.insertAdjacentElement("afterend", link);
     else if (before) before.insertAdjacentElement("beforebegin", link);
@@ -1038,6 +1058,7 @@
       "chooser.html": "use",
       "products.html": "cat",
       "industry.html": "ind",
+      "tech.html": "t",
     };
     const key = String(path).toLowerCase();
     let canonicalPath = CANONICAL_ALIAS[key] || path;
@@ -1045,6 +1066,10 @@
     if (/^industries\.html$/i.test(path)) {
       const val = (new URLSearchParams(location.search).get("ind") || "").trim();
       if (/^[A-Za-z0-9_-]+$/.test(val)) { canonicalPath = "industry.html"; canonicalQuery = "?ind=" + val; }
+    } else if (/^industry\.html$/i.test(path)) {
+      const val = (new URLSearchParams(location.search).get("ind") || "").trim();
+      if (/^[A-Za-z0-9_-]+$/.test(val)) { canonicalPath = "industry.html"; canonicalQuery = "?ind=" + val; }
+      else { canonicalPath = "industries.html"; canonicalQuery = ""; }
     } else if (/^product\.html$/i.test(path) && /^[A-Za-z0-9_-]+$/.test(code)) {
       canonicalPath = "products/" + code + ".html";
     } else if (CANON_QUERY[key]) {
@@ -1411,7 +1436,7 @@
   function powerToolHtml() {
     const s = selData();
     if (!s || !s.powerTable) return "";
-    return "<section class=\"sel-section\" id=\"sel-power-tool\"><div class=\"shell\"><div class=\"sel-head\"><span class=\"eyebrow\">POWER SELECTOR · برآورد عمومی</span><h2>چه ضخامتی برش می‌دهید؟ توان مناسب را ببینید.</h2><p>جنس و ضخامت ورق را انتخاب کنید تا توان پیشنهادی سورس و مدل‌های متناسب کاتالوگ نمایش داده شود. این عدد برآورد عمومی است و نیازمند تأیید فنی است.</p></div><div class=\"sel-power\"><div class=\"sel-power-fields\"><label>جنس ورق<select id=\"sel-mat\">" + Object.keys(SEL_MAT).map((k) => "<option value=\"" + k + "\">" + esc(SEL_MAT[k]) + "</option>").join("") + "</select></label><label>ضخامت ورق (میلی‌متر)<input id=\"sel-thk\" type=\"number\" inputmode=\"decimal\" min=\"0.5\" max=\"60\" step=\"0.5\" value=\"3\"></label></div><div class=\"sel-power-out\" aria-live=\"polite\"><span>توان پیشنهادی سورس</span><b id=\"sel-power-kw\">—</b><small id=\"sel-power-note\">برآورد عمومی – نیازمند تأیید فنی</small><div class=\"sel-power-cta\"><button type=\"button\" class=\"button primary\" id=\"sel-power-quote\">استعلام با همین مشخصات</button><a class=\"button secondary\" href=\"chooser.html?use=cutting\">راهنمای انتخاب کامل</a></div></div></div><div id=\"sel-power-models\"></div>" + selPowerTableHtml() + "</div></section>";
+    return "<section class=\"sel-section\" id=\"sel-power-tool\"><div class=\"shell\"><div class=\"sel-head\"><span class=\"eyebrow\">POWER SELECTOR · برآورد عمومی</span><h2>چه ضخامتی برش می‌دهید؟ توان مناسب را ببینید.</h2><p>جنس و ضخامت ورق را انتخاب کنید تا توان پیشنهادی سورس و مدل‌های متناسب کاتالوگ نمایش داده شود. این عدد برآورد عمومی است و نیازمند تأیید فنی است.</p></div><div class=\"sel-power\"><div class=\"sel-power-fields\"><label>جنس ورق<select id=\"sel-mat\">" + Object.keys(SEL_MAT).map((k) => "<option value=\"" + k + "\">" + esc(SEL_MAT[k]) + "</option>").join("") + "</select></label><label>ضخامت ورق (میلی‌متر)<input id=\"sel-thk\" type=\"number\" inputmode=\"decimal\" min=\"0.5\" max=\"60\" step=\"0.5\" value=\"3\"></label></div><div class=\"sel-power-out\" aria-live=\"polite\"><span>توان پیشنهادی سورس</span><b id=\"sel-power-kw\">—</b><small id=\"sel-power-note\">برآورد عمومی – نیازمند تأیید فنی</small><div class=\"sel-power-cta\"><button type=\"button\" class=\"button primary\" id=\"sel-power-quote\">استعلام با همین مشخصات</button><a class=\"button secondary\" href=\"chooser.html?use=cutting\">راهنمای انتخاب کامل</a><a class=\"button secondary\" href=\"tech.html?t=cutting\">مرجع علمی برش</a></div></div></div><div id=\"sel-power-models\"></div>" + selPowerTableHtml() + "</div></section>";
   }
 
   function renderPowerTool(root) {
@@ -1483,7 +1508,67 @@
   }
   document.addEventListener("sahand:wizard-rendered", mountWizardPower);
 
+  // -------- scientific reference (tech-data.js) ----------------------------
+  const techData = () => window.SAHAND_TECH || null;
+
+  function techTable(caption, head, rows) {
+    return "<div class=\"gx-table-wrap\"><table class=\"gx-table\"><caption>" + esc(caption) + "</caption><thead><tr>" + head.map((h) => "<th>" + esc(h) + "</th>").join("") + "</tr></thead><tbody>" + rows.map((r) => "<tr>" + r.map((c) => "<td>" + esc(c) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>";
+  }
+
+  function techRefsHtml(t) {
+    if (!t || !t.references || !t.references.length) return "";
+    return "<div class=\"sel-head\" style=\"margin-top:26px\"><h3 style=\"margin:0\">مراجع و مطالعهٔ بیشتر</h3><p>این مراجع برای مطالعهٔ بیشتر و تأیید فنی هر بخش آورده شده‌اند.</p></div><ul class=\"sel-install tech-refs\">" + t.references.map((r) => "<li><span><b>" + esc(r.name) + "</b> — " + esc(r.note) + (r.url ? " <a class=\"gx-link\" href=\"" + esc(r.url) + "\" rel=\"noopener nofollow\" target=\"_blank\">منبع</a>" : "") + "</span></li>").join("") + "</ul>";
+  }
+
+  function techFamiliesTable(t) {
+    const head = ["خانواده", "طول موج", "مناسب برای", "مزیت کلیدی", "محدودیت کلیدی"];
+    const rows = t.families.map((f) => [f.en, f.wavelength, f.best, (f.pros || [])[0] || "", (f.cons || [])[0] || ""]);
+    return techTable("مقایسهٔ خانواده‌های لیزر صنعتی", head, rows);
+  }
+
+  function techCo2Table(t) {
+    const c = t.co2Table;
+    if (!c) return "";
+    const fmt = (v) => Array.isArray(v) ? faNum(v[0]) + "–" + faNum(v[1]) : faNum(v);
+    const rows = c.rows.map((r) => [faNum(r.w), fmt(r.acrylic), fmt(r.wood), fmt(r.leather), fmt(r.cardboard)]);
+    return techTable("توان لولهٔ CO₂ و بازهٔ برش رایج (برآورد عمومی)", c.head, rows) + "<p class=\"gx-note\">" + esc(c.note) + " " + esc(c.source || "") + "</p>";
+  }
+
+  function techIndexHtml(t) {
+    const cards = ["cutting", "welding", "marking", "cleaning"].map((id) => { const g = t.guides[id]; if (!g) return ""; return "<a class=\"sel-industry-card\" href=\"tech.html?t=" + id + "\"><span class=\"sel-tag\">" + esc(g.en) + "</span><h3>" + esc(g.name) + "</h3><p>" + esc(g.headline) + "</p><p>" + esc((g.intro || [])[0] || "").slice(0, 150) + "…</p><span class=\"sel-tags\"><span class=\"sel-tag\">اصول و پارامترها</span><span class=\"sel-tag\">عیب‌یابی</span><span class=\"sel-tag\">ایمنی</span></span></a>"; }).join("");
+    return "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">PROCESS GUIDES</span><h2>راهنمای علمی هر فرایند</h2><p>برای هر فرایند: اصول کار، پارامترهای کلیدی، رفتار مواد، معایب رایج و علت آن‌ها، اجزای سامانه و نکات ایمنی.</p></div><div class=\"sel-industry-grid\">" + cards + "</div></section>" +
+      "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">SYSTEM ANATOMY</span><h2>" + esc(t.overview.title) + "</h2><p>" + esc(t.overview.text) + "</p></div><ul class=\"sel-install\">" + t.overview.chain.map((c) => "<li><span>" + esc(c) + "</span></li>").join("") + "</ul></section>" +
+      "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">TECHNOLOGY COMPARISON</span><h2>کدام خانوادهٔ لیزر برای چه کاری؟</h2><p>طول موج، جنس ماده و حساسیت حرارتی، سه معیار اصلی انتخاب فناوری است.</p></div>" + techFamiliesTable(t) + "</section>" +
+      "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">CO₂ CUTTING</span><h2>برش غیرفلزات با CO₂</h2><p>برش اکریلیک، چوب، چرم و مقوا با طول موج ۱۰٫۶ میکرومتر انجام می‌شود؛ توان لوله و تعداد پاس، ضخامت عملی را تعیین می‌کند.</p></div>" + techCo2Table(t) + "</section>" +
+      "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">DECISION MAP</span><h2>از کار به دستگاه</h2><p>مسیر پیشنهادی انتخاب فناوری بر پایهٔ کاری که می‌خواهید انجام دهید.</p></div>" + techTable("راهنمای انتخاب فناوری بر اساس کار", t.choosing.head, t.choosing.rows) + "<div class=\"button-row\"><a class=\"button primary\" href=\"power.html\">پیشنهاد توان بر اساس ورق</a><a class=\"button secondary\" href=\"chooser.html\">راهنمای انتخاب مرحله‌ای</a><a class=\"button secondary\" href=\"atlas.html\">اطلس فنی اجزا</a></div>" + techRefsHtml(t) + "</section>";
+  }
+
+  function techGuideHtml(g, t) {
+    const params = techTable("پارامترهای کلیدی " + g.name, ["پارامتر", "محدودهٔ رایج", "اثر و نکته"], g.parameters);
+    const mats = "<div class=\"sel-comp-grid\">" + g.materials.map((m, i) => "<article class=\"sel-comp-card\"><span class=\"sel-num\">" + String(i + 1).padStart(2, "0") + "</span><h3>" + esc(m[0]) + "</h3><p>" + esc(m[1]) + "</p></article>").join("") + "</div>";
+    const defects = techTable("معایب رایج و علت‌ها", ["نشانه", "علت‌های محتمل", "اقدام"], g.defects);
+    const subs = "<ul class=\"sel-install\">" + g.subsystems.map((s) => "<li><span>" + esc(s) + "</span></li>").join("") + "</ul>";
+    const safety = "<ul class=\"sel-install\">" + g.safety.map((s) => "<li><span>" + esc(s) + "</span></li>").join("") + "</ul>";
+    const models = (g.related && g.related.length) ? productList().filter((p) => g.related.indexOf(p.cat) !== -1).slice(0, 6) : [];
+    const modelCards = models.length ? "<section class=\"sel-section\"><div class=\"sel-head\"><h2>دستگاه‌های مرتبط</h2><p>انتخاب اولیه بر اساس فرایند؛ توان و ابعاد را با قطعهٔ واقعی تطبیق دهید.</p></div><div class=\"gx-grid gx-grid-3\">" + models.map((p) => "<a class=\"gx-card\" href=\"product.html?code=" + encodeURIComponent(p.code) + "\"><span class=\"gx-tag\" dir=\"ltr\">" + esc(p.code) + "</span><h3>" + esc(p.name) + "</h3><p>" + esc(p.summary) + "</p><span class=\"gx-link\">مشاهدهٔ محصول</span></a>").join("") + "</div></section>" : "";
+    return "<section class=\"sel-section\"><div class=\"sel-industry-detail\"><div class=\"sel-industry-top\"><div><span class=\"eyebrow\">" + esc(g.en) + "</span><h2 class=\"sel-detail-title\">" + esc(g.name) + "</h2><p>" + esc(g.headline) + "</p>" + (g.intro || []).map((p) => "<p>" + esc(p) + "</p>").join("") + "<div class=\"button-row\"><a class=\"button secondary\" href=\"tech.html\">همهٔ راهنماهای فنی</a><a class=\"button secondary\" href=\"chooser.html?use=" + esc(g.id) + "\">راهنمای انتخاب</a></div></div><div><h3>اجزای سامانه</h3>" + subs + "</div></div>" +
+      "<div><div class=\"sel-head\"><h2>پارامترهای کلیدی</h2><p>محدوده‌ها برای آغاز تنظیم است، نه مقدار تضمین‌شدهٔ هر دستگاه.</p></div>" + params + "</div>" +
+      "<div><div class=\"sel-head\"><h2>رفتار مواد</h2><p>رفتار هر جنس در این فرایند و نکتهٔ عملی آن.</p></div>" + mats + "</div>" +
+      "<div><div class=\"sel-head\"><h2>عیب‌یابی سریع</h2><p>نشانه‌ها، علت‌های محتمل و اقدام پیشنهادی.</p></div>" + defects + "</div>" +
+      "<div><div class=\"sel-head\"><h2>ایمنی</h2><p>الزامات پایهٔ ایمنی؛ مقررات محلی و دستور کارخانهٔ سازنده مقدم است.</p></div>" + safety + "</div>" +
+      "</div></section>" + modelCards + "<section class=\"sel-section\"><div class=\"sel-head\"><h2>منابع همین راهنما</h2><p>جدول توان برش، کارت اجزای دستگاه و جدول CO₂ در همین سایت موجود است.</p></div><div class=\"button-row\"><a class=\"button primary\" href=\"power.html\">جدول توان برش</a><a class=\"button secondary\" href=\"tech.html\">مرجع فناوری</a></div>" + techRefsHtml(t) + "</section>";
+  }
+
+  function selTechHtml() {
+    const t = techData();
+    if (!t) return "";
+    const id = new URLSearchParams(location.search).get("t");
+    const g = id ? (t.guides || {})[id] : null;
+    return g ? techGuideHtml(g, t) : techIndexHtml(t);
+  }
+
   function selIndustriesHtml() {
+
 
     const s = selData();
     if (!s || !s.industries) return "";
@@ -1496,7 +1581,7 @@
   function selIndustryDetail(ind) {
     const products = productList();
     const models = (ind.models || []).map((code) => products.find((p) => p.code === code)).filter(Boolean);
-    return "<section class=\"sel-section\"><div class=\"sel-industry-detail\"><div class=\"sel-industry-top\"><div><span class=\"eyebrow\">SOLUTION BY INDUSTRY</span><h1>" + esc(ind.name) + "</h1><p>" + esc(ind.lead) + "</p><p>" + esc(ind.text) + "</p><div class=\"button-row\"><a class=\"button primary\" href=\"chooser.html?use=" + encodeURIComponent(ind.processes[0]) + "\">راهنمای انتخاب مرحله‌ای</a><a class=\"button secondary\" href=\"industries.html\">همهٔ صنایع</a></div></div><div><h2>فرایندهای مناسب</h2><ul class=\"sel-process-list\">" + ind.processes.map((p) => "<li><b>" + esc(SEL_USE_NAME[p] || p) + "</b><span>" + esc(SEL_USE_TEXT[p] || "") + "</span></li>").join("") + "</ul></div></div>" + (models.length ? "<div><div class=\"sel-head\"><h2>دستگاه‌های پیشنهادی برای این صنعت</h2><p>انتخاب اولیه بر اساس فرایند؛ توان و ابعاد را با قطعهٔ واقعی تطبیق دهید.</p></div><div class=\"gx-grid gx-grid-3\">" + models.map((p) => "<a class=\"gx-card\" href=\"product.html?code=" + encodeURIComponent(p.code) + "\"><span class=\"gx-tag\" dir=\"ltr\">" + esc(p.code) + "</span><h3>" + esc(p.name) + "</h3><p>" + esc(p.summary) + "</p><span class=\"gx-link\">مشاهدهٔ محصول</span></a>").join("") + "</div></div>" : "") + (ind.article ? "<p><a class=\"gx-link\" href=\"article.html?id=" + encodeURIComponent(ind.article) + "\">مقالهٔ مرتبط را بخوانید</a></p>" : "") + "</div></section>";
+    return "<section class=\"sel-section\"><div class=\"sel-industry-detail\"><div class=\"sel-industry-top\"><div><span class=\"eyebrow\">SOLUTION BY INDUSTRY</span><h2 class=\"sel-detail-title\">" + esc(ind.name) + "</h2><p>" + esc(ind.lead) + "</p><p>" + esc(ind.text) + "</p><div class=\"button-row\"><a class=\"button primary\" href=\"chooser.html?use=" + encodeURIComponent(ind.processes[0]) + "\">راهنمای انتخاب مرحله‌ای</a><a class=\"button secondary\" href=\"industries.html\">همهٔ صنایع</a><a class=\"button secondary\" href=\"tech.html\">مرجع فنی فرایندها</a></div></div><div><h2>فرایندهای مناسب</h2><ul class=\"sel-process-list\">" + ind.processes.map((p) => "<li><b>" + esc(SEL_USE_NAME[p] || p) + "</b><span>" + esc(SEL_USE_TEXT[p] || "") + "</span></li>").join("") + "</ul></div></div>" + (models.length ? "<div><div class=\"sel-head\"><h2>دستگاه‌های پیشنهادی برای این صنعت</h2><p>انتخاب اولیه بر اساس فرایند؛ توان و ابعاد را با قطعهٔ واقعی تطبیق دهید.</p></div><div class=\"gx-grid gx-grid-3\">" + models.map((p) => "<a class=\"gx-card\" href=\"product.html?code=" + encodeURIComponent(p.code) + "\"><span class=\"gx-tag\" dir=\"ltr\">" + esc(p.code) + "</span><h3>" + esc(p.name) + "</h3><p>" + esc(p.summary) + "</p><span class=\"gx-link\">مشاهدهٔ محصول</span></a>").join("") + "</div></div>" : "") + (ind.article ? "<p><a class=\"gx-link\" href=\"article.html?id=" + encodeURIComponent(ind.article) + "\">مقالهٔ مرتبط را بخوانید</a></p>" : "") + "</div></section>";
   }
 
   function selProductExtras(site) {
@@ -1622,6 +1707,25 @@
       faqItems = POWER_FAQ;
       taskMeta("پیشنهاد توان برش بر اساس ورق | سهند لیزر", "با انتخاب جنس و ضخامت ورق، توان پیشنهادی سورس لیزر و مدل‌های متناسب کاتالوگ سهند لیزر را ببینید. جدول توان برش فولاد کربنی، استیل، آلومینیوم، مس و برنج.");
       graph.push({ "@type": "WebPage", name: "پیشنهاد توان برش بر اساس ورق", url: absolute("power.html"), isPartOf: { "@id": SITE + "/#website" }, about: { "@id": SITE + "/#org" } });
+    } else if (r === "tech") {
+      const t = techData();
+      const gid = new URLSearchParams(location.search).get("t");
+      const guide = t && t.guides && gid ? t.guides[gid] : null;
+      const troot = site.querySelector("#sel-tech-root");
+      if (troot) troot.innerHTML = selTechHtml();
+      const pageH1 = document.querySelector("#site .page-intro h1");
+      const pageLead = document.querySelector("#site .page-intro p");
+      if (guide) {
+        if (pageH1) pageH1.textContent = guide.name;
+        if (pageLead) pageLead.textContent = guide.headline;
+        taskMeta(guide.name + " — مرجع فنی و علمی | سهند لیزر", guide.headline + ". اصول فرایند، پارامترهای کلیدی، رفتار مواد، عیب‌یابی و نکات ایمنی " + guide.name + " در مرجع فنی سهند لیزر.");
+        faqItems = guide.faq || null;
+        graph.push({ "@type": "TechArticle", headline: guide.name, description: guide.headline, inLanguage: "fa-IR", url: absolute("tech.html") + "?t=" + encodeURIComponent(guide.id), author: { "@id": SITE + "/#org" }, publisher: { "@id": SITE + "/#org" }, about: guide.en, isPartOf: { "@id": SITE + "/#website" } });
+      } else {
+        faqItems = (t && t.indexFaq) || null;
+        graph.push({ "@type": "CollectionPage", name: "مرجع علمی فناوری لیزر", url: absolute("tech.html"), isPartOf: { "@id": SITE + "/#website" }, about: { "@id": SITE + "/#org" } });
+      }
+      taskMeta("مرجع علمی فناوری لیزر | برش، جوش، حکاکی و تمیزکاری | سهند لیزر", "مرجع فنی سهند لیزر: اصول برش، جوش، حکاکی و تمیزکاری لیزری، پارامترهای کلیدی، رفتار مواد، عیب‌یابی، ایمنی، جدول توان و CO₂ و مقایسهٔ خانواده‌های لیزر.");
     } else if (r === "industries" || r === "industry") {
       const indId = new URLSearchParams(location.search).get("ind");
       const inds = (selData() && selData().industries) || [];
@@ -1630,6 +1734,10 @@
       if (iroot) iroot.innerHTML = selIndustriesHtml();
       faqItems = INDUSTRY_FAQ;
       if (ind) {
+        const pageH1 = document.querySelector("#site .page-intro h1");
+        const pageLead = document.querySelector("#site .page-intro p");
+        if (pageH1) pageH1.textContent = ind.name;
+        if (pageLead) pageLead.textContent = ind.lead;
         taskMeta(ind.name + " | راهکار لیزر سهند لیزر", ind.lead + " " + ind.text);
         graph.push({ "@type": "WebPage", name: ind.name, description: ind.lead, url: absolute("industry.html") + "?ind=" + encodeURIComponent(ind.id), isPartOf: { "@id": SITE + "/#website" }, about: { "@id": SITE + "/#org" }, primaryImageOfPage: BRAND_IMAGE });
         graph.push({ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "راهکار بر اساس صنعت", item: absolute("industries.html") }, { "@type": "ListItem", position: 2, name: ind.name, item: absolute("industry.html") + "?ind=" + encodeURIComponent(ind.id) }] });
@@ -1654,6 +1762,7 @@
     jsonLd(graph);
     stickyBar();
     navAtlas();
+    navTech();
     addFooterReference();
     addCalculatorHandlers(site);
     productTechnical();

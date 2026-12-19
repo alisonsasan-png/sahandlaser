@@ -83,3 +83,45 @@
 - **لایهٔ انتخاب در صفحات تودرتو اضافه شد**: ۱۰۵ فایل HTML در `products/` و `services/` (که همهٔ صفحات canonical محصولات هستند) اسکریپت `selection-data.js` و استایل `selection.css` را نداشتند؛ به همین دلیل بخش‌های «اجزای دستگاه»، «توان» و «الزامات نصب» در `products/CT-001.html` دیده نمی‌شد. اکنون هر ۱۳۱ فایل HTML پیش‌نمایش ۲۷ این دو منبع را دارند.
 - **رفع ۴۰۴ فونت/تصویر در صفحات تودرتو**: آن صفحات با `<base href="../">` مسیرهایی مثل `assets/vazirmatn.woff2` را می‌خواستند که در `preview-27` وجود ندارد (این پوشه فقط در `preview-19` است). مسیر به `../preview-19/assets/...` اصلاح شد؛ نتیجه: ۰ خطای ۴۰۴ در `products/CT-001.html` و `services/laser-cutting.html`.
 - روش بررسی: `Network.responseReceived` با کد ≥ ۴۰۰ در CDP؛ پیش و پس از اصلاح مقایسه شد.
+
+## دور سوم — مرجع علمی لیزر + فایل‌های کشف‌پذیری (۲۰۲۶/۱۲/۱۹)
+
+### چه چیزی ساخته شد
+1. **صفحهٔ مرجع علمی `tech.html`**: دادهٔ ساختاریافته در `tech-data.js` (شیء جهانی `window.SAHAND_TECH`). شامل:
+   - `families`: ۴ خانواده (فایبر ۱۰۷۰–۱۰۸۰nm، CO₂ ۱۰٫۶μm، UV ۳۵۵nm، سبز ۵۳۲nm) با مزایا/محدودیت/کاربرد بهینه/یادداشت
+   - `co2Table`: ۷ ردیف (۴۰/۶۰/۸۰/۱۰۰/۱۳۰/۱۵۰ وات × آکریل/چوب/چرم/مقوا) + یادداشت و منبع
+   - `references`: IEC 60825-1، ISO 11553-1، ISO 11146-1، ISO 12100، ANSI Z136.1، TEYU S&A، Transon Laser، کاتالوگ Raycus و RayTools (لینک‌ها فقط جایی گذاشته شدند که با درخواست ۲۰۰ تأیید شد؛ iso.org با ۴۰۳ و IEC با ۴۰۴ پاسخ داد)
+   - `guides`: ۴ راهنمای فرایند (cutting/welding/marking/cleaning) — هر کدام `headline`, `intro[]`, `parameters[8]`, `materials[6]`, `defects[5]` (نشانه/علت/اقدام), `subsystems[]`, `safety[]`, `faq[3]`, `related[]`
+   - `overview` (زنجیرهٔ سامانه)، `choosing` (۹ ردیف نقشهٔ تصمیم)، `indexFaq` (۴ پرسش)
+2. **`tech.html`**: پوستهٔ جدید کلون‌شده از `power.html` (دارای `skip-link`، متای `noindex,follow`، مسیرهای `../preview-19/assets/...`).
+3. **رندر در `site-extra.js`**: توابع `techData/techTable/techRefsHtml/techFamiliesTable/techCo2Table/techIndexHtml/techGuideHtml/selTechHtml`، `navTech()`، مسیر `tech` در `route()`، `CANON_QUERY['tech.html']='t'`، شاخهٔ `tech` در `enhance()`، پیوند «مرجع علمی لیزر» در ناوبری و فوتر.
+4. **`app.js`**: رندر `<section class='shell' id='sel-tech-root'>` برای مسیر tech.
+5. **`selection.css`**: قواعد `min-width:0` و `max-width` برای جدول‌ها (مهار سرریز موبایل).
+6. **همهٔ ۱۳۱ فایل HTML پیش‌نمایش ۲۷** اکنون `tech-data.js?v=1` را بارگذاری می‌کنند.
+7. **بازتولید کشف‌پذیری برای preview-27**: `sitemap.xml` (۱۷۱ آدرس)، `robots.txt` (جدید)، `llms.txt` (۱۷٬۶۷۵ کاراکتر)، `llms-full.txt` (۱۰۲٬۳۱۸ کاراکتر).
+8. **ابزار**: `tools/build-preview27-seo.mjs` با فلگ‌های `--preview=` و `--strip-noindex`.
+9. **اصلاح canonical**: `industry.html` لخت → `industries.html`؛ `tech.html` و `tech.html?t=` خودارجاع.
+10. **اصلاح `h1` صفحهٔ صنعت**: از متن عمومی به نام صنعت (مثلاً «تابلو برق و اتوماسیون»).
+
+### QA دور سوم (Chrome headless / CDP، سرور محلی ۸۱۴۲)
+| صفحه | نتیجه |
+|---|---|
+| `tech.html` | h1 «مرجع علمی فناوری لیزر»، ۳ جدول/۱۸ ردیف، ۴ کارت راهنما، ۱۸ آیتم نصب، ۴ FAQ، nav+footer، ld=2، canonical `tech.html`، ۰ خطا |
+| `tech.html?t=cutting…cleaning` | h1 = نام راهنما، ۲ جدول/۱۳ ردیف، ۶ مدل مرتبط، ۳ FAQ، ld=2، canonical `tech.html?t=…`، ۰ خطا |
+| `industry.html?ind=panel` | h1 = «تابلو برق و اتوماسیون»، canonical خودارجاع |
+| `industry.html` (لخت) | canonical → `industries.html` |
+| موبایل ۳۹۰px | tech / tech?t / industry / industries / power / chooser / products-CT-001: بدون سرریز افقی؛ جدول‌های عریض داخل `.gx-table-wrap` |
+
+### قواعد عملیاتی که باید حفظ شوند
+- **فقط `preview-27` تغییر می‌کند**؛ پیش‌نمایش‌های ۱۹ تا ۲۶ دست‌نخورده می‌مانند.
+- **هیچ فایلی حذف نمی‌شود**؛ بازگشت با `git revert <sha>`.
+- برچسب «برآورد عمومی – نیازمند تأیید فنی» تا تأیید مستند فنی سازنده باقی می‌ماند (ارتقا به «مطابق برگهٔ فنی» فقط با تأیید کاربر).
+- `preview-27` عمداً `noindex,follow` است؛ تنها راه مجاز برای برداشتن آن `build-preview27-seo.mjs --strip-noindex` است و فقط وقتی کاربر نسخهٔ نهایی را منتشر می‌کند.
+- نوشتن فایل با `fs.writeFileSync(p, text, 'utf8')` (برای جلوگیری از BOM در PowerShell).
+- درخواست‌های GitHub Pages حدود ۹۵ تا ۱۶۰ ثانیه پس از push تأخیر دارند؛ برای تأیید زنده صبر و دواکشی لازم است.
+- از `git add` فقط برای `preview-27/` و `tools/build-preview27-seo.mjs` استفاده کن؛ فایل‌های ناخواستهٔ dirty (مثل `assets/opt/*.webp`، `_archive/`، `tools/_*`، `tools/research/model3d-sweep.json`، `company-connect-pilot*`، `preview-19/product-revision/node_modules/`، `preview-23/assets/`) نباید commit شوند.
+
+### کارهای باقی‌مانده (برای تصمیم کاربر)
+1. افزودن ردیف/مدل‌های CO₂ و UV به `powerMap` (اکنون فقط ماشین‌های فایبر مقدار توان دارند) — فیلد `kind` رعایت شود.
+2. ارتقای برچسب «برآورد عمومی» به «مطابق برگهٔ فنی» برای مدل‌های تأییدشدهٔ Raycus — **اول باید از کاربر تأیید گرفته شود**.
+3. اعتبارسنجی بصری انسانی روی موبایل واقعی.

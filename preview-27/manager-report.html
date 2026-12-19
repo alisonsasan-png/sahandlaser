@@ -206,6 +206,41 @@ a{color:var(--cyan)}
       <li>تأیید: <code>products/CT-001.html</code> → ۱۱ کارت جزء + بخش توان + ۵ الزام نصب، بدون خطای کنسول و بدون ۴۰۴.</li>
     </ul>
   </section>
+
+  <section>
+    <h2 class="sec">دور سوم — مرجع علمی لیزر و فایل‌های کشف‌پذیری (SEO/AI)</h2>
+    <p>هدف این دور: تبدیل پیش‌نمایش ۲۷ به «مرجع علمی دستگاه‌های لیزر» و بازتولید فایل‌های کشف‌پذیری برای همین پیش‌نمایش (نسخهٔ قبلی به <code>preview-19</code> اشاره می‌کرد).</p>
+    <table>
+      <thead><tr><th>قلم</th><th>وضعیت</th></tr></thead>
+      <tbody>
+        <tr><td>صفحهٔ مرجع علمی <code>tech.html</code></td><td>جدید — ۴ خانوادهٔ لیزر (فایبر ۱۰۷۰–۱۰۸۰nm، CO₂ ۱۰٫۶μm، UV ۳۵۵nm، سبز ۵۳۲nm) با مزایا/محدودیت/کاربرد بهینه</td></tr>
+        <tr><td>جدول CO₂</td><td>۷ ردیف (۴۰ تا ۱۵۰ وات) × آکریل/چوب/چرم/مقوا + یادداشت منبع</td></tr>
+        <tr><td>راهنمای فرایند</td><td>۴ راهنما (برش، جوش، حکاکی/مارکینگ، تمیزکاری) — هر کدام پارامترهای کلیدی، مواد، عیب‌های رایج و راه‌حل، زیرسیستم‌ها، ایمنی، ۳ پرسش متداول</td></tr>
+        <tr><td>مراجع فنی</td><td>IEC 60825-1، ISO 11553-1، ISO 11146-1، ISO 12100، ANSI Z136.1، TEYU S&amp;A، Transon Laser، کاتالوگ Raycus و RayTools</td></tr>
+        <tr><td>نقشهٔ انتخاب</td><td>۹ ردیف (کاربرد/ماده/ضخامت → خانوادهٔ پیشنهادی)</td></tr>
+        <tr><td>صفحهٔ هدایت <code>tech.html?t=</code></td><td>۴ صفحهٔ تخصصی (cutting/welding/marking/cleaning) با canonical خودارجاع، ۲ جدول، ۶ مدل مرتبط و JSON-LD</td></tr>
+        <tr><td><code>sitemap.xml</code></td><td>بازتولید شد — ۱۷۱ آدرس با مسیرهای <code>preview-27</code> (شامل <code>tech.html?t=</code> و <code>industry.html?ind=</code>)</td></tr>
+        <tr><td><code>robots.txt</code></td><td>جدید — شامل Sitemap و اجازهٔ خزش مسیرهای پیش‌نمایش</td></tr>
+        <tr><td><code>llms.txt</code> / <code>llms-full.txt</code></td><td>بازتولید شد (۱۷٬۶۷۵ و ۱۰۲٬۳۱۸ کاراکتر) با اشاره به <code>preview-27</code></td></tr>
+        <tr><td>اصلاح نگاشت canonical</td><td><code>industry.html</code> لخت → <code>industries.html</code>؛ <code>industry.html?ind=</code> خودارجاع؛ <code>tech.html</code> و <code>tech.html?t=</code> خودارجاع</td></tr>
+        <tr><td>عنوان صفحهٔ صنعت</td><td><code>h1</code> صفحهٔ صنعت از حالت عمومی به نام صنعت (مثلاً «تابلو برق و اتوماسیون») اصلاح شد</td></tr>
+        <tr><td>مهار جدول در موبایل</td><td><code>min-width:0</code> و قواعد <code>max-width</code> جدول در <code>selection.css</code>؛ جدول‌های عریض داخل <code>.gx-table-wrap</code> اسکرول می‌شوند و عرض بدنه ثابت می‌ماند</td></tr>
+        <tr><td>افزودن <code>tech-data.js</code> به همهٔ صفحات</td><td>هر ۱۳۱ فایل HTML پیش‌نمایش ۲۷ اکنون <code>tech-data.js?v=1</code> را بارگذاری می‌کنند</td></tr>
+        <tr><td>منوی ناوبری و فوتر</td><td>پیوند «مرجع علمی لیزر» به نوار ناوبری و فوتر اضافه شد</td></tr>
+      </tbody>
+    </table>
+    <p>ابزار بازتولید سئو: <code>node tools/build-preview27-seo.mjs</code> (پشتیبانی از <code>--preview=</code> و <code>--strip-noindex</code>). خروجی آخرین اجرا: <code>pages: 126 (noindex: 126)</code>، <code>sitemap urls: 171</code>، <code>llms.txt: 17675</code>، <code>llms-full.txt: 102318</code>.</p>
+  </section>
+  <section>
+    <h2 class="sec">تست‌های دور سوم (Chrome headless / CDP، موتور محلی ۸۱۴۲)</h2>
+    <ul class="card" style="list-style:disc;padding:16px 34px">
+      <li><code>tech.html</code>: یک <code>h1</code> «مرجع علمی فناوری لیزر»، ۳ جدول/۱۸ ردیف، ۴ کارت راهنما، ۱۸ آیتم نصب، ۴ FAQ، ۲ JSON-LD، canonical خودارجاع، ۰ خطا</li>
+      <li><code>tech.html?t=cutting|welding|marking|cleaning</code>: <code>h1</code> برابر نام راهنما، ۲ جدول/۱۳ ردیف، ۶ مدل مرتبط، ۳ FAQ، ۲ JSON-LD، canonical خودارجاع، ۰ خطا</li>
+      <li><code>industry.html?ind=panel</code>: <code>h1</code> اصلاح‌شده و canonical خودارجاع؛ <code>industry.html</code> لخت → canonical به <code>industries.html</code></li>
+      <li>موبایل ۳۹۰px: <code>body.scrollWidth === innerWidth === 390</code> در tech/tech?t/industry/industries/power/chooser/products-CT-001؛ بدون سرریز</li>
+      <li>دورهای پیشین: ۴۰ صفحه، ۰ خطای JS/کنسول، ۰ خطای ۴۰۴</li>
+    </ul>
+  </section>
   <div class="foot">سهند لیزر — گزارش پیش‌نمایش ۲۷ · مبنا: preview-19 · تاریخ: ۱۴۰۵/۰۹/۲۸</div>
 </div>
 </body>

@@ -1,0 +1,7 @@
+# preview-27 — preview folder
+User-agent: *
+Allow: /
+
+# این پیش‌نمایش با noindex منتشر می‌شود؛ پیش از انتشار نهایی
+# با اجرای --strip-noindex این متا برداشته و sitemap بازتولید شود.
+Sitemap: https://alisonsasan-png.github.io/sahandlaser/preview-27/sitemap.xml

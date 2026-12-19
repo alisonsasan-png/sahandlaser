@@ -1,167 +1,199 @@
-# سهند لیزر — Sahand Laser
+# سهند لیزر — Sahand Laser (preview-27)
 
 > تأمین‌کننده و تولیدکنندهٔ دستگاه‌های لیزر صنعتی در ایران (اصفهان): برش لیزر فایبر، جوش لیزر، حکاکی و مارکینگ، تمیزکاری لیزری، سورس لیزر، هد و کنترلر، چیلر و قطعات، نازل و مواد مصرفی.
-> Iranian supplier of industrial laser equipment (Isfahan): fiber laser cutting, laser welding, marking & engraving, laser cleaning, laser sources, heads & controllers, chillers, nozzles & consumables. Reference data for machine selection, process guidance and after-sales support.
+> Iranian supplier of industrial laser equipment (Isfahan): fiber laser cutting, laser welding, marking & engraving, laser cleaning, laser sources, heads & controllers, chillers, nozzles & consumables. Selection tools, process guidance and technical reference data.
 
 ## تماس / Contact
 - وب‌سایت / Website: https://sahandlaser.com
-- پیش‌نمایش / Preview: https://alisonsasan-png.github.io/sahandlaser/preview-19/
+- پیش‌نمایش / Preview: https://alisonsasan-png.github.io/sahandlaser/preview-27/
 - تلفن / Phone: ۰۳۱-۳۱۳۲۰۰۱۲ (+983131320012)
 - واتساپ / WhatsApp: https://wa.me/983131320012
 - نشانی / Address: اصفهان، خیابان خیام، خیابان عطاءالملک، بلوک ۲۴، پلاک ۳۳
 
 ## صفحات کلیدی / Key pages
-- راهنمای فنی و اطلس لیزری / Technical atlas: https://alisonsasan-png.github.io/sahandlaser/preview-19/atlas.html
-- راهنمای انتخاب دستگاه / Machine chooser: https://alisonsasan-png.github.io/sahandlaser/preview-19/chooser.html
-- مقایسهٔ فناوری‌ها / Compare: https://alisonsasan-png.github.io/sahandlaser/preview-19/compare.html
-- کاربردها / Applications: https://alisonsasan-png.github.io/sahandlaser/preview-19/applications.html
-- مقاله‌ها / Articles: https://alisonsasan-png.github.io/sahandlaser/preview-19/articles.html
-- دانلودها (نرم‌افزار و کاتالوگ) / Downloads: https://alisonsasan-png.github.io/sahandlaser/preview-19/downloads.html
-- نمونه‌کارها / Portfolio: https://alisonsasan-png.github.io/sahandlaser/preview-19/gallery.html
-- نمایندگی‌ها و برندها / Brands: https://alisonsasan-png.github.io/sahandlaser/preview-19/brands.html
-- درباره ما / About: https://alisonsasan-png.github.io/sahandlaser/preview-19/about.html
-- تماس / Contact: https://alisonsasan-png.github.io/sahandlaser/preview-19/contact.html
+- مرجع علمی فناوری لیزر / Technology reference: https://alisonsasan-png.github.io/sahandlaser/preview-27/tech.html — اصول فرایند، پارامترها، عیب‌یابی، ایمنی، جدول CO₂
+- پیشنهاد توان بر اساس ورق / Power advisor: https://alisonsasan-png.github.io/sahandlaser/preview-27/power.html — جنس و ضخامت ورق ← توان و مدل
+- راهکار بر اساس صنعت / Solutions by industry: https://alisonsasan-png.github.io/sahandlaser/preview-27/industries.html — ۱۲ صنعت با فرایند و دستگاه مناسب
+- راهنمای انتخاب دستگاه / Machine chooser: https://alisonsasan-png.github.io/sahandlaser/preview-27/chooser.html — ویزارد چهار مرحله‌ای
+- اطلس فنی اجزا / Technical atlas: https://alisonsasan-png.github.io/sahandlaser/preview-27/atlas.html — اجزای دستگاه، عیب‌یابی، واژه‌نامه
+- کاتالوگ محصولات / Product catalogue: https://alisonsasan-png.github.io/sahandlaser/preview-27/products.html — کاتالوگ کامل به‌تفکیک دسته
+- مقایسه فناوری‌ها / Compare: https://alisonsasan-png.github.io/sahandlaser/preview-27/compare.html — مقایسهٔ گزینه‌ها
+- کاربردها / Applications: https://alisonsasan-png.github.io/sahandlaser/preview-27/applications.html — برش، جوش، حکاکی، تمیزکاری
+- مقالات / Journal: https://alisonsasan-png.github.io/sahandlaser/preview-27/articles.html — مقالات فنی
+- دانلودها / Downloads: https://alisonsasan-png.github.io/sahandlaser/preview-27/downloads.html — کاتالوگ و فایل‌های فنی
+- تماس / Contact: https://alisonsasan-png.github.io/sahandlaser/preview-27/contact.html
 
 ## دسته‌بندی محصولات / Categories
-- برش لیزر فایبر / Fiber laser cutting (13) — https://alisonsasan-png.github.io/sahandlaser/preview-19/products.html?cat=cutting
-- جوش لیزر / Laser welding (13) — https://alisonsasan-png.github.io/sahandlaser/preview-19/products.html?cat=welding
-- حکاکی و مارکینگ / Laser marking & engraving (9) — https://alisonsasan-png.github.io/sahandlaser/preview-19/products.html?cat=marking
-- تمیزکاری لیزری / Laser cleaning (5) — https://alisonsasan-png.github.io/sahandlaser/preview-19/products.html?cat=cleaning
-- سورس لیزر / Laser sources (12) — https://alisonsasan-png.github.io/sahandlaser/preview-19/products.html?cat=source
-- هد و کنترلر / Laser heads & controllers (17) — https://alisonsasan-png.github.io/sahandlaser/preview-19/products.html?cat=head
-- چیلر و قطعات / Chillers & parts (13) — https://alisonsasan-png.github.io/sahandlaser/preview-19/products.html?cat=parts
-- نازل و مواد مصرفی / Nozzles & consumables (15) — https://alisonsasan-png.github.io/sahandlaser/preview-19/products.html?cat=consumables
+- برش لیزر فایبر: https://alisonsasan-png.github.io/sahandlaser/preview-27/products.html?cat=cutting (13 محصول)
+- جوش لیزر: https://alisonsasan-png.github.io/sahandlaser/preview-27/products.html?cat=welding (13 محصول)
+- حکاکی و مارکینگ: https://alisonsasan-png.github.io/sahandlaser/preview-27/products.html?cat=marking (9 محصول)
+- تمیزکاری لیزری: https://alisonsasan-png.github.io/sahandlaser/preview-27/products.html?cat=cleaning (5 محصول)
+- سورس لیزر: https://alisonsasan-png.github.io/sahandlaser/preview-27/products.html?cat=source (12 محصول)
+- هد و کنترلر: https://alisonsasan-png.github.io/sahandlaser/preview-27/products.html?cat=head (17 محصول)
+- چیلر و قطعات: https://alisonsasan-png.github.io/sahandlaser/preview-27/products.html?cat=parts (13 محصول)
+- نازل و مواد مصرفی: https://alisonsasan-png.github.io/sahandlaser/preview-27/products.html?cat=consumables (15 محصول)
 
-## محصولات / Products (97)
-### برش لیزر فایبر
-- CT-001 — دستگاه برش لیزر فایبر تک‌میز SH3015 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CT-001.html
-- CT-002 — دستگاه برش لیزر دو میز فایبر SH3015 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CT-002.html
-- CT-003 — دستگاه برش لیزر دومیز فایبر با روتاری SH3015R — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CT-003.html
-- CT-004 — دستگاه برش لیزر تک‌میز فایبر حرفه‌ای SH6020 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CT-004.html
-- CT-005 — دستگاه برش لیزر فایبر تک‌میز استاندارد SH6020 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CT-005.html
-- CT-006 — دستگاه برش لیزر دو میز فایبر با روتاری SH6020R — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CT-006.html
-- CT-007 — دستگاه برش لیزر تک‌میز فایبر با روتاری SH6020R — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CT-007.html
-- CT-008 — دستگاه برش لیزر فایبر کابین‌دار SH6020C — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CT-008.html
-- CT-009 — دستگاه برش لیزری لوله افقی سری استاندارد QG-6024DZ — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CT-009.html
-- CT-010 — دستگاه برش لیزر تک‌میز حرفه‌ای 3015 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CT-010.html
-- CT-011 — دستگاه برش لیزر دومیز 3015 استاندارد با روتاری — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CT-011.html
-- CT-012 — دستگاه برش لیزر کابین‌دار 3015 حرفه‌ای — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CT-012.html
-- CT-013 — دستگاه برش لیزری لوله‌بر استاندارد — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CT-013.html
-### جوش لیزر
-- WL-001 — دستگاه جوش لیزر Smart Series / Mini 4-in-1 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/WL-001.html
-- WL-002 — دستگاه جوش لیزر Medium Series / Handheld — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/WL-002.html
-- WL-003 — دستگاه جوش لیزر Air-Cooled — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/WL-003.html
-- WL-004 — دستگاه جوش لیزر Air Cooling Portable — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/WL-004.html
-- WL-005 — دستگاه جوش لیزر QCW Laser Spot Welding — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/WL-005.html
-- WL-006 — دستگاه جوش لیزر HP Series — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/WL-006.html
-- WL-007 — دستگاه جوش لیزر Modern Series — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/WL-007.html
-- WL-008 — دستگاه جوش لیزر Robotic Laser Welding — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/WL-008.html
-- WL-009 — دستگاه جوش لیزر Jewelry Laser Welding — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/WL-009.html
-- WL-010 — دستگاه جوش لیزر Channel Letter Laser Welding — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/WL-010.html
-- WELD-1500 — دستگاه جوش فایبر 1500 وات — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/WELD-1500.html
-- WELD-2000 — دستگاه جوش فایبر 2000 وات — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/WELD-2000.html
-- WELD-3000 — دستگاه جوش فایبر 3000 وات — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/WELD-3000.html
-### حکاکی و مارکینگ
-- ML-001 — دستگاه فایبر مارکینگ 30 وات — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/ML-001.html
-- ML-002 — دستگاه فایبر مارکینگ 50 وات — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/ML-002.html
-- ML-003 — دستگاه فایبر مارکینگ 100 وات — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/ML-003.html
-- ML-004 — دستگاه حکاکی لیزر UV — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/ML-004.html
-- ML-005 — دستگاه حکاکی لیزر پرتابل — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/ML-005.html
-- ML-006 — دستگاه حکاکی لیزر Inline — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/ML-006.html
-- ML-007 — دستگاه حکاکی لیزر رومیزی — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/ML-007.html
-- ML-008 — دستگاه حکاکی لیزر MOPA — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/ML-008.html
-- MK-FIBER-GENERIC — دستگاه حکاکی فایبر سهند لیزر — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/MK-FIBER-GENERIC.html
-### تمیزکاری لیزری
-- CL-001 — دستگاه تمیزکاری لیزر پرتابل 200 وات — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CL-001.html
-- CL-002 — دستگاه تمیزکاری لیزر پالسی 500 وات — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CL-002.html
-- CL-003 — دستگاه تمیزکاری لیزر پالسی 1000 وات — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CL-003.html
-- CL-004 — دستگاه تمیزکاری لیزر پیوسته 1500 وات — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CL-004.html
-- CLEAN-GENERIC — دستگاه تمیزکاری لیزری فایبر — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CLEAN-GENERIC.html
-### سورس لیزر
-- FS001 — سورس لیزر 30 وات پالسی فایبر Q-Switched — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/FS001.html
-- FS002 — سورس لیزر 50 وات پالسی فایبر Q-Switched — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/FS002.html
-- FS003 — سورس لیزر Raycus RFL-C1000 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/FS003.html
-- FS004 — سورس فایبر Raycus RFL-C1500 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/FS004.html
-- FS005 — سورس لیزر Raycus RFL-C2000 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/FS005.html
-- FS006 — سورس لیزر فایبر 3000 وات ریکاس — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/FS006.html
-- FS007 — سورس لیزر فایبر 4000 وات ریکاس — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/FS007.html
-- FS008 — سورس لیزر فایبر 6000 وات ریکاس — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/FS008.html
-- SRC-RAY-C3000S — سورس فایبر Raycus RFL-C3000S-HP — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/SRC-RAY-C3000S.html
-- SRC-RAY-C6000S — سورس فایبر Raycus RFL-C6000S-HP — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/SRC-RAY-C6000S.html
-- SRC-RAY-C4000S — سورس لیزر Raycus RFL-C4000S-HP — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/SRC-RAY-C4000S.html
-- SRC-RAY-QCW150 — سورس لیزر Raycus RFL-QCW150/1500 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/SRC-RAY-QCW150.html
-### هد و کنترلر
-- CH001 — هد برش ریتولز مدل BT240S — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CH001.html
-- CH002 — هد برش RayTools BM109 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CH002.html
-- CH003 — هد برش فایبر RayTools BM111 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CH003.html
-- CH004 — هد برش ریتولز مدل BM114 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CH004.html
-- CH005 — هد برش ریتولز مدل BM115 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CH005.html
-- CP-RAY-BM110 — هد برش فایبر RayTools BM110 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CP-RAY-BM110.html
-- CP-TRA — هد برش TRA — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CP-TRA.html
-- CP-CERAMIC — سرامیک هد برش لیزر فایبر — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CP-CERAMIC.html
-- CTRL-FSCUT2000C — سیستم کنترل برش FSCUT2000C — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CTRL-FSCUT2000C.html
-- CTRL-FSCUT2000E — سیستم کنترل برش FSCUT2000E — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CTRL-FSCUT2000E.html
-- CTRL-FSCUT4000E — سیستم کنترل برش FSCUT4000E — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CTRL-FSCUT4000E.html
-- CP-RAY-BM114E — هد برش RayTools BM114-E — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CP-RAY-BM114E.html
-- CP-RAY-BM115 — هد برش RayTools BM115 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CP-RAY-BM115.html
-- CP-RAY-BM115E — هد برش RayTools BM115-E — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CP-RAY-BM115E.html
-- CP-RAY-BM116E — هد برش RayTools BM116-E — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CP-RAY-BM116E.html
-- CP-RAY-BT220 — هد برش RayTools BT220 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CP-RAY-BT220.html
-- CP-RAY-BT240 — هد برش RayTools BT240 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CP-RAY-BT240.html
-### چیلر و قطعات
-- CC001 — چیلر فایبر S&A CWFL-1500 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CC001.html
-- CC002 — چیلر فایبر S&A CWFL-2000 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CC002.html
-- CC003 — چیلر فایبر S&A CWFL-3000 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CC003.html
-- CC004 — چیلر فایبر Hanli HL-1500 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CC004.html
-- CC005 — چیلر فایبر Hanli HL-2000 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CC005.html
-- CC006 — چیلر فایبر Hanli HL-3000 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CC006.html
-- CP-SMC-ITV1050 — رگولاتور الکتروپنوماتیک SMC ITV1050 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CP-SMC-ITV1050.html
-- CP-SMC-ITV2050 — رگولاتور الکتروپنوماتیک SMC ITV2050 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CP-SMC-ITV2050.html
-- CH-S&A-6000 — چیلر فایبر S&A CWFL-6000 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CH-S&A-6000.html
-- CH-S&A-12000 — چیلر فایبر S&A CWFL-12000 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CH-S&A-12000.html
-- CH-S&A-20000 — چیلر فایبر S&A CWFL-20000 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CH-S&A-20000.html
-- CH-HANLI-6000 — چیلر فایبر Hanli HL-6000 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CH-HANLI-6000.html
-- CH-HANLI-12000 — چیلر فایبر Hanli HL-12000 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CH-HANLI-12000.html
-### نازل و مواد مصرفی
-- CN001 — نازل هد برش لیزر اورجینال دو لایه برند Raytools — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CN001.html
-- CN002 — نازل اورجینال هد برش لیزر TRA برند Raytools — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CN002.html
-- CN003 — نازل هد برش لیزر اورجینال تک لایه برند Raytools — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CN003.html
-- CN004 — نازل هد برش لیزر اورجینال تک لایه برند Raytools — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CN004.html
-- CN006 — نازل هد برش لیزر اورجینال دو لایه پر سرعت برند Raytools — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CN006.html
-- CN007 — نازل هد برش لیزر اورجینال دو لایه فول پاور برند Raytools — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CN007.html
-- CN008 — نازل هد برش لیزر اورجینال تک لایه برند Raytools برای هد برش BT210/BT210S — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CN008.html
-- CN009 — نازل هد برش لیزر اورجینال TRA مناسب برای هد برش BM111 — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CN009.html
-- CN010 — نازل هد برش لیزر اورجینال TRA مناسب برای هد برش BM114S — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CN010.html
-- CN011 — نازل هد برش لیزر اورجینال دو لایه Raytools — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CN011.html
-- CN012 — نازل هد برش لیزر اورجینال دو لایه Full Power برند Raytools — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CN012.html
-- CN013 — نازل هد برش لیزر اورجینال TRA مدل FL200 و FL1501 برند Raytools — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CN013.html
-- CP-LENS-BLT — محافظ لنز سری BLT — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CP-LENS-BLT.html
-- CP-LENS-RAY — محافظ لنز RayTools — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CP-LENS-RAY.html
-- CP-LENS-WSX — محافظ لنز WSX — https://alisonsasan-png.github.io/sahandlaser/preview-19/products/CP-LENS-WSX.html
+## مرجع علمی / Scientific reference
+- فناوری‌ها: فایبر (۱۰۷۰–۱۰۸۰ نانومتر) برای فلزات، CO₂ (۱۰٫۶ میکرومتر) برای غیرفلزات، UV (۳۵۵ نانومتر) برای مواد حساس و گرین (۵۳۲ نانومتر) برای مس و فلزات بازتابنده.
+- برش لیزر فایبر: https://alisonsasan-png.github.io/sahandlaser/preview-27/tech.html?t=cutting — تمرکز پرتو، ذوب موضعی و تخلیهٔ مذاب با گاز کمکی
+- جوش لیزر فایبر: https://alisonsasan-png.github.io/sahandlaser/preview-27/tech.html?t=welding — اتصال موضعی با ناحیهٔ متأثر از حرارت کوچک
+- حکاکی و مارکینگ لیزری: https://alisonsasan-png.github.io/sahandlaser/preview-27/tech.html?t=marking — نشانه‌گذاری سطحی با کنترل دقیق انرژی پالس
+- تمیزکاری لیزری: https://alisonsasan-png.github.io/sahandlaser/preview-27/tech.html?t=cleaning — حذف آلودگی سطحی بدون سایش و مواد شیمیایی
+- جدول توان برش فایبر (فولاد کربنی/استیل/آلومینیوم/مس/برنج) در power.html و جدول برش CO₂ در tech.html.
+- همهٔ اعداد جدول‌ها «برآورد عمومی – نیازمند تأیید فنی» هستند و پیش از تعهد باید روی نمونهٔ واقعی آزمون شوند.
 
-## مقاله‌ها / Articles (20)
-- انجام خدمات برش لیزر فایبر — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=laser-cutting
-- انجام خدمات حکاکی لیزر فایبر — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=fiber-laser-marking
-- خدمات پس از فروش — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=after-sales-service
-- ساخت انواع دستگاه لیزر — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=laser-machine-manufacturing
-- میزان برش دستگاه یک کیلووات چقدر است؟ — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=one-kw-cutting-capacity
-- نهایت دقت در جوشکاری با لیزر جوش فلزات — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=laser-welding
-- چرا حکاکی با لیزر یک مزیت بزرگ است؟ — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=laser-marking-advantages
-- معجزه ای به نام لیزر پاک کننده فلزات — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=fiber-laser-cleaning
-- عیب‌یابی کیفیت لبه در برش لیزری — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=laser-cut-edge-quality
-- نقش گاز کمکی در برش فلزات — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=assist-gas-laser-cutting
-- برش ورق یا لوله؛ انتخاب سامانه — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=sheet-vs-tube-laser
-- تک‌میز، دومیز و کابین‌دار — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=single-double-table-cutters
-- آماده‌سازی اتصال برای جوش لیزری — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=laser-welding-joints
-- جوش دستی یا رباتیک — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=handheld-robotic-welding
-- انتخاب مارکینگ فایبر، MOPA یا UV — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=fiber-mopa-uv-marking
-- یکپارچه‌سازی مارکینگ با خط تولید — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=inline-marking
-- انتخاب فرایند تمیزکاری لیزری — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=laser-cleaning-selection
-- نگهداری نازل و اپتیک برش فایبر — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=laser-optics-care
-- ایمنی پایهٔ تجهیزات لیزری — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=laser-safety
-- انتخاب توان و ابعاد کارگیر — https://alisonsasan-png.github.io/sahandlaser/preview-19/article.html?id=laser-capacity-selection
+## صنایع / Industries
+- تابلو برق و اتوماسیون: https://alisonsasan-png.github.io/sahandlaser/preview-27/industry.html?ind=panel — برش شاسی، درب و صفحه و حکاکی پلاک و لیبل.
+- شیت متال و ورق‌کاری: https://alisonsasan-png.github.io/sahandlaser/preview-27/industry.html?ind=sheetmetal — برش ورق و جوش قطعات ورقی با تکرار تولید.
+- صنایع استیل و آشپزخانه صنعتی: https://alisonsasan-png.github.io/sahandlaser/preview-27/industry.html?ind=stainless — برش و جوش استنلس استیل و آماده‌سازی سطح.
+- قطعه‌سازی و ماشین‌سازی: https://alisonsasan-png.github.io/sahandlaser/preview-27/industry.html?ind=machining — برش، جوش و نشانه‌گذاری قطعات صنعتی.
+- سازه‌های فلزی و آسانسور: https://alisonsasan-png.github.io/sahandlaser/preview-27/industry.html?ind=structure — برش ورق ضخیم و جوش مقاطع سازه‌ای.
+- صنایع کشاورزی و ادوات: https://alisonsasan-png.github.io/sahandlaser/preview-27/industry.html?ind=agriculture — برش ورق ۲ تا ۶ میلی‌متر برای قطعات ادوات.
+- تهویه مطبوع و کانال‌سازی: https://alisonsasan-png.github.io/sahandlaser/preview-27/industry.html?ind=hvac — برش ورق گالوانیزه و استیل برای کانال و قطعات.
+- خودرو و قطعات یدکی: https://alisonsasan-png.github.io/sahandlaser/preview-27/industry.html?ind=automotive — برش، جوش و کدگذاری قطعات.
+- پلاک، کد رهگیری و برندینگ: https://alisonsasan-png.github.io/sahandlaser/preview-27/industry.html?ind=branding — حکاکی دائمی لوگو، سریال و QR روی قطعه.
+- برش لوله و پروفیل: https://alisonsasan-png.github.io/sahandlaser/preview-27/industry.html?ind=tube — برش مقاطع گرد، مربع و مستطیل با دستگاه لوله‌بر.
+- بازسازی و نگهداری: https://alisonsasan-png.github.io/sahandlaser/preview-27/industry.html?ind=maintenance — تمیزکاری زنگ، رنگ و جوش‌پاشی و جوش تعمیری.
+- طلا و جواهر: https://alisonsasan-png.github.io/sahandlaser/preview-27/industry.html?ind=jewelry — جوش دقیق و ظریف و حکاکی روی قطعات کوچک.
 
-## فایل‌های مرجع / Reference files
-- نسخهٔ کامل متن‌ها / Full text: https://alisonsasan-png.github.io/sahandlaser/preview-19/llms-full.txt
-- فید مقاله‌ها / Article feed: https://alisonsasan-png.github.io/sahandlaser/preview-19/feed.xml
-- نقشهٔ سایت / Sitemap: https://alisonsasan-png.github.io/sahandlaser/preview-19/sitemap.xml
+## ابزارهای انتخاب هوشمند / Selection tools
+- پیشنهاد توان: انتخاب جنس و ضخامت ورق ← توان پیشنهادی سورس + مدل‌های متناسب کاتالوگ، با استعلام پیش‌پر.
+- اجزای دستگاه: برای هر دسته، فهرست اجزای کلیدی با نقش هر جزء و نکتهٔ انتخاب (در صفحهٔ هر محصول).
+- الزامات نصب: زیرساخت لازم (برق، زمین، تهویه، آب و سرمایش) در صفحهٔ هر محصول.
+
+## محصولات با توان نامی / Products with rated power
+- CT-001 — دستگاه برش لیزر فایبر تک‌میز SH3015 — برش لیزر فایبر — توان: 1.5 kW (SH3015)
+- CT-002 — دستگاه برش لیزر دو میز فایبر SH3015 — برش لیزر فایبر — توان: 1.5 kW (SH3015)
+- CT-003 — دستگاه برش لیزر دومیز فایبر با روتاری SH3015R — برش لیزر فایبر — توان: 3 kW (SH3015R)
+- CT-004 — دستگاه برش لیزر تک‌میز فایبر حرفه‌ای SH6020 — برش لیزر فایبر — توان: 6 kW (SH6020)
+- CT-005 — دستگاه برش لیزر فایبر تک‌میز استاندارد SH6020 — برش لیزر فایبر — توان: 3 kW (SH6020)
+- CT-006 — دستگاه برش لیزر دو میز فایبر با روتاری SH6020R — برش لیزر فایبر — توان: 6 kW (SH6020R)
+- CT-007 — دستگاه برش لیزر تک‌میز فایبر با روتاری SH6020R — برش لیزر فایبر — توان: 6 kW (SH6020R)
+- CT-008 — دستگاه برش لیزر فایبر کابین‌دار SH6020C — برش لیزر فایبر — توان: 6 kW (SH6020C)
+- CT-009 — دستگاه برش لیزری لوله افقی سری استاندارد QG-6024DZ — برش لیزر فایبر — توان: 3 kW (QG-6024DZ)
+- WL-001 — دستگاه جوش لیزر Smart Series / Mini 4-in-1 — جوش لیزر — توان: 1.5 kW (Smart / Mini 4-in-1)
+- WL-002 — دستگاه جوش لیزر Medium Series / Handheld — جوش لیزر — توان: 1.5 kW (Medium / Handheld)
+- WL-003 — دستگاه جوش لیزر Air-Cooled — جوش لیزر — توان: 1.2 kW (Air-Cooled)
+- WL-004 — دستگاه جوش لیزر Air Cooling Portable — جوش لیزر — توان: 1.2 kW (Air Cooling Portable)
+- WL-005 — دستگاه جوش لیزر QCW Laser Spot Welding — جوش لیزر — توان: 400 W (QCW Spot Welding)
+- WL-006 — دستگاه جوش لیزر HP Series — جوش لیزر — توان: 3 kW (HP Series)
+- WL-007 — دستگاه جوش لیزر Modern Series — جوش لیزر — توان: 2 kW (Modern Series)
+- WL-008 — دستگاه جوش لیزر Robotic Laser Welding — جوش لیزر — توان: 2 kW (Robotic Laser Welding)
+- WL-009 — دستگاه جوش لیزر Jewelry Laser Welding — جوش لیزر — توان: 200 W (Jewelry Laser Welding)
+- WL-010 — دستگاه جوش لیزر Channel Letter Laser Welding — جوش لیزر — توان: 1.5 kW (Channel Letter Laser Welding)
+- ML-001 — دستگاه فایبر مارکینگ 30 وات — حکاکی و مارکینگ — توان: 30 W (Fiber 30W)
+- ML-002 — دستگاه فایبر مارکینگ 50 وات — حکاکی و مارکینگ — توان: 50 W (Fiber 50W)
+- ML-003 — دستگاه فایبر مارکینگ 100 وات — حکاکی و مارکینگ — توان: 100 W (Fiber 100W)
+- ML-004 — دستگاه حکاکی لیزر UV — حکاکی و مارکینگ — توان: 5 W (UV)
+- ML-005 — دستگاه حکاکی لیزر پرتابل — حکاکی و مارکینگ — توان: 20 W (Portable)
+- ML-006 — دستگاه حکاکی لیزر Inline — حکاکی و مارکینگ — توان: 30 W (Inline)
+- ML-007 — دستگاه حکاکی لیزر رومیزی — حکاکی و مارکینگ — توان: 20 W (Desktop)
+- ML-008 — دستگاه حکاکی لیزر MOPA — حکاکی و مارکینگ — توان: 60 W (MOPA)
+- CL-001 — دستگاه تمیزکاری لیزر پرتابل 200 وات — تمیزکاری لیزری — توان: 200 W (Portable 200W)
+- CL-002 — دستگاه تمیزکاری لیزر پالسی 500 وات — تمیزکاری لیزری — توان: 500 W (Pulse 500W)
+- CL-003 — دستگاه تمیزکاری لیزر پالسی 1000 وات — تمیزکاری لیزری — توان: 1 kW (Pulse 1000W)
+- CL-004 — دستگاه تمیزکاری لیزر پیوسته 1500 وات — تمیزکاری لیزری — توان: 1.5 kW (CW 1500W)
+- CC001 — چیلر فایبر S&A CWFL-1500 — چیلر و قطعات — توان: 1.5 kW (CWFL-1500)
+- CC002 — چیلر فایبر S&A CWFL-2000 — چیلر و قطعات — توان: 2 kW (CWFL-2000)
+- CC003 — چیلر فایبر S&A CWFL-3000 — چیلر و قطعات — توان: 3 kW (CWFL-3000)
+- CC004 — چیلر فایبر Hanli HL-1500 — چیلر و قطعات — توان: 1.5 kW (HL-1500)
+- CC005 — چیلر فایبر Hanli HL-2000 — چیلر و قطعات — توان: 2 kW (HL-2000)
+- CC006 — چیلر فایبر Hanli HL-3000 — چیلر و قطعات — توان: 3 kW (HL-3000)
+- FS001 — سورس لیزر 30 وات پالسی فایبر Q-Switched — سورس لیزر — توان: 30 W (Q-Switched 30 W)
+- FS002 — سورس لیزر 50 وات پالسی فایبر Q-Switched — سورس لیزر — توان: 50 W (Q-Switched 50 W)
+- FS003 — سورس لیزر Raycus RFL-C1000 — سورس لیزر — توان: 1 kW (RFL-C1000)
+- FS004 — سورس فایبر Raycus RFL-C1500 — سورس لیزر — توان: 1.5 kW (RFL-C1500)
+- FS005 — سورس لیزر Raycus RFL-C2000 — سورس لیزر — توان: 2 kW (RFL-C2000)
+- FS006 — سورس لیزر فایبر 3000 وات ریکاس — سورس لیزر — توان: 3 kW (RFL-C3000)
+- FS007 — سورس لیزر فایبر 4000 وات ریکاس — سورس لیزر — توان: 4 kW (RFL-C4000)
+- FS008 — سورس لیزر فایبر 6000 وات ریکاس — سورس لیزر — توان: 6 kW (RFL-C6000)
+- CH001 — هد برش ریتولز مدل BT240S — هد و کنترلر — توان: 3 kW (BT240S)
+- CH002 — هد برش RayTools BM109 — هد و کنترلر — توان: 1.5 kW (BM109)
+- CP-RAY-BM110 — هد برش فایبر RayTools BM110 — هد و کنترلر — توان: 3.3 kW (BM110)
+- SRC-RAY-C3000S — سورس فایبر Raycus RFL-C3000S-HP — سورس لیزر — توان: 3.1 kW (RFL-C3000S-HP)
+- SRC-RAY-C6000S — سورس فایبر Raycus RFL-C6000S-HP — سورس لیزر — توان: 6.1 kW (RFL-C6000S-HP)
+- CH-S&A-6000 — چیلر فایبر S&A CWFL-6000 — چیلر و قطعات — توان: 6 kW (CWFL-6000)
+- CH-S&A-12000 — چیلر فایبر S&A CWFL-12000 — چیلر و قطعات — توان: 12 kW (CWFL-12000)
+- CH-S&A-20000 — چیلر فایبر S&A CWFL-20000 — چیلر و قطعات — توان: 20 kW (CWFL-20000)
+- CH-HANLI-6000 — چیلر فایبر Hanli HL-6000 — چیلر و قطعات — توان: 6 kW (HL-6000)
+- CH-HANLI-12000 — چیلر فایبر Hanli HL-12000 — چیلر و قطعات — توان: 12 kW (HL-12000)
+- MK-FIBER-GENERIC — دستگاه حکاکی فایبر سهند لیزر — حکاکی و مارکینگ — توان: 30 W (Sahand fiber marking)
+- WELD-1500 — دستگاه جوش فایبر 1500 وات — جوش لیزر — توان: 1.5 kW (Fiber 1500W)
+- WELD-2000 — دستگاه جوش فایبر 2000 وات — جوش لیزر — توان: 2 kW (Fiber 2000W)
+- WELD-3000 — دستگاه جوش فایبر 3000 وات — جوش لیزر — توان: 3 kW (Fiber 3000W)
+- CLEAN-GENERIC — دستگاه تمیزکاری لیزری فایبر — تمیزکاری لیزری — توان: 1 kW (Fiber cleaning)
+- CP-RAY-BM114E — هد برش RayTools BM114-E — هد و کنترلر — توان: 6 kW (BM114-E)
+- CP-RAY-BM115E — هد برش RayTools BM115-E — هد و کنترلر — توان: 12 kW (BM115-E)
+- CP-RAY-BM116E — هد برش RayTools BM116-E — هد و کنترلر — توان: 8 kW (BM116-E)
+- CP-RAY-BT220 — هد برش RayTools BT220 — هد و کنترلر — توان: 2 kW (BT220)
+- SRC-RAY-C4000S — سورس لیزر Raycus RFL-C4000S-HP — سورس لیزر — توان: 4.1 kW (RFL-C4000S-HP)
+- SRC-RAY-QCW150 — سورس لیزر Raycus RFL-QCW150/1500 — سورس لیزر — توان: 150 W (RFL-QCW150/1500)
+- CT-010 — دستگاه برش لیزر تک‌میز حرفه‌ای 3015 — برش لیزر فایبر — توان: 3 kW (3015 pro)
+- CT-011 — دستگاه برش لیزر دومیز 3015 استاندارد با روتاری — برش لیزر فایبر — توان: 3 kW (3015)
+- CT-012 — دستگاه برش لیزر کابین‌دار 3015 حرفه‌ای — برش لیزر فایبر — توان: 6 kW (3015 pro)
+- CT-013 — دستگاه برش لیزری لوله‌بر استاندارد — برش لیزر فایبر — توان: 1.5 kW (tube)
+
+## قطعات و مصرفی / Parts and consumables
+- CN001 — نازل هد برش لیزر اورجینال دو لایه برند Raytools — نازل و مواد مصرفی
+- CN002 — نازل اورجینال هد برش لیزر TRA برند Raytools — نازل و مواد مصرفی
+- CN003 — نازل هد برش لیزر اورجینال تک لایه برند Raytools — نازل و مواد مصرفی
+- CN004 — نازل هد برش لیزر اورجینال تک لایه برند Raytools — نازل و مواد مصرفی
+- CN006 — نازل هد برش لیزر اورجینال دو لایه پر سرعت برند Raytools — نازل و مواد مصرفی
+- CN007 — نازل هد برش لیزر اورجینال دو لایه فول پاور برند Raytools — نازل و مواد مصرفی
+- CN008 — نازل هد برش لیزر اورجینال تک لایه برند Raytools برای هد برش BT210/BT210S — نازل و مواد مصرفی
+- CN009 — نازل هد برش لیزر اورجینال TRA مناسب برای هد برش BM111 — نازل و مواد مصرفی
+- CN010 — نازل هد برش لیزر اورجینال TRA مناسب برای هد برش BM114S — نازل و مواد مصرفی
+- CN011 — نازل هد برش لیزر اورجینال دو لایه Raytools — نازل و مواد مصرفی
+- CN012 — نازل هد برش لیزر اورجینال دو لایه Full Power برند Raytools — نازل و مواد مصرفی
+- CN013 — نازل هد برش لیزر اورجینال TRA مدل FL200 و FL1501 برند Raytools — نازل و مواد مصرفی
+- CH003 — هد برش فایبر RayTools BM111 — هد و کنترلر
+- CH004 — هد برش ریتولز مدل BM114 — هد و کنترلر
+- CH005 — هد برش ریتولز مدل BM115 — هد و کنترلر
+- CP-SMC-ITV1050 — رگولاتور الکتروپنوماتیک SMC ITV1050 — چیلر و قطعات
+- CP-SMC-ITV2050 — رگولاتور الکتروپنوماتیک SMC ITV2050 — چیلر و قطعات
+- CP-TRA — هد برش TRA — هد و کنترلر
+- CP-CERAMIC — سرامیک هد برش لیزر فایبر — هد و کنترلر
+- CP-LENS-BLT — محافظ لنز سری BLT — نازل و مواد مصرفی
+- CP-LENS-RAY — محافظ لنز RayTools — نازل و مواد مصرفی
+- CP-LENS-WSX — محافظ لنز WSX — نازل و مواد مصرفی
+- CTRL-FSCUT2000C — سیستم کنترل برش FSCUT2000C — هد و کنترلر
+- CTRL-FSCUT2000E — سیستم کنترل برش FSCUT2000E — هد و کنترلر
+- CTRL-FSCUT4000E — سیستم کنترل برش FSCUT4000E — هد و کنترلر
+- CP-RAY-BM115 — هد برش RayTools BM115 — هد و کنترلر
+- CP-RAY-BT240 — هد برش RayTools BT240 — هد و کنترلر
+
+## مقالات / Articles
+- انجام خدمات برش لیزر فایبر: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=laser-cutting
+- انجام خدمات حکاکی لیزر فایبر: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=fiber-laser-marking
+- خدمات پس از فروش: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=after-sales-service
+- ساخت انواع دستگاه لیزر: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=laser-machine-manufacturing
+- میزان برش دستگاه یک کیلووات چقدر است؟: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=one-kw-cutting-capacity
+- نهایت دقت در جوشکاری با لیزر جوش فلزات: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=laser-welding
+- چرا حکاکی با لیزر یک مزیت بزرگ است؟: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=laser-marking-advantages
+- معجزه ای به نام لیزر پاک کننده فلزات: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=fiber-laser-cleaning
+- عیب‌یابی کیفیت لبه در برش لیزری: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=laser-cut-edge-quality
+- نقش گاز کمکی در برش فلزات: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=assist-gas-laser-cutting
+- برش ورق یا لوله؛ انتخاب سامانه: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=sheet-vs-tube-laser
+- تک‌میز، دومیز و کابین‌دار: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=single-double-table-cutters
+- آماده‌سازی اتصال برای جوش لیزری: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=laser-welding-joints
+- جوش دستی یا رباتیک: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=handheld-robotic-welding
+- انتخاب مارکینگ فایبر، MOPA یا UV: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=fiber-mopa-uv-marking
+- یکپارچه‌سازی مارکینگ با خط تولید: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=inline-marking
+- انتخاب فرایند تمیزکاری لیزری: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=laser-cleaning-selection
+- نگهداری نازل و اپتیک برش فایبر: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=laser-optics-care
+- ایمنی پایهٔ تجهیزات لیزری: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=laser-safety
+- انتخاب توان و ابعاد کارگیر: https://alisonsasan-png.github.io/sahandlaser/preview-27/article.html?id=laser-capacity-selection
+
+## مراجع فنی / References
+- IEC 60825-1 — ایمنی محصولات لیزری — رده‌بندی و الزامات تجهیزات (Class 1 تا 4).
+- ISO 11553-1 — ایمنی ماشین — ماشین‌های فرایند لیزری — الزامات ایمنی عمومی.
+- ISO 11146-1 — روش‌های آزمون عرض پرتو، واگرایی و نسبت انتشار پرتو لیزر.
+- ISO 12100 — ایمنی ماشین — اصول عمومی طراحی، ارزیابی و کاهش ریسک.
+- ANSI Z136.1 — کاربرد ایمن لیزرها (مرجع رایج در صنعت آمریکا).
+- TEYU S&A — مستندات فنی چیلرهای لیزر و جدول ظرفیت سرمایشی. (https://www.teyuchiller.com/)
+- Transon Laser — جدول‌های عمومی توان برش و ضخامت. (https://www.transonlaser.com/)
+- کاتالوگ‌های Raycus و RayTools — برگهٔ فنی سورس‌های فایبر و هدهای برش (نسخه‌های دفترچه).
+
+## یادداشت / Note
+- این فایل‌ها برای پوشهٔ preview-27 تولید شده‌اند. صفحات پیش‌نمایش با noindex,follow منتشر می‌شوند.
+- محتوای فنی این سایت آموزشی و راهنماست؛ اعداد توان و ضخامت باید با بررسی فنی روی قطعهٔ واقعی تأیید شود.
