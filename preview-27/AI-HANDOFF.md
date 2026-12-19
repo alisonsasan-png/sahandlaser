@@ -13,7 +13,7 @@
 ## فایل‌های جدید
 - `selection-data.js` — `window.SAHAND_SELECTION` شامل:
   - `powerTable` (۶ ستون: فولاد، استیل، آلومینیوم، مس، برنج؛ ردیف‌ها شیء `{kw, carbon, stainless, aluminum, copper, brass}`)
-  - `powerMap` — ۴۰ مدل دستگاه → `{cat, family, power (W), model}`
+  - `powerMap` — ۷۰ مدل → `{cat, family, kind?, power (W), model}`؛ `kind` برای قطعات: `output` (توان خروجی سورس)، `handling` (حداکثر توان ورودی هد)، `cooling` (ردهٔ سورس پشتیبانی‌شده توسط چیلر)
   - `components` — اجزای ۸ دسته (`cutting 11, welding 8, marking 7, cleaning 6, source 4, head 4, parts 4, consumables 4`) با فیلدهای `name, role, pick`
   - `install` — الزامات نصب برای cutting/welding/marking/cleaning
   - `industries` — ۱۲ صنعت با `id, name, icon, lead, text, processes, cats, models, article`
@@ -33,8 +33,9 @@
   - ماشین‌حساب `gx-calc`: گزینه‌های `copper` و `brass` + SPEED/RATE
   - `route()`: `power` و `industries`
   - `enhance()`: `selProductExtras(site)` در مسیر product؛ ابزار توان در chooser؛ رندر power/industries؛ FAQ
-  - بلوک جدید «selection layer»: `selData, selRecommend, powerToolHtml, renderPowerTool, selIndustriesHtml, selIndustryDetail, selProductExtras, selPowerTableHtml`
-- **۲۲ فایل HTML**: افزودن `<script defer src="selection-data.js?v=1">` بعد از data.js و `<link rel="stylesheet" href="selection.css?v=1">`
+  - بلوک جدید «selection layer»: `selData, selRecommend, powerToolHtml, renderPowerTool, mountWizardPower, selIndustriesHtml, selIndustryDetail, selProductExtras, selPowerTableHtml, taskMeta`
+  - مسیر `industry` در `route()` + متا/JSON-LD اختصاصی هر صنعت + `POWER_FAQ` و `INDUSTRY_FAQ`
+- **۱۳۱ فایل HTML** (شامل `products/` و `services/`): افزودن `<script defer src="selection-data.js">` بعد از data.js و `<link rel="stylesheet" href="selection.css">` (نسخه‌ها در دور دوم به `v=2` رسیدند)
 
 ## مسیرهای تست (سرور محلی)
 ```
@@ -56,8 +57,24 @@
 ## Rollback
 `git revert <commit>` — همهٔ تغییرات در یک کامیت در `preview-27`. پیش‌نمایش‌های ۱۹ تا ۲۶ دست‌نخورده‌اند. فایلی حذف نشده است.
 
+
+## دور دوم (تکمیل کارهای باقی‌مانده) — نسخهٔ ۲۷٫۲
+1. **کارت توان در گام ۴ ویزارد**: `app.js` در خروجی گام ۴ یک عنصر `<div id="wizard-power" data-mat data-thk>` می‌سازد و رویداد `sahand:wizard-rendered` را روی `document` می‌فرستد؛ `site-extra.js` با `mountWizardPower()` (ثبت‌شده روی همان رویداد + فراخوانی در `enhance()`) کارت را پر می‌کند. دکمهٔ استعلام با `sessionStorage["sahand-preview-27-power"]` و `data-quote="POWER_ADVICE"` کار می‌کند.
+2. **صفحهٔ فرود صنعتی**: `industry.html` + مسیر `industry` در `route()`؛ عنوان/توضیحات متا و JSON-LD (`WebPage` + `BreadcrumbList`) برای هر صنعت. کارت‌های `industries.html` به `industry.html?ind=<id>` لینک می‌شوند و canonical قدیمی `industries.html?ind=` به همان صفحه منتقل می‌شود.
+3. **نقشهٔ توان قطعات**: ۳۰ مدل جدید (۱۲ سورس، ۷ هد، ۱۱ چیلر) به `powerMap` اضافه شد (جمعاً ۷۰). برچسب توان در `selProductExtras` بر پایهٔ `kind` تعیین می‌شود (توان خروجی / حداکثر توان ورودی / ردهٔ سورس پشتیبانی‌شده).
+4. **سئو**: دو مجموعهٔ FAQ اختصاصی (`POWER_FAQ` ۶ پرسش، `INDUSTRY_FAQ` ۵ پرسش) با JSON-LD `FAQPage`؛ canonical صفحهٔ توان و صنعت؛ JSON-LD `CollectionPage` برای فهرست صنایع.
+5. **نسخهٔ کش**: در تمام ۱۳۱ فایل HTML پیش‌نمایش ۲۷، نسخهٔ `app.js` / `site-extra.js` به `27.2` و `selection-data.js` / `selection.css` به `v=2` رسید تا مرورگر نسخهٔ کهنه نشان ندهد.
+
+### QA دور دوم (Chrome headless / CDP، سرور محلی)
+- ۱۶ صفحهٔ کلیدی: ۰ خطای JS، ۰ خطای کنسول (`js:[] log:[]`)
+- ویزارد برش: فولاد ۵mm → ۱ کیلووات؛ استیل ۶mm → ۲ کیلووات؛ کارت با `display:grid` واقعاً استایل می‌گیرد
+- استعلام از کارت ویزارد: خلاصهٔ «جنس ورق: فولاد کربنی / ضخامت اعلامی: ۵ میلی‌متر / توان پیشنهادی (برآورد عمومی): ۱ کیلووات / مدل‌های پیشنهادی: CT-001، CT-002، CT-013»
+- canonical: `power.html` خودارجاع؛ `industries.html?ind=panel` → `industry.html?ind=panel`؛ `industry.html?ind=panel` خودارجاع
+- موبایل ۳۹۰px: `docW === winW` و بدون سرریز افقی در industry / power / industries / chooser / product (سورس و چیلر)
+
 ## کارهای باقی‌مانده / ایده‌ها
-- نمایش کارت پیشنهاد توان در گام ۴ ویزارد chooser
-- صفحهٔ فرود مستقل برای هر صنعت
-- JSON-LD FAQ برای صفحات جدید
-- گسترش جدول برای CO₂/UV در صورت نیاز
+- تکمیل نقشهٔ توان برای سورس‌های خاص (CO₂ / UV) در صورت نیاز
+- به‌روزرسانی `sitemap.xml` و `llms.txt` برای پیش‌نمایش نهایی (نسخهٔ فعلی به preview-19 اشاره می‌کند و صفحات پیش‌نمایش `noindex` هستند)
+- تبدیل «برآورد عمومی» جدول توان به «تعهد فنی» با برگهٔ فنی سازندهٔ سورس
+- صفحهٔ مرجع علمی برای هر خانوادهٔ دستگاه (جهت «مرجع علمی شدن سایت»)
+- اعتبارسنجی بصری انسانی روی موبایل واقعی برای کارت‌های جدید

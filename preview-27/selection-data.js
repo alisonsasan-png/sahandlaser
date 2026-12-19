@@ -1,6 +1,6 @@
 /* Preview 27 — selection data: power table, machine components, industries. */
 window.SAHAND_SELECTION = {
-  "version": "27.1",
+  "version": "27.2",
   "powerTable": {
     "head": [
       "توان سورس (kW)",
@@ -303,6 +303,216 @@ window.SAHAND_SELECTION = {
       "family": "cart",
       "power": 1000,
       "model": "Fiber cleaning"
+    },
+    "FS001": {
+      "cat": "source",
+      "family": "source",
+      "kind": "output",
+      "power": 30,
+      "model": "Q-Switched 30 W"
+    },
+    "FS002": {
+      "cat": "source",
+      "family": "source",
+      "kind": "output",
+      "power": 50,
+      "model": "Q-Switched 50 W"
+    },
+    "FS003": {
+      "cat": "source",
+      "family": "source",
+      "kind": "output",
+      "power": 1000,
+      "model": "RFL-C1000"
+    },
+    "FS004": {
+      "cat": "source",
+      "family": "source",
+      "kind": "output",
+      "power": 1500,
+      "model": "RFL-C1500"
+    },
+    "FS005": {
+      "cat": "source",
+      "family": "source",
+      "kind": "output",
+      "power": 2000,
+      "model": "RFL-C2000"
+    },
+    "FS006": {
+      "cat": "source",
+      "family": "source",
+      "kind": "output",
+      "power": 3000,
+      "model": "RFL-C3000"
+    },
+    "FS007": {
+      "cat": "source",
+      "family": "source",
+      "kind": "output",
+      "power": 4000,
+      "model": "RFL-C4000"
+    },
+    "FS008": {
+      "cat": "source",
+      "family": "source",
+      "kind": "output",
+      "power": 6000,
+      "model": "RFL-C6000"
+    },
+    "SRC-RAY-C3000S": {
+      "cat": "source",
+      "family": "source",
+      "kind": "output",
+      "power": 3100,
+      "model": "RFL-C3000S-HP"
+    },
+    "SRC-RAY-C4000S": {
+      "cat": "source",
+      "family": "source",
+      "kind": "output",
+      "power": 4100,
+      "model": "RFL-C4000S-HP"
+    },
+    "SRC-RAY-C6000S": {
+      "cat": "source",
+      "family": "source",
+      "kind": "output",
+      "power": 6100,
+      "model": "RFL-C6000S-HP"
+    },
+    "SRC-RAY-QCW150": {
+      "cat": "source",
+      "family": "source",
+      "kind": "output",
+      "power": 150,
+      "model": "RFL-QCW150/1500"
+    },
+    "CP-RAY-BM110": {
+      "cat": "head",
+      "family": "head",
+      "kind": "handling",
+      "power": 3300,
+      "model": "BM110"
+    },
+    "CH001": {
+      "cat": "head",
+      "family": "head",
+      "kind": "handling",
+      "power": 3000,
+      "model": "BT240S"
+    },
+    "CH002": {
+      "cat": "head",
+      "family": "head",
+      "kind": "handling",
+      "power": 1500,
+      "model": "BM109"
+    },
+    "CP-RAY-BM114E": {
+      "cat": "head",
+      "family": "head",
+      "kind": "handling",
+      "power": 6000,
+      "model": "BM114-E"
+    },
+    "CP-RAY-BM115E": {
+      "cat": "head",
+      "family": "head",
+      "kind": "handling",
+      "power": 12000,
+      "model": "BM115-E"
+    },
+    "CP-RAY-BM116E": {
+      "cat": "head",
+      "family": "head",
+      "kind": "handling",
+      "power": 8000,
+      "model": "BM116-E"
+    },
+    "CP-RAY-BT220": {
+      "cat": "head",
+      "family": "head",
+      "kind": "handling",
+      "power": 2000,
+      "model": "BT220"
+    },
+    "CC001": {
+      "cat": "parts",
+      "family": "chiller",
+      "kind": "cooling",
+      "power": 1500,
+      "model": "CWFL-1500"
+    },
+    "CC002": {
+      "cat": "parts",
+      "family": "chiller",
+      "kind": "cooling",
+      "power": 2000,
+      "model": "CWFL-2000"
+    },
+    "CC003": {
+      "cat": "parts",
+      "family": "chiller",
+      "kind": "cooling",
+      "power": 3000,
+      "model": "CWFL-3000"
+    },
+    "CC004": {
+      "cat": "parts",
+      "family": "chiller",
+      "kind": "cooling",
+      "power": 1500,
+      "model": "HL-1500"
+    },
+    "CC005": {
+      "cat": "parts",
+      "family": "chiller",
+      "kind": "cooling",
+      "power": 2000,
+      "model": "HL-2000"
+    },
+    "CC006": {
+      "cat": "parts",
+      "family": "chiller",
+      "kind": "cooling",
+      "power": 3000,
+      "model": "HL-3000"
+    },
+    "CH-S&A-6000": {
+      "cat": "parts",
+      "family": "chiller",
+      "kind": "cooling",
+      "power": 6000,
+      "model": "CWFL-6000"
+    },
+    "CH-S&A-12000": {
+      "cat": "parts",
+      "family": "chiller",
+      "kind": "cooling",
+      "power": 12000,
+      "model": "CWFL-12000"
+    },
+    "CH-S&A-20000": {
+      "cat": "parts",
+      "family": "chiller",
+      "kind": "cooling",
+      "power": 20000,
+      "model": "CWFL-20000"
+    },
+    "CH-HANLI-6000": {
+      "cat": "parts",
+      "family": "chiller",
+      "kind": "cooling",
+      "power": 6000,
+      "model": "HL-6000"
+    },
+    "CH-HANLI-12000": {
+      "cat": "parts",
+      "family": "chiller",
+      "kind": "cooling",
+      "power": 12000,
+      "model": "HL-12000"
     }
   },
   "components": {

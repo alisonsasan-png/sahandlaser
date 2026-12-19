@@ -38,6 +38,24 @@
     ["برای راه‌اندازی چه زیرساختی لازم است؟", "برق متناسب با توان دستگاه (تک‌فاز یا سه‌فاز)، اتصال زمین استاندارد، تهویه و فضای استقرار، آب و مدار خنک‌کاری و محل مناسب برای میز کار. جزئیات دقیق پس از انتخاب مدل نهایی تعیین می‌شود."],
     ["ثبت درخواست و استعلام چگونه انجام می‌شود؟", "مدل‌های مورد نظر را در «سبد استعلام» بگذارید و شرح کاربردتان را بنویسید. درخواست از طریق واتساپ، ایتا یا بله ارسال می‌شود و بررسی فنی بر همان اطلاعات انجام می‌گیرد."],
   ];
+  // Power advisor and industry landings carry their own FAQ sets, so the answers
+  // stay specific to the question instead of repeating the catalogue FAQ.
+  const POWER_FAQ = [
+    ["توان سورس برش را چطور از ضخامت ورق انتخاب کنم؟", "از ضخامت قطعی مورد نیاز شروع کنید، نه از بزرگ‌ترین عدد موجود. جدول توان همین صفحه یک برآورد عمومی می‌دهد؛ سپس سرعت تولید، گاز کمکی و کیفیت لبه را در نظر بگیرید و توان را یک پله بالاتر از حد بحرانی انتخاب نکنید تا هزینهٔ خرید، برق و خنک‌کاری بالا نرود."],
+    ["چرا استیل و آلومینیوم نسبت به فولاد کربنی توان بیشتری می‌خواهند؟", "ضریب جذب پرتو فایبر در استیل و آلومینیوم کمتر از فولاد کربنی است و رسانایی حرارتی آلومینیوم و مس بالاست؛ بخشی از انرژی در قطعه پخش می‌شود. به همین دلیل برای ضخامت یکسان، توان یا فشار گاز بیشتری لازم است."],
+    ["برای برش مس و برنج چند کیلووات لازم است؟", "در جدول عمومی این صفحه، مس و برنج ردیف‌های جداگانه دارند؛ مثلاً با توان ۳ کیلووات، مس تا حدود ۵ و برنج تا حدود ۶ میلی‌متر برآورد می‌شود. این اعداد بر پایهٔ جدول‌های عمومی بازار است و برای ضخامت‌های بالا و لبهٔ صیقلی باید با آزمون روی ورق واقعی تأیید شود."],
+    ["آیا عدد پیشنهادی این ابزار تضمین ضخامت برش است؟", "خیر. این عدد یک برآورد عمومی است و به کیفیت ورق، ترکیب آلیاژ، نوع و فشار گاز کمکی، نازل، کیفیت پرتو و سرعت برش بستگی دارد. تصمیم نهایی فقط با بررسی فنی روی نمونهٔ واقعی گرفته می‌شود."],
+    ["تفاوت توان نامی سورس و توان مصرفی دستگاه چیست؟", "توان نامی، توان خروجی پرتو لیزر است؛ توان مصرفی برق دستگاه به دلیل بازده سورس و مصرف چیلر، هد و کنترلر بیشتر از آن است. زیرساخت برق کارگاه باید بر پایهٔ توان مصرفی و جریان راه‌اندازی محاسبه شود، نه توان نامی."],
+    ["برای ضخامت بیشتر از جدول چه باید کرد؟", "برای ضخامت‌های بالاتر از بازهٔ جدول عمومی، برش فایبر معمولاً جای خود را به پلاسما یا برش با اکسیژن و توان بالاتر می‌دهد یا باید سرعت را کاهش داد. اطلاعات قطعه را برای بررسی گزینهٔ مناسب بفرستید."],
+  ];
+
+  const INDUSTRY_FAQ = [
+    ["چطور بفهمم کدام فرایند لیزر برای صنعت من مناسب‌تر است؟", "از قطعه شروع کنید: جنس، ضخامت، ابعاد، تعداد تکرار و کیفیت مورد انتظار. اگر کار برش ورق و پروفیل است، برش فایبر؛ اگر اتصال قطعات بدون اعوجاج گرمایی مهم است، جوش لیزر؛ برای نشانه‌گذاری و کد رهگیری، حکاکی؛ و برای حذف رنگ، زنگ و آلودگی سطحی بدون آسیب به زیرلایه، تمیزکاری لیزری مناسب است."],
+    ["یک دستگاه می‌تواند چند کاربرد صنعتی را پوشش دهد؟", "بخشی از کاربردها با یک سامانه قابل انجام است، اما هر کاربرد سورس، هد، لنز، گاز و زیرساخت خودش را می‌خواهد. تغییر کاربرد روی یک دستگاه فقط با تطبیق توان، هد و اپتیک ممکن است و باید در بررسی فنی تأیید شود."],
+    ["برای راه‌اندازی در کارگاه چه زیرساختی لازم است؟", "برق متناسب با توان (تک‌فاز برای توان‌های پایین و سه‌فاز برای توان‌های بالا)، اتصال زمین استاندارد، تهویه و فضای استقرار، تخت نصب مقاوم برای میز، آب و مدار خنک‌کاری پایدار و دسترسی سرویس. جزئیات دقیق پس از انتخاب مدل نهایی تعیین می‌شود."],
+    ["در صنعت من چه قطعات مصرفی لازم است؟", "برای برش: نازل، لنز و شیشهٔ محافظ، فیلتر چیلر، آب دیونیزه و گاز کمکی. برای جوش: نازل و لنز، سیم جوش و گاز محافظ. برای حکاکی: لنز و شیشهٔ محافظ و فیلتر تهویه. برای تمیزکاری: لنز هد و فیلتر مکنده."],
+    ["برای تولید سری، توان یا ابعاد میز را بزرگ‌تر کنم؟", "اگر محدودیت اصلی ابعاد قطعه است، بزرگ‌ترکردن میز و سیستم حرکت جواب می‌دهد؛ اگر محدودیت اصلی سرعت است، توان بالاتر و هد مناسب با سرعت بیشتر اثر دارد. انتخاب بین این دو باید با محاسبهٔ زمان چرخه انجام شود، نه با حدس."],
+  ];
 
   const CATEGORY_FAQ = {
     cutting: [
@@ -307,6 +325,7 @@
     if (/applications?\.html$/.test(p) || /application\.html$/.test(p)) return "applications";
     if (/chooser\.html$/.test(p)) return "chooser";
     if (/power\.html$/.test(p)) return "power";
+    if (/industry\.html$/.test(p)) return "industry";
     if (/industries\.html$/.test(p)) return "industries";
     if (/compare\.html$/.test(p)) return "compare";
     if (/atlas\.html$/.test(p)) return "atlas";
@@ -1018,11 +1037,15 @@
       "application.html": "use",
       "chooser.html": "use",
       "products.html": "cat",
+      "industry.html": "ind",
     };
     const key = String(path).toLowerCase();
     let canonicalPath = CANONICAL_ALIAS[key] || path;
     let canonicalQuery = "";
-    if (/^product\.html$/i.test(path) && /^[A-Za-z0-9_-]+$/.test(code)) {
+    if (/^industries\.html$/i.test(path)) {
+      const val = (new URLSearchParams(location.search).get("ind") || "").trim();
+      if (/^[A-Za-z0-9_-]+$/.test(val)) { canonicalPath = "industry.html"; canonicalQuery = "?ind=" + val; }
+    } else if (/^product\.html$/i.test(path) && /^[A-Za-z0-9_-]+$/.test(code)) {
       canonicalPath = "products/" + code + ".html";
     } else if (CANON_QUERY[key]) {
       const val = (new URLSearchParams(location.search).get(CANON_QUERY[key]) || "").trim();
@@ -1347,6 +1370,12 @@
   }
 
   // ------------------------------------------------------- selection layer ---
+  function taskMeta(title, desc) {
+    document.title = title;
+    ["description"].forEach((n) => { const m = document.head.querySelector('meta[name="' + n + '"]'); if (m) m.setAttribute("content", desc); });
+    ['meta[property="og:title"]', 'meta[name="twitter:title"]'].forEach((s) => { const m = document.head.querySelector(s); if (m) m.setAttribute("content", title); });
+  }
+
   const selData = () => window.SAHAND_SELECTION || null;
   const SEL_MAT = { carbon: "فولاد کربنی", stainless: "استنلس استیل", aluminum: "آلومینیوم", copper: "مس", brass: "برنج" };
   const SEL_USE_NAME = { cutting: "برش لیزر", welding: "جوش لیزر", marking: "حکاکی و مارکینگ", cleaning: "تمیزکاری لیزری", parts: "قطعات و تجهیزات" };
@@ -1422,13 +1451,46 @@
     draw();
   }
 
+  function mountWizardPower() {
+    const slot = document.getElementById("wizard-power");
+    if (!slot || slot.dataset.bound) return;
+    const s = selData();
+    if (!s || !s.powerTable) return;
+    const r = selRecommend(slot.dataset.mat, Number(slot.dataset.thk));
+    if (!r) return;
+    slot.dataset.bound = "1";
+    const matFa = SEL_MAT[slot.dataset.mat] || slot.dataset.mat;
+    const thk = Number(slot.dataset.thk);
+    let body;
+    if (r.beyond) {
+      body = "<p>این ضخامت از بازهٔ جدول عمومی بیشتر است؛ برای بررسی فنی و انتخاب توان دقیق، استعلام بگیرید.</p>";
+    } else {
+      const models = r.models.length
+        ? "<div class=\"sel-models\">" + r.models.map((m) => "<a class=\"sel-model\" href=\"product.html?code=" + encodeURIComponent(m.code) + "\"><b dir=\"ltr\">" + esc(m.code) + "</b><span>" + esc(m.model) + "</span><small>توان " + faNum(m.power / 1000) + " کیلووات · " + esc(cats[m.cat]?.name || "") + "</small></a>").join("") + "</div>"
+        : "<p class=\"gx-note\">برای این توان، مدل کاتالوگ با توان دقیق موجود نیست؛ برای بررسی گزینه‌های سفارشی استعلام بگیرید.</p>";
+      body = "<div class=\"sel-power-brief-row\"><span>توان پیشنهادی سورس</span><b>" + faNum(r.kw) + " کیلووات</b></div><p>بر پایهٔ جدول عمومی برای " + esc(matFa) + " با ضخامت " + faNum(thk) + " میلی‌متر؛ برآورد عمومی – نیازمند تأیید فنی.</p>" + models;
+    }
+    slot.innerHTML = "<div class=\"sel-power-brief\"><span class=\"eyebrow\">POWER ADVISOR · برآورد عمومی</span><h3>توان پیشنهادی برای " + esc(matFa) + " " + faNum(thk) + " میلی‌متر</h3>" + body + "<div class=\"button-row\"><button type=\"button\" class=\"button primary\" id=\"wizard-power-quote\">استعلام با همین مشخصات</button><a class=\"button secondary\" href=\"power.html\">صفحهٔ کامل پیشنهاد توان</a></div></div>";
+    const q = slot.querySelector("#wizard-power-quote");
+    if (q) q.addEventListener("click", () => {
+      const summary = ["جنس ورق: " + matFa, "ضخامت اعلامی: " + faNum(thk) + " میلی‌متر"];
+      if (!r.beyond) summary.push("توان پیشنهادی (برآورد عمومی): " + faNum(r.kw) + " کیلووات");
+      if (r.models && r.models.length) summary.push("مدل‌های پیشنهادی: " + r.models.map((m) => m.code).join("، "));
+      try { sessionStorage.setItem("sahand-preview-27-power", summary.join("\n")); } catch {}
+      const trigger = document.querySelector("[data-quote]");
+      if (trigger) { trigger.dataset.quote = "POWER_ADVICE"; trigger.click(); }
+    });
+  }
+  document.addEventListener("sahand:wizard-rendered", mountWizardPower);
+
   function selIndustriesHtml() {
+
     const s = selData();
     if (!s || !s.industries) return "";
     const id = new URLSearchParams(location.search).get("ind");
     const ind = id ? s.industries.find((x) => x.id === id) : null;
     if (ind) return selIndustryDetail(ind);
-    return "<section class=\"sel-section\"><div class=\"sel-industry-grid\">" + s.industries.map((x) => "<a class=\"sel-industry-card\" href=\"industries.html?ind=" + encodeURIComponent(x.id) + "\"><span class=\"sel-tag\">" + x.processes.map((p) => esc(SEL_USE_NAME[p] || p)).join(" · ") + "</span><h3>" + esc(x.name) + "</h3><p>" + esc(x.lead) + "</p><span class=\"sel-tags\">" + x.cats.map((c) => "<span class=\"sel-tag\">" + esc(cats[c]?.name || c) + "</span>").join("") + "</span></a>").join("") + "</div></section>";
+    return "<section class=\"sel-section\"><div class=\"sel-industry-grid\">" + s.industries.map((x) => "<a class=\"sel-industry-card\" href=\"industry.html?ind=" + encodeURIComponent(x.id) + "\"><span class=\"sel-tag\">" + x.processes.map((p) => esc(SEL_USE_NAME[p] || p)).join(" · ") + "</span><h3>" + esc(x.name) + "</h3><p>" + esc(x.lead) + "</p><span class=\"sel-tags\">" + x.cats.map((c) => "<span class=\"sel-tag\">" + esc(cats[c]?.name || c) + "</span>").join("") + "</span></a>").join("") + "</div></section>";
   }
 
   function selIndustryDetail(ind) {
@@ -1457,9 +1519,20 @@
         const cap = row ? "<div class=\"sel-spec-row\"><div class=\"sel-spec\"><span>فولاد کربنی</span><b>تا " + faNum(row.carbon) + " میلی‌متر</b></div><div class=\"sel-spec\"><span>استنلس استیل</span><b>تا " + faNum(row.stainless) + " میلی‌متر</b></div><div class=\"sel-spec\"><span>آلومینیوم</span><b>تا " + faNum(row.aluminum) + " میلی‌متر</b></div><div class=\"sel-spec\"><span>مس</span><b>تا " + faNum(row.copper) + " میلی‌متر</b></div><div class=\"sel-spec\"><span>برنج</span><b>تا " + faNum(row.brass) + " میلی‌متر</b></div></div><p class=\"gx-note\">" + esc(s.powerTable.note) + " " + esc(s.powerTable.source || "") + "</p>" : "";
         html = "<section class=\"sel-section product-power\"><div class=\"shell\"><div class=\"sel-head\"><span class=\"eyebrow\">POWER &amp; CAPACITY</span><h2>توان و ظرفیت برش</h2><p>توان سورس این مدل <b>" + faNum(pm.power / 1000) + " کیلووات</b> است. حداکثر ضخامت‌های زیر برآورد عمومی است و نیازمند تأیید فنی است.</p></div><div class=\"button-row\"><a class=\"button secondary\" href=\"power.html\">پیشنهاد توان برای ورق شما</a></div>" + cap + "</div></section>";
       } else {
-        const labelTxt = p.cat === "welding" ? "توان سورس جوش" : p.cat === "marking" ? "توان سورس مارکینگ" : "توان سورس";
+        const KIND_TEXT = {
+          output: { label: "توان خروجی لیزر", note: "این عدد توان نامی خروجی سورس است؛ توان مصرفی برق و ظرفیت سرمایشی موردنیاز متفاوت است و باید جداگانه تأمین شود." },
+          handling: { label: "حداکثر توان ورودی قابل تحمل", note: "این عدد سقف توانی است که این هد/اپتیک برای آن تأیید شده است؛ انتخاب هد باید با توان سورس و ضخامت کار تطبیق داده شود." },
+          cooling: { label: "ردهٔ سورس تحت پشتیبانی", note: "این عدد ردهٔ سورس فایبری است که این تجهیز خنک‌کاری برای آن معرفی شده است؛ ظرفیت سرمایشی نهایی را با نیاز واقعی دستگاه تأیید کنید." },
+        };
+        const CAT_TEXT = {
+          welding: { label: "توان سورس جوش", note: "تطبیق توان با ضخامت، جنس و نوع اتصال باید با بررسی فنی تأیید شود." },
+          marking: { label: "توان سورس مارکینگ", note: "توان و لنز باید با جنس سطح، ابعاد طرح و نوع نشانه‌گذاری تطبیق داده شود." },
+          cleaning: { label: "توان سورس تمیزکاری", note: "توان پالسی و هد باید با نوع آلودگی و سرعت تمیزکاری تطبیق داده شود." },
+        };
+        const kind = KIND_TEXT[pm.kind] || CAT_TEXT[p.cat] || { label: "توان سورس", note: "تطبیق توان با قطعه و کاربرد باید با بررسی فنی تأیید شود." };
         const pwr = pm.power >= 1000 ? faNum(pm.power / 1000) + " کیلووات" : faNum(pm.power) + " وات";
-        html = "<section class=\"sel-section product-power\"><div class=\"shell\"><div class=\"sel-head\"><span class=\"eyebrow\">POWER</span><h2>" + labelTxt + "</h2><p>توان این مدل <b>" + pwr + "</b> است. تطبیق توان با قطعه و کاربرد باید با بررسی فنی تأیید شود.</p></div></div></section>";
+        const modelLine = pm.model ? "مدل <b dir=\"ltr\">" + esc(pm.model) + "</b> با توان <b>" + pwr + "</b>. " : "توان این مدل <b>" + pwr + "</b> است. ";
+        html = "<section class=\"sel-section product-power\"><div class=\"shell\"><div class=\"sel-head\"><span class=\"eyebrow\">POWER</span><h2>" + kind.label + "</h2><p>" + modelLine + kind.note + "</p></div></div></section>";
       }
       insert(site, "sel-power", html);
     }
@@ -1546,15 +1619,28 @@
     } else if (r === "power") {
       const proot = site.querySelector("#sel-power-root");
       if (proot) { proot.innerHTML = powerToolHtml(); renderPowerTool(proot); }
-      faqItems = GENERAL_FAQ.slice(0, 4);
-    } else if (r === "industries") {
-      const iroot = site.querySelector("#sel-industries-root");
+      faqItems = POWER_FAQ;
+      taskMeta("پیشنهاد توان برش بر اساس ورق | سهند لیزر", "با انتخاب جنس و ضخامت ورق، توان پیشنهادی سورس لیزر و مدل‌های متناسب کاتالوگ سهند لیزر را ببینید. جدول توان برش فولاد کربنی، استیل، آلومینیوم، مس و برنج.");
+      graph.push({ "@type": "WebPage", name: "پیشنهاد توان برش بر اساس ورق", url: absolute("power.html"), isPartOf: { "@id": SITE + "/#website" }, about: { "@id": SITE + "/#org" } });
+    } else if (r === "industries" || r === "industry") {
+      const indId = new URLSearchParams(location.search).get("ind");
+      const inds = (selData() && selData().industries) || [];
+      const ind = indId ? inds.find((x) => x.id === indId) : null;
+      const iroot = site.querySelector(r === "industry" ? "#sel-industry-root" : "#sel-industries-root");
       if (iroot) iroot.innerHTML = selIndustriesHtml();
-      faqItems = GENERAL_FAQ.slice(0, 4);
+      faqItems = INDUSTRY_FAQ;
+      if (ind) {
+        taskMeta(ind.name + " | راهکار لیزر سهند لیزر", ind.lead + " " + ind.text);
+        graph.push({ "@type": "WebPage", name: ind.name, description: ind.lead, url: absolute("industry.html") + "?ind=" + encodeURIComponent(ind.id), isPartOf: { "@id": SITE + "/#website" }, about: { "@id": SITE + "/#org" }, primaryImageOfPage: BRAND_IMAGE });
+        graph.push({ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "راهکار بر اساس صنعت", item: absolute("industries.html") }, { "@type": "ListItem", position: 2, name: ind.name, item: absolute("industry.html") + "?ind=" + encodeURIComponent(ind.id) }] });
+      } else if (r === "industries") {
+        graph.push({ "@type": "CollectionPage", name: "راهکار لیزر بر اساس صنعت", url: absolute("industries.html"), isPartOf: { "@id": SITE + "/#website" }, about: { "@id": SITE + "/#org" }, hasPart: inds.map((x) => ({ "@type": "WebPage", name: x.name, url: absolute("industry.html") + "?ind=" + encodeURIComponent(x.id) })) });
+      }
     } else {
       faqItems = null;
     }
 
+    mountWizardPower();
     if (/films\.html$|media\.html$/.test(location.pathname)) {
       const vids = videoGraph();
       if (vids) graph.push(...vids);

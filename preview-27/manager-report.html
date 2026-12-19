@@ -35,7 +35,7 @@ a{color:var(--cyan)}
 <div class="wrap">
   <span class="eyebrow">PREVIEW 27 · SMART SELECTION LAYER</span>
   <h1>گزارش پیش‌نمایش ۲۷ — سایت هوشمند انتخاب</h1>
-  <p class="lead">پیاده‌سازی سه قابلیت درخواستی مدیریت بر پایهٔ پیش‌نمایش ۱۹: مشخص بودن اجزای هر دستگاه، پیشنهاد توان مناسب بر اساس ورق (جنس و ضخامت) و راهکار بر اساس صنعت مشتری. تمام تغییرات فقط در <code>preview-27</code> است و پیش‌نمایش‌های قبلی دست‌نخورده‌اند.</p>
+  <p class="lead">پیاده‌سازی سه قابلیت درخواستی مدیریت بر پایهٔ پیش‌نمایش ۱۹: مشخص بودن اجزای هر دستگاه، پیشنهاد توان مناسب بر اساس ورق (جنس و ضخامت) و راهکار بر اساس صنعت مشتری. تمام تغییرات فقط در <code>preview-27</code> است و پیش‌نمایش‌های قبلی دست‌نخورده‌اند. <b>دور دوم</b> (ادامهٔ کارهای باقی‌مانده) شامل کارت توان در گام ۴ ویزارد، صفحهٔ فرود صنعتی برای هر ۱۲ صنعت، تکمیل نقشهٔ توان قطعات و داده ساختاریافتهٔ صفحات جدید است.</p>
 
   <div class="grid">
     <div class="card">
@@ -119,13 +119,85 @@ a{color:var(--cyan)}
   <section>
     <h2 class="sec">کارهای پیشنهادی بعدی</h2>
     <ul class="card" style="list-style:disc;padding:16px 34px">
-      <li>افزودن پیشنهاد توان به نتیجهٔ ویزارد راهنمای انتخاب (نمایش کارت توان در گام ۴)</li>
-      <li>ساخت صفحهٔ فرود مستقل برای هر صنعت (مسیر دوم گفتگو: صفحهٔ فرود صنعتی)</li>
-      <li>افزودن JSON-LD FAQ برای صفحات power و industries</li>
-      <li>تکمیل نقشهٔ توان برای سورس‌های خاص (مثلاً CO₂ و UV) در صورت نیاز</li>
+      <li>تکمیل نقشهٔ توان برای سورس‌های خاص (CO₂ / UV) در صورت نیاز</li>
+      <li>به‌روزرسانی <code>sitemap.xml</code> و <code>llms.txt</code> برای پیش‌نمایش نهایی (نسخهٔ فعلی هنوز به preview-19 اشاره می‌کند و صفحات پیش‌نمایش <code>noindex</code> هستند)</li>
+      <li>صفحهٔ مرجع فنی برای هر خانوادهٔ دستگاه با محتوای علمی (گام بعدی پیشنهادی)</li>
+      <li>بازبینی اعداد جدول توان با برگهٔ فنی سازندهٔ سورس برای تبدیل «برآورد» به «تعهد فنی»</li>
     </ul>
   </section>
 
+
+  <section>
+    <h2 class="sec">دور دوم — تکمیل لایهٔ انتخاب <span class="tag">پیاده شد</span></h2>
+    <div class="grid">
+      <div class="card">
+        <h2>۴) کارت توان در نتیجهٔ ویزارد</h2>
+        <ul>
+          <li>در گام ۴ راهنمای انتخاب، اگر کاربرد «برش» و جنس و ضخامت مشخص باشد، کارت «توان پیشنهادی سورس» نمایش داده می‌شود.</li>
+          <li>مدل‌های متناسب کاتالوگ با لینک به صفحهٔ محصول پیشنهاد می‌شوند.</li>
+          <li>دکمهٔ «استعلام با همین مشخصات» فرم را با جنس/ضخامت/توان/مدل پیش‌پر می‌کند.</li>
+          <li>اگر جنس غیرفلزی یا ضخامت خالی باشد، کارتی نمایش داده نمی‌شود (رفتار قبلی حفظ شده است).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>۵) صفحهٔ فرود صنعتی</h2>
+        <ul>
+          <li>صفحهٔ جدید <code>industry.html?ind=&lt;id&gt;</code> برای هر ۱۲ صنعت با سرصفحهٔ اختصاصی.</li>
+          <li>عنوان، توضیحات متا و canonical اختصاصی هر صنعت.</li>
+          <li>کارت‌های <code>industries.html</code> به این صفحات لینک می‌شوند و آدرس قدیمی <code>industries.html?ind=</code> به همان صفحه canonical می‌شود.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>۶) نقشهٔ توان قطعات</h2>
+        <ul>
+          <li>۳۰ مدل جدید به نقشهٔ توان اضافه شد: ۱۲ سورس، ۷ هد، ۱۱ چیلر (جمعاً ۷۰ مدل).</li>
+          <li>نوع هر عدد مشخص شده است: توان خروجی لیزر، حداکثر توان ورودی هد، ردهٔ سورس پشتیبانی‌شده توسط چیلر.</li>
+          <li>صفحهٔ قطعات اکنون بخش «توان» را با برچسب درست نمایش می‌دهد (نه برچسب عمومی «توان سورس»).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">داده ساختاریافته و سئوی صفحات جدید</h2>
+    <table>
+      <thead><tr><th>مورد</th><th>وضعیت</th></tr></thead>
+      <tbody>
+        <tr><td>FAQ اختصاصی صفحهٔ توان (۶ پرسش)</td><td>نمایش + JSON-LD <code>FAQPage</code></td></tr>
+        <tr><td>FAQ اختصاصی صنایع (۵ پرسش)</td><td>نمایش + JSON-LD <code>FAQPage</code></td></tr>
+        <tr><td>canonical صفحهٔ توان</td><td><code>power.html</code></td></tr>
+        <tr><td>canonical صفحهٔ صنعت</td><td><code>industry.html?ind=…</code></td></tr>
+        <tr><td>JSON-LD صفحهٔ صنعت</td><td><code>WebPage</code> + <code>BreadcrumbList</code></td></tr>
+        <tr><td>JSON-LD فهرست صنایع</td><td><code>CollectionPage</code> + <code>hasPart</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 class="sec">فایل‌های تغییرکرده در دور دوم (فقط preview-27)</h2>
+    <table>
+      <thead><tr><th>فایل</th><th>تغییر</th></tr></thead>
+      <tbody>
+        <tr><td><code>selection-data.js</code></td><td>نسخهٔ ۲۷٫۲ — افزودن ۳۰ مدل سورس/هد/چیلر به نقشهٔ توان با فیلد <code>kind</code></td></tr>
+        <tr><td><code>selection.css</code></td><td>افزودن استایل کارت «توان پیشنهادی» در ویزارد</td></tr>
+        <tr><td><code>industry.html</code></td><td>جدید — پوستهٔ صفحهٔ فرود صنعتی</td></tr>
+        <tr><td><code>app.js</code></td><td>عنصر «کارت توان» در گام ۴ ویزارد، رویداد <code>sahand:wizard-rendered</code>، مسیر و رندر <code>industry</code></td></tr>
+        <tr><td><code>site-extra.js</code></td><td>کارت توان ویزارد، مسیر و متای صفحهٔ صنعت، canonical، دو مجموعهٔ FAQ جدید، برچسب نوع توان قطعات</td></tr>
+        <tr><td>۱۳۱ فایل HTML</td><td>به‌روزرسانی نسخهٔ کش <code>app.js</code> / <code>site-extra.js</code> / <code>selection-data.js</code> / <code>selection.css</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 class="sec">تست‌های دور دوم (Chrome headless / CDP)</h2>
+    <ul class="card" style="list-style:disc;padding:16px 34px">
+      <li>۱۶ صفحهٔ کلیدی: ۰ خطای JS و ۰ خطای کنسول</li>
+      <li>ویزارد برش: فولاد ۵mm → ۱ کیلووات (۳ مدل)؛ استیل ۶mm → ۲ کیلووات؛ پیش‌پر شدن فرم استعلام بررسی شد</li>
+      <li>صفحهٔ محصول سورس/هد/چیلر: بخش توان با برچسب نوع درست + الزامات نصب</li>
+      <li>موبایل ۳۹۰px: بدون سرریز افقی در industry / power / industries / chooser / product</li>
+      <li>canonical: <code>power.html</code> خودارجاع، <code>industries.html?ind=</code> → <code>industry.html?ind=</code>، <code>industry.html?ind=</code> خودارجاع</li>
+    </ul>
+  </section>
   <div class="foot">سهند لیزر — گزارش پیش‌نمایش ۲۷ · مبنا: preview-19 · تاریخ: ۱۴۰۵/۰۹/۲۸</div>
 </div>
 </body>
