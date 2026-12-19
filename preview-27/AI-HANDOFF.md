@@ -186,3 +186,22 @@ Sweep کامل با CDP روی سرور محلی (preview-27):
 روش: `tools/perf/_logo-match2.mjs` و `tools/perf/_logo-pos.mjs` (با `sharp`). خروجی خام: `tools/perf/_logo-match.json`, `tools/perf/_logo-pos.json`.
 
 نکته: `app.js` یک shim دارد (`syncOfficialBrand`) که هر `img[src="../preview-19/assets/logo.png"]`، فاوآیکون و `og:image` را در زمان اجرا به ارم رسمی تبدیل می‌کند؛ بنابراین حتی اگر فایل قدیمی جایی ارجاع داشته باشد، در صفحهٔ رندرشده دیده نمی‌شود.
+
+### سرعت بارگذاری زنده و دو نکتهٔ باقی‌مانده (۲۰۲۶/۱۲/۱۹)
+
+اندازه‌گیری زندهٔ GitHub Pages (Chrome، بدون کش):
+
+| صفحه | DOMContentLoaded | load | فایل JS |
+|---|---|---|---|
+| `index.html` | ۵۶ms | ۱۴۰ms | ۷ |
+| `products.html?cat=cutting` | ۴۱ms | ۷۹ms | ۷ |
+| `tech.html` | ۳۱ms | ۵۱ms | ۷ |
+| `products/CT-001.html` | ۲۵ms | ۳۶ms | ۷ |
+| `atlas.html` | ۳۳ms | ۴۲ms | ۷ |
+| `products.html` | ۲۴۶ms | ۳۱۸ms | ۷ |
+
+دو مورد باقی‌مانده که تصمیم مالک را لازم دارد:
+1. `tech-data.js` (۴۵KB) روی همهٔ صفحات بارگذاری می‌شود ولی فقط مسیر `tech` از `window.SAHAND_TECH` استفاده می‌کند؛ بارگذاری شرطی (فقط `tech.html` + تزریق تنبل) حجم هر صفحه را کم می‌کند.
+2. برای ۲۰ کد یک نسخهٔ «کارت» بدون ارم وجود دارد (`productCardImageOverrides`: `CT-013`, `ML-007`, `CP-CERAMIC`, `CP-LENS-*`, `CP-TRA`, `CN001..CN013`, `SRC-RAY-C4000S`) و در جدول‌ها استفاده می‌شود؛ بقیهٔ محصولات همان تصویر با ارم کوچک را نشان می‌دهند. نتیجه: در یک ردیف بعضی کارت‌ها ارم دارند و بعضی نه. یکدست‌سازی نیازمند تصمیم مالک است (کارت‌ها با ارم کوچک یا بدون ارم).
+
+روش اندازه‌گیری: `performance.getEntriesByType('navigation')` و `...('resource')` در CDP روی دامنهٔ منتشرشده.

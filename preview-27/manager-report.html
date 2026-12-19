@@ -293,6 +293,23 @@ a{color:var(--cyan)}
     </ul>
     <p>نتیجه: شرط «هیچ ارم قدیمی و هیچ ارم بزرگی نمانده باشد» با سنجهٔ عددی و بررسی زمان اجرا برقرار است.</p>
   </section>
+  <section>
+    <h2 class="sec">سرعت بارگذاری زنده و یک نکتهٔ باقی‌مانده</h2>
+    <table>
+      <thead><tr><th>صفحه (زندهٔ GitHub Pages)</th><th>DOMContentLoaded</th><th>load</th><th>فایل JS</th></tr></thead>
+      <tbody>
+        <tr><td><code>index.html</code></td><td>۵۶ms</td><td>۱۴۰ms</td><td>۷</td></tr>
+        <tr><td><code>products.html?cat=cutting</code></td><td>۴۱ms</td><td>۷۹ms</td><td>۷</td></tr>
+        <tr><td><code>tech.html</code></td><td>۳۱ms</td><td>۵۱ms</td><td>۷</td></tr>
+        <tr><td><code>products/CT-001.html</code></td><td>۲۵ms</td><td>۳۶ms</td><td>۷</td></tr>
+        <tr><td><code>atlas.html</code></td><td>۳۳ms</td><td>۴۲ms</td><td>۷</td></tr>
+        <tr><td><code>products.html</code></td><td>۲۴۶ms</td><td>۳۱۸ms</td><td>۷</td></tr>
+      </tbody>
+    </table>
+    <p>هفت فایل JS در هر صفحه بارگذاری می‌شود: <code>data.js</code>، <code>config.js</code>، <code>languages.js</code>، <code>app.js</code>، <code>site-extra.js</code>، <code>selection-data.js</code> و <code>tech-data.js</code>.</p>
+    <p><strong>نکتهٔ باقی‌مانده (تصمیم کاربر):</strong> <code>tech-data.js</code> (۴۵ کیلوبایت) در همهٔ صفحات بارگذاری می‌شود، در حالی که فقط صفحهٔ <code>tech.html</code> از آن استفاده می‌کند؛ بارگذاری شرطی می‌تواند حجم هر صفحه را کم کند.</p>
+    <p><strong>نکتهٔ باقی‌مانده (تصمیم کاربر):</strong> برای ۲۰ کد، نسخهٔ «کارت» بدون ارم استفاده می‌شود (مثل <code>CT-013-card.jpg</code>) در حالی که بقیهٔ همان جدول تصویر با ارم کوچک دارند؛ نتیجه این است که در یک ردیف، بعضی کارت‌ها ارم دارند و بعضی نه. اگر بخواهید همه یکدست شوند، باید تصمیم بگیرید که کارت‌ها «با ارم کوچک» باشند یا «بدون ارم».</p>
+  </section>
   <div class="foot">سهند لیزر — گزارش پیش‌نمایش ۲۷ · مبنا: preview-19 · تاریخ: ۱۴۰۵/۰۹/۲۸</div>
 </div>
 </body>
