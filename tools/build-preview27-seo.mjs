@@ -126,6 +126,9 @@ const KEY_PAGES = [
   ["دانلودها / Downloads", "downloads.html", "کاتالوگ و فایل‌های فنی"],
   ["تماس / Contact", "contact.html", ""]
 ];
+if (readdirSync(DIR).includes("cutting-3d.html")) {
+  KEY_PAGES.splice(2, 0, ["انیمیشن سه‌بعدی برش لیزری / 3D cutting animation", "cutting-3d.html", "انیمیشن آموزشی سه‌بعدی مراحل برش لیزری فایبر با پخش/توقف و مرحله‌به‌مرحله"]);
+}
 
 const llms = [
   "# سهند لیزر — Sahand Laser (" + PREVIEW + ")",

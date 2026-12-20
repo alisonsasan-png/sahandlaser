@@ -1,0 +1,252 @@
+# AI-HANDOFF — Preview 27 (سایت هوشمند انتخاب)
+
+تاریخ: ۱۴۰۵/۰۹/۲۸ · مبنا: `preview-19` · وضعیت: منتشرشده
+
+## خلاصه
+پیش‌نمایش ۲۷ یک کپی از پیش‌نمایش ۱۹ است که سه قابلیت «انتخاب هوشمند» به آن اضافه شده است:
+1. **پیشنهاد توان بر اساس ورق** (جنس + ضخامت → توان + مدل‌های کاتالوگ)
+2. **اجزای هر دستگاه** (برای هر دسته، نقش هر جزء + نکتهٔ انتخاب)
+3. **راهکار بر اساس صنعت** (صنعت → فرایندها، دستگاه‌ها، مقاله)
+
+اصل حاکم: «انتشار شواهد نه ادعا» — همهٔ اعداد ضخامت/توان با برچسب **برآورد عمومی – نیازمند تأیید فنی** نمایش داده می‌شوند.
+
+## فایل‌های جدید
+- `selection-data.js` — `window.SAHAND_SELECTION` شامل:
+  - `powerTable` (۶ ستون: فولاد، استیل، آلومینیوم، مس، برنج؛ ردیف‌ها شیء `{kw, carbon, stainless, aluminum, copper, brass}`)
+  - `powerMap` — ۷۰ مدل → `{cat, family, kind?, power (W), model}`؛ `kind` برای قطعات: `output` (توان خروجی سورس)، `handling` (حداکثر توان ورودی هد)، `cooling` (ردهٔ سورس پشتیبانی‌شده توسط چیلر)
+  - `components` — اجزای ۸ دسته (`cutting 11, welding 8, marking 7, cleaning 6, source 4, head 4, parts 4, consumables 4`) با فیلدهای `name, role, pick`
+  - `install` — الزامات نصب برای cutting/welding/marking/cleaning
+  - `industries` — ۱۲ صنعت با `id, name, icon, lead, text, processes, cats, models, article`
+- `selection.css` — استایل کلاس‌های `sel-*`
+- `power.html` — صفحهٔ ابزار پیشنهاد توان (renderer در app.js: `#sel-power-root`)
+- `industries.html` — صفحهٔ صنایع (renderer در app.js: `#sel-industries-root`؛ جزئیات با `?ind=<id>`)
+- `manager-report.html` — گزارش مدیریتی این مرحله
+
+## تغییرات در فایل‌های موجود (فقط preview-27)
+- **app.js**:
+  - `renderers`: افزودن `power` و `industries`
+  - `header()`, `buyingHeader()`, `footer()`, `home12()`, `applications9()`: لینک به `power.html` و `industries.html`
+  - `product()`: تزریق `مدل` و `توان لیزر` از `powerMap` به `specs`
+  - `quoteForm()`: پشتیبانی `POWER_ADVICE` (خواندن `sessionStorage['sahand-preview-27-power']`)
+- **site-extra.js**:
+  - `POWER_TABLE` به ۶ ستون (مس/برنج از Transon Laser 2026) + `source`
+  - ماشین‌حساب `gx-calc`: گزینه‌های `copper` و `brass` + SPEED/RATE
+  - `route()`: `power` و `industries`
+  - `enhance()`: `selProductExtras(site)` در مسیر product؛ ابزار توان در chooser؛ رندر power/industries؛ FAQ
+  - بلوک جدید «selection layer»: `selData, selRecommend, powerToolHtml, renderPowerTool, mountWizardPower, selIndustriesHtml, selIndustryDetail, selProductExtras, selPowerTableHtml, taskMeta`
+  - مسیر `industry` در `route()` + متا/JSON-LD اختصاصی هر صنعت + `POWER_FAQ` و `INDUSTRY_FAQ`
+- **۱۳۱ فایل HTML** (شامل `products/` و `services/`): افزودن `<script defer src="selection-data.js">` بعد از data.js و `<link rel="stylesheet" href="selection.css">` (نسخه‌ها در دور دوم به `v=2` رسیدند)
+
+## مسیرهای تست (سرور محلی)
+```
+/preview-27/power.html
+/preview-27/industries.html
+/preview-27/industries.html?ind=panel
+/preview-27/product.html?code=CT-001
+/preview-27/chooser.html
+/preview-27/products.html?cat=cutting
+```
+
+## QA انجام‌شده (Chrome headless / CDP)
+- ۲۹ صفحهٔ کلیدی: ۰ خطای JS، ۰ خطای کنسول
+- ابزار توان: فولاد ۳mm → ۱ کیلووات (۳ مدل: CT-001/CT-002/CT-013)؛ مس ۵mm → ۳ کیلووات (۵ مدل)؛ استیل ۶mm → ۲ کیلووات
+- فرم استعلام: خلاصهٔ جنس/ضخامت/توان/مدل‌ها پیش‌پر شد
+- محصول CT-001: ۱۱ جزء، بخش توان، ۵ الزام نصب؛ ML-001: ۷ جزء + توان ۳۰ وات؛ CC001: ۴ جزء
+- موبایل ۳۹۰px: بدون سرریز افقی
+
+## Rollback
+`git revert <commit>` — همهٔ تغییرات در یک کامیت در `preview-27`. پیش‌نمایش‌های ۱۹ تا ۲۶ دست‌نخورده‌اند. فایلی حذف نشده است.
+
+
+## دور دوم (تکمیل کارهای باقی‌مانده) — نسخهٔ ۲۷٫۲
+1. **کارت توان در گام ۴ ویزارد**: `app.js` در خروجی گام ۴ یک عنصر `<div id="wizard-power" data-mat data-thk>` می‌سازد و رویداد `sahand:wizard-rendered` را روی `document` می‌فرستد؛ `site-extra.js` با `mountWizardPower()` (ثبت‌شده روی همان رویداد + فراخوانی در `enhance()`) کارت را پر می‌کند. دکمهٔ استعلام با `sessionStorage["sahand-preview-27-power"]` و `data-quote="POWER_ADVICE"` کار می‌کند.
+2. **صفحهٔ فرود صنعتی**: `industry.html` + مسیر `industry` در `route()`؛ عنوان/توضیحات متا و JSON-LD (`WebPage` + `BreadcrumbList`) برای هر صنعت. کارت‌های `industries.html` به `industry.html?ind=<id>` لینک می‌شوند و canonical قدیمی `industries.html?ind=` به همان صفحه منتقل می‌شود.
+3. **نقشهٔ توان قطعات**: ۳۰ مدل جدید (۱۲ سورس، ۷ هد، ۱۱ چیلر) به `powerMap` اضافه شد (جمعاً ۷۰). برچسب توان در `selProductExtras` بر پایهٔ `kind` تعیین می‌شود (توان خروجی / حداکثر توان ورودی / ردهٔ سورس پشتیبانی‌شده).
+4. **سئو**: دو مجموعهٔ FAQ اختصاصی (`POWER_FAQ` ۶ پرسش، `INDUSTRY_FAQ` ۵ پرسش) با JSON-LD `FAQPage`؛ canonical صفحهٔ توان و صنعت؛ JSON-LD `CollectionPage` برای فهرست صنایع.
+5. **نسخهٔ کش**: در تمام ۱۳۱ فایل HTML پیش‌نمایش ۲۷، نسخهٔ `app.js` / `site-extra.js` به `27.2` و `selection-data.js` / `selection.css` به `v=2` رسید تا مرورگر نسخهٔ کهنه نشان ندهد.
+
+### QA دور دوم (Chrome headless / CDP، سرور محلی)
+- ۱۶ صفحهٔ کلیدی: ۰ خطای JS، ۰ خطای کنسول (`js:[] log:[]`)
+- ویزارد برش: فولاد ۵mm → ۱ کیلووات؛ استیل ۶mm → ۲ کیلووات؛ کارت با `display:grid` واقعاً استایل می‌گیرد
+- استعلام از کارت ویزارد: خلاصهٔ «جنس ورق: فولاد کربنی / ضخامت اعلامی: ۵ میلی‌متر / توان پیشنهادی (برآورد عمومی): ۱ کیلووات / مدل‌های پیشنهادی: CT-001، CT-002، CT-013»
+- canonical: `power.html` خودارجاع؛ `industries.html?ind=panel` → `industry.html?ind=panel`؛ `industry.html?ind=panel` خودارجاع
+- موبایل ۳۹۰px: `docW === winW` و بدون سرریز افقی در industry / power / industries / chooser / product (سورس و چیلر)
+
+## کارهای باقی‌مانده / ایده‌ها
+- تکمیل نقشهٔ توان برای سورس‌های خاص (CO₂ / UV) در صورت نیاز
+- به‌روزرسانی `sitemap.xml` و `llms.txt` برای پیش‌نمایش نهایی (نسخهٔ فعلی به preview-19 اشاره می‌کند و صفحات پیش‌نمایش `noindex` هستند)
+- تبدیل «برآورد عمومی» جدول توان به «تعهد فنی» با برگهٔ فنی سازندهٔ سورس
+- صفحهٔ مرجع علمی برای هر خانوادهٔ دستگاه (جهت «مرجع علمی شدن سایت»)
+- اعتبارسنجی بصری انسانی روی موبایل واقعی برای کارت‌های جدید
+
+### اصلاح جانبی در همین دور (مسیرهای تودرتوی products/ و services/)
+- **لایهٔ انتخاب در صفحات تودرتو اضافه شد**: ۱۰۵ فایل HTML در `products/` و `services/` (که همهٔ صفحات canonical محصولات هستند) اسکریپت `selection-data.js` و استایل `selection.css` را نداشتند؛ به همین دلیل بخش‌های «اجزای دستگاه»، «توان» و «الزامات نصب» در `products/CT-001.html` دیده نمی‌شد. اکنون هر ۱۳۱ فایل HTML پیش‌نمایش ۲۷ این دو منبع را دارند.
+- **رفع ۴۰۴ فونت/تصویر در صفحات تودرتو**: آن صفحات با `<base href="../">` مسیرهایی مثل `assets/vazirmatn.woff2` را می‌خواستند که در `preview-27` وجود ندارد (این پوشه فقط در `preview-19` است). مسیر به `../preview-19/assets/...` اصلاح شد؛ نتیجه: ۰ خطای ۴۰۴ در `products/CT-001.html` و `services/laser-cutting.html`.
+- روش بررسی: `Network.responseReceived` با کد ≥ ۴۰۰ در CDP؛ پیش و پس از اصلاح مقایسه شد.
+
+## دور سوم — مرجع علمی لیزر + فایل‌های کشف‌پذیری (۲۰۲۶/۱۲/۱۹)
+
+### چه چیزی ساخته شد
+1. **صفحهٔ مرجع علمی `tech.html`**: دادهٔ ساختاریافته در `tech-data.js` (شیء جهانی `window.SAHAND_TECH`). شامل:
+   - `families`: ۴ خانواده (فایبر ۱۰۷۰–۱۰۸۰nm، CO₂ ۱۰٫۶μm، UV ۳۵۵nm، سبز ۵۳۲nm) با مزایا/محدودیت/کاربرد بهینه/یادداشت
+   - `co2Table`: ۷ ردیف (۴۰/۶۰/۸۰/۱۰۰/۱۳۰/۱۵۰ وات × آکریل/چوب/چرم/مقوا) + یادداشت و منبع
+   - `references`: IEC 60825-1، ISO 11553-1، ISO 11146-1، ISO 12100، ANSI Z136.1، TEYU S&A، Transon Laser، کاتالوگ Raycus و RayTools (لینک‌ها فقط جایی گذاشته شدند که با درخواست ۲۰۰ تأیید شد؛ iso.org با ۴۰۳ و IEC با ۴۰۴ پاسخ داد)
+   - `guides`: ۴ راهنمای فرایند (cutting/welding/marking/cleaning) — هر کدام `headline`, `intro[]`, `parameters[8]`, `materials[6]`, `defects[5]` (نشانه/علت/اقدام), `subsystems[]`, `safety[]`, `faq[3]`, `related[]`
+   - `overview` (زنجیرهٔ سامانه)، `choosing` (۹ ردیف نقشهٔ تصمیم)، `indexFaq` (۴ پرسش)
+2. **`tech.html`**: پوستهٔ جدید کلون‌شده از `power.html` (دارای `skip-link`، متای `noindex,follow`، مسیرهای `../preview-19/assets/...`).
+3. **رندر در `site-extra.js`**: توابع `techData/techTable/techRefsHtml/techFamiliesTable/techCo2Table/techIndexHtml/techGuideHtml/selTechHtml`، `navTech()`، مسیر `tech` در `route()`، `CANON_QUERY['tech.html']='t'`، شاخهٔ `tech` در `enhance()`، پیوند «مرجع علمی لیزر» در ناوبری و فوتر.
+4. **`app.js`**: رندر `<section class='shell' id='sel-tech-root'>` برای مسیر tech.
+5. **`selection.css`**: قواعد `min-width:0` و `max-width` برای جدول‌ها (مهار سرریز موبایل).
+6. **همهٔ ۱۳۱ فایل HTML پیش‌نمایش ۲۷** اکنون `tech-data.js?v=1` را بارگذاری می‌کنند.
+7. **بازتولید کشف‌پذیری برای preview-27**: `sitemap.xml` (۱۷۱ آدرس)، `robots.txt` (جدید)، `llms.txt` (۱۷٬۶۷۵ کاراکتر)، `llms-full.txt` (۱۰۲٬۳۱۸ کاراکتر).
+8. **ابزار**: `tools/build-preview27-seo.mjs` با فلگ‌های `--preview=` و `--strip-noindex`.
+9. **اصلاح canonical**: `industry.html` لخت → `industries.html`؛ `tech.html` و `tech.html?t=` خودارجاع.
+10. **اصلاح `h1` صفحهٔ صنعت**: از متن عمومی به نام صنعت (مثلاً «تابلو برق و اتوماسیون»).
+
+### QA دور سوم (Chrome headless / CDP، سرور محلی ۸۱۴۲)
+| صفحه | نتیجه |
+|---|---|
+| `tech.html` | h1 «مرجع علمی فناوری لیزر»، ۳ جدول/۱۸ ردیف، ۴ کارت راهنما، ۱۸ آیتم نصب، ۴ FAQ، nav+footer، ld=2، canonical `tech.html`، ۰ خطا |
+| `tech.html?t=cutting…cleaning` | h1 = نام راهنما، ۲ جدول/۱۳ ردیف، ۶ مدل مرتبط، ۳ FAQ، ld=2، canonical `tech.html?t=…`، ۰ خطا |
+| `industry.html?ind=panel` | h1 = «تابلو برق و اتوماسیون»، canonical خودارجاع |
+| `industry.html` (لخت) | canonical → `industries.html` |
+| موبایل ۳۹۰px | tech / tech?t / industry / industries / power / chooser / products-CT-001: بدون سرریز افقی؛ جدول‌های عریض داخل `.gx-table-wrap` |
+
+### قواعد عملیاتی که باید حفظ شوند
+- **فقط `preview-27` تغییر می‌کند**؛ پیش‌نمایش‌های ۱۹ تا ۲۶ دست‌نخورده می‌مانند.
+- **هیچ فایلی حذف نمی‌شود**؛ بازگشت با `git revert <sha>`.
+- برچسب «برآورد عمومی – نیازمند تأیید فنی» تا تأیید مستند فنی سازنده باقی می‌ماند (ارتقا به «مطابق برگهٔ فنی» فقط با تأیید کاربر).
+- `preview-27` عمداً `noindex,follow` است؛ تنها راه مجاز برای برداشتن آن `build-preview27-seo.mjs --strip-noindex` است و فقط وقتی کاربر نسخهٔ نهایی را منتشر می‌کند.
+- نوشتن فایل با `fs.writeFileSync(p, text, 'utf8')` (برای جلوگیری از BOM در PowerShell).
+- درخواست‌های GitHub Pages حدود ۹۵ تا ۱۶۰ ثانیه پس از push تأخیر دارند؛ برای تأیید زنده صبر و دواکشی لازم است.
+- از `git add` فقط برای `preview-27/` و `tools/build-preview27-seo.mjs` استفاده کن؛ فایل‌های ناخواستهٔ dirty (مثل `assets/opt/*.webp`، `_archive/`، `tools/_*`، `tools/research/model3d-sweep.json`، `company-connect-pilot*`، `preview-19/product-revision/node_modules/`، `preview-23/assets/`) نباید commit شوند.
+
+### کارهای باقی‌مانده (برای تصمیم کاربر)
+1. افزودن ردیف/مدل‌های CO₂ و UV به `powerMap` (اکنون فقط ماشین‌های فایبر مقدار توان دارند) — فیلد `kind` رعایت شود.
+2. ارتقای برچسب «برآورد عمومی» به «مطابق برگهٔ فنی» برای مدل‌های تأییدشدهٔ Raycus — **اول باید از کاربر تأیید گرفته شود**.
+3. اعتبارسنجی بصری انسانی روی موبایل واقعی.
+
+### دور سوم (تکمیلی) — اعتبارسنجی سراسری (۲۰۲۶/۱۲/۱۹)
+
+Sweep کامل با CDP روی سرور محلی (preview-27):
+- **۹۷ صفحهٔ محصول**: ۰ خطای JS، ۰ خطای کنسول، ۰ تصویر شکسته (`img.complete && naturalWidth === 0` هیچ موردی نداشت).
+- **۲۷ صفحهٔ سطح‌بالا** (شامل `tech.html`, `industry.html`, `power.html`, `products.html`, `manager-report.html`): ۰ خطا، ۰ تصویر شکسته.
+- **۱۰۴ تصویر یکتای محصول** در ۸ دستهٔ واقعی (`cutting` ۱۳، `welding` ۱۳، `marking` ۹، `cleaning` ۵، `consumables` ۱۵، `parts` ۱۳، `source` ۱۲، `head` ۱۷ = ۹۷ محصول) — همه HTTP 200.
+- **موجودی فایل تصویر**: بررسی فیلد `image` و `drawings` هر ۹۷ محصول پس از `decodeURIComponent` → ۰ فایل گم‌شده. (هشدار: مسیرهای `data.js` درصد-کدشده‌اند؛ برای بررسی موجودی باید decode شوند وگرنه ۲۵ مورد کاذب «گم‌شده» گزارش می‌شود.)
+- **موبایل زندهٔ ۳۹۰px** روی `tech.html`, `tech.html?t=cleaning`, `industry.html?ind=panel`, `products.html?cat=cleaning`: `doc === win === 390` (بدون سرریز).
+- **تأیید زندهٔ انتشار**: `robots.txt` (۳۳۸ بایت، Sitemap به preview-27)، `sitemap.xml` (۱۷۱ آدرس با مسیر preview-27؛ ۴ آدرس `tech.html?t=` و ۱۲ آدرس `industry.html?ind=`)، `llms.txt` (۱۷٬۶۸۱ بایت با ذکر preview-27)، `llms-full.txt` — همه به‌روز.
+- **canonical زنده**: `tech.html`/`tech.html?t=*` خودارجاع، `industry.html?ind=panel` خودارجاع، `industries.html` خودارجاع، `power.html`/`chooser.html`/`products.html?cat=` خودارجاع.
+
+### بک‌لاگ: وضعیت بند CO₂/UV در `powerMap`
+در کاتالوگ فعلی (`data.js`، ۹۷ محصول) هیچ دستگاه CO₂ یا لیزر سبز وجود ندارد؛ تنها دستگاه UV، `ML-004` است که از قبل ردیف توان دارد (`power: 5`, `model: "UV"`). پس این بند **منتفی** است. در صورت افزودن دستگاه CO₂/سبز در آینده، ردیف توان با فیلد `kind` اضافه شود.
+
+### باقی‌ماندهٔ واقعی
+1. ارتقای برچسب «برآورد عمومی – نیازمند تأیید فنی» به «مطابق برگهٔ فنی» برای مدل‌های تأییدشدهٔ Raycus — **نیازمند تأیید کاربر**؛ مدل‌های تأییدنشده برچسب برآورد را نگه دارند.
+2. اعتبارسنجی بصری انسانی روی موبایل واقعی (کارت‌های ویزارد، جدول‌های `tech.html`، تصاویر محصول).
+
+### پشتیبان کامل روی دسکتاپ (۲۰۲۶/۱۲/۱۹)
+
+- پوشه: `C:\Users\Sharif\Desktop\Sahand-20261219-a474f76`
+- `site-a474f76.zip`: ۵٬۱۴۴ فایل (کل مخزن به جز `.git` و `node_modules`)، ۴۸۹٬۳۷۰٬۷۰۲ بایت؛ مسیرهای داخل زیپ با `/` (بدون backslash) تا روی همهٔ ابزارها باز شود.
+- `SHA256.txt`: هش SHA-256 هر فایل + هش زیپ (۵٬۱۴۵ خط، UTF-8 بدون BOM).
+- `RESTORE.md`: دو مسیر بازگشت — (۱) `git revert a474f76` / `git revert 6316610` و (۲) استخراج زیپ و کپی فایل‌به‌فایل بدون دست‌زدن به گیت.
+- `TOMORROW.md`: برنامهٔ کار بعدی (برچسب توان Raycus، اعتبارسنجی بصری، URL مستقل صنایع، انتشار نهایی).
+- `manifest.json`: فهرست فنی + نتیجهٔ اعتبارسنجی (۹۷ صفحهٔ محصول، ۲۷ صفحهٔ سطح‌بالا، موبایل ۳۹۰px).
+- پشتیبان قبلی (`Sahand-20261216-49ea45c`) و `archive/` آن حذف نشدند.
+
+نکته: زیپ در نقطهٔ `a474f76` گرفته شده است؛ commit بعدی فقط فایل‌های گزارش (`manager-report.html`، `AI-HANDOFF.md`، `NEXT-SESSION-PROMPT.md`) را تغییر می‌دهد، نه محتوای سایت.
+
+### سنجش عینی تصاویر (پردازش پیکسلی با `sharp`) — ۱۱۷ تصویر مجموعهٔ استاندارد
+
+| سنجه | نتیجه |
+|---|---|
+| پس‌زمینهٔ سفید (چهار گوشه ≥ ۲۴۸ کانال) | ۱۱۷/۱۱۷ — گوشه‌ها دقیقاً `255,255,255` |
+| اندازهٔ محصول در کادر (بزرگ‌ترین ضلع) | میانگین ۸۸٬۸٪ · کمینه ۸۱٬۵٪ · بیشینه ۹۲٬۷٪ |
+| تصویر با محصول کوچک‌تر از ۵۵٪ | ۰ |
+| ابعاد فایل | همه ۱۲۰۰×۱۲۰۰ (غیرکارت) |
+| نشان در بالا-چپ | ۱۰۰ تصویر غیرکارت دارد؛ ۱۷ تصویر کارت عمداً بدون نشان (برش کارت) |
+| نگاشت | ۹۷ محصول ↔ ۹۷ رکورد `imageOverrides`؛ ۲۰ رکورد کارت؛ ۰ فایل بی‌استفاده |
+
+اسکریپت‌های سنجش: `tools/perf/_measure-art.mjs`, `tools/perf/_measure-bg.mjs`, `tools/perf/_measure-logo.mjs`. خروجی خام: `tools/perf/_art-fill.json`.
+
+توجه: رفتار «نشان» فقط از نظر وجود پیکسل غیرسفید در گوشهٔ بالا-چپ سنجیده شده است؛ تأیید هویت نشان جدید نسبت به قدیمی نیازمند بازبینی چشمی انسان است.
+
+### بررسی ارم قدیمی/جدید با تطبیق الگو (۲۰۲۶/۱۲/۱۹)
+
+| سنجه | نتیجه |
+|---|---|
+| ارم قدیمی | `preview-19/assets/logo.png` — ۱۹۴۱×۵۴۴ |
+| ارم جدید | `preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg` — ۴۳۷×۱۵۳ |
+| فاصلهٔ پایهٔ دو ارم (MAD، خاکستری ۴۰×۴۰) | ۱۵۵٬۷ → کاملاً قابل تفکیک |
+| ۱۱۷ تصویر استاندارد: تشخیص ارم | ۱۱۷/۱۱۷ → ارم جدید (`dNew` میانه ۲۷٬۴ در برابر `dOld` میانه ۱۴۲٬۹) |
+| ۱۰۱ تصویر با نوار نشان تمیز | ۱۰۱/۱۰۱ ارم جدید · ۰ مورد ارم قدیمی |
+| اندازه و جای ارم | عرض میانه ۱۵٬۸٪ عرض تصویر · فاصلهٔ چپ میانه ۳٬۴٪ → کوچک، بالا-چپ |
+| رابط کاربری (۱۸ صفحهٔ کلیدی، پس از اجرای JS) | ۰ تصویر ارم قدیمی · ۰ فاوآیکون قدیمی · `og:image` همیشه ارم رسمی ۲۰۲۶ |
+
+روش: `tools/perf/_logo-match2.mjs` و `tools/perf/_logo-pos.mjs` (با `sharp`). خروجی خام: `tools/perf/_logo-match.json`, `tools/perf/_logo-pos.json`.
+
+نکته: `app.js` یک shim دارد (`syncOfficialBrand`) که هر `img[src="../preview-19/assets/logo.png"]`، فاوآیکون و `og:image` را در زمان اجرا به ارم رسمی تبدیل می‌کند؛ بنابراین حتی اگر فایل قدیمی جایی ارجاع داشته باشد، در صفحهٔ رندرشده دیده نمی‌شود.
+
+### سرعت بارگذاری زنده و دو نکتهٔ باقی‌مانده (۲۰۲۶/۱۲/۱۹)
+
+اندازه‌گیری زندهٔ GitHub Pages (Chrome، بدون کش):
+
+| صفحه | DOMContentLoaded | load | فایل JS |
+|---|---|---|---|
+| `index.html` | ۵۶ms | ۱۴۰ms | ۷ |
+| `products.html?cat=cutting` | ۴۱ms | ۷۹ms | ۷ |
+| `tech.html` | ۳۱ms | ۵۱ms | ۷ |
+| `products/CT-001.html` | ۲۵ms | ۳۶ms | ۷ |
+| `atlas.html` | ۳۳ms | ۴۲ms | ۷ |
+| `products.html` | ۲۴۶ms | ۳۱۸ms | ۷ |
+
+دو مورد باقی‌مانده که تصمیم مالک را لازم دارد:
+1. **[انجام‌شده] بارگذاری شرطی `tech-data.js`**: این فایل (۴۵KB) از ۱۳۱ صفحه برداشته شد و فقط در `tech.html` می‌ماند (تنها مسیر `tech` از `window.SAHAND_TECH` استفاده می‌کند). نتیجه: صفحات غیرِ tech از ۷ فایل JS به ۶ رسیدند. در `site-extra.js` یک هشدار محافظ اضافه شد و نسخهٔ کش آن به `v=27.3` رسید. تست: ۱۳۲ صفحه با ۰ خطای JS/کنسول؛ `tech.html` همچنان ۳ جدول/۱۸ ردیف و صفحه‌های راهنما ۲ جدول/۱۳ ردیف را رندر می‌کنند.
+2. برای ۲۰ کد یک نسخهٔ «کارت» بدون ارم وجود دارد (`productCardImageOverrides`: `CT-013`, `ML-007`, `CP-CERAMIC`, `CP-LENS-*`, `CP-TRA`, `CN001..CN013`, `SRC-RAY-C4000S`) و در جدول‌ها استفاده می‌شود؛ بقیهٔ محصولات همان تصویر با ارم کوچک را نشان می‌دهند. نتیجه: در یک ردیف بعضی کارت‌ها ارم دارند و بعضی نه. یکدست‌سازی نیازمند تصمیم مالک است (کارت‌ها با ارم کوچک یا بدون ارم).
+
+روش اندازه‌گیری: `performance.getEntriesByType('navigation')` و `...('resource')` در CDP روی دامنهٔ منتشرشده.
+
+
+### آکادمی آموزش کارگاهی (۲۰۲۶/۱۲/۲۰)
+
+دو جلسهٔ آموزشی کارگاهی استاد (فایل‌های PDF: `Laser-Training.pdf` و `Laser-Training-Session-2.pdf`) استخراج، بازنویسی و دسته‌بندی شد و به‌عنوان بخش «آکادمی آموزش کارگاهی» در پیش‌نمایش ۲۷ اضافه شد.
+
+**صفحات:**
+- `academy.html` — فهرست: چهار ستون دوره، کارت دو جلسه، دربارهٔ جزوه، واژه‌نامهٔ ۱۰ واژه‌ای، ۴ سرفصل جلسه‌های بعدی، ۵ پرسش متداول.
+- `academy.html?s=1` — جلسهٔ ۱: برش لیزری ورق فلزی (۸ سرفصل، ۳ جدول، ۶ نکتهٔ تکمیلی، ۵ ایمنی، 6 پرسش کارآموز).
+- `academy.html?s=2` — جلسهٔ ۲: جوش و حکاکی لیزری (۴ سرفصل، ۱ جدول، ۶ نکتهٔ تکمیلی، ۴ ایمنی، ۶ پرسش کارآموز).
+
+**فایل‌های جدید:** `academy.html`، `academy-data.js` (`window.SAHAND_ACADEMY`؛ ساختار: `meta, pillars, sessions[{id, slug, no, title, subtitle, level, duration, summary, objectives, topics[{id,title,lead,points,table?}], notes, safety, questions[{q,follow}], next}], faq, nextSessions, glossary`).
+
+**فایل‌های تغییرکرده:** `site-extra.js` (مسیر `academy`، `CANON_QUERY["academy.html"]="s"`، رندررهای `academyIndexHtml/academySessionHtml/selAcademyHtml`، شاخهٔ `enhance` با JSON-LD `CollectionPage`/`TechArticle`/`FAQPage`، `navAcademy()` و پیوند فوتر)، `app.js` (رندرر `academy` در `renderers`)، `selection.css` (قواعد `.ac-topic`/`.ac-qa`)، همهٔ HTMLها (نسخهٔ کش `site-extra.js?v=27.4`، `app.js?v=27.3`، `selection.css?v=3`)، `tools/build-preview27-seo.mjs` (خواندن `academy-data.js` + افزودن `academy.html`، `?s=1`، `?s=2` به sitemap و llms/llms-full)، و `sitemap.xml`/`llms.txt`/`llms-full.txt`.
+
+**قیدها:** نام‌های تجاری/کدهای شنیداری کلاس (FSCUT، BLT، WSX، BM، JCZ، SUP23، A&S، Hanli، Yaskawa، Delta، Raycus) با قید «نیازمند تأیید روی پلاک/کاتالوگ» آمده‌اند؛ عدد خارج از جزوهٔ کلاس ساخته نشده. صفحه `noindex,follow` مثل بقیهٔ پیش‌نمایش ۲۷ است.
+
+**QA محلی:** فهرست ۴ ستون/۲ جلسه/۱۰ واژه/۵ FAQ؛ `?s=1` ۸ سرفصل/۳ جدول/۶ نکته/۵ ایمنی/۶ پرسش؛ `?s=2` ۴ سرفصل/۱ جدول/۶ نکته/۶ پرسش؛ canonical با `?s=`؛ موبایل ۳۹۰px بدون سرریز؛ ۰ خطای JS/کنسول؛ رگرسیون ۶ صفحهٔ دیگر سالم.
+
+**بازگشت:** `git revert <sha>` برای commit همین دور. هیچ فایل قبلی حذف نشده است.
+
+
+### انتشار آکادمی در پیش‌نمایش‌های ۲۱ تا ۲۶ (۲۰۲۶/۱۲/۲۰، commit 65201850)
+
+محتوای آکادمی (همان `academy-data.js`) و رندرر/مسیر آن به شش پیش‌نمایش دیگر که معماری مشترک preview-19 را دارند منتقل شد: `preview-21`، `preview-22`، `preview-23`، `preview-24`، `preview-25`، `preview-26`.
+- هر پیش‌نمایش: `academy.html` (بر پایهٔ `index.html` همان پیش‌نمایش: تم/انیمیشن خودش را حفظ می‌کند)، `academy-data.js`، `academy.css`.
+- `site-extra.js` هر پیش‌نمایش: مسیر `academy`، `CANON_QUERY["academy.html"]="s"`، توابع کمکی `faNum`/`techTable`/`taskMeta`، رندررهای فهرست/جلسه، شاخهٔ `enhance` با JSON-LD، `navAcademy()` و پیوند فوتر.
+- `app.js` هر پیش‌نمایش: رندرر `academy`؛ نسخهٔ کش HTMLها به `site-extra.js?v=21-25` و `app.js?...-academy` به‌روز شد.
+- `sitemap.xml` (افزودن `academy.html`، `?s=1`، `?s=2`)، `llms.txt` و `llms-full.txt` (بخش آکادمی)، `manager-report.html` و `AI-HANDOFF.md` هر پیش‌نمایش به‌روز شد.
+- QA محلی و زنده: هر شش پیش‌نمایش، `academy.html` (۴ ستون/۲ جلسه/۵ FAQ) و `?s=1` (۸ سرفصل/۳ جدول/۶ پرسش) و `?s=2`؛ ۰ خطای JS/کنسول؛ موبایل بدون سرریز؛ صفحهٔ اصلی/محصول سالم.
+- بازگشت: `git revert 65201850` (فقط افزودنی؛ هیچ فایلی حذف نشده).
+
+---
+
+## Preview 28 — انیمیشن سه‌بعدی آموزشی فرایند برش لیزری (۲۰۲۶/۱۲/۲۰)
+
+- **پایه:** کپی کامل از `preview-27` + افزودن صفحهٔ `cutting-3d.html`.
+- **فایل‌های جدید:** `cutting-3d.html`، `cutting-3d.css`، `cutting-3d.js`، `assets/vendor/three.min.js` (r152، UMD، کپی از preview-26).
+- **منبع محتوا:** جزوهٔ جلسهٔ ۱ آکادمی (`Laser-Training.pdf`)؛ نام برندها/مدل‌ها عمومی ذکر شده و در متن آکادمی نیازمند تأیید پلاک/کاتالوگ علامت‌گذاری شده است.
+- **۱۱ مرحله (STEPS در cutting-3d.js):** overview، table، source، fiber، head، chiller، controller، gantry، zaxis، cutting، summary — هر مرحله `title`، `text`، `points[]`، `duration`، `cam`، `labels[]`، `glow[]`.
+- **کنترل‌ها:** دکمه‌های قبلی/بعدی/پخش‌توقف/بازنشانی نما، ۱۱ نقطهٔ مرحله، نوار پیشرفت، کشیدن ماوس = چرخش، اسکرول = زوم، کلیدها: Space (پخش/توقف)، ← (بعد)، → (قبل)؛ `prefers-reduced-motion` پخش خودکار را خاموش می‌کند.
+- **اتصال:** رندرر `"cutting-3d"` در `app.js`؛ `navCutting3d()` + پیوند فوتر + دکمه‌های آکادمی در `site-extra.js`؛ توکن‌ها `app.js?v=28.1` و `site-extra.js?v=28.1` در تمام HTMLها.
+- **SEO:** `node tools/build-preview27-seo.mjs --preview=preview-28` (اسکریپت حالا `cutting-3d.html` را در صورت وجود به KEY_PAGES/llms اضافه می‌کند)؛ sitemap شامل `preview-28/cutting-3d.html` و `academy.html?s=1|2`.
+- **بازگشت:** `git revert <sha>` (فقط افزودنی). حذف کامل صفحه: برداشتن پیوندهای `cutting-3d.html` از `site-extra.js`/nav/footer.
+- **وضعیت:** منتشرشده روی GitHub Pages (preview-28 با `noindex,follow`).

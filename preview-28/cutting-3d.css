@@ -1,0 +1,44 @@
+/* Preview 28 — 3D educational animation: fiber laser cutting machine. */
+.c3d { display: grid; gap: 16px; }
+.c3d-stage { position: relative; height: clamp(340px, 58vh, 640px); border: 1px solid var(--line, #2b3a48); border-radius: 16px; overflow: hidden; background: radial-gradient(120% 90% at 50% 20%, #122033 0%, #0a1220 60%, #070d17 100%); touch-action: none; }
+.c3d-canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.c3d-canvas:active { cursor: grabbing; }
+.c3d-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.c3d-label { position: absolute; transform: translate(-50%, -100%); display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent, #22d3ee) 55%, transparent); background: rgba(8, 16, 28, .82); color: var(--ink, #eaf3fa); font-size: .78rem; line-height: 1.6; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.35); transition: opacity .25s ease; }
+.c3d-label::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 14px; background: color-mix(in srgb, var(--accent, #22d3ee) 70%, transparent); }
+.c3d-label b { color: var(--accent, #22d3ee); font-weight: 600; }
+.c3d-top { position: absolute; inset-inline: 14px; top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; pointer-events: none; }
+.c3d-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent, #22d3ee) 45%, transparent); background: rgba(8, 16, 28, .78); color: var(--ink, #eaf3fa); font-size: .8rem; }
+.c3d-hint { color: var(--muted, #9eb1c2); font-size: .74rem; background: rgba(8, 16, 28, .6); padding: 3px 10px; border-radius: 999px; }
+.c3d-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted, #9eb1c2); font-size: .95rem; background: rgba(8, 14, 24, .55); }
+.c3d-loading.is-hidden { display: none; }
+.c3d-panel { border: 1px solid var(--line, #2b3a48); border-radius: 16px; background: var(--surface, #141d27); padding: 18px 20px; display: grid; gap: 14px; }
+.c3d-title { margin: 0 0 6px; font-size: clamp(1.05rem, 1.8vw, 1.35rem); line-height: 1.8; color: var(--ink, #eaf3fa); }
+.c3d-text { margin: 0; color: var(--muted, #9eb1c2); line-height: 2.05; font-size: .95rem; }
+.c3d-points { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.c3d-points li { position: relative; padding-inline-start: 18px; color: var(--ink, #eaf3fa); font-size: .88rem; line-height: 1.95; }
+.c3d-points li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .72em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent, #22d3ee); box-shadow: 0 0 8px var(--accent, #22d3ee); }
+.c3d-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.c3d-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 44px; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line, #2b3a48); background: var(--bg, #101720); color: var(--ink, #eaf3fa); font: inherit; font-size: .88rem; cursor: pointer; transition: border-color .2s ease, background .2s ease, transform .15s ease; }
+.c3d-btn:hover { border-color: var(--accent, #22d3ee); }
+.c3d-btn:active { transform: scale(.97); }
+.c3d-btn:focus-visible { outline: 2px solid var(--accent, #22d3ee); outline-offset: 2px; }
+.c3d-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.c3d-btn.is-primary { background: color-mix(in srgb, var(--accent, #22d3ee) 18%, var(--bg, #101720)); border-color: color-mix(in srgb, var(--accent, #22d3ee) 60%, transparent); }
+.c3d-btn[disabled] { opacity: .45; cursor: default; }
+.c3d-progress { flex: 1 1 140px; min-width: 120px; height: 8px; border-radius: 999px; background: var(--bg, #101720); border: 1px solid var(--line, #2b3a48); overflow: hidden; }
+.c3d-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent, #22d3ee), #7df9ff); border-radius: 999px; transition: width .12s linear; }
+.c3d-dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.c3d-dot { width: 26px; height: 8px; padding: 0; border-radius: 999px; border: 1px solid var(--line, #2b3a48); background: var(--bg, #101720); cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.c3d-dot:hover { border-color: var(--accent, #22d3ee); }
+.c3d-dot.is-active { background: var(--accent, #22d3ee); border-color: var(--accent, #22d3ee); }
+.c3d-dot.is-done { background: color-mix(in srgb, var(--accent, #22d3ee) 45%, var(--bg, #101720)); }
+.c3d-dot:focus-visible { outline: 2px solid var(--accent, #22d3ee); outline-offset: 2px; }
+.c3d-keys { color: var(--muted, #9eb1c2); font-size: .78rem; }
+.c3d-keys kbd { font: inherit; border: 1px solid var(--line, #2b3a48); border-radius: 6px; padding: 1px 6px; background: var(--bg, #101720); color: var(--ink, #eaf3fa); }
+@media (max-width: 640px) {
+  .c3d-stage { height: clamp(300px, 52vh, 460px); border-radius: 12px; }
+  .c3d-hint { display: none; }
+  .c3d-panel { padding: 14px; }
+  .c3d-label { font-size: .7rem; padding: 2px 7px; }
+}
