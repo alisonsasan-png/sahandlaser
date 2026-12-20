@@ -328,6 +328,15 @@ a{color:var(--cyan)}
     <p><strong>قید محتوایی:</strong> نام‌های تجاری و کدهای شنیداری کلاس (FSCUT، BLT، WSX، BM، JCZ، SUP23، A&amp;S، Hanli، Yaskawa، Delta، Raycus) در متن با قید «نیازمند تأیید روی پلاک/کاتالوگ» آمده‌اند؛ عددی خارج از جزوهٔ کلاس ساخته نشده است.</p>
     <p><strong>بازگشت:</strong> <code>git revert &lt;sha&gt;</code> برای commit همین دور؛ هیچ فایل قبلی حذف نشده است.</p>
   </section>
+  <section id="academy-propagation-2026-12-20">
+    <h2 class="sec">انتشار آکادمی در پیش‌نمایش‌های ۲۱ تا ۲۶ (۲۰۲۶/۱۲/۲۰)</h2>
+    <p>محتوای آکادمی (همان <code>academy-data.js</code>) به شش پیش‌نمایش دیگر با معماری مشترک preview-19 منتقل شد: <code>preview-21</code>، <code>preview-22</code>، <code>preview-23</code>، <code>preview-24</code>، <code>preview-25</code>، <code>preview-26</code>. در هر پیش‌نمایش: <code>academy.html</code> (بر پایهٔ <code>index.html</code> همان پیش‌نمایش، با تم و انیمیشن خودش)، <code>academy-data.js</code>، <code>academy.css</code>؛ وصلهٔ <code>site-extra.js</code> (مسیر <code>academy</code>، canonical <code>?s=</code>، رندررها، پیوند ناوبری/فوتر) و <code>app.js</code> (رندرر <code>academy</code>)؛ به‌روزرسانی نسخهٔ کش (<code>site-extra.js?v=21-25</code>، <code>app.js?...-academy</code>)، <code>sitemap.xml</code>، <code>llms.txt</code>، <code>llms-full.txt</code> و گزارش هر پیش‌نمایش.</p>
+    <ul>
+      <li>آدرس‌ها: <code>/preview-21/academy.html</code> … <code>/preview-26/academy.html</code> (هر کدام با <code>?s=1</code> و <code>?s=2</code>).</li>
+      <li>QA محلی و زنده: فهرست ۴ ستون/۲ جلسه/۵ FAQ، <code>?s=1</code> ۸ سرفصل/۳ جدول/۶ پرسش، <code>?s=2</code> ۴ سرفصل/۱ جدول/۶ پرسش؛ ۰ خطای JS/کنسول؛ موبایل بدون سرریز؛ صفحهٔ اصلی/محصول سالم.</li>
+      <li>بازگشت: <code>git revert 65201850</code>. هیچ فایلی حذف نشده است.</li>
+    </ul>
+  </section>
   <div class="foot">سهند لیزر — گزارش پیش‌نمایش ۲۷ · مبنا: preview-19 · تاریخ: ۱۴۰۵/۰۹/۲۸</div>
 </div>
 </body>

@@ -67,3 +67,8 @@ git revert <sha>                  # یک commit برگشتی می‌سازد (ت
 4. **انتشار نهایی:** `academy.html` هم مثل بقیهٔ پیش‌نمایش ۲۷ با `noindex,follow` است؛ فقط با `node tools/build-preview27-seo.mjs --strip-noindex` برداشته می‌شود.
 
 **بازگشت:** `git revert <sha>` برای commit همین دور.
+
+
+### انتشار آکادمی در پیش‌نمایش‌های ۲۱–۲۶ (commit 65201850)
+
+`preview-21` … `preview-26` الان `academy.html` + `academy-data.js` + `academy.css` دارند (رندرر در `site-extra.js`، رندرر صفحه در `app.js`، پیوند ناوبری/فوتر، sitemap و llms به‌روز). آن‌ها معماری preview-19 را دارند و `selection-data.js`/`tech-data.js` ندارند؛ بنابراین صفحهٔ academy در آن‌ها فقط به `academy-data.js` وابسته است و به ابزارهای انتخاب گره نخورده. اگر خواستید به آن‌ها «مرجع فنی» هم اضافه کنید، آن یک کار جداگانه است.
