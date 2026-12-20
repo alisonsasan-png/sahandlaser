@@ -22,7 +22,7 @@
     @media(max-width:640px){.wrap{width:min(100% - 24px,520px)}.topbar-inner{height:60px}.nav{display:none}.hero{display:block;padding:42px 0 15px;min-height:0}.hero-art{min-height:275px;margin-top:8px}.halo{width:245px;height:245px}.core{width:150px;height:150px}.core span{font-size:36px}.top-date{font-size:9px}.section{padding:28px 0}.section-head{display:block}.section-intro{margin-top:7px}.status-grid,.calc,.decision{grid-template-columns:1fr}.timeline,.roadmap,.ai-grid{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:15px}.stat .num{font-size:27px}.calc-form{gap:9px}.panel{padding:17px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
-<link rel="stylesheet" href="growth.css?v=21-24"><script defer src="site-extra.js?v=21-24"></script></head>
+<link rel="stylesheet" href="growth.css?v=21-24"><script defer src="site-extra.js?v=21-25"></script></head>
 <body>
   <div class="grid-bg" aria-hidden="true"></div><div class="orb one" aria-hidden="true"></div><div class="orb two" aria-hidden="true"></div>
   <header class="topbar"><div class="wrap topbar-inner">
@@ -270,6 +270,15 @@
   <section class="wrap section" id="fs006-official-image-2026-12-14">
     <div class="section-head"><div><div class="kicker">LOCAL IMAGE QA · 2026-12-14</div><h2>تصویر رسمی سورس FS006 بدون کپشن تبلیغاتی</h2></div><p class="section-intro">نامزد دقیق سازنده با نسخهٔ حفظ‌شده تطبیق داده شد.</p></div>
     <div class="panel"><p>تصویر رسمی Raycus برای RFL-C3000S-CE با SHA-256 نامزد نگهداری‌شده در quarantine تطبیق کرد. یک SVG سفید با نشان کوچک سهند بالا-چپ و خود سورس ساخته و به FS006 نگاشت شد؛ نوشته‌های فیزیکی روی بدنه دست‌نخورده‌اند و کپشن تبلیغاتی قبلی حذف شده. کارت سورس در مرورگر محلی با قاب ۳۱۴×۲۶۰ دیداری بررسی شد. انتشار و QA عمومی، مخصوصاً صفحهٔ جزئیات در اندازهٔ دسکتاپ، هنوز لازم است؛ رستر منبع ۴۴۷×۲۷۳ است.</p><div class="evidence"><a href="../preview-19/product-revision/downloads/FS006-Raycus-official-local-qa-2026-12-14.png">تصویر QA محلی</a><a href="AI-HANDOFF.md">گزارش مرحله و rollback</a><a href="../preview-19/product-revision/CATEGORY-IMAGE-ROLLBACK.json">manifest</a></div></div>
+  </section>
+  <section class="wrap section" id="academy-2026-12-20">
+    <div class="section-head"><div><div class="kicker">WORKSHOP ACADEMY · 2026-12-20</div><h2>آکادمی آموزش کارگاهی — جزوهٔ جلسه‌های ۱ و ۲</h2></div><p class="section-intro">دو جلسهٔ آموزشی کارگاهی استاد (preview-21) به‌صورت بخش ساختاریافته اضافه شد.</p></div>
+    <div class="panel">
+      <p>صفحهٔ <a href="academy.html">academy.html</a> فهرست دوره است: چهار ستون (شناخت دستگاه و اجزا، طبقه‌بندی و انتخاب، فرایندها، ایمنی)، کارت دو جلسه، واژه‌نامهٔ ۱۰ واژه‌ای، ۴ سرفصل جلسه‌های بعدی و ۵ پرسش متداول. جلسه‌ها: <a href="academy.html?s=1">جلسهٔ ۱ — برش لیزری ورق فلزی</a> (۸ سرفصل، ۳ جدول، ۶ نکتهٔ تکمیلی، ۵ ایمنی، ۶ پرسش) و <a href="academy.html?s=2">جلسهٔ ۲ — جوش و حکاکی لیزری</a> (۴ سرفصل، ۱ جدول، ۶ نکته، ۴ ایمنی، ۶ پرسش).</p>
+      <p>فایل‌های جدید: <code>academy.html</code>، <code>academy-data.js</code> (<code>window.SAHAND_ACADEMY</code>)، <code>academy.css</code>. تغییرها: <code>site-extra.js</code> (مسیر <code>academy</code>، canonical با <code>?s=</code>، رندررها، JSON-LD، پیوند ناوبری و فوتر)، <code>app.js</code> (رندرر <code>academy</code>)، نسخهٔ کش همهٔ HTMLها (<code>site-extra.js?v=21-25</code> و <code>app.js?...-academy</code>)، <code>sitemap.xml</code>، <code>llms.txt</code>، <code>llms-full.txt</code>. نام‌های تجاری/کدهای شنیداری کلاس با قید «نیازمند تأیید روی پلاک/کاتالوگ» آمده‌اند؛ عددی خارج از جزوه ساخته نشده.</p>
+      <p>QA محلی (Chrome headless): <code>academy.html</code> ۴ ستون/۲ جلسه/۱۰ واژه/۵ FAQ؛ <code>?s=1</code> ۸ سرفصل/۳ جدول/۶ پرسش؛ <code>?s=2</code> ۴ سرفصل/۱ جدول/۶ پرسش؛ canonical با <code>?s=</code>؛ موبایل ۳۹۰px بدون سرریز؛ ۰ خطای JS/کنسول؛ صفحهٔ اصلی و صفحهٔ محصول سالم. بازگشت: <code>git revert &lt;sha&gt;</code>.</p>
+      <div class="evidence"><a href="academy.html">صفحهٔ آکادمی</a><a href="academy.html?s=1">جلسهٔ ۱</a><a href="academy.html?s=2">جلسهٔ ۲</a><a href="AI-HANDOFF.md">گزارش و rollback</a></div>
+    </div>
   </section>
 </body>
 </html>

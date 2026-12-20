@@ -165,3 +165,9 @@
 - نسخهٔ کامل متن‌ها / Full text: https://alisonsasan-png.github.io/sahandlaser/preview-23/llms-full.txt
 - فید مقاله‌ها / Article feed: https://alisonsasan-png.github.io/sahandlaser/preview-23/feed.xml
 - نقشهٔ سایت / Sitemap: https://alisonsasan-png.github.io/sahandlaser/preview-23/sitemap.xml
+
+## آکادمی آموزش کارگاهی / Workshop academy
+- فهرست جلسه‌ها: https://alisonsasan-png.github.io/sahandlaser/preview-26/academy.html
+- جلسهٔ ۱ — برش لیزری ورق فلزی: https://alisonsasan-png.github.io/sahandlaser/preview-26/academy.html?s=1 — طبقه‌بندی دستگاه بر اساس میز کاری؛ سورس (منبع لیزر)؛ چیلر و مدار خنک‌کاری؛ کنترلر و نرم‌افزار دستگاه؛ هد برش؛ سرووموتور، درایو و محورها؛ دکل و انتقال حرکت؛ محور Z (عمودی)
+- جلسهٔ ۲ — جوش و حکاکی لیزری: https://alisonsasan-png.github.io/sahandlaser/preview-26/academy.html?s=2 — از برش لیزری تا جوش دستی؛ حکاکی لیزری، اسکن هد و لنز؛ برد کنترل و رابط کاربری؛ مرور اجزای مشترک دستگاه‌ها
+

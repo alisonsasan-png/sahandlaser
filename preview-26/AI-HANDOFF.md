@@ -1262,3 +1262,15 @@ commit `fc2f55fb24e0a4229a137dbd1d7336477ab71709` و Pages action `49183561964` 
 - Verified: before scrolling (frame top 3224px) `window.THREE` undefined and `__model3d` absent; after scrollIntoView -> THREE loaded, viewer built, 9 buttons, 0 JS/console errors.
 - QA: qa-3d-models 2/2 ok (CT-001, CL-001), qa-3d-export 1/1 ok (CT-001, 9 buttons, valid glTF), qa-3d-sweep CT-001 ok (worst margin 3.7%), qa-layout product.html x 3 viewports ALL CLEAN.
 - Rollback: `git revert` this commit.
+
+
+### آکادمی آموزش کارگاهی (۲۰۲۶/۱۲/۲۰) — preview-26
+
+دو جلسهٔ آموزشی کارگاهی استاد به بخش «آکادمی آموزش کارگاهی» در preview-26 اضافه شد:
+- `academy.html` — فهرست (چهار ستون، کارت جلسه‌ها، واژه‌نامه، جلسه‌های بعدی، FAQ).
+- `academy.html?s=1` — جلسهٔ ۱: برش لیزری ورق فلزی (۸ سرفصل، ۳ جدول، ۶ نکته، ۵ ایمنی، ۶ پرسش).
+- `academy.html?s=2` — جلسهٔ ۲: جوش و حکاکی لیزری (۴ سرفصل، ۱ جدول، ۶ نکته، ۴ ایمنی، ۶ پرسش).
+
+فایل‌های جدید: `academy.html`، `academy-data.js` (`window.SAHAND_ACADEMY`)، `academy.css`. تغییرها: `site-extra.js` (مسیر `academy`، `CANON_QUERY["academy.html"]="s"`، رندررها، `navAcademy`، پیوند فوتر، JSON-LD `CollectionPage`/`TechArticle`/`FAQPage`)، `app.js` (رندرر `academy`)، نسخهٔ کش HTMLها (`site-extra.js?v=21-25`، `app.js?...-academy`)، `sitemap.xml`، `llms.txt`، `llms-full.txt`.
+
+QA محلی: فهرست ۴ ستون/۲ جلسه/۱۰ واژه/۵ FAQ؛ `?s=1` ۸ سرفصل/۳ جدول/۶ پرسش؛ `?s=2` ۴ سرفصل/۱ جدول/۶ پرسش؛ canonical با `?s=`؛ موبایل ۳۹۰px بدون سرریز؛ ۰ خطای JS/کنسول؛ صفحهٔ اصلی/محصول/اطلس سالم. بازگشت: `git revert <sha>`. هیچ فایلی حذف نشده است.

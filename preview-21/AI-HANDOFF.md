@@ -1209,3 +1209,15 @@ commit `fc2f55fb24e0a4229a137dbd1d7336477ab71709` و Pages action `49183561964` 
 - تست: node --check preview-19/app.js سبز؛ verify-image-assets.mjs ۹۷ محصول، صفر مسیر خراب، صفر تصویر تکراری، صفر محصول بدون مشخصات (۴۴ فایل آرشیوی نامتعارف همچنان بدون ارجاع و حفظ‌شده)؛ git diff --check بدون خطا.
 - rollback سریع: مقدار cardArtPadding را به ۱۲–۱۴ برگردانید و کش را bump کنید؛ یا node preview-19/product-revision/rollback-preview19.mjs last.
 - محدودیت: بزرگ‌نمایی فقط از سمت فاصلهٔ قاب است؛ اگر فایل تصویر حاشیهٔ سفیدِ داخلی زیادی داشته باشد، خودِ پیکسل محصول نیاز به crop مجدد دارد (کار باقی‌مانده).
+
+
+### آکادمی آموزش کارگاهی (۲۰۲۶/۱۲/۲۰) — preview-21
+
+دو جلسهٔ آموزشی کارگاهی استاد به بخش «آکادمی آموزش کارگاهی» در preview-21 اضافه شد:
+- `academy.html` — فهرست (چهار ستون، کارت جلسه‌ها، واژه‌نامه، جلسه‌های بعدی، FAQ).
+- `academy.html?s=1` — جلسهٔ ۱: برش لیزری ورق فلزی (۸ سرفصل، ۳ جدول، ۶ نکته، ۵ ایمنی، ۶ پرسش).
+- `academy.html?s=2` — جلسهٔ ۲: جوش و حکاکی لیزری (۴ سرفصل، ۱ جدول، ۶ نکته، ۴ ایمنی، ۶ پرسش).
+
+فایل‌های جدید: `academy.html`، `academy-data.js` (`window.SAHAND_ACADEMY`)، `academy.css`. تغییرها: `site-extra.js` (مسیر `academy`، `CANON_QUERY["academy.html"]="s"`، رندررها، `navAcademy`، پیوند فوتر، JSON-LD `CollectionPage`/`TechArticle`/`FAQPage`)، `app.js` (رندرر `academy`)، نسخهٔ کش HTMLها (`site-extra.js?v=21-25`، `app.js?...-academy`)، `sitemap.xml`، `llms.txt`، `llms-full.txt`.
+
+QA محلی: فهرست ۴ ستون/۲ جلسه/۱۰ واژه/۵ FAQ؛ `?s=1` ۸ سرفصل/۳ جدول/۶ پرسش؛ `?s=2` ۴ سرفصل/۱ جدول/۶ پرسش؛ canonical با `?s=`؛ موبایل ۳۹۰px بدون سرریز؛ ۰ خطای JS/کنسول؛ صفحهٔ اصلی/محصول/اطلس سالم. بازگشت: `git revert <sha>`. هیچ فایلی حذف نشده است.
