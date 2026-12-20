@@ -41,6 +41,7 @@ function walk(dir, out = []) {
 const DATA = evalWindow(join(DIR, "data.js"), "window.SAHAND_DATA");
 const SELECTION = evalWindow(join(DIR, "selection-data.js"), "window.SAHAND_SELECTION");
 const TECH = evalWindow(join(DIR, "tech-data.js"), "window.SAHAND_TECH");
+const ACADEMY = evalWindow(join(DIR, "academy-data.js"), "window.SAHAND_ACADEMY");
 
 const CATS = {
   cutting: "برش لیزر فایبر",
@@ -82,6 +83,7 @@ for (const cat of Object.keys(CATS)) urls.push({ loc: BASE + "products.html?cat=
 for (const a of DATA.articles || []) urls.push({ loc: BASE + "article.html?id=" + a.id, lastmod: TODAY });
 for (const ind of SELECTION.industries || []) urls.push({ loc: BASE + "industry.html?ind=" + ind.id, lastmod: TODAY });
 for (const g of Object.keys(TECH.guides || {})) urls.push({ loc: BASE + "tech.html?t=" + g, lastmod: TODAY });
+for (const s of ACADEMY.sessions || []) urls.push({ loc: BASE + "academy.html?s=" + s.id, lastmod: TODAY });
 
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -112,6 +114,7 @@ const contact = [
 
 const KEY_PAGES = [
   ["مرجع علمی فناوری لیزر / Technology reference", "tech.html", "اصول فرایند، پارامترها، عیب‌یابی، ایمنی، جدول CO₂"],
+  ["آکادمی آموزش کارگاهی / Workshop academy", "academy.html", "جزوهٔ جلسه‌های آموزشی: برش، جوش و حکاکی لیزری"],
   ["پیشنهاد توان بر اساس ورق / Power advisor", "power.html", "جنس و ضخامت ورق ← توان و مدل"],
   ["راهکار بر اساس صنعت / Solutions by industry", "industries.html", "۱۲ صنعت با فرایند و دستگاه مناسب"],
   ["راهنمای انتخاب دستگاه / Machine chooser", "chooser.html", "ویزارد چهار مرحله‌ای"],
@@ -144,6 +147,10 @@ const llms = [
   Object.keys(TECH.guides).map((g) => "- " + TECH.guides[g].name + ": " + BASE + "tech.html?t=" + g + " — " + TECH.guides[g].headline).join("\n"),
   "- جدول توان برش فایبر (فولاد کربنی/استیل/آلومینیوم/مس/برنج) در power.html و جدول برش CO₂ در tech.html.",
   "- همهٔ اعداد جدول‌ها «برآورد عمومی – نیازمند تأیید فنی» هستند و پیش از تعهد باید روی نمونهٔ واقعی آزمون شوند.",
+  "",
+  "## آکادمی آموزش کارگاهی / Workshop academy",
+  "- فهرست جلسه‌ها: " + BASE + "academy.html",
+  (ACADEMY.sessions || []).map((s) => "- " + s.no + " — " + s.title + ": " + BASE + "academy.html?s=" + s.id + " — " + (s.topics || []).map((t) => t.title).join("؛ ")).join("\n"),
   "",
   "## صنایع / Industries",
   (SELECTION.industries || []).map((i) => "- " + i.name + ": " + BASE + "industry.html?ind=" + i.id + " — " + i.lead).join("\n"),
@@ -220,6 +227,33 @@ for (const gid of Object.keys(TECH.guides)) {
   full.push("ایمنی:");
   for (const s of g.safety) full.push("- " + s);
 }
+full.push("");
+full.push("## آکادمی آموزش کارگاهی (شرح کامل) / Workshop academy");
+for (const s of ACADEMY.sessions || []) {
+  full.push("");
+  full.push("### " + s.no + " — " + s.title + " (" + s.level + "، " + s.duration + ")");
+  full.push("پیوند: " + BASE + "academy.html?s=" + s.id);
+  if (s.subtitle) full.push(s.subtitle);
+  if (s.summary) full.push(s.summary);
+  if (s.objectives && s.objectives.length) { full.push("هدف‌های یادگیری:"); for (const o of s.objectives) full.push("- " + o); }
+  for (const tp of s.topics || []) {
+    full.push("");
+    full.push("#### " + tp.title);
+    if (tp.lead) full.push(tp.lead);
+    for (const p of tp.points || []) full.push("- " + p);
+    if (tp.table) {
+      full.push("| " + tp.table.head.join(" | ") + " |");
+      full.push("|" + tp.table.head.map(() => " --- ").join("|") + "|");
+      for (const r of tp.table.rows) full.push("| " + r.join(" | ") + " |");
+      if (tp.table.note) full.push(tp.table.note);
+    }
+  }
+  if (s.notes && s.notes.length) { full.push(""); full.push("نکات تکمیلی:"); for (const n of s.notes) full.push("- " + n.title + ": " + n.text); }
+  if (s.safety && s.safety.length) { full.push(""); full.push("ایمنی:"); for (const x of s.safety) full.push("- " + x); }
+  if (s.questions && s.questions.length) { full.push(""); full.push("پرسش‌های کارآموز:"); for (const q of s.questions) full.push("- " + q.q + (q.follow ? " (پیگیری: " + q.follow + ")" : "")); }
+  if (s.next) { full.push(""); full.push("ادامه: " + s.next); }
+}
+if (ACADEMY.glossary && ACADEMY.glossary.length) { full.push(""); full.push("واژه‌نامه:"); for (const g of ACADEMY.glossary) full.push("- " + g.term + ": " + g.def); }
 full.push("");
 full.push("## محصولات (شرح کامل) / Products");
 for (const p of DATA.products) {

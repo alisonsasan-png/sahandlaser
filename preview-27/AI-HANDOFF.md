@@ -205,3 +205,23 @@ Sweep کامل با CDP روی سرور محلی (preview-27):
 2. برای ۲۰ کد یک نسخهٔ «کارت» بدون ارم وجود دارد (`productCardImageOverrides`: `CT-013`, `ML-007`, `CP-CERAMIC`, `CP-LENS-*`, `CP-TRA`, `CN001..CN013`, `SRC-RAY-C4000S`) و در جدول‌ها استفاده می‌شود؛ بقیهٔ محصولات همان تصویر با ارم کوچک را نشان می‌دهند. نتیجه: در یک ردیف بعضی کارت‌ها ارم دارند و بعضی نه. یکدست‌سازی نیازمند تصمیم مالک است (کارت‌ها با ارم کوچک یا بدون ارم).
 
 روش اندازه‌گیری: `performance.getEntriesByType('navigation')` و `...('resource')` در CDP روی دامنهٔ منتشرشده.
+
+
+### آکادمی آموزش کارگاهی (۲۰۲۶/۱۲/۲۰)
+
+دو جلسهٔ آموزشی کارگاهی استاد (فایل‌های PDF: `Laser-Training.pdf` و `Laser-Training-Session-2.pdf`) استخراج، بازنویسی و دسته‌بندی شد و به‌عنوان بخش «آکادمی آموزش کارگاهی» در پیش‌نمایش ۲۷ اضافه شد.
+
+**صفحات:**
+- `academy.html` — فهرست: چهار ستون دوره، کارت دو جلسه، دربارهٔ جزوه، واژه‌نامهٔ ۱۰ واژه‌ای، ۴ سرفصل جلسه‌های بعدی، ۵ پرسش متداول.
+- `academy.html?s=1` — جلسهٔ ۱: برش لیزری ورق فلزی (۸ سرفصل، ۳ جدول، ۶ نکتهٔ تکمیلی، ۵ ایمنی، 6 پرسش کارآموز).
+- `academy.html?s=2` — جلسهٔ ۲: جوش و حکاکی لیزری (۴ سرفصل، ۱ جدول، ۶ نکتهٔ تکمیلی، ۴ ایمنی، ۶ پرسش کارآموز).
+
+**فایل‌های جدید:** `academy.html`، `academy-data.js` (`window.SAHAND_ACADEMY`؛ ساختار: `meta, pillars, sessions[{id, slug, no, title, subtitle, level, duration, summary, objectives, topics[{id,title,lead,points,table?}], notes, safety, questions[{q,follow}], next}], faq, nextSessions, glossary`).
+
+**فایل‌های تغییرکرده:** `site-extra.js` (مسیر `academy`، `CANON_QUERY["academy.html"]="s"`، رندررهای `academyIndexHtml/academySessionHtml/selAcademyHtml`، شاخهٔ `enhance` با JSON-LD `CollectionPage`/`TechArticle`/`FAQPage`، `navAcademy()` و پیوند فوتر)، `app.js` (رندرر `academy` در `renderers`)، `selection.css` (قواعد `.ac-topic`/`.ac-qa`)، همهٔ HTMLها (نسخهٔ کش `site-extra.js?v=27.4`، `app.js?v=27.3`، `selection.css?v=3`)، `tools/build-preview27-seo.mjs` (خواندن `academy-data.js` + افزودن `academy.html`، `?s=1`، `?s=2` به sitemap و llms/llms-full)، و `sitemap.xml`/`llms.txt`/`llms-full.txt`.
+
+**قیدها:** نام‌های تجاری/کدهای شنیداری کلاس (FSCUT، BLT، WSX، BM، JCZ، SUP23، A&S، Hanli، Yaskawa، Delta، Raycus) با قید «نیازمند تأیید روی پلاک/کاتالوگ» آمده‌اند؛ عدد خارج از جزوهٔ کلاس ساخته نشده. صفحه `noindex,follow` مثل بقیهٔ پیش‌نمایش ۲۷ است.
+
+**QA محلی:** فهرست ۴ ستون/۲ جلسه/۱۰ واژه/۵ FAQ؛ `?s=1` ۸ سرفصل/۳ جدول/۶ نکته/۵ ایمنی/۶ پرسش؛ `?s=2` ۴ سرفصل/۱ جدول/۶ نکته/۶ پرسش؛ canonical با `?s=`؛ موبایل ۳۹۰px بدون سرریز؛ ۰ خطای JS/کنسول؛ رگرسیون ۶ صفحهٔ دیگر سالم.
+
+**بازگشت:** `git revert <sha>` برای commit همین دور. هیچ فایل قبلی حذف نشده است.

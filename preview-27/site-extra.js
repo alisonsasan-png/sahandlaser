@@ -326,6 +326,7 @@
     if (/chooser\.html$/.test(p)) return "chooser";
     if (/power\.html$/.test(p)) return "power";
     if (/tech\.html$/.test(p)) return "tech";
+    if (/academy\.html$/.test(p)) return "academy";
     if (/industry\.html$/.test(p)) return "industry";
     if (/industries\.html$/.test(p)) return "industries";
     if (/compare\.html$/.test(p)) return "compare";
@@ -905,6 +906,14 @@
       if (host) host.insertAdjacentElement("afterend", tech);
       else if (atlasHost) atlasHost.insertAdjacentElement(atlasHost.tagName === "A" ? "afterend" : "beforeend", tech);
     }
+    if (!footer.querySelector('a[href="academy.html"]')) {
+      const ac = document.createElement("a");
+      ac.href = "academy.html";
+      ac.textContent = "آکادمی آموزش کارگاهی";
+      ac.setAttribute("data-gx-academy-link", "1");
+      const host2 = footer.querySelector('a[href="tech.html"]');
+      if (host2) host2.insertAdjacentElement("afterend", ac);
+    }
   }
 
   // -------------------------------------------------------------- injection ---
@@ -958,6 +967,18 @@
     const before = nav.querySelector('a[href$="contact.html"]');
     if (after) after.insertAdjacentElement("afterend", link);
     else if (before) before.insertAdjacentElement("beforebegin", link);
+    else nav.appendChild(link);
+  }
+
+  function navAcademy() {
+    const nav = document.getElementById("main-nav");
+    if (!nav || nav.querySelector('a[href="academy.html"]')) return;
+    const link = document.createElement("a");
+    link.href = "academy.html";
+    link.textContent = "آکادمی آموزش";
+    if (/academy\.html$/.test(location.pathname)) link.setAttribute("aria-current", "page");
+    const tech = nav.querySelector('a[href="tech.html"]');
+    if (tech) tech.insertAdjacentElement("afterend", link);
     else nav.appendChild(link);
   }
 
@@ -1059,6 +1080,7 @@
       "products.html": "cat",
       "industry.html": "ind",
       "tech.html": "t",
+      "academy.html": "s",
     };
     const key = String(path).toLowerCase();
     let canonicalPath = CANONICAL_ALIAS[key] || path;
@@ -1567,6 +1589,55 @@
     return g ? techGuideHtml(g, t) : techIndexHtml(t);
   }
 
+  // ------------------------------------------------------- workshop academy ---
+  const academyData = () => window.SAHAND_ACADEMY || null;
+
+  function academyPillarCards(a) {
+    return "<div class=\"sel-industry-grid\">" + (a.pillars || []).map((p) => {
+      const sess = (p.sessions || []).map((id) => { const s = (a.sessions || []).find((x) => x.id === id); return s ? "<a class=\"sel-tag\" href=\"academy.html?s=" + encodeURIComponent(id) + "\">" + esc(s.no) + "</a>" : ""; }).join("");
+      return "<article class=\"sel-industry-card\"><span class=\"sel-tag\">" + esc(p.en || "") + "</span><h3>" + esc(p.name) + "</h3><p>" + esc(p.text) + "</p><span class=\"sel-tags\">" + sess + "</span></article>";
+    }).join("") + "</div>";
+  }
+
+  function academySessionCard(s) {
+    return "<a class=\"sel-industry-card\" href=\"academy.html?s=" + encodeURIComponent(s.id) + "\"><span class=\"sel-tag\">" + esc(s.no) + " · " + esc(s.level || "") + "</span><h3>" + esc(s.title) + "</h3><p>" + esc(s.subtitle || "") + "</p><p>" + esc(s.summary || "") + "</p><span class=\"sel-tags\"><span class=\"sel-tag\">" + faNum((s.topics || []).length) + " سرفصل</span><span class=\"sel-tag\">" + esc(s.duration || "") + "</span>" + ((s.objectives || []).length ? "<span class=\"sel-tag\">" + faNum(s.objectives.length) + " هدف یادگیری</span>" : "") + "</span></a>";
+  }
+
+  function academyIndexHtml(a) {
+    const meta = a.meta || {};
+    const pillars = "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">FOUR PILLARS</span><h2>این دوره چه چیزی یاد می‌دهد؟</h2><p>" + esc(meta.lead || "") + "</p></div>" + academyPillarCards(a) + "</section>";
+    const sessions = "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">SESSIONS</span><h2>جلسه‌های آموزشی</h2><p>هر جلسه شامل سرفصل‌ها، جدول‌های فنی، نکات تکمیلی، ایمنی و پرسش‌های خودآزمایی است.</p></div><div class=\"sel-industry-grid\">" + (a.sessions || []).map(academySessionCard).join("") + "</div></section>";
+    const intro = "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">" + esc(meta.en || "WORKSHOP ACADEMY") + "</span><h2>دربارهٔ این جزوه</h2></div>" + (meta.intro || []).map((p) => "<p class=\"gx-note\">" + esc(p) + "</p>").join("") + (meta.note ? "<p class=\"gx-note\">" + esc(meta.note) + "</p>" : "") + "<div class=\"button-row\"><a class=\"button primary\" href=\"academy.html?s=1\">شروع از جلسهٔ ۱</a><a class=\"button secondary\" href=\"tech.html\">مرجع علمی فناوری لیزر</a><a class=\"button secondary\" href=\"chooser.html\">راهنمای انتخاب دستگاه</a></div></section>";
+    const glossary = (a.glossary || []).length ? "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">GLOSSARY</span><h2>واژه‌نامهٔ جلسه‌ها</h2><p>اصطلاح‌هایی که در کلاس به کار رفت، با تعریف کوتاه.</p></div>" + techTable("واژه‌نامهٔ فنی جلسه‌های آموزشی", ["واژه", "تعریف"], a.glossary.map((g) => [g.term, g.def])) + "</section>" : "";
+    const nextS = (a.nextSessions || []).length ? "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">ROADMAP</span><h2>جلسه‌های بعدی</h2><p>سرفصل‌هایی که در ادامهٔ دوره پوشش داده می‌شوند.</p></div><div class=\"sel-comp-grid\">" + a.nextSessions.map((n, i) => "<article class=\"sel-comp-card\"><span class=\"sel-num\">" + String(i + 1).padStart(2, "0") + "</span><h3>" + esc(n.title) + "</h3><p>" + esc(n.text) + "</p></article>").join("") + "</div></section>" : "";
+    return pillars + sessions + intro + glossary + nextS;
+  }
+
+  function academySessionHtml(s, a) {
+    const idx = (a.sessions || []).findIndex((x) => x.id === s.id);
+    const prev = idx > 0 ? a.sessions[idx - 1] : null;
+    const nextS = idx >= 0 && idx < a.sessions.length - 1 ? a.sessions[idx + 1] : null;
+    const top = "<section class=\"sel-section\"><div class=\"sel-industry-detail\"><div class=\"sel-industry-top\"><div><span class=\"eyebrow\">" + esc(s.no) + " · " + esc(s.level || "") + " · " + esc(s.duration || "") + "</span><h2 class=\"sel-detail-title\">" + esc(s.title) + "</h2><p>" + esc(s.subtitle || "") + "</p><p>" + esc(s.summary || "") + "</p><div class=\"button-row\"><a class=\"button primary\" href=\"academy.html\">همهٔ جلسه‌ها</a>" + (nextS ? "<a class=\"button secondary\" href=\"academy.html?s=" + encodeURIComponent(nextS.id) + "\">" + esc(nextS.no) + " — " + esc(nextS.title) + "</a>" : "") + "<a class=\"button secondary\" href=\"tech.html\">مرجع علمی</a></div></div><div><h2>هدف‌های یادگیری</h2><ul class=\"sel-process-list\">" + (s.objectives || []).map((o) => "<li><span>" + esc(o) + "</span></li>").join("") + "</ul></div></div></div></section>";
+    const topics = (s.topics || []).map((tp, i) => {
+      const points = (tp.points || []).length ? "<ul class=\"sel-install\">" + tp.points.map((p) => "<li><span>" + esc(p) + "</span></li>").join("") + "</ul>" : "";
+      const table = tp.table ? techTable(tp.table.caption, tp.table.head, tp.table.rows) + (tp.table.note ? "<p class=\"gx-note\">" + esc(tp.table.note) + "</p>" : "") : "";
+      return "<section class=\"sel-section ac-topic\"><div class=\"sel-head\"><span class=\"eyebrow\">TOPIC " + String(i + 1).padStart(2, "0") + "</span><h3>" + esc(tp.title) + "</h3>" + (tp.lead ? "<p>" + esc(tp.lead) + "</p>" : "") + "</div>" + points + table + "</section>";
+    }).join("");
+    const notes = (s.notes || []).length ? "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">TEACHER NOTES</span><h2>نکات تکمیلی استاد</h2><p>جمع‌بندی‌هایی که در کلاس تأکید شد و برای کار روزمرهٔ اپراتور مهم‌اند.</p></div><div class=\"sel-comp-grid\">" + s.notes.map((n, i) => "<article class=\"sel-comp-card\"><span class=\"sel-num\">" + String(i + 1).padStart(2, "0") + "</span><h3>" + esc(n.title) + "</h3><p>" + esc(n.text) + "</p></article>").join("") + "</div></section>" : "";
+    const safety = (s.safety || []).length ? "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">SAFETY</span><h2>ایمنی و مرز کار اپراتور</h2><p>این نکته‌ها جایگزین دستورالعمل کارخانه و آموزش حضوری نیستند؛ مرز کار ایمن اپراتور را نشان می‌دهند.</p></div><ul class=\"sel-install\">" + s.safety.map((x) => "<li><span>" + esc(x) + "</span></li>").join("") + "</ul></section>" : "";
+    const questions = (s.questions || []).length ? "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">SELF-CHECK</span><h2>پرسش‌های کارآموز</h2><p>برای خودآزمایی و گفت‌وگو با استاد در جلسهٔ بعد.</p></div><div class=\"ac-qa\">" + s.questions.map((q, i) => "<div class=\"ac-qa-item\"><p><b>" + faNum(i + 1) + ".</b> " + esc(q.q) + "</p>" + (q.follow ? "<small>پیگیری: " + esc(q.follow) + "</small>" : "") + "</div>").join("") + "</div></section>" : "";
+    const next = s.next ? "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">UP NEXT</span><h2>ادامهٔ مسیر</h2><p>" + esc(s.next) + "</p></div><div class=\"button-row\"><a class=\"button primary\" href=\"academy.html\">فهرست جلسه‌ها</a>" + (nextS ? "<a class=\"button secondary\" href=\"academy.html?s=" + encodeURIComponent(nextS.id) + "\">رفتن به " + esc(nextS.no) + "</a>" : "") + (prev ? "<a class=\"button secondary\" href=\"academy.html?s=" + encodeURIComponent(prev.id) + "\">بازگشت به " + esc(prev.no) + "</a>" : "") + "</div></section>" : "";
+    return top + topics + notes + safety + questions + next;
+  }
+
+  function selAcademyHtml() {
+    const a = academyData();
+    if (!a) return "";
+    const id = new URLSearchParams(location.search).get("s");
+    const s = id ? (a.sessions || []).find((x) => x.id === id) : null;
+    return s ? academySessionHtml(s, a) : academyIndexHtml(a);
+  }
+
   function selIndustriesHtml() {
 
 
@@ -1745,6 +1816,26 @@
       } else if (r === "industries") {
         graph.push({ "@type": "CollectionPage", name: "راهکار لیزر بر اساس صنعت", url: absolute("industries.html"), isPartOf: { "@id": SITE + "/#website" }, about: { "@id": SITE + "/#org" }, hasPart: inds.map((x) => ({ "@type": "WebPage", name: x.name, url: absolute("industry.html") + "?ind=" + encodeURIComponent(x.id) })) });
       }
+    } else if (r === "academy") {
+      const a = academyData();
+      if (!a && typeof console !== "undefined" && console.warn) console.warn("[sahand] academy-data.js is not loaded on this page; add <script defer src=\"academy-data.js?v=1\"></script>");
+      const sid = new URLSearchParams(location.search).get("s");
+      const sess = a && a.sessions ? a.sessions.find((x) => x.id === sid) : null;
+      const aroot = site.querySelector("#sel-academy-root");
+      if (aroot) aroot.innerHTML = selAcademyHtml();
+      const pageH1 = document.querySelector("#site .page-intro h1");
+      const pageLead = document.querySelector("#site .page-intro p");
+      if (sess) {
+        if (pageH1) pageH1.textContent = sess.no + " — " + sess.title;
+        if (pageLead) pageLead.textContent = sess.subtitle || sess.summary || "";
+        taskMeta(sess.no + " — " + sess.title + " | آکادمی آموزش کارگاهی سهند لیزر", (sess.summary || sess.subtitle || "") + " جزوهٔ آموزشی: سرفصل‌ها، جدول‌های فنی، نکات ایمنی و پرسش‌های خودآزمایی.");
+        faqItems = (a.faq || []).map((x) => [x.q, x.a]);
+        graph.push({ "@type": "TechArticle", headline: sess.no + " — " + sess.title, description: sess.summary || sess.subtitle || "", inLanguage: "fa-IR", url: absolute("academy.html") + "?s=" + encodeURIComponent(sess.id), author: { "@id": SITE + "/#org" }, publisher: { "@id": SITE + "/#org" }, isPartOf: { "@id": SITE + "/#website" } });
+      } else {
+        faqItems = ((a && a.faq) || []).map((x) => [x.q, x.a]);
+        graph.push({ "@type": "CollectionPage", name: "آکادمی آموزش کارگاهی لیزر", url: absolute("academy.html"), isPartOf: { "@id": SITE + "/#website" }, about: { "@id": SITE + "/#org" } });
+        taskMeta("آکادمی آموزش کارگاهی لیزر | جزوهٔ جلسه‌های آموزشی | سهند لیزر", "آکادمی آموزش کارگاهی سهند لیزر: شناخت اجزای دستگاه برش لیزری ورق فلزی، جوش دستی و حکاکی لیزری؛ جدول‌های فنی، نکات ایمنی، واژه‌نامه و پرسش‌های خودآزمایی.");
+      }
     } else {
       faqItems = null;
     }
@@ -1764,6 +1855,7 @@
     stickyBar();
     navAtlas();
     navTech();
+    navAcademy();
     addFooterReference();
     addCalculatorHandlers(site);
     productTechnical();

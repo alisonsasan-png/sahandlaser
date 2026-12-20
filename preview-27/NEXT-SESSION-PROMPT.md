@@ -49,3 +49,21 @@ git log --oneline -n 8            # شناسهٔ commit دور موردنظر ر
 git revert <sha>                  # یک commit برگشتی می‌سازد (تاریخ حفظ می‌شود)
 ```
 مسیرهای تغییرکردهٔ دور ۳: `tech.html`, `tech-data.js`, `site-extra.js`, `app.js`, `selection.css`, `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt`, همهٔ فایل‌های HTML (نسخهٔ کش `tech-data.js`)، `tools/build-preview27-seo.mjs`.
+
+
+## دور ۴ — آکادمی آموزش کارگاهی (۲۰۲۶/۱۲/۲۰)
+
+دو جلسهٔ آموزشی کارگاهی استاد به بخش «آکادمی آموزش کارگاهی» تبدیل شد:
+- `academy.html` — فهرست (چهار ستون، کارت جلسه‌ها، واژه‌نامه، جلسه‌های بعدی، FAQ).
+- `academy.html?s=1` — جلسهٔ ۱: برش لیزری ورق فلزی.
+- `academy.html?s=2` — جلسهٔ ۲: جوش و حکاکی لیزری.
+
+**فایل‌های کلیدی:** `academy-data.js` (`window.SAHAND_ACADEMY`)، `academy.html`، `site-extra.js` (رندررها + مسیر `academy` + `CANON_QUERY` + `navAcademy` + پیوند فوتر)، `app.js` (رندرر `academy`)، `selection.css` (`.ac-*`)، `tools/build-preview27-seo.mjs`.
+
+**برای ادامه:**
+1. **جلسه‌های بعدی:** وقتی جزوهٔ جلسهٔ ۳ به بعد رسید، فقط یک شیء جدید به `sessions` در `academy-data.js` اضافه کن (با `id` یکتا مثل `"3"`) و `nextSessions` را به‌روز کن؛ رندرر و sitemap خودکار آن را نشان می‌دهند. اگر سرفصل جدیدی در `nextSessions` بود، از فهرست حذفش کن.
+2. **تأیید نام‌ها:** نام‌های تجاری/کدهای شنیداری (FSCUT، BLT، WSX، BM، JCZ، SUP23، A&S، Hanli، Yaskawa، Delta، Raycus) باید روی پلاک/کاتالوگ تأیید و در صورت نیاز متن اصلاح شود.
+3. **اتصال به بقیهٔ سایت:** در صورت تمایل، از `academy.html?s=1|2` در صفحهٔ `tech.html` یا `services/training.html` پیوند بده.
+4. **انتشار نهایی:** `academy.html` هم مثل بقیهٔ پیش‌نمایش ۲۷ با `noindex,follow` است؛ فقط با `node tools/build-preview27-seo.mjs --strip-noindex` برداشته می‌شود.
+
+**بازگشت:** `git revert <sha>` برای commit همین دور.

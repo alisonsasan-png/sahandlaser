@@ -310,6 +310,24 @@ a{color:var(--cyan)}
     <p><strong>بهینه‌سازی انجام‌شده:</strong> <code>tech-data.js</code> (۴۵ کیلوبایت) پیش‌تر در همهٔ ۱۳۲ صفحه بارگذاری می‌شد، در حالی که تنها مسیر <code>tech</code> از <code>window.SAHAND_TECH</code> استفاده می‌کند. اکنون این فایل فقط در <code>tech.html</code> بارگذاری می‌شود؛ بقیهٔ ۱۳۱ صفحه ۶ فایل JS دارند (به‌جای ۷) و یک هشدار محافظ در <code>site-extra.js</code> گذاشته شد تا اگر صفحه‌ای فراموش شد، در کنسول دیده شود. نسخهٔ کش <code>site-extra.js</code> به <code>v=27.3</code> رسید. تست رگرسیون: ۱۳۲ صفحه، ۰ خطا، ۰ سرریز.</p>
     <p><strong>نکتهٔ باقی‌مانده (تصمیم کاربر):</strong> برای ۲۰ کد، نسخهٔ «کارت» بدون ارم استفاده می‌شود (مثل <code>CT-013-card.jpg</code>) در حالی که بقیهٔ همان جدول تصویر با ارم کوچک دارند؛ نتیجه این است که در یک ردیف، بعضی کارت‌ها ارم دارند و بعضی نه. اگر بخواهید همه یکدست شوند، باید تصمیم بگیرید که کارت‌ها «با ارم کوچک» باشند یا «بدون ارم».</p>
   </section>
+  <section>
+    <h2 class="sec">آکادمی آموزش کارگاهی — جزوهٔ جلسه‌های ۱ و ۲ (۲۰۲۶/۱۲/۲۰)</h2>
+    <p>دو جلسهٔ آموزشی کارگاهی استاد (<code>Laser-Training.pdf</code> و <code>Laser-Training-Session-2.pdf</code>) استخراج، دسته‌بندی و به‌صورت یک بخش ساختاریافته در پیش‌نمایش ۲۷ اضافه شد: صفحهٔ <code>academy.html</code> (فهرست) و دو صفحهٔ جلسه با پارامتر <code>?s=1</code> و <code>?s=2</code>.</p>
+    <table>
+      <thead><tr><th>بخش</th><th>محتوا</th><th>مقصد</th></tr></thead>
+      <tbody>
+        <tr><td>چهار ستون دوره</td><td>شناخت دستگاه و اجزا · طبقه‌بندی و انتخاب · فرایندها (برش، جوش، حکاکی) · ایمنی و مرز کار اپراتور</td><td><code>academy.html</code></td></tr>
+        <tr><td>جلسهٔ ۱ — برش لیزری ورق فلزی</td><td>۸ سرفصل: میز کاری، سورس، چیلر، کنترلر، هد برش، سروو/درایو/محورها، دکل و انتقال حرکت، محور Z — با ۳ جدول فنی، ۶ نکتهٔ تکمیلی، ۵ نکتهٔ ایمنی، ۶ پرسش کارآموز</td><td><code>academy.html?s=1</code></td></tr>
+        <tr><td>جلسهٔ ۲ — جوش و حکاکی لیزری</td><td>۴ سرفصل: جوش دستی، حکاکی/اسکن هد/لنز، برد کنترل JCZ، مرور اجزای مشترک — با ۱ جدول فنی، ۶ نکتهٔ تکمیلی، ۴ نکتهٔ ایمنی، ۶ پرسش کارآموز</td><td><code>academy.html?s=2</code></td></tr>
+        <tr><td>واژه‌نامه و مسیر ادامه</td><td>۱۰ واژهٔ فنی + ۴ سرفصل جلسه‌های بعدی (پارامترها، عیب‌یابی، سرویس، ایمنی پیشرفته)</td><td><code>academy.html</code></td></tr>
+      </tbody>
+    </table>
+    <p><strong>فایل‌های جدید:</strong> <code>academy.html</code> (پوستهٔ صفحه، <code>noindex,follow</code> مثل بقیهٔ پیش‌نمایش ۲۷) و <code>academy-data.js</code> (<code>window.SAHAND_ACADEMY</code> — دادهٔ کامل جلسه‌ها، جدا از منطق رندر).</p>
+    <p><strong>فایل‌های تغییرکرده:</strong> <code>site-extra.js</code> (مسیر <code>academy</code>، canonical با <code>?s=</code>، رندررهای فهرست/جلسه، شاخهٔ <code>enhance</code> با <code>CollectionPage</code>/<code>TechArticle</code>/<code>FAQPage</code>، پیوند «آکادمی آموزش» در ناوبری و فوتر)، <code>app.js</code> (رندرر صفحهٔ <code>academy</code>)، <code>selection.css</code> (قواعد <code>.ac-*</code>)، همهٔ HTMLهای پیش‌نمایش ۲۷ (نسخهٔ کش: <code>site-extra.js?v=27.4</code>، <code>app.js?v=27.3</code>، <code>selection.css?v=3</code>)، <code>tools/build-preview27-seo.mjs</code> (خواندن <code>academy-data.js</code>، افزودن <code>academy.html</code> و <code>?s=1</code>/<code>?s=2</code> به sitemap و llms/llms-full)، و خروجی‌های <code>sitemap.xml</code>، <code>llms.txt</code>، <code>llms-full.txt</code>.</p>
+    <p><strong>QA محلی (Chrome headless، سرور 8142):</strong> <code>academy.html</code> → ۴ ستون، ۲ کارت جلسه، ۱۰ ردیف واژه‌نامه، ۵ پرسش متداول، ۰ خطای JS/کنسول؛ <code>?s=1</code> → ۸ سرفصل، ۳ جدول، ۶ نکته، ۵ ایمنی، ۶ پرسش، canonical با <code>?s=1</code>؛ <code>?s=2</code> → ۴ سرفصل، ۱ جدول، ۶ نکته، ۶ پرسش، canonical با <code>?s=2</code>؛ موبایل ۳۹۰px بدون سرریز (<code>docW = winW = 390</code>)؛ رگرسیون ۶ صفحهٔ دیگر (index، tech، products?cat=cleaning، atlas، power، products/CT-001) با ۰ خطا و پیوند آکادمی در ناوبری همه.</p>
+    <p><strong>قید محتوایی:</strong> نام‌های تجاری و کدهای شنیداری کلاس (FSCUT، BLT، WSX، BM، JCZ، SUP23، A&amp;S، Hanli، Yaskawa، Delta، Raycus) در متن با قید «نیازمند تأیید روی پلاک/کاتالوگ» آمده‌اند؛ عددی خارج از جزوهٔ کلاس ساخته نشده است.</p>
+    <p><strong>بازگشت:</strong> <code>git revert &lt;sha&gt;</code> برای commit همین دور؛ هیچ فایل قبلی حذف نشده است.</p>
+  </section>
   <div class="foot">سهند لیزر — گزارش پیش‌نمایش ۲۷ · مبنا: preview-19 · تاریخ: ۱۴۰۵/۰۹/۲۸</div>
 </div>
 </body>
