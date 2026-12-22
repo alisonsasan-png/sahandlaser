@@ -264,3 +264,17 @@ Sweep کامل با CDP روی سرور محلی (preview-27):
 - **منتشر نشد:** رمز ابزار کانفیگ، اسکرین‌شات‌های نرم‌افزار، متن کپی‌رایت Raytools.
 - **کش:** `app.js?v=28.2`, `site-extra.js?v=28.2`, `tech-data.js?v=28.2`, `academy-data.js?v=28.2`.
 - **بازگشت:** `git revert <sha>`.
+
+
+---
+
+## Preview 28 — افزودن محتوای دفترچهٔ راهنمای دستگاه برش لیزر فایبر سهند (۲۰۲۶/۱۲/۲۲)
+
+- **منبع:** `C:\Users\Sharif\Downloads\LaserCuttingMachineUserManualSAHAND (2).pdf` — «راهنمای استفاده از دستگاه برش لیزر فایبر»، شرکت فن‌آوران لیزر سهند، ۲۹ صفحه، ۵ فصل. متن استخراج‌شده در `tools/_sahand_manual.json` (۲۹ صفحه) و جدول‌ها در `tools/_sahand_tables.json`.
+- **tech.html:** بخش «جدول پارامتر برش دستگاه‌های سهند (۳ تا ۲۰ کیلووات)» — داده در `tech-data.js` (`cuttingParams`: `powers[]` برای ۳/۶/۱۲/۱۵/۲۰ کیلووات با `carbon`/`stainless`، `columns`، `edge`، `note`، `source`) و رندرر `techCuttingParamsHtml` در `site-extra.js` (فراخوانی در `techIndexHtml` بعد از بخش کنترلر). دکمهٔ میان‌بر در `techGuideHtml` برای `t=cutting` به `tech.html#gx-cutting-params`.
+- **atlas.html:** گروه عیب‌یابی «کنترلر ارتفاع BCS100 و خطاهای دستگاه برش» (۶ مورد) + گروه واژه‌نامهٔ «نرم‌افزار برش و راه‌اندازی (CYPCUT / BCS100)» (۱۵ اصطلاح) در `site-extra.js`.
+- **academy.html:** جلسهٔ ۴ (`id: "4"`, slug `operation-maintenance`) در `academy-data.js` با ۶ سرفصل، ۴ جدول، ۴ نکته، ۷ نکتهٔ ایمنی و ۶ پرسش؛ ستون جدید «راه‌اندازی، نگهداری و عیب‌یابی» و افزودن `"4"` به ستون‌های فرایند/ایمنی/کنترلر؛ ۱۴ اصطلاح جدید در واژه‌نامهٔ آکادمی؛ `next` جلسهٔ ۳ به جلسهٔ ۴ اشاره می‌کند. متن معرفی در `app.js` و `taskMeta` در `site-extra.js` به‌روز شد.
+- **منتشر نشد:** نشانی/تلفن‌های چاپی دفترچه (مغایر با اطلاعات تماس فعلی سایت) و اسکرین‌شات‌های نرم‌افزار.
+- **کش:** `app.js?v=28.3`, `site-extra.js?v=28.3`, `tech-data.js?v=28.3`, `academy-data.js?v=28.3` در همهٔ ۲۹ HTML؛ sitemap/llms بازتولید شد (`academy.html?s=4`).
+- **بازگشت:** `git revert <sha>` (فقط افزودنی؛ هیچ فایلی حذف نشده).
+- **وضعیت:** منتشرشده روی GitHub Pages (preview-28 با `noindex,follow`).

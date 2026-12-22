@@ -263,6 +263,23 @@
       ["ارتفاع‌سنج خازنی", "سنسور اندازه‌گیری فاصلهٔ نازل تا ورق برای کنترل ارتفاع (Follow) در برش."],
       ["گین سروو (Servo gain)", "پارامتر پاسخ سروو؛ با تست دایره و Dry Run تنظیم و ارزیابی می‌شود."],
     ]],
+    ["نرم‌افزار برش و راه‌اندازی (CYPCUT / BCS100)", [
+      ["CYPCUT", "نرم‌افزار CNC برش لیزری (CypCut)؛ ورود DXF، چیدن قطعات، تنظیم پارامتر و اجرای برش."],
+      ["DXF", "فرمت تبادل نقشهٔ دوبعدی؛ خروجی استاندارد از نرم‌افزار طراحی برای ورود به CYPCUT."],
+      ["Lead-in (نقطهٔ شروع)", "نقطهٔ ورود پرتو به کانتور قطعه که بیرون از خط برش قرار می‌گیرد."],
+      ["ترتیب برش (Cut order)", "ترتیب اجرای کانتورها؛ مثلاً سوراخ‌های داخلی پیش از محیط بیرونی."],
+      ["چیدن قطعات (Nesting)", "چیدمان چند قطعه روی ورق با رعایت فاصلهٔ بین قطعات و حاشیهٔ لبه."],
+      ["فرمان رفتن (Dry run)", "اجرای آزمایشی مسیر بدون لیزر و گاز برای بررسی جا شدن نقشه روی ورق."],
+      ["تأخیر شروع برش (Pierce delay)", "مکث برای سوراخ شدن ورق پیش از شروع حرکت برش."],
+      ["کالیبراسیون ارتفاع (BCS100)", "تنظیم حسگر خازنی ارتفاع نازل پس از روشن شدن دستگاه و پس از هر تعویض نازل."],
+      ["نازل دوبل (Double nozzle)", "نازل دو شیار گازی برای آهن و فولاد کربنی."],
+      ["نازل سینگل (Single nozzle)", "نازل تک‌شیار برای مستیل، آلومینیوم، گالوانیزه و برنج."],
+      ["شیشهٔ محافظ لنز (Protective lens)", "شیشهٔ مصرفی جلوی لنز فوکوس که از اپتیک در برابر پاشش و آلودگی محافظت می‌کند."],
+      ["سنتر پرتو (Beam centering)", "هم‌محور کردن پرتو با نازل با تست پالس کوتاه روی چسب شیشه‌ای."],
+      ["استابلایزر", "تثبیت‌کنندهٔ ولتاژ ورودی برای جلوگیری از نوسان برق و آسیب به سورس و کنترلر."],
+      ["آب مقطر (Distilled water)", "آب توصیه‌شدهٔ چیلر برای جلوگیری از رسوب و سولفات."],
+      ["نازل (Nozzle)", "قطعهٔ انتهایی هد که گاز کمکی را دور پرتو هدایت می‌کند."],
+    ]],
   ];
 
   // Troubleshooting matrix and controller-alarm bank. Symptoms are the usual
@@ -310,6 +327,14 @@
       ["پیام «slave not connected» یا «not in OP»", ["ترتیب کابل شبکه با زنجیرهٔ واقعی یکی نیست", "کابل یا کانکتور شبکه اتصال کامل ندارد", "یک برد یا درایور در زنجیره پاسخ نمی‌دهد"], ["ترتیب کابل‌ها را با نقشهٔ سیستم کنترل تطبیق دهید", "کابل و کانکتور هر slave را بازرسی و محکم کنید", "در Hardware Info وضعیت OP و ستون‌های P0-Crc/P0-PHY را ببینید"]],
       ["قطع ارتباط یا ارتعاش در EtherCAT", ["ارت ضعیف یا نویز روی کابل برق", "کابل شبکه/انکودر کنار کابل برق بسته شده", "ولتاژ بالا و پایین جدا نشده‌اند"], ["ارت تابلو را زیر ۱۰ اهم برسانید (برای سروو ارت ستاره‌ای)", "کابل‌های سیگنال را از کابل برق جدا کنید", "LEDهای سرعت و LINK پورت EtherCAT را بررسی کنید"]],
       ["خروجی یا شیر برقی می‌سوزد / خطای خروجی", ["دیود موازی روی شیر برقی نصب نیست", "دیود برعکس بسته شده است", "تغذیهٔ بارهای پرنویز با کنترلر مشترک است"], ["دیود MIC 6A10 را موازی شیر برقی ببندید (کاتد به +24V، آند به 0V)", "جهت دیود را کنترل کنید؛ اتصال برعکس اتصال کوتاه می‌دهد", "تغذیهٔ سروو و شیر برقی را از کنترلر جدا کنید"]],
+    ]],
+    ["کنترلر ارتفاع BCS100 و خطاهای دستگاه برش", "gauge", [
+      ["پیام Network Timeout در کنترلر ارتفاع BCS100", ["کابل شبکهٔ بین BCS100 و رایانه وصل نیست یا خراب است", "IP کارت شبکهٔ رایانه در رنج 10.1.1.x نیست", "درگاه یا کابل شبکه اشتباه انتخاب شده است"], ["کابل LAN کنترلر ارتفاع تا رایانه را بازرسی و محکم کنید", "IP کارت شبکه را روی 10.1.1.8 (رنج 10.1.1.x) تنظیم کنید", "نرم‌افزار را ببندید، اتصال را برقرار و دوباره باز کنید"]],
+      ["پیام Capacitance Diminished", ["کنترلر ارتفاع کالیبره نشده است", "حس ارتفاع مختل شده است (سرامیک یا نازل)"], ["اتصال سرامیک و نازل را بازرسی و تمیز کنید", "از منوی BCS100 کالیبراسیون ارتفاع را انجام دهید"]],
+      ["پیام Capacitance Become 0", ["بانک خازنی از نازل/سرامیک قطع شده است", "پین سرامیک، کابل یا تقویت‌کنندهٔ خازنی مشکل دارد"], ["پین سرامیک و اتصال نازل را بررسی کنید", "کابل و آمپلی‌فایر کنترلر ارتفاع را بازرسی کنید"]],
+      ["خطای Limit (Z- Limit Signal Alarm یا Axis X Soft Limit)", ["سنسور حد آلوده یا معیوب است", "مانع یا براده در مسیر محور وجود دارد"], ["سنسورهای حد را تمیز و با جسم آهنی تست کنید", "مسیر محور را از مانع خالی کنید و مبدأ را دوباره بگیرید"]],
+      ["پیام Chiller Alarm", ["چیلر خاموش است", "دمای آب در محدودهٔ ۲۱ تا ۲۷ درجهٔ سانتی‌گراد نیست"], ["چیلر را روشن کنید و دمای آب را کنترل کنید", "سطح و جریان آب و فیلترها را بررسی کنید"]],
+      ["صدای غیرعادی موتور، خطای سورس یا آلارم چیلر", ["مشکل مکانیکی یا الکتریکی در محور یا درایو", "خطای داخلی سورس لیزر"], ["کار را متوقف کنید و به تیم فنی گزارش دهید", "خودسرانه پارامترها یا سیم‌کشی را تغییر ندهید"]],
     ]],
   ];
 
@@ -1615,11 +1640,28 @@
       "<p class=\"gx-note\">" + esc(c.note || "") + " منبع: " + esc(c.source || "") + "</p></section>";
   }
 
+  function techCuttingParamsHtml(c) {
+    if (!c || !c.powers || !c.powers.length) return "";
+    const faD = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+    const blocks = c.powers.map((p) => {
+      const kw = faD(p.kw) + " کیلووات";
+      return "<div class=\"sel-head\"><h3>" + esc(kw) + "</h3></div>" +
+        techTable(kw + " — فولاد کربنی (آهن)", c.columns, p.carbon || []) +
+        techTable(kw + " — مستیل (استیل)", c.columns, p.stainless || []);
+    }).join("");
+    const edge = c.edge ? techTable(c.edge.caption, c.edge.head, c.edge.rows) : "";
+    return "<section class=\"sel-section\" id=\"gx-cutting-params\"><div class=\"sel-head\"><span class=\"eyebrow\">" + esc(c.en || "CUTTING PARAMETERS") + "</span><h2>" + esc(c.title) + "</h2><p>" + esc(c.lead || "") + "</p></div>" +
+      (c.note ? "<p class=\"gx-note\">" + esc(c.note) + "</p>" : "") +
+      blocks + edge +
+      (c.source ? "<p class=\"gx-note\">منبع: " + esc(c.source) + "</p>" : "") + "</section>";
+  }
+
   function techIndexHtml(t) {
     const cards = ["cutting", "welding", "marking", "cleaning"].map((id) => { const g = t.guides[id]; if (!g) return ""; return "<a class=\"sel-industry-card\" href=\"tech.html?t=" + id + "\"><span class=\"sel-tag\">" + esc(g.en) + "</span><h3>" + esc(g.name) + "</h3><p>" + esc(g.headline) + "</p><p>" + esc((g.intro || [])[0] || "").slice(0, 150) + "…</p><span class=\"sel-tags\"><span class=\"sel-tag\">اصول و پارامترها</span><span class=\"sel-tag\">عیب‌یابی</span><span class=\"sel-tag\">ایمنی</span></span></a>"; }).join("");
     return "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">PROCESS GUIDES</span><h2>راهنمای علمی هر فرایند</h2><p>برای هر فرایند: اصول کار، پارامترهای کلیدی، رفتار مواد، معایب رایج و علت آن‌ها، اجزای سامانه و نکات ایمنی.</p></div><div class=\"sel-industry-grid\">" + cards + "</div></section>" +
       "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">SYSTEM ANATOMY</span><h2>" + esc(t.overview.title) + "</h2><p>" + esc(t.overview.text) + "</p></div><ul class=\"sel-install\">" + t.overview.chain.map((c) => "<li><span>" + esc(c) + "</span></li>").join("") + "</ul></section>" +
       (t.controller ? techControllerHtml(t.controller) : "") +
+      (t.cuttingParams ? techCuttingParamsHtml(t.cuttingParams) : "") +
       "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">TECHNOLOGY COMPARISON</span><h2>کدام خانوادهٔ لیزر برای چه کاری؟</h2><p>طول موج، جنس ماده و حساسیت حرارتی، سه معیار اصلی انتخاب فناوری است.</p></div>" + techFamiliesTable(t) + "</section>" +
       "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">CO₂ CUTTING</span><h2>برش غیرفلزات با CO₂</h2><p>برش اکریلیک، چوب، چرم و مقوا با طول موج ۱۰٫۶ میکرومتر انجام می‌شود؛ توان لوله و تعداد پاس، ضخامت عملی را تعیین می‌کند.</p></div>" + techCo2Table(t) + "</section>" +
       "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">DECISION MAP</span><h2>از کار به دستگاه</h2><p>مسیر پیشنهادی انتخاب فناوری بر پایهٔ کاری که می‌خواهید انجام دهید.</p></div>" + techTable("راهنمای انتخاب فناوری بر اساس کار", t.choosing.head, t.choosing.rows) + "<div class=\"button-row\"><a class=\"button primary\" href=\"power.html\">پیشنهاد توان بر اساس ورق</a><a class=\"button secondary\" href=\"chooser.html\">راهنمای انتخاب مرحله‌ای</a><a class=\"button secondary\" href=\"atlas.html\">اطلس فنی اجزا</a></div>" + techRefsHtml(t) + "</section>";
@@ -1633,7 +1675,8 @@
     const safety = "<ul class=\"sel-install\">" + g.safety.map((s) => "<li><span>" + esc(s) + "</span></li>").join("") + "</ul>";
     const models = (g.related && g.related.length) ? productList().filter((p) => g.related.indexOf(p.cat) !== -1).slice(0, 6) : [];
     const modelCards = models.length ? "<section class=\"sel-section\"><div class=\"sel-head\"><h2>دستگاه‌های مرتبط</h2><p>انتخاب اولیه بر اساس فرایند؛ توان و ابعاد را با قطعهٔ واقعی تطبیق دهید.</p></div><div class=\"gx-grid gx-grid-3\">" + models.map((p) => "<a class=\"gx-card\" href=\"product.html?code=" + encodeURIComponent(p.code) + "\"><span class=\"gx-tag\" dir=\"ltr\">" + esc(p.code) + "</span><h3>" + esc(p.name) + "</h3><p>" + esc(p.summary) + "</p><span class=\"gx-link\">مشاهدهٔ محصول</span></a>").join("") + "</div></section>" : "";
-    return "<section class=\"sel-section\"><div class=\"sel-industry-detail\"><div class=\"sel-industry-top\"><div><span class=\"eyebrow\">" + esc(g.en) + "</span><h2 class=\"sel-detail-title\">" + esc(g.name) + "</h2><p>" + esc(g.headline) + "</p>" + (g.intro || []).map((p) => "<p>" + esc(p) + "</p>").join("") + "<div class=\"button-row\"><a class=\"button secondary\" href=\"tech.html\">همهٔ راهنماهای فنی</a><a class=\"button secondary\" href=\"chooser.html?use=" + esc(g.id) + "\">راهنمای انتخاب</a></div></div><div><h3>اجزای سامانه</h3>" + subs + "</div></div>" +
+    const cutBtn = (g.id === "cutting" && t && t.cuttingParams) ? "<a class=\"button primary\" href=\"tech.html#gx-cutting-params\">جدول پارامتر برش ۳ تا ۲۰ کیلووات</a>" : "";
+    return "<section class=\"sel-section\"><div class=\"sel-industry-detail\"><div class=\"sel-industry-top\"><div><span class=\"eyebrow\">" + esc(g.en) + "</span><h2 class=\"sel-detail-title\">" + esc(g.name) + "</h2><p>" + esc(g.headline) + "</p>" + (g.intro || []).map((p) => "<p>" + esc(p) + "</p>").join("") + "<div class=\"button-row\">" + cutBtn + "<a class=\"button secondary\" href=\"tech.html\">همهٔ راهنماهای فنی</a><a class=\"button secondary\" href=\"chooser.html?use=" + esc(g.id) + "\">راهنمای انتخاب</a></div></div><div><h3>اجزای سامانه</h3>" + subs + "</div></div>" +
       "<div><div class=\"sel-head\"><h2>پارامترهای کلیدی</h2><p>محدوده‌ها برای آغاز تنظیم است، نه مقدار تضمین‌شدهٔ هر دستگاه.</p></div>" + params + "</div>" +
       "<div><div class=\"sel-head\"><h2>رفتار مواد</h2><p>رفتار هر جنس در این فرایند و نکتهٔ عملی آن.</p></div>" + mats + "</div>" +
       "<div><div class=\"sel-head\"><h2>عیب‌یابی سریع</h2><p>نشانه‌ها، علت‌های محتمل و اقدام پیشنهادی.</p></div>" + defects + "</div>" +
@@ -1909,7 +1952,7 @@
       } else {
         faqItems = ((a && a.faq) || []).map((x) => [x.q, x.a]);
         graph.push({ "@type": "CollectionPage", name: "آکادمی آموزش کارگاهی لیزر", url: absolute("academy.html"), isPartOf: { "@id": SITE + "/#website" }, about: { "@id": SITE + "/#org" } });
-        taskMeta("آکادمی آموزش کارگاهی لیزر | جزوهٔ جلسه‌های آموزشی | سهند لیزر", "آکادمی آموزش کارگاهی سهند لیزر: شناخت اجزای دستگاه برش لیزری ورق فلزی، جوش دستی و حکاکی لیزری و کنترلر و راه‌اندازی XC3000S؛ جدول‌های فنی، نکات ایمنی، واژه‌نامه و پرسش‌های خودآزمایی.");
+        taskMeta("آکادمی آموزش کارگاهی لیزر | جزوهٔ جلسه‌های آموزشی | سهند لیزر", "آکادمی آموزش کارگاهی سهند لیزر: شناخت اجزای دستگاه برش لیزری ورق فلزی، جوش دستی و حکاکی لیزری، کنترلر و راه‌اندازی XC3000S، و راه‌اندازی عملی، نگهداری و عیب‌یابی دستگاه برش (دفترچهٔ سهند)؛ جدول‌های فنی، نکات ایمنی، واژه‌نامه و پرسش‌های خودآزمایی.");
       }
     } else {
       faqItems = null;

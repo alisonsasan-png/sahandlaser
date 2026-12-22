@@ -225,7 +225,7 @@ a{color:var(--cyan)}
         <tr><td>اصلاح نگاشت canonical</td><td><code>industry.html</code> لخت → <code>industries.html</code>؛ <code>industry.html?ind=</code> خودارجاع؛ <code>tech.html</code> و <code>tech.html?t=</code> خودارجاع</td></tr>
         <tr><td>عنوان صفحهٔ صنعت</td><td><code>h1</code> صفحهٔ صنعت از حالت عمومی به نام صنعت (مثلاً «تابلو برق و اتوماسیون») اصلاح شد</td></tr>
         <tr><td>مهار جدول در موبایل</td><td><code>min-width:0</code> و قواعد <code>max-width</code> جدول در <code>selection.css</code>؛ جدول‌های عریض داخل <code>.gx-table-wrap</code> اسکرول می‌شوند و عرض بدنه ثابت می‌ماند</td></tr>
-        <tr><td>افزودن <code>tech-data.js</code> به همهٔ صفحات</td><td>هر ۱۳۱ فایل HTML پیش‌نمایش ۲۷ اکنون <code>tech-data.js?v=28.2</code> را بارگذاری می‌کنند</td></tr>
+        <tr><td>افزودن <code>tech-data.js</code> به همهٔ صفحات</td><td>هر ۱۳۱ فایل HTML پیش‌نمایش ۲۷ اکنون <code>tech-data.js?v=28.3</code> را بارگذاری می‌کنند</td></tr>
         <tr><td>منوی ناوبری و فوتر</td><td>پیوند «مرجع علمی لیزر» به نوار ناوبری و فوتر اضافه شد</td></tr>
       </tbody>
     </table>
@@ -323,7 +323,7 @@ a{color:var(--cyan)}
       </tbody>
     </table>
     <p><strong>فایل‌های جدید:</strong> <code>academy.html</code> (پوستهٔ صفحه، <code>noindex,follow</code> مثل بقیهٔ پیش‌نمایش ۲۷) و <code>academy-data.js</code> (<code>window.SAHAND_ACADEMY</code> — دادهٔ کامل جلسه‌ها، جدا از منطق رندر).</p>
-    <p><strong>فایل‌های تغییرکرده:</strong> <code>site-extra.js</code> (مسیر <code>academy</code>، canonical با <code>?s=</code>، رندررهای فهرست/جلسه، شاخهٔ <code>enhance</code> با <code>CollectionPage</code>/<code>TechArticle</code>/<code>FAQPage</code>، پیوند «آکادمی آموزش» در ناوبری و فوتر)، <code>app.js</code> (رندرر صفحهٔ <code>academy</code>)، <code>selection.css</code> (قواعد <code>.ac-*</code>)، همهٔ HTMLهای پیش‌نمایش ۲۷ (نسخهٔ کش: <code>site-extra.js?v=28.2</code>، <code>app.js?v=28.2</code>، <code>selection.css?v=3</code>)، <code>tools/build-preview27-seo.mjs</code> (خواندن <code>academy-data.js</code>، افزودن <code>academy.html</code> و <code>?s=1</code>/<code>?s=2</code> به sitemap و llms/llms-full)، و خروجی‌های <code>sitemap.xml</code>، <code>llms.txt</code>، <code>llms-full.txt</code>.</p>
+    <p><strong>فایل‌های تغییرکرده:</strong> <code>site-extra.js</code> (مسیر <code>academy</code>، canonical با <code>?s=</code>، رندررهای فهرست/جلسه، شاخهٔ <code>enhance</code> با <code>CollectionPage</code>/<code>TechArticle</code>/<code>FAQPage</code>، پیوند «آکادمی آموزش» در ناوبری و فوتر)، <code>app.js</code> (رندرر صفحهٔ <code>academy</code>)، <code>selection.css</code> (قواعد <code>.ac-*</code>)، همهٔ HTMLهای پیش‌نمایش ۲۷ (نسخهٔ کش: <code>site-extra.js?v=28.3</code>، <code>app.js?v=28.3</code>، <code>selection.css?v=3</code>)، <code>tools/build-preview27-seo.mjs</code> (خواندن <code>academy-data.js</code>، افزودن <code>academy.html</code> و <code>?s=1</code>/<code>?s=2</code> به sitemap و llms/llms-full)، و خروجی‌های <code>sitemap.xml</code>، <code>llms.txt</code>، <code>llms-full.txt</code>.</p>
     <p><strong>QA محلی (Chrome headless، سرور 8142):</strong> <code>academy.html</code> → ۴ ستون، ۲ کارت جلسه، ۱۰ ردیف واژه‌نامه، ۵ پرسش متداول، ۰ خطای JS/کنسول؛ <code>?s=1</code> → ۸ سرفصل، ۳ جدول، ۶ نکته، ۵ ایمنی، ۶ پرسش، canonical با <code>?s=1</code>؛ <code>?s=2</code> → ۴ سرفصل، ۱ جدول، ۶ نکته، ۶ پرسش، canonical با <code>?s=2</code>؛ موبایل ۳۹۰px بدون سرریز (<code>docW = winW = 390</code>)؛ رگرسیون ۶ صفحهٔ دیگر (index، tech، products?cat=cleaning، atlas، power، products/CT-001) با ۰ خطا و پیوند آکادمی در ناوبری همه.</p>
     <p><strong>قید محتوایی:</strong> نام‌های تجاری و کدهای شنیداری کلاس (FSCUT، BLT، WSX، BM، JCZ، SUP23، A&amp;S، Hanli، Yaskawa، Delta، Raycus) در متن با قید «نیازمند تأیید روی پلاک/کاتالوگ» آمده‌اند؛ عددی خارج از جزوهٔ کلاس ساخته نشده است.</p>
     <p><strong>بازگشت:</strong> <code>git revert &lt;sha&gt;</code> برای commit همین دور؛ هیچ فایل قبلی حذف نشده است.</p>
@@ -346,7 +346,7 @@ a{color:var(--cyan)}
       <li><strong>کنترل‌ها:</strong> پخش/توقف، قبلی/بعدی، نقاط ۱۱ مرحله، نوار پیشرفت، بازنشانی نما، چرخش با کشیدن ماوس و زوم با اسکرول، کلیدهای <kbd>Space</kbd>، <kbd>←</kbd> و <kbd>→</kbd>؛ احترام به <code>prefers-reduced-motion</code>.</li>
       <li><strong>توضیح روی صفحه:</strong> برای هر مرحله عنوان، متن توضیح، فهرست نکات و برچسب‌های شناور روی قطعات (میز، دکل، هد، سورس، چیلر، کنترلر، فیبر، نازل، گاز، موتور Y، پینیون، رک، محور Z، حسگر، پرتو، جرقه).</li>
       <li><strong>اتصال:</strong> رندرر <code>cutting-3d</code> در <code>app.js</code>، پیوند ناوبری «انیمیشن ۳بعدی» و پیوند فوتر در <code>site-extra.js</code>، دکمهٔ «تماشای انیمیشن سه‌بعدی برش» در جلسهٔ ۱ آکادمی و دکمهٔ آن در فهرست آکادمی.</li>
-      <li><strong>SEO:</strong> بازتولید <code>sitemap.xml</code>/<code>robots.txt</code>/<code>llms.txt</code>/<code>llms-full.txt</code> برای preview-28 با افزودن <code>cutting-3d.html</code> به صفحات کلیدی؛ توکن‌های کش <code>app.js?v=28.2</code> و <code>site-extra.js?v=28.2</code> در همهٔ ۲۹ صفحهٔ HTML.</li>
+      <li><strong>SEO:</strong> بازتولید <code>sitemap.xml</code>/<code>robots.txt</code>/<code>llms.txt</code>/<code>llms-full.txt</code> برای preview-28 با افزودن <code>cutting-3d.html</code> به صفحات کلیدی؛ توکن‌های کش <code>app.js?v=28.3</code> و <code>site-extra.js?v=28.3</code> در همهٔ ۲۹ صفحهٔ HTML.</li>
       <li><strong>QA:</strong> ۰ خطای JS/کنسول؛ ۱۱ نقطه؛ کلیک بعدی/قبلی/نقاط؛ پخش/توقف؛ کلیدها؛ کشیدن و زوم؛ مرحلهٔ برش (پرتو/جرقه/شیار)؛ موبایل ۳۹۰px بدون سرریز؛ صفحه‌های آکادمی/اصلی/محصول سالم.</li>
       <li><strong>بازگشت:</strong> <code>git revert &lt;sha&gt;</code> (فقط افزودنی؛ هیچ فایلی حذف نشده).</li>
     </ul>
@@ -357,12 +357,25 @@ a{color:var(--cyan)}
     <ul>
       <li><strong>tech.html:</strong> بخش «کنترلر و سیستم حرکت (CNC / EtherCAT)» — مشخصات XC3000S، پنج واحد (EPC-2000، EPC-1020، EDS3000، EDS2010، EDS2000)، جدول سازگاری سروو/سورس/هد، نکات سیم‌کشی و مراحل راه‌اندازی (داده در <code>tech-data.js</code>، رندرر <code>techControllerHtml</code> در <code>site-extra.js</code>).</li>
       <li><strong>atlas.html:</strong> گروه عیب‌یابی «کنترلر CNC و EtherCAT» (۵ مورد: F-axis/PR16/Pn000، بالا نیامدن هاست، slave not in OP، نویز EtherCAT، دیود شیر برقی) و گروه واژه‌نامهٔ «کنترلر و حرکت (CNC)» (۱۳ اصطلاح).</li>
-      <li><strong>academy.html:</strong> جلسهٔ ۳ «کنترلر، راه‌اندازی و عیب‌یابی XC3000S» با ۶ سرفصل، ۵ جدول، ۳ نکتهٔ استاد، ۵ نکتهٔ ایمنی و ۶ پرسش؛ ستون جدید «کنترلر و راه‌اندازی» در فهرست محورها.</li>
+      <li><strong>academy.html:</strong> جلسهٔ ۳ «کنترلر، راه‌اندازی و عیب‌یابی XC3000S» با ۶ سرفصل، ۴ جدول، ۳ نکتهٔ استاد، ۵ نکتهٔ ایمنی و ۶ پرسش؛ ستون جدید «کنترلر و راه‌اندازی» در فهرست محورها.</li>
       <li><strong>brands.html:</strong> بخش «برندهای سازگار با کنترلر XC3000S» (سروو، سورس، هد، ارتفاع‌سنج)؛ اسکریپت <code>tech-data.js</code> به این صفحه اضافه شد.</li>
       <li><strong>منتشر نشد:</strong> رمز ابزار کانفیگ، اسکرین‌شات‌های داخلی نرم‌افزار و متن کپی‌رایت Raytools (فقط ارجاع به مستند).</li>
-      <li><strong>کش:</strong> توکن‌ها به <code>app.js?v=28.2</code>، <code>site-extra.js?v=28.2</code>، <code>tech-data.js?v=28.2</code>، <code>academy-data.js?v=28.2</code> به‌روز شد؛ sitemap/llms بازتولید شد (<code>academy.html?s=3</code> اضافه).</li>
+      <li><strong>کش:</strong> توکن‌ها به <code>app.js?v=28.3</code>، <code>site-extra.js?v=28.3</code>، <code>tech-data.js?v=28.3</code>، <code>academy-data.js?v=28.3</code> به‌روز شد؛ sitemap/llms بازتولید شد (<code>academy.html?s=3</code> اضافه).</li>
       <li><strong>QA:</strong> ۰ خطای JS/کنسول؛ دسکتاپ و موبایل ۳۹۰px بدون سرریز؛ tech/atlas/academy?s=3/brands سالم.</li>
       <li><strong>بازگشت:</strong> <code>git revert &lt;sha&gt;</code>.</li>
+    </ul>
+  </section>
+  <section id="sahand-manual-2026-12-22">
+    <h2 class="sec">افزودن محتوای دفترچهٔ راهنمای دستگاه برش لیزر فایبر سهند (۲۰۲۶/۱۲/۲۲)</h2>
+    <p>دفترچهٔ رسمی «راهنمای استفاده از دستگاه برش لیزر فایبر» شرکت فن‌آوران لیزر سهند (۲۹ صفحه، ۵ فصل) استخراج و خلاصه شد و بخش‌های مفید آن در سه جای سایت قرار گرفت:</p>
+    <ul>
+      <li><strong>tech.html:</strong> بخش «جدول پارامتر برش دستگاه‌های سهند (۳ تا ۲۰ کیلووات)» — جدول‌های کمینهٔ تنظیمات برای فولاد کربنی و مستیل در توان‌های ۳، ۶، ۱۲، ۱۵ و ۲۰ کیلووات (۱۰ جدول)، جدول «تشخیص تنظیمات از روی لبهٔ برش» و یادداشت منبع (داده در <code>tech-data.js</code> با کلید <code>cuttingParams</code>، رندرر <code>techCuttingParamsHtml</code> در <code>site-extra.js</code>)؛ دکمهٔ میان‌بر «جدول پارامتر برش ۳ تا ۲۰ کیلووات» در راهنمای فرایند برش (<code>tech.html?t=cutting</code>).</li>
+      <li><strong>atlas.html:</strong> گروه عیب‌یابی «کنترلر ارتفاع BCS100 و خطاهای دستگاه برش» (۶ مورد: Network Timeout/IP 10.1.1.8، Capacitance Diminished، Capacitance Become 0، خطاهای Limit، Chiller Alarm، خطای موتور/سورس) و گروه واژه‌نامهٔ «نرم‌افزار برش و راه‌اندازی (CYPCUT / BCS100)» (۱۵ اصطلاح).</li>
+      <li><strong>academy.html:</strong> جلسهٔ ۴ «راه‌اندازی عملی، نگهداری و عیب‌یابی دستگاه برش» با ۶ سرفصل (روشن‌کردن و ترتیب چیلر→سروو→لیزر→فن، CYPCUT و ورود DXF، کالیبراسیون ارتفاع/گاز و Dry run، پارامترهای برش و جدول ۳ تا ۲۰ کیلووات، نگهداری روزانه/هفتگی و تعویض شیشهٔ محافظ و سنتر، عیب‌یابی BCS100)، ۴ جدول، ۴ نکته، ۷ نکتهٔ ایمنی و ۶ پرسش؛ ستون جدید «راه‌اندازی، نگهداری و عیب‌یابی» و به‌روزرسانی ستون‌های فرایند/ایمنی/کنترلر؛ ۱۴ اصطلاح جدید در واژه‌نامهٔ آکادمی.</li>
+      <li><strong>منتشر نشد:</strong> نشانی و شماره‌های تلفن قدیمی دفترچهٔ چاپی (با اطلاعات تماس فعلی سایت مغایر است؛ اطلاعات تماس سایت تغییر نکرد) و تصاویر اسکرین‌شات داخلی نرم‌افزار.</li>
+      <li><strong>کش:</strong> توکن‌ها به <code>app.js?v=28.3</code>، <code>site-extra.js?v=28.3</code>، <code>tech-data.js?v=28.3</code>، <code>academy-data.js?v=28.3</code> در همهٔ ۲۹ صفحهٔ HTML به‌روز شد؛ sitemap/llms بازتولید شد (<code>academy.html?s=4</code> اضافه).</li>
+      <li><strong>QA:</strong> ۰ خطای JS/کنسول؛ دسکتاپ و موبایل ۳۹۰px بدون سرریز؛ tech/atlas/academy/academy?s=4/brands/tech?t=cutting سالم؛ جدول‌ها و شمارش سرفصل‌ها بررسی شد.</li>
+      <li><strong>بازگشت:</strong> <code>git revert &lt;sha&gt;</code> (فقط افزودنی؛ هیچ فایلی حذف نشده).</li>
     </ul>
   </section>
   <div class="foot">سهند لیزر — گزارش پیش‌نمایش ۲۷ · مبنا: preview-19 · تاریخ: ۱۴۰۵/۰۹/۲۸</div>
