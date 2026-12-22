@@ -645,6 +645,12 @@
 <section class="gx-section gx-downloads" data-gx="downloads"><div class="shell">
   ${heading("DOCUMENTS", "کاتالوگ و مستندات", "برای بررسی دقیق‌تر، این اقلام را دریافت کنید.", "download")}
   <div class="gx-grid gx-grid-3">${CATALOGUE_FILES.map(([t, d, file]) => `<a class="gx-doc" href="contact.html?doc=${esc(file)}">${icon("file")}<b>${esc(t)}</b><span>${esc(d)}</span><em>${icon("download", "gx-ico gx-ico-inline")}درخواست دریافت</em></a>`).join("")}</div>
+  ${heading("ACADEMY", "جزوه‌های آموزشی لیزر", "جزوهٔ جامع از مبانی تا سطح حرفه‌ای؛ همراه با جزوهٔ کارگاهی مدرس و مسیر پیوستهٔ آموزشی سایت.", "check")}
+  <div class="gx-grid gx-grid-3">
+    <a class="gx-doc" href="assets/academy/جزوه-جامع-آموزش-لیزر-صنعتی.pdf" download><b>جزوهٔ جامع آموزش لیزر صنعتی (PDF)</b><span>۷۶ صفحه؛ برش، جوش، حکاکی، تمیزکاری، سورس‌ها و قطعات — از مفاهیم پایه تا سطح حرفه‌ای، با تصویر، مثال، ایمنی و پرسش‌وپاسخ.</span><em>${icon("download", "gx-ico gx-ico-inline")}دانلود مستقیم PDF</em></a>
+    <a class="gx-doc" href="assets/academy/راهنمای-آموزش-لیزر-صنعتی.pdf" download><b>جزوهٔ کارگاهی مدرس (PDF)</b><span>خلاصهٔ جلسه‌های آموزشی کارگاهی؛ سرفصل‌ها، جدول‌های فنی، نکات ایمنی و پرسش‌های خودآزمایی.</span><em>${icon("download", "gx-ico gx-ico-inline")}دانلود مستقیم PDF</em></a>
+    <a class="gx-doc" href="academy.html?course=complete">${icon("file")}<b>مسیر آموزشی کامل (وب)</b><span>دورهٔ پیوستهٔ آنلاین با درس‌ها، نمودار، واژه‌نامه و منابع استناد؛ همان محتوای جزوه به‌صورت صفحهٔ وب.</span><em>مشاهدهٔ دوره</em></a>
+  </div>
 </div></section>`;
 
   const beforeOrder = () => `
@@ -1167,6 +1173,7 @@
       const val = (new URLSearchParams(location.search).get(CANON_QUERY[key]) || "").trim();
       if (/^[A-Za-z0-9_-]+$/.test(val)) canonicalQuery = "?" + CANON_QUERY[key] + "=" + val;
     }
+    if (/^academy\.html$/i.test(path) && new URLSearchParams(location.search).get("course") === "complete") canonicalQuery = "?course=complete";
     const url = absolute(canonicalPath) + canonicalQuery;
     const desc = document.head.querySelector('meta[name="description"]')?.getAttribute("content") || "";
     const title = document.title;
@@ -1694,6 +1701,27 @@
 
   // ------------------------------------------------------- workshop academy ---
   const academyData = () => window.SAHAND_ACADEMY || null;
+  const courseData = () => window.SAHAND_COURSE || null;
+
+  function courseModuleHtml(m, index, course) {
+    const sources = (m.sourceIds || []).map((id) => (course.sources || []).find((source) => source.id === id)).filter(Boolean);
+    const sections = (m.sections || []).map((section) => "<section class=\"course-topic\"><h3>" + esc(section.title) + "</h3><p>" + esc(section.body) + "</p>" + ((section.points || []).length ? "<ul class=\"sel-install\">" + section.points.map((point) => "<li><span>" + esc(point) + "</span></li>").join("") + "</ul>" : "") + "</section>").join("");
+    const steps = "<div class=\"course-card\"><h3>مسیر کار</h3><ol>" + (m.steps || []).map((step) => "<li>" + esc(step) + "</li>").join("") + "</ol></div>";
+    const safety = "<div class=\"course-card course-safety\"><h3>ایمنی و مرز کار</h3><ul>" + (m.safety || []).map((step) => "<li>" + esc(step) + "</li>").join("") + "</ul></div>";
+    const example = "<aside class=\"gx-note course-example\"><strong>" + esc(m.example.title) + "</strong><p>" + esc(m.example.text) + "</p></aside>";
+    const questions = "<section class=\"course-questions\"><h3>پرسش و پاسخ</h3>" + (m.questions || []).map((item, i) => "<details class=\"course-qa\"><summary>" + faNum(i + 1) + ". " + esc(item.q) + "</summary><p>" + esc(item.a) + "</p></details>").join("") + "</section>";
+    const glossary = "<aside class=\"course-glossary\"><h3>واژه‌های این بخش</h3><dl>" + (m.glossary || []).map((item) => "<div><dt>" + esc(item.term) + "</dt><dd>" + esc(item.definition) + "</dd></div>").join("") + "</dl></aside>";
+    const sourceChips = "<p class=\"course-citations\"><strong>منابع این درس:</strong> " + sources.map((source) => "<a href=\"#source-" + esc(source.id) + "\">" + esc(source.id.toUpperCase()) + "</a>").join(" · ") + "</p>";
+    return "<section class=\"sel-section course-module\" id=\"course-" + esc(m.id) + "\"><header class=\"course-module-head\"><span class=\"eyebrow\">LESSON " + faNum(index + 1) + " · " + esc(m.level) + "</span><h2>" + esc(m.title) + "</h2><p>" + esc(m.summary) + "</p></header><figure class=\"course-figure\"><img src=\"" + esc(m.image) + "\" alt=\"" + esc(m.alt) + "\" loading=\"lazy\" decoding=\"async\"><figcaption>نمودار آموزشی: " + esc(m.alt) + "</figcaption></figure><div class=\"course-sections\">" + sections + "</div>" + example + "<div class=\"course-practice-grid\">" + steps + safety + "</div>" + questions + glossary + sourceChips + "</section>";
+  }
+
+  function completeCourseHtml(course) {
+    if (!course) return "";
+    const toc = "<nav class=\"course-toc\" aria-label=\"فهرست درس‌های دوره\"><h2>نقشهٔ راه دوره</h2><ol>" + (course.modules || []).map((module, index) => "<li><a href=\"#course-" + esc(module.id) + "\"><span>" + faNum(index + 1) + "</span>" + esc(module.title) + "</a></li>").join("") + "</ol></nav>";
+    const sources = "<section class=\"sel-section course-sources\" id=\"course-sources\"><div class=\"sel-head\"><span class=\"eyebrow\">SOURCE NOTES</span><h2>منابع و محدودهٔ استناد</h2><p>ارجاع هر درس به شناسهٔ منبع در این فهرست برمی‌گردد. منابع مدل‌محور برای مدل‌های دیگر قابل تعمیم نیستند.</p></div><ol>" + (course.sources || []).map((source) => "<li id=\"source-" + esc(source.id) + "\"><b>" + esc(source.id.toUpperCase()) + " · " + esc(source.title) + "</b><span>" + esc(source.publisher) + " — " + esc(source.locator) + "</span>" + (source.url ? "<a href=\"" + esc(source.url) + "\" target=\"_blank\" rel=\"noopener noreferrer\">بازکردن منبع/سایت سازنده</a>" : "<small>فایل آموزشی ارائه‌شده برای این پروژه</small>") + "</li>").join("") + "</ol></section>";
+    const intro = "<section class=\"sel-section course-intro\"><div class=\"sel-head\"><span class=\"eyebrow\">COMPLETE LASER COURSE</span><h2>از شناخت تا تصمیم فنی</h2><p>" + esc(course.lead) + "</p></div><p class=\"course-notice\" role=\"note\">" + esc(course.notice) + "</p><div class=\"button-row\"><a class=\"button primary\" href=\"assets/academy/جزوه-جامع-آموزش-لیزر-صنعتی.pdf\" download>دریافت جزوهٔ جامع (PDF)</a><a class=\"button secondary\" href=\"assets/academy/راهنمای-آموزش-لیزر-صنعتی.pdf\" download>جزوهٔ کارگاهی مدرس</a><a class=\"button secondary\" href=\"academy.html\">بازگشت به آکادمی</a><a class=\"button secondary\" href=\"tech.html\">مرجع فنی لیزر</a></div></section>";
+    return intro + toc + (course.modules || []).map((module, index) => courseModuleHtml(module, index, course)).join("") + sources + "<section class=\"sel-section course-next\"><div class=\"sel-head\"><span class=\"eyebrow\">CONTINUE LEARNING</span><h2>تمرین پایانی</h2><p>برای هر نمونه، مدل دستگاه و قطعات، ماده، نتیجهٔ هدف، تنظیم تأییدشده و نتیجهٔ آزمون را در برگهٔ فرایند ثبت کنید. هیچ مقدار مدل‌محوری را از یک دستگاه به دستگاه دیگر منتقل نکنید.</p></div><div class=\"button-row\"><a class=\"button primary\" href=\"academy.html?s=1\">تمرین برش</a><a class=\"button secondary\" href=\"academy.html?s=3\">راه‌اندازی کنترلر</a><a class=\"button secondary\" href=\"atlas.html\">واژه‌نامه و اطلس قطعات</a></div></section>";
+  }
 
   function academyPillarCards(a) {
     return "<div class=\"sel-industry-grid\">" + (a.pillars || []).map((p) => {
@@ -1710,7 +1738,7 @@
     const meta = a.meta || {};
     const pillars = "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">FOUR PILLARS</span><h2>این دوره چه چیزی یاد می‌دهد؟</h2><p>" + esc(meta.lead || "") + "</p></div>" + academyPillarCards(a) + "</section>";
     const sessions = "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">SESSIONS</span><h2>جلسه‌های آموزشی</h2><p>هر جلسه شامل سرفصل‌ها، جدول‌های فنی، نکات تکمیلی، ایمنی و پرسش‌های خودآزمایی است.</p></div><div class=\"sel-industry-grid\">" + (a.sessions || []).map(academySessionCard).join("") + "</div></section>";
-    const intro = "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">" + esc(meta.en || "WORKSHOP ACADEMY") + "</span><h2>دربارهٔ این جزوه</h2></div>" + (meta.intro || []).map((p) => "<p class=\"gx-note\">" + esc(p) + "</p>").join("") + (meta.note ? "<p class=\"gx-note\">" + esc(meta.note) + "</p>" : "") + "<div class=\"button-row\"><a class=\"button primary\" href=\"academy.html?s=1\">شروع از جلسهٔ ۱</a><a class=\"button secondary\" href=\"tech.html\">مرجع علمی فناوری لیزر</a><a class=\"button secondary\" href=\"chooser.html\">راهنمای انتخاب دستگاه</a><a class=\"button secondary\" href=\"cutting-3d.html\">انیمیشن سه‌بعدی برش</a></div></section>";
+    const intro = "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">" + esc(meta.en || "WORKSHOP ACADEMY") + "</span><h2>دربارهٔ این جزوه</h2></div>" + (meta.intro || []).map((p) => "<p class=\"gx-note\">" + esc(p) + "</p>").join("") + (meta.note ? "<p class=\"gx-note\">" + esc(meta.note) + "</p>" : "") + "<div class=\"button-row\"><a class=\"button primary\" href=\"academy.html?course=complete\">مسیر آموزشی کامل و دریافت جزوه</a><a class=\"button secondary\" href=\"academy.html?s=1\">شروع از جلسهٔ ۱</a><a class=\"button secondary\" href=\"tech.html\">مرجع علمی فناوری لیزر</a><a class=\"button secondary\" href=\"chooser.html\">راهنمای انتخاب دستگاه</a><a class=\"button secondary\" href=\"cutting-3d.html\">انیمیشن سه‌بعدی برش</a></div></section>";
     const glossary = (a.glossary || []).length ? "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">GLOSSARY</span><h2>واژه‌نامهٔ جلسه‌ها</h2><p>اصطلاح‌هایی که در کلاس به کار رفت، با تعریف کوتاه.</p></div>" + techTable("واژه‌نامهٔ فنی جلسه‌های آموزشی", ["واژه", "تعریف"], a.glossary.map((g) => [g.term, g.def])) + "</section>" : "";
     const nextS = (a.nextSessions || []).length ? "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">ROADMAP</span><h2>جلسه‌های بعدی</h2><p>سرفصل‌هایی که در ادامهٔ دوره پوشش داده می‌شوند.</p></div><div class=\"sel-comp-grid\">" + a.nextSessions.map((n, i) => "<article class=\"sel-comp-card\"><span class=\"sel-num\">" + String(i + 1).padStart(2, "0") + "</span><h3>" + esc(n.title) + "</h3><p>" + esc(n.text) + "</p></article>").join("") + "</div></section>" : "";
     return pillars + sessions + intro + glossary + nextS;
@@ -1720,7 +1748,7 @@
     const idx = (a.sessions || []).findIndex((x) => x.id === s.id);
     const prev = idx > 0 ? a.sessions[idx - 1] : null;
     const nextS = idx >= 0 && idx < a.sessions.length - 1 ? a.sessions[idx + 1] : null;
-    const top = "<section class=\"sel-section\"><div class=\"sel-industry-detail\"><div class=\"sel-industry-top\"><div><span class=\"eyebrow\">" + esc(s.no) + " · " + esc(s.level || "") + " · " + esc(s.duration || "") + "</span><h2 class=\"sel-detail-title\">" + esc(s.title) + "</h2><p>" + esc(s.subtitle || "") + "</p><p>" + esc(s.summary || "") + "</p><div class=\"button-row\"><a class=\"button primary\" href=\"academy.html\">همهٔ جلسه‌ها</a>" + (nextS ? "<a class=\"button secondary\" href=\"academy.html?s=" + encodeURIComponent(nextS.id) + "\">" + esc(nextS.no) + " — " + esc(nextS.title) + "</a>" : "") + "<a class=\"button secondary\" href=\"tech.html\">مرجع علمی</a>" + (s.id === "1" ? "<a class=\"button primary\" href=\"cutting-3d.html\">تماشای انیمیشن سه‌بعدی برش</a>" : "") + "</div></div><div><h2>هدف‌های یادگیری</h2><ul class=\"sel-process-list\">" + (s.objectives || []).map((o) => "<li><span>" + esc(o) + "</span></li>").join("") + "</ul></div></div></div></section>";
+    const top = "<section class=\"sel-section\"><div class=\"sel-industry-detail\"><div class=\"sel-industry-top\"><div><span class=\"eyebrow\">" + esc(s.no) + " · " + esc(s.level || "") + " · " + esc(s.duration || "") + "</span><h2 class=\"sel-detail-title\">" + esc(s.title) + "</h2><p>" + esc(s.subtitle || "") + "</p><p>" + esc(s.summary || "") + "</p><div class=\"button-row\"><a class=\"button primary\" href=\"academy.html?course=complete\">جزوهٔ پیوستهٔ کامل</a><a class=\"button secondary\" href=\"academy.html\">همهٔ جلسه‌ها</a>" + (nextS ? "<a class=\"button secondary\" href=\"academy.html?s=" + encodeURIComponent(nextS.id) + "\">" + esc(nextS.no) + " — " + esc(nextS.title) + "</a>" : "") + "<a class=\"button secondary\" href=\"tech.html\">مرجع علمی</a>" + (s.id === "1" ? "<a class=\"button primary\" href=\"cutting-3d.html\">تماشای انیمیشن سه‌بعدی برش</a>" : "") + "</div></div><div><h2>هدف‌های یادگیری</h2><ul class=\"sel-process-list\">" + (s.objectives || []).map((o) => "<li><span>" + esc(o) + "</span></li>").join("") + "</ul></div></div></div></section>";
     const topics = (s.topics || []).map((tp, i) => {
       const points = (tp.points || []).length ? "<ul class=\"sel-install\">" + tp.points.map((p) => "<li><span>" + esc(p) + "</span></li>").join("") + "</ul>" : "";
       const table = tp.table ? techTable(tp.table.caption, tp.table.head, tp.table.rows) + (tp.table.note ? "<p class=\"gx-note\">" + esc(tp.table.note) + "</p>" : "") : "";
@@ -1736,6 +1764,7 @@
   function selAcademyHtml() {
     const a = academyData();
     if (!a) return "";
+    if (new URLSearchParams(location.search).get("course") === "complete") return completeCourseHtml(courseData());
     const id = new URLSearchParams(location.search).get("s");
     const s = id ? (a.sessions || []).find((x) => x.id === id) : null;
     return s ? academySessionHtml(s, a) : academyIndexHtml(a);
@@ -1939,11 +1968,19 @@
       if (!a && typeof console !== "undefined" && console.warn) console.warn("[sahand] academy-data.js is not loaded on this page; add <script defer src=\"academy-data.js?v=1\"></script>");
       const sid = new URLSearchParams(location.search).get("s");
       const sess = a && a.sessions ? a.sessions.find((x) => x.id === sid) : null;
+      const fullCourse = new URLSearchParams(location.search).get("course") === "complete" ? courseData() : null;
       const aroot = site.querySelector("#sel-academy-root");
       if (aroot) aroot.innerHTML = selAcademyHtml();
       const pageH1 = document.querySelector("#site .page-intro h1");
       const pageLead = document.querySelector("#site .page-intro p");
-      if (sess) {
+      if (fullCourse) {
+        const courseTitle = fullCourse.title || "راهنمای پیوستهٔ آموزش لیزر صنعتی";
+        if (pageH1) pageH1.textContent = courseTitle;
+        if (pageLead) pageLead.textContent = fullCourse.subtitle || fullCourse.lead || "";
+        taskMeta(courseTitle + " | دورهٔ آموزشی لیزر صنعتی | سهند لیزر", fullCourse.lead || "آموزش مرحله‌ای برش، جوش، حکاکی، تمیزکاری و قطعات دستگاه لیزر.");
+        faqItems = null;
+        graph.push({ "@type": "TechArticle", headline: courseTitle, description: fullCourse.lead || "", inLanguage: "fa-IR", url: absolute("academy.html") + "?course=complete", author: { "@id": SITE + "/#org" }, publisher: { "@id": SITE + "/#org" }, isPartOf: { "@id": SITE + "/#website" }, hasPart: (fullCourse.modules || []).map((module) => ({ "@type": "LearningResource", name: module.title, description: module.summary, learningResourceType: "lesson" })) });
+      } else if (sess) {
         if (pageH1) pageH1.textContent = sess.no + " — " + sess.title;
         if (pageLead) pageLead.textContent = sess.subtitle || sess.summary || "";
         taskMeta(sess.no + " — " + sess.title + " | آکادمی آموزش کارگاهی سهند لیزر", (sess.summary || sess.subtitle || "") + " جزوهٔ آموزشی: سرفصل‌ها، جدول‌های فنی، نکات ایمنی و پرسش‌های خودآزمایی.");
