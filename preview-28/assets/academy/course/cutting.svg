@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
   <title id="title">Fiber laser cutting cross section</title><desc id="desc">Focused beam and assist gas pass through the nozzle toward a metal sheet and kerf.</desc>
   <rect width="720" height="360" rx="24" fill="#f7f9fc"/>
   <path d="M255 48h210l-32 112h-146z" fill="#e8edf3" stroke="#526477" stroke-width="4"/>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
   <title id="title">Laser cleaning scan</title><desc id="desc">A scanning head removes a selected surface layer while extraction captures fumes and particles.</desc>
   <rect width="720" height="360" rx="24" fill="#f7f9fc"/>
   <rect x="70" y="273" width="580" height="48" rx="5" fill="#9aa8b7" stroke="#536476" stroke-width="4"/>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
   <title id="title">Laser head components</title><desc id="desc">Exploded view showing fiber interface, collimation, protective window, focus optics, nozzle, and the workpiece.</desc>
   <rect width="720" height="360" rx="24" fill="#f7f9fc"/>
   <g transform="translate(70 0)">

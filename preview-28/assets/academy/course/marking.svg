@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
   <title id="title">Laser marking optical path</title><desc id="desc">A fiber source feeds a galvanometer scanner and F-theta lens that focuses a moving spot across a marking field.</desc>
   <rect width="720" height="360" rx="24" fill="#f7f9fc"/>
   <rect x="48" y="90" width="146" height="70" rx="16" fill="#e8f0fb" stroke="#236aa7" stroke-width="4"/><text x="121" y="132" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#172638">FIBER SOURCE</text>
