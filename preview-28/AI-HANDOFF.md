@@ -250,3 +250,17 @@ Sweep کامل با CDP روی سرور محلی (preview-27):
 - **SEO:** `node tools/build-preview27-seo.mjs --preview=preview-28` (اسکریپت حالا `cutting-3d.html` را در صورت وجود به KEY_PAGES/llms اضافه می‌کند)؛ sitemap شامل `preview-28/cutting-3d.html` و `academy.html?s=1|2`.
 - **بازگشت:** `git revert <sha>` (فقط افزودنی). حذف کامل صفحه: برداشتن پیوندهای `cutting-3d.html` از `site-extra.js`/nav/footer.
 - **وضعیت:** منتشرشده روی GitHub Pages (preview-28 با `noindex,follow`).
+
+
+---
+
+## Preview 28 — افزودن محتوای کنترلر Raytools XC3000S (۲۰۲۶/۱۲/۲۲)
+
+- **منبع:** `C:\Users\Sharif\Downloads\raytools manuall.pdf` — Raytools XC3000S Commissioning Manual V1.2 (۱۰۱ صفحه). متن استخراج‌شده در `tools/_raytools.json`.
+- **tech.html:** بخش «کنترلر و سیستم حرکت (CNC / EtherCAT)» — داده در `tech-data.js` (`controller`) و رندرر `techControllerHtml` در `site-extra.js`.
+- **atlas.html:** گروه عیب‌یابی «کنترلر CNC و EtherCAT» + گروه واژه‌نامهٔ «کنترلر و حرکت (CNC)» در `site-extra.js`.
+- **academy.html:** جلسهٔ ۳ (`id: "3"`, slug `controller-commissioning`) در `academy-data.js` + ستون «کنترلر و راه‌اندازی»؛ لینک `academy.html?s=3` در sitemap.
+- **brands.html:** بخش «برندهای سازگار با کنترلر XC3000S» (تابع `controllerCompat` در `site-extra.js`، مسیر `brands`)، اسکریپت `tech-data.js` به brands.html اضافه شد.
+- **منتشر نشد:** رمز ابزار کانفیگ، اسکرین‌شات‌های نرم‌افزار، متن کپی‌رایت Raytools.
+- **کش:** `app.js?v=28.2`, `site-extra.js?v=28.2`, `tech-data.js?v=28.2`, `academy-data.js?v=28.2`.
+- **بازگشت:** `git revert <sha>`.

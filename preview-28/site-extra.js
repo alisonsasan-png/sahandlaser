@@ -248,6 +248,21 @@
       ["پیش‌فاکتور", "فهرست قیمت و شرایط پیش از خرید."],
       ["راه‌اندازی", "نصب و آماده‌سازی دستگاه در محل بهره‌برداری."],
     ]],
+    ["کنترلر و حرکت (CNC)", [
+      ["EtherCAT", "شبکهٔ صنعتی بلادرنگ برای اتصال کنترلر به سرووها و بردهای IO؛ در XC3000S روی پورت LAN1."],
+      ["F-axis", "محور اختصاصی فوکوس هد برش؛ حامل درایور فوکوس و تنظیم ارتفاع کانون."],
+      ["Pitch", "فاصلهٔ حرکت محور در یک دور کامل موتور؛ پایهٔ تبدیل دور موتور به میلی‌متر."],
+      ["پالس انکودر (Encoder pulse)", "تعداد پالس ارسالی به سروو برای یک دور موتور؛ در XC3000S پیش‌فرض ۱۰۰۰۰."],
+      ["خطای تعقیب (Following error)", "اختلاف بین موقعیت فرمان‌داده و موقعیت واقعی؛ از حد مجاز که بگذرد آلارم می‌دهد."],
+      ["وضعیت OP", "وضعیت عملیاتی slave در EtherCAT؛ اگر OP نباشد ارتباط کامل برقرار نیست."],
+      ["Homing / مبدأ", "رویهٔ یافتن نقطهٔ صفر محور با سوئیچ یا علامت صفر انکودر."],
+      ["Backlash", "لقی مکانیکی چرخ‌دنده یا گیربکس که با پارامتر جبران لقی تصحیح می‌شود."],
+      ["Dual-drive (Y1)", "دو محور هم‌زمان روی یک دکل (Y اصلی و Y1 برده) برای حرکت همگام و بدون پیچش."],
+      ["PWM", "سیگنال پهنای پالس برای کنترل مدولاسیون سورس یا شیرهای تناسبی."],
+      ["شاتر (Shutter)", "خروجی فرمان باز/بسته شدن مسیر پرتو؛ در XC3000S پیش‌فرض DO9."],
+      ["ارتفاع‌سنج خازنی", "سنسور اندازه‌گیری فاصلهٔ نازل تا ورق برای کنترل ارتفاع (Follow) در برش."],
+      ["گین سروو (Servo gain)", "پارامتر پاسخ سروو؛ با تست دایره و Dry Run تنظیم و ارزیابی می‌شود."],
+    ]],
   ];
 
   // Troubleshooting matrix and controller-alarm bank. Symptoms are the usual
@@ -288,6 +303,13 @@
       ["هشدار فشار گاز یا جریان کم", ["منبع گاز تمام یا فشار کم است", "نشتی در مدار گاز", "گرفتگی نازل", "رگولاتور معیوب"], ["منبع و رگولاتور را کنترل کنید", "اتصالات و شیلنگ‌ها را از نظر نشتی بازرسی کنید", "نازل را بازرسی و در صورت گرفتگی تعویض کنید"]],
       ["هشدار سروو یا فالوو", ["بار مکانیکی زیاد یا گیر", "پارامتر سرعت و شتاب نامناسب", "انکودر یا کابل آسیب‌دیده"], ["محور را از نظر گیر و روانی حرکت بازرسی کنید", "پارامتر سرعت و شتاب را بازبینی کنید", "انکودر و بست کابل را بررسی کنید"]],
       ["از دست رفتن مبدأ یا پرت شدن مسیر", ["ضربه یا لرزش حین کار", "معیوب بودن باتری حفظ مبدأ", "پارامتر مبدأ نامناسب"], ["مبدأ را دوباره تعیین کنید", "باتری یا ماژول حفظ مبدأ را بررسی کنید", "پارامترهای مبدأ را بازبینی کنید"]],
+    ]],
+    ["کنترلر CNC و EtherCAT", "cog", [
+      ["محور F (فوکوس) فرمان نمی‌گیرد یا آلارم درایو می‌دهد", ["در هد BM109 پارامتر درایو PR16 روی ۱ نیست", "در هد BM111 با درایور Yaskawa پارامتر Pn000 روی 0011 نیست", "اتصال یا فعال‌سازی درایور F برقرار نیست"], ["برای BM109 پارامتر PR16 را ۱ کنید و ذخیره کنید", "برای BM111 مقدار Pn000 را 0011 بگذارید", "سیم‌کشی و فعال‌سازی درایور F را بازرسی کنید"]],
+      ["هاست بالا نمی‌آید یا وارد سیستم نمی‌شود", ["برق ۲۲۰ ولت هاست یا مانیتور قطع است", "تغذیهٔ هاست به ۱۲ ولت DC نرسیده است", "سیستم‌عامل یا نرم‌افزار خراب شده است"], ["برق ۲۲۰ ولت و ورودی هاست (DC12V) را اندازه بگیرید", "هاست را ری‌استارت کنید", "در صفحهٔ بوت از گزینهٔ OneKEY برای بازیابی سیستم استفاده کنید"]],
+      ["پیام «slave not connected» یا «not in OP»", ["ترتیب کابل شبکه با زنجیرهٔ واقعی یکی نیست", "کابل یا کانکتور شبکه اتصال کامل ندارد", "یک برد یا درایور در زنجیره پاسخ نمی‌دهد"], ["ترتیب کابل‌ها را با نقشهٔ سیستم کنترل تطبیق دهید", "کابل و کانکتور هر slave را بازرسی و محکم کنید", "در Hardware Info وضعیت OP و ستون‌های P0-Crc/P0-PHY را ببینید"]],
+      ["قطع ارتباط یا ارتعاش در EtherCAT", ["ارت ضعیف یا نویز روی کابل برق", "کابل شبکه/انکودر کنار کابل برق بسته شده", "ولتاژ بالا و پایین جدا نشده‌اند"], ["ارت تابلو را زیر ۱۰ اهم برسانید (برای سروو ارت ستاره‌ای)", "کابل‌های سیگنال را از کابل برق جدا کنید", "LEDهای سرعت و LINK پورت EtherCAT را بررسی کنید"]],
+      ["خروجی یا شیر برقی می‌سوزد / خطای خروجی", ["دیود موازی روی شیر برقی نصب نیست", "دیود برعکس بسته شده است", "تغذیهٔ بارهای پرنویز با کنترلر مشترک است"], ["دیود MIC 6A10 را موازی شیر برقی ببندید (کاتد به +24V، آند به 0V)", "جهت دیود را کنترل کنید؛ اتصال برعکس اتصال کوتاه می‌دهد", "تغذیهٔ سروو و شیر برقی را از کنترلر جدا کنید"]],
     ]],
   ];
 
@@ -332,6 +354,7 @@
     if (/compare\.html$/.test(p)) return "compare";
     if (/atlas\.html$/.test(p)) return "atlas";
     if (/basket\.html$/.test(p)) return "basket";
+    if (/brands\.html$/.test(p)) return "brands";
     if (/index\.html$/.test(p) || p.endsWith("/")) return "index";
     return "other";
   };
@@ -1577,10 +1600,26 @@
     return techTable("توان لولهٔ CO₂ و بازهٔ برش رایج (برآورد عمومی)", c.head, rows) + "<p class=\"gx-note\">" + esc(c.note) + " " + esc(c.source || "") + "</p>";
   }
 
+  function techControllerHtml(c) {
+    if (!c) return "";
+    const sys = c.system || {};
+    const sysBlock = "<div class=\"sel-head\"><h3 dir=\"ltr\">" + esc(sys.name || "") + "</h3><p>" + esc(sys.desc || "") + "</p></div>" + techTable((sys.name || "کنترلر") + " — مشخصات کلی", ["مشخصه", "مقدار"], sys.specs || []);
+    const units = (c.units || []).map((u) => "<div class=\"sel-head\"><h3 dir=\"ltr\">" + esc(u.name) + "</h3><p>" + esc(u.role || "") + "</p></div>" + techTable(u.name + " — مشخصات", ["مشخصه", "مقدار"], u.specs || [])).join("");
+    const compat = c.compat ? techTable("برندها و مدل‌های سازگار با XC3000S", c.compat.head, c.compat.rows) + (c.compat.note ? "<p class=\"gx-note\">" + esc(c.compat.note) + "</p>" : "") : "";
+    const wiring = (c.wiring || []).length ? "<ul class=\"sel-install\">" + c.wiring.map((w) => "<li><span>" + esc(w) + "</span></li>").join("") + "</ul>" : "";
+    const comm = (c.commissioning || []).length ? "<ol class=\"sel-install\">" + c.commissioning.map((w) => "<li><span>" + esc(w) + "</span></li>").join("") + "</ol>" : "";
+    return "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">" + esc(c.en || "CONTROLLER & MOTION") + "</span><h2>" + esc(c.title) + "</h2><p>" + esc(c.lead || "") + "</p></div>" + sysBlock +
+      "<div class=\"sel-head\"><h2>واحدهای سامانهٔ کنترل</h2><p>کنترلر از چند واحد ماژولار ساخته می‌شود: رایانهٔ HMI، موتور EtherCAT و بردهای IO.</p></div>" + units +
+      "<div class=\"sel-head\"><h2>سازگاری و سیم‌کشی</h2><p>سروو، سورس و هدهایی که در مستند XC3000S آمده‌اند و نکات سیم‌کشی سیگنال.</p></div>" + compat + wiring +
+      "<div class=\"sel-head\"><h2>راه‌اندازی و کالیبراسیون</h2><p>ترتیب کار پس از نصب؛ مقادیر دقیق برای هر دستگاه باید با کانفیگ واقعی تنظیم و تأیید شود.</p></div>" + comm +
+      "<p class=\"gx-note\">" + esc(c.note || "") + " منبع: " + esc(c.source || "") + "</p></section>";
+  }
+
   function techIndexHtml(t) {
     const cards = ["cutting", "welding", "marking", "cleaning"].map((id) => { const g = t.guides[id]; if (!g) return ""; return "<a class=\"sel-industry-card\" href=\"tech.html?t=" + id + "\"><span class=\"sel-tag\">" + esc(g.en) + "</span><h3>" + esc(g.name) + "</h3><p>" + esc(g.headline) + "</p><p>" + esc((g.intro || [])[0] || "").slice(0, 150) + "…</p><span class=\"sel-tags\"><span class=\"sel-tag\">اصول و پارامترها</span><span class=\"sel-tag\">عیب‌یابی</span><span class=\"sel-tag\">ایمنی</span></span></a>"; }).join("");
     return "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">PROCESS GUIDES</span><h2>راهنمای علمی هر فرایند</h2><p>برای هر فرایند: اصول کار، پارامترهای کلیدی، رفتار مواد، معایب رایج و علت آن‌ها، اجزای سامانه و نکات ایمنی.</p></div><div class=\"sel-industry-grid\">" + cards + "</div></section>" +
       "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">SYSTEM ANATOMY</span><h2>" + esc(t.overview.title) + "</h2><p>" + esc(t.overview.text) + "</p></div><ul class=\"sel-install\">" + t.overview.chain.map((c) => "<li><span>" + esc(c) + "</span></li>").join("") + "</ul></section>" +
+      (t.controller ? techControllerHtml(t.controller) : "") +
       "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">TECHNOLOGY COMPARISON</span><h2>کدام خانوادهٔ لیزر برای چه کاری؟</h2><p>طول موج، جنس ماده و حساسیت حرارتی، سه معیار اصلی انتخاب فناوری است.</p></div>" + techFamiliesTable(t) + "</section>" +
       "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">CO₂ CUTTING</span><h2>برش غیرفلزات با CO₂</h2><p>برش اکریلیک، چوب، چرم و مقوا با طول موج ۱۰٫۶ میکرومتر انجام می‌شود؛ توان لوله و تعداد پاس، ضخامت عملی را تعیین می‌کند.</p></div>" + techCo2Table(t) + "</section>" +
       "<section class=\"sel-section\"><div class=\"sel-head\"><span class=\"eyebrow\">DECISION MAP</span><h2>از کار به دستگاه</h2><p>مسیر پیشنهادی انتخاب فناوری بر پایهٔ کاری که می‌خواهید انجام دهید.</p></div>" + techTable("راهنمای انتخاب فناوری بر اساس کار", t.choosing.head, t.choosing.rows) + "<div class=\"button-row\"><a class=\"button primary\" href=\"power.html\">پیشنهاد توان بر اساس ورق</a><a class=\"button secondary\" href=\"chooser.html\">راهنمای انتخاب مرحله‌ای</a><a class=\"button secondary\" href=\"atlas.html\">اطلس فنی اجزا</a></div>" + techRefsHtml(t) + "</section>";
@@ -1720,6 +1759,18 @@
   }
 
   // ----------------------------------------------------------------- flow ---
+  function controllerCompat() {
+    const t = techData();
+    const c = t && t.controller;
+    if (!c || !c.compat) return "";
+    return "<section class=\"gx-section gx-compat\" data-gx=\"controller-compat\"><div class=\"shell\">" +
+      heading("CONTROLLER COMPATIBILITY", "برندهای سازگار با کنترلر XC3000S", "سروو، سورس و هدهایی که در مستند راه‌اندازی Raytools XC3000S آمده‌اند. سازگاری مدل دقیق را با پلاک دستگاه و کاتالوگ سازنده تأیید کنید.", "cog") +
+      techTable("سازگاری کنترلر XC3000S", c.compat.head, c.compat.rows) +
+      (c.compat.note ? "<p class=\"gx-note\">" + esc(c.compat.note) + "</p>" : "") +
+      "<div class=\"button-row\"><a class=\"button secondary\" href=\"tech.html\">مرجع کنترلر در مرجع فنی</a><a class=\"button secondary\" href=\"atlas.html\">عیب‌یابی کنترلر</a></div>" +
+      "</div></section>";
+  }
+
   function enhance() {
     const site = document.getElementById("site");
     if (!site || !site.children.length) return;
@@ -1776,6 +1827,9 @@
     } else if (r === "downloads") {
       insert(site, "downloads", downloads());
       insert(site, "standards", standards());
+    } else if (r === "brands") {
+      insert(site, "controller-compat", controllerCompat());
+      faqItems = null;
     } else if (r === "about") {
       insert(site, "standards", standards());
       insert(site, "cases", caseStudies());
@@ -1855,7 +1909,7 @@
       } else {
         faqItems = ((a && a.faq) || []).map((x) => [x.q, x.a]);
         graph.push({ "@type": "CollectionPage", name: "آکادمی آموزش کارگاهی لیزر", url: absolute("academy.html"), isPartOf: { "@id": SITE + "/#website" }, about: { "@id": SITE + "/#org" } });
-        taskMeta("آکادمی آموزش کارگاهی لیزر | جزوهٔ جلسه‌های آموزشی | سهند لیزر", "آکادمی آموزش کارگاهی سهند لیزر: شناخت اجزای دستگاه برش لیزری ورق فلزی، جوش دستی و حکاکی لیزری؛ جدول‌های فنی، نکات ایمنی، واژه‌نامه و پرسش‌های خودآزمایی.");
+        taskMeta("آکادمی آموزش کارگاهی لیزر | جزوهٔ جلسه‌های آموزشی | سهند لیزر", "آکادمی آموزش کارگاهی سهند لیزر: شناخت اجزای دستگاه برش لیزری ورق فلزی، جوش دستی و حکاکی لیزری و کنترلر و راه‌اندازی XC3000S؛ جدول‌های فنی، نکات ایمنی، واژه‌نامه و پرسش‌های خودآزمایی.");
       }
     } else {
       faqItems = null;
