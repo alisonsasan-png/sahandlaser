@@ -394,6 +394,15 @@ a{color:var(--cyan)}
       <li><strong>بازگشت:</strong> <code>git revert &lt;sha&gt;</code>؛ فایلی حذف یا جای‌گزین نشد و جزوهٔ کارگاهی مدرس با نام خودش دست‌نخورده باقی است.</li>
     </ul>
   </section>
+  <section id="booklet-fix-eitaa-2026-12-22">
+    <h2 class="sec">اصلاح نمودارهای SVG، تأیید زنده و ارسال ایتا (۱۴۰۵/۱۰/۰۱)</h2>
+    <ul>
+      <li><strong>اصلاح:</strong> فایل <code>assets/academy/course/system.svg</code> از نظر XML بدشکل بود (یک «&amp;» خام در متن) و در صفحهٔ دوره به‌صورت تصویر شکسته (ارتفاع ۲۷ پیکسل، بدون اندازهٔ ذاتی) نمایش داده می‌شد؛ اصلاح شد و به هر شش نمودار <code>width="720" height="360"</code> افزوده شد. commit: <code>f7397c35</code>.</li>
+      <li><strong>تأیید زنده (متن‌محور، نه فقط HTTP 200):</strong> <code>downloads.html</code> بلوک «ACADEMY» با سه پیوند را رندر می‌کند و ۰ خطای کنسول دارد؛ <code>academy.html?course=complete</code> با ۶ درس رندر می‌شود؛ هر ۶ نمودار با <code>content-type: image/svg+xml</code> و <code>viewBox="0 0 720 360"</code> و <code>parsererror=۰</code> بارگذاری می‌شوند؛ فایل جزوه با اندازهٔ ۱٫۲۴۳٫۰۳۷ بایت سرو می‌شود.</li>
+      <li><strong>ارسال ایتا:</strong> جزوهٔ PDF (۷۶ صفحه، ۱٫۲ مگابایت) همراه با چهار نشانی (پیش‌نمایش، دانلود، دورهٔ پیوسته، گزارش) در گفت‌وگوی «Saved Messages» ایتا ارسال شد (ساعت ۱۷:۰۸).</li>
+      <li><strong>بازگشت:</strong> <code>git revert f7397c35</code>.</li>
+    </ul>
+  </section>
   <div class="foot">سهند لیزر — گزارش پیش‌نمایش ۲۷ · مبنا: preview-19 · تاریخ: ۱۴۰۵/۱۰/۰۱</div>
 </div>
 </body>
