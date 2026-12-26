@@ -331,3 +331,20 @@ Sweep کامل با CDP روی سرور محلی (preview-27):
 - **کش:** `app.js?v=28.3`, `site-extra.js?v=28.3`, `tech-data.js?v=28.3`, `academy-data.js?v=28.3` در همهٔ ۲۹ HTML؛ sitemap/llms بازتولید شد (`academy.html?s=4`).
 - **بازگشت:** `git revert <sha>` (فقط افزودنی؛ هیچ فایلی حذف نشده).
 - **وضعیت:** منتشرشده روی GitHub Pages (preview-28 با `noindex,follow`).
+
+---
+
+## Preview 28 — پیوند جزوه، فصل‌بندی دوره و جدول‌های برش در دوره (۱۴۰۵/۱۰/۰۵)
+
+- **انجام‌شده:**
+  1. **هدر:** `navBooklet()` در `site-extra.js` پیوند «جزوهٔ جامع» → `academy.html?course=complete` را در `#main-nav` همهٔ صفحات اضافه می‌کند (پس از «انیمیشن ۳بعدی»).
+  2. **tech.html و atlas.html:** `bookletCta()` بخش «جزوهٔ جامع آموزش لیزر صنعتی» با دکمهٔ دانلود PDF و پیوند دورهٔ وب را درج می‌کند (`#gx-booklet-cta`).
+  3. **فصل‌به‌فصل:** هر فصل نشانی مستقل دارد: `academy.html?course=complete&ch=<id>` برای شش فصل `foundation, cutting, welding, marking, cleaning, components`. در نمای کامل، فهرست دوره و «پیوند مستقیم این فصل» (`.course-permalink`) به نشانی فصل می‌روند؛ در نمای فصل فقط همان درس + `.course-chapter-nav` (فصل قبل/بعد + فهرست کامل) نمایش داده می‌شود. `headEntries()` canonical فصل را با `&ch=...` می‌سازد (فقط برای id معتبر)؛ مسیر `academy` در `enhance()` عنوان/توضیح/JSON-LD (`LearningResource`) فصل را تنظیم می‌کند. `ch` نامعتبر → نمای کامل.
+  4. **جدول‌های برش در دوره:** ماژول `cutting` در `course-data.js` فیلد `"tableRef": "cuttingParams"` دارد؛ `courseCuttingParamsHtml()` در `site-extra.js` جدول‌های ۳/۶/۱۲/۱۵/۲۰ کیلووات (فولاد کربنی + مستیل + تشخیص از روی لبه) را از `tech-data.js` رندر و به `tech.html#gx-cutting-params` ارجاع می‌دهد. `tech-data.js?v=28.3` به `academy.html` اضافه شد. نسخهٔ `course-data.js` → `20261226.1`.
+  5. **sitemap/llms:** `tools/build-preview27-seo.mjs` حالا `academy.html?course=complete` و شش `&ch=...` را در sitemap و llms.txt/llms-full.txt می‌آورد. sitemap بازتولید شد (۱۸۴ نشانی، lastmod 2026-12-26).
+  6. **کش:** `site-extra.js?v=28.5` در ۲۸ صفحهٔ HTML (manager-report.html صفحهٔ گزارش است و نسخهٔ اسکریپت ندارد).
+- **تست (CDP، سرور محلی):** هدر پیوند جزوه دارد؛ CTA در tech/atlas؛ نمای کامل ۶ درس + ۶ permalink + ۱۱ جدول در درس برش؛ نمای فصل `cutting` فقط ۱ درس + canonical `?course=complete&ch=cutting` + عنوان «برش لیزری ورق فلزی — فصل ۲ از ۶» + ۵ جدول توان؛ نمای فصل `foundation`؛ `ch=nope` → نمای کامل؛ موبایل ۳۹۰px بدون سرریز افقی؛ ۰ خطای کنسول در همهٔ صفحات بررسی‌شده.
+- **commit:** `c4fbd7f2`.
+- **بازگشت:** `git revert c4fbd7f2` (فقط افزودنی؛ هیچ فایلی حذف نشد).
+- **کارهای بعدی پیشنهادی:** (۱) افزودن `ch` به لینک‌های درس‌های دوره از `academy.html` و `tech.html`؛ (۲) افزودن دکمهٔ «نمایش فصل کامل» در ناوبری فصل‌ها؛ (۳) افزودن جدول‌های برش به PDF جزوه در صورت بازتولید؛ (۴) گزینهٔ سرعت پخش (۰٫۵×/۱×/۱٫۵×) و تمام‌صفحه برای `cutting-3d.html`؛ (۵) انیمیشن سه‌بعدی برای جوش/حکاکی/تمیزکاری.
+

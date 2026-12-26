@@ -403,6 +403,19 @@ a{color:var(--cyan)}
       <li><strong>بازگشت:</strong> <code>git revert f7397c35</code>.</li>
     </ul>
   </section>
+  <section>
+    <h2>پیوند جزوه، فصل‌بندی دوره و جدول‌های برش در دوره (۱۴۰۵/۱۰/۰۵)</h2>
+    <ul>
+      <li><strong>پیوند «جزوهٔ جامع» در هدر:</strong> تابع <code>navBooklet()</code> در <code>site-extra.js</code> پیوند <code>academy.html?course=complete</code> را با عنوان «جزوهٔ جامع» پس از «انیمیشن ۳بعدی» در <code>#main-nav</code> همهٔ صفحات اضافه می‌کند.</li>
+      <li><strong>کارت جزوه در <code>tech.html</code> و <code>atlas.html</code>:</strong> تابع <code>bookletCta()</code> بخش «جزوهٔ جامع آموزش لیزر صنعتی» با دکمهٔ دانلود PDF (<code>assets/academy/جزوه-جامع-آموزش-لیزر-صنعتی.pdf</code>) و پیوند دورهٔ پیوستهٔ وب را در انتهای این دو صفحه درج می‌کند.</li>
+      <li><strong>نسخهٔ وب فصل‌به‌فصل دوره:</strong> هر فصل نشانی مستقل دارد: <code>academy.html?course=complete&amp;ch=&lt;id&gt;</code> (شش فصل: foundation, cutting, welding, marking, cleaning, components). در نمای کامل، فهرست دوره و «پیوند مستقیم این فصل» هر درس به نشانی فصل می‌رود؛ در نمای فصل، فقط همان درس با ناوبری فصل قبل/بعد نمایش داده می‌شود. canonical، عنوان صفحه و JSON-LD برای هر فصل اختصاصی است؛ <code>ch</code> نامعتبر به نمای کامل برمی‌گردد.</li>
+      <li><strong>جدول‌های کامل پارامتر برش در درس برش:</strong> ماژول «برش لیزری ورق فلزی» با <code>tableRef: "cuttingParams"</code> جدول‌های ۳/۶/۱۲/۱۵/۲۰ کیلووات (فولاد کربنی و مستیل + جدول تشخیص از روی لبه) را از <code>tech-data.js</code> رندر می‌کند و به <code>tech.html#gx-cutting-params</code> ارجاع می‌دهد. <code>tech-data.js</code> به <code>academy.html</code> اضافه شد.</li>
+      <li><strong>sitemap و llms:</strong> ابزار <code>tools/build-preview27-seo.mjs</code> حالا <code>academy.html?course=complete</code> و شش نشانی فصل را در sitemap و llms.txt/llms-full.txt می‌آورد (۱۸۴ نشانی).</li>
+      <li><strong>تست:</strong> با مرورگر headless (CDP) روی سرور محلی: هدر دارای پیوند جزوه؛ CTA در tech/atlas؛ نمای کامل ۶ درس + ۱۱ جدول در درس برش؛ نمای فصل cutting فقط ۱ درس + canonical <code>?course=complete&amp;ch=cutting</code> + عنوان «برش لیزری ورق فلزی — فصل ۲ از ۶»؛ نمای فصل foundation؛ fallback برای ch نامعتبر؛ موبایل ۳۹۰px بدون سرریز افقی؛ همهٔ صفحات ۰ خطای کنسول.</li>
+      <li><strong>کش:</strong> <code>site-extra.js?v=28.5</code> در ۲۸ صفحهٔ HTML، <code>course-data.js?v=20261226.1</code> در academy.html، افزودن <code>tech-data.js?v=28.3</code> به academy.html.</li>
+      <li><strong>بازگشت:</strong> <code>git revert c4fbd7f2</code>.</li>
+    </ul>
+  </section>
   <div class="foot">سهند لیزر — گزارش پیش‌نمایش ۲۷ · مبنا: preview-19 · تاریخ: ۱۴۰۵/۱۰/۰۱</div>
 </div>
 </body>
