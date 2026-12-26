@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+  <title id="title">Fiber laser cutting cross section</title><desc id="desc">Focused beam and assist gas pass through the nozzle toward a metal sheet and kerf.</desc>
+  <rect width="720" height="360" rx="24" fill="#f7f9fc"/>
+  <path d="M255 48h210l-32 112h-146z" fill="#e8edf3" stroke="#526477" stroke-width="4"/>
+  <path d="M310 160h100l-25 50h-50z" fill="#d9e7f4" stroke="#236aa7" stroke-width="4"/>
+  <path d="M344 210h32l-10 64h-12z" fill="#d54a4f" opacity=".88"/>
+  <path d="M40 278h282l22-16 10 16h12l10-16 22 16h282v42H40z" fill="#9aa8b7" stroke="#536476" stroke-width="4"/>
+  <path d="M338 278l18 42h8l18-42" fill="#f7f9fc" stroke="#c98520" stroke-width="3"/>
+  <path d="M360 54v135" stroke="#c9373e" stroke-width="4" stroke-dasharray="8 8"/>
+  <g stroke="#278494" stroke-width="4" fill="none"><path d="M292 173l49 83"/><path d="M428 173l-49 83"/></g>
+  <g fill="#172638" font-family="Arial,sans-serif" font-size="18" font-weight="700"><text x="360" y="35" text-anchor="middle">CUTTING HEAD</text><text x="106" y="249">METAL SHEET</text><text x="402" y="245">KERF</text><text x="472" y="194">ASSIST GAS</text><text x="374" y="126">FOCUSED BEAM</text></g>
+  <g fill="#d87921"><circle cx="351" cy="253" r="5"/><circle cx="375" cy="260" r="4"/><circle cx="385" cy="248" r="3"/></g>
+</svg>

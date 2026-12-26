@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+  <title id="title">Handheld laser welding</title><desc id="desc">A handheld welding head forms a seam; shielding gas and optional filler wire reach the joint.</desc>
+  <rect width="720" height="360" rx="24" fill="#f7f9fc"/>
+  <path d="M70 270h580v48H70z" fill="#9aa8b7" stroke="#536476" stroke-width="4"/>
+  <path d="M70 270h276l14-10 14 10h276" fill="none" stroke="#c98520" stroke-width="7"/>
+  <g transform="rotate(-24 340 135)"><rect x="245" y="66" width="220" height="72" rx="24" fill="#e8f0fb" stroke="#236aa7" stroke-width="5"/><path d="M440 102h100l22 28h-120z" fill="#c5d1de" stroke="#526477" stroke-width="4"/><path d="M355 138l-14 118" stroke="#c9373e" stroke-width="5" stroke-dasharray="9 7"/></g>
+  <path d="M424 56Q474 102 438 206" fill="none" stroke="#278494" stroke-width="5" stroke-dasharray="8 8"/>
+  <path d="M475 183L392 261" fill="none" stroke="#8f5db7" stroke-width="7"/>
+  <g fill="#172638" font-family="Arial,sans-serif" font-size="18" font-weight="700"><text x="340" y="43" text-anchor="middle">WELDING HEAD</text><text x="480" y="96">SHIELDING GAS</text><text x="482" y="224">OPTIONAL WIRE</text><text x="166" y="245">JOINT / SEAM</text><text x="363" y="337" text-anchor="middle">WORKPIECE</text></g>
+  <circle cx="357" cy="261" r="12" fill="#e78a27"/><circle cx="346" cy="267" r="5" fill="#ffdb90"/>
+</svg>

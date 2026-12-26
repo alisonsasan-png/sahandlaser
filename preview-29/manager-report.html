@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>گزارش پیش‌نمایش ۲۷ — سایت هوشمند انتخاب | سهند لیزر</title>
+<style>
+@font-face{font-family:Vazirmatn;src:url('../preview-19/assets/vazirmatn.woff2') format('woff2');font-display:swap}
+:root{--bg:#0b111c;--panel:#121b2b;--line:#26364d;--ink:#eef4ff;--muted:#9aabc2;--red:#ff4859;--cyan:#62e2e5;--green:#59d6a0;--yellow:#ffcb69}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
+.wrap{width:min(1100px,calc(100% - 32px));margin-inline:auto;padding:34px 0 60px}
+h1{font-size:clamp(22px,4vw,38px);line-height:1.4;margin:8px 0 6px}
+.eyebrow{display:inline-block;font-size:11px;letter-spacing:.12em;color:var(--cyan);direction:ltr}
+.lead{color:#b6c3d7;font-size:14px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,#121d2d,#0d1522);padding:18px}
+.card h2{font-size:15px;margin:0 0 8px}
+.card p,.card li{font-size:12px;color:var(--muted);margin:4px 0}
+.card ul{margin:0;padding-inline-start:18px}
+.tag{display:inline-block;font-size:10px;padding:3px 9px;border-radius:99px;border:1px solid #59d6a044;color:var(--green);background:#59d6a010;margin-inline-start:6px}
+section{margin-top:26px}
+h2.sec{font-size:18px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right}
+th{background:#16202f;color:var(--ink)}
+td{color:var(--muted)}
+code{font-family:Consolas,monospace;font-size:11px;color:#cfe6ff;background:#0a1220;border:1px solid #1d2b3d;border-radius:6px;padding:1px 5px;direction:ltr;display:inline-block}
+a{color:var(--cyan)}
+.foot{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;font-size:11px;color:var(--muted)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="eyebrow">PREVIEW 27 · SMART SELECTION LAYER</span>
+  <h1>گزارش پیش‌نمایش ۲۷ — سایت هوشمند انتخاب</h1>
+  <p class="lead">پیاده‌سازی سه قابلیت درخواستی مدیریت بر پایهٔ پیش‌نمایش ۱۹: مشخص بودن اجزای هر دستگاه، پیشنهاد توان مناسب بر اساس ورق (جنس و ضخامت) و راهکار بر اساس صنعت مشتری. تمام تغییرات فقط در <code>preview-27</code> است و پیش‌نمایش‌های قبلی دست‌نخورده‌اند. <b>دور دوم</b> (ادامهٔ کارهای باقی‌مانده) شامل کارت توان در گام ۴ ویزارد، صفحهٔ فرود صنعتی برای هر ۱۲ صنعت، تکمیل نقشهٔ توان قطعات و داده ساختاریافتهٔ صفحات جدید است.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>۱) پیشنهاد توان بر اساس ورق <span class="tag">پیاده شد</span></h2>
+      <ul>
+        <li>صفحهٔ جدید <code>power.html</code> + ابزار تعاملی در <code>chooser.html</code></li>
+        <li>انتخاب جنس: فولاد کربنی، استنلس استیل، آلومینیوم، مس، برنج</li>
+        <li>ورود ضخامت (میلی‌متر) → توان پیشنهادی + مدل‌های متناسب کاتالوگ</li>
+        <li>دکمهٔ «استعلام با همین مشخصات» با پیش‌پر کردن فرم</li>
+        <li>برچسب «برآورد عمومی – نیازمند تأیید فنی»</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>۲) اجزای هر دستگاه <span class="tag">پیاده شد</span></h2>
+      <ul>
+        <li>بخش «اجزای کلیدی» در صفحهٔ محصول برای ۸ دسته</li>
+        <li>برش ۱۱ جزء، جوش ۸، حکاکی ۷، تمیزکاری ۶، سورس/هد/قطعات/مصرفی ۴ جزء</li>
+        <li>هر جزء: نقش + نکتهٔ انتخاب</li>
+        <li>بخش «توان و ظرفیت برش» + «الزامات نصب» در صفحهٔ محصول</li>
+        <li>نمایش مدل و توان در شناسنامهٔ فنی از نقشهٔ توان</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>۳) راهکار بر اساس صنعت <span class="tag">پیاده شد</span></h2>
+      <ul>
+        <li>صفحهٔ جدید <code>industries.html</code> با ۱۲ صنعت</li>
+        <li>هر صنعت: فرایندها، دستگاه‌های پیشنهادی، مقالهٔ مرتبط</li>
+        <li>لینک در منوی محصولات، فوتر، صفحهٔ اصلی و صفحهٔ کاربردها</li>
+        <li>صفحهٔ جزئیات: <code>industries.html?ind=panel</code></li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="sec">جدول توان و ضخامت (به‌روزشده)</h2>
+    <p class="lead">ستون‌های فولاد، استیل و آلومینیوم از جدول قبلی سایت حفظ شد و ستون‌های <b>مس</b> و <b>برنج</b> بر پایهٔ جدول عمومی Transon Laser (2026) اضافه شد. همهٔ اعداد با قید «برآورد عمومی» ارائه می‌شوند.</p>
+    <table>
+      <thead><tr><th>توان (kW)</th><th>فولاد کربنی</th><th>استیل</th><th>آلومینیوم</th><th>مس</th><th>برنج</th></tr></thead>
+      <tbody>
+        <tr><td>۱</td><td>تا ۶</td><td>تا ۴</td><td>تا ۳</td><td>تا ۲</td><td>تا ۲</td></tr>
+        <tr><td>۱٫۵</td><td>تا ۸</td><td>تا ۵</td><td>تا ۴</td><td>تا ۳</td><td>تا ۳</td></tr>
+        <tr><td>۲</td><td>تا ۱۰</td><td>تا ۶</td><td>تا ۵</td><td>تا ۴</td><td>تا ۴</td></tr>
+        <tr><td>۳</td><td>تا ۱۲</td><td>تا ۸</td><td>تا ۶</td><td>تا ۵</td><td>تا ۶</td></tr>
+        <tr><td>۶</td><td>تا ۲۰</td><td>تا ۱۲</td><td>تا ۱۰</td><td>تا ۸</td><td>تا ۱۰</td></tr>
+        <tr><td>۱۲</td><td>تا ۳۰</td><td>تا ۲۰</td><td>تا ۱۶</td><td>تا ۱۲</td><td>تا ۱۵</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 class="sec">فایل‌های تغییرکرده (فقط در preview-27)</h2>
+    <table>
+      <thead><tr><th>فایل</th><th>تغییر</th></tr></thead>
+      <tbody>
+        <tr><td><code>selection-data.js</code></td><td>جدید — جدول توان، نقشهٔ توان ۴۰ مدل، اجزای ۸ دسته، الزامات نصب، ۱۲ صنعت</td></tr>
+        <tr><td><code>selection.css</code></td><td>جدید — استایل ابزار توان، اجزا، صنایع</td></tr>
+        <tr><td><code>power.html</code> / <code>industries.html</code></td><td>جدید — دو صفحهٔ اصلی</td></tr>
+        <tr><td><code>app.js</code></td><td>مسیرهای power/industries، لینک‌ها در هدر/فوتر/خانه/کاربردها، نمایش مدل و توان در شناسنامه، پشتیبانی POWER_ADVICE در فرم استعلام</td></tr>
+        <tr><td><code>site-extra.js</code></td><td>لایهٔ انتخاب: ابزار توان، صفحهٔ صنایع، اجزای تفصیلی محصول، جدول توان ۶ ستونه و گزینه‌های مس/برنج در ماشین‌حساب</td></tr>
+        <tr><td>همهٔ ۲۲ فایل HTML</td><td>افزودن <code>selection-data.js</code> و <code>selection.css</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 class="sec">تست‌ها (Chrome headless / CDP)</h2>
+    <ul class="card" style="list-style:disc;padding:16px 34px">
+      <li>۲۹ صفحهٔ کلیدی بارگذاری شد: <b>۰ خطای JS</b> و ۰ خطای کنسول</li>
+      <li>ابزار توان: فولاد ۳mm → ۱ کیلووات (۳ مدل)؛ مس ۵mm → ۳ کیلووات (۵ مدل)؛ استیل ۶mm → ۲ کیلووات</li>
+      <li>فرم استعلام: خلاصهٔ جنس/ضخامت/توان/مدل‌ها درست پیش‌پر شد</li>
+      <li>صفحهٔ محصول CT-001: ۱۱ جزء، بخش توان، ۵ الزام نصب، مدل SH3015 و توان ۱٫۵ کیلووات در شناسنامه</li>
+      <li>موبایل ۳۹۰px: بدون سرریز افقی در power / industries / product / chooser</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="sec">بازگشت (Rollback)</h2>
+    <p class="lead">تمام تغییرات در یک کامیت جداگانه در <code>preview-27</code> است. برای بازگشت کامل: <code>git revert &lt;commit&gt;</code>. پیش‌نمایش‌های ۱۹ تا ۲۶ هیچ تغییری نکرده‌اند. فایلی حذف نشده است.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">کارهای پیشنهادی بعدی</h2>
+    <ul class="card" style="list-style:disc;padding:16px 34px">
+      <li>تکمیل نقشهٔ توان برای سورس‌های خاص (CO₂ / UV) در صورت نیاز</li>
+      <li>به‌روزرسانی <code>sitemap.xml</code> و <code>llms.txt</code> برای پیش‌نمایش نهایی (نسخهٔ فعلی هنوز به preview-19 اشاره می‌کند و صفحات پیش‌نمایش <code>noindex</code> هستند)</li>
+      <li>صفحهٔ مرجع فنی برای هر خانوادهٔ دستگاه با محتوای علمی (گام بعدی پیشنهادی)</li>
+      <li>بازبینی اعداد جدول توان با برگهٔ فنی سازندهٔ سورس برای تبدیل «برآورد» به «تعهد فنی»</li>
+    </ul>
+  </section>
+
+
+  <section>
+    <h2 class="sec">دور دوم — تکمیل لایهٔ انتخاب <span class="tag">پیاده شد</span></h2>
+    <div class="grid">
+      <div class="card">
+        <h2>۴) کارت توان در نتیجهٔ ویزارد</h2>
+        <ul>
+          <li>در گام ۴ راهنمای انتخاب، اگر کاربرد «برش» و جنس و ضخامت مشخص باشد، کارت «توان پیشنهادی سورس» نمایش داده می‌شود.</li>
+          <li>مدل‌های متناسب کاتالوگ با لینک به صفحهٔ محصول پیشنهاد می‌شوند.</li>
+          <li>دکمهٔ «استعلام با همین مشخصات» فرم را با جنس/ضخامت/توان/مدل پیش‌پر می‌کند.</li>
+          <li>اگر جنس غیرفلزی یا ضخامت خالی باشد، کارتی نمایش داده نمی‌شود (رفتار قبلی حفظ شده است).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>۵) صفحهٔ فرود صنعتی</h2>
+        <ul>
+          <li>صفحهٔ جدید <code>industry.html?ind=&lt;id&gt;</code> برای هر ۱۲ صنعت با سرصفحهٔ اختصاصی.</li>
+          <li>عنوان، توضیحات متا و canonical اختصاصی هر صنعت.</li>
+          <li>کارت‌های <code>industries.html</code> به این صفحات لینک می‌شوند و آدرس قدیمی <code>industries.html?ind=</code> به همان صفحه canonical می‌شود.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>۶) نقشهٔ توان قطعات</h2>
+        <ul>
+          <li>۳۰ مدل جدید به نقشهٔ توان اضافه شد: ۱۲ سورس، ۷ هد، ۱۱ چیلر (جمعاً ۷۰ مدل).</li>
+          <li>نوع هر عدد مشخص شده است: توان خروجی لیزر، حداکثر توان ورودی هد، ردهٔ سورس پشتیبانی‌شده توسط چیلر.</li>
+          <li>صفحهٔ قطعات اکنون بخش «توان» را با برچسب درست نمایش می‌دهد (نه برچسب عمومی «توان سورس»).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">داده ساختاریافته و سئوی صفحات جدید</h2>
+    <table>
+      <thead><tr><th>مورد</th><th>وضعیت</th></tr></thead>
+      <tbody>
+        <tr><td>FAQ اختصاصی صفحهٔ توان (۶ پرسش)</td><td>نمایش + JSON-LD <code>FAQPage</code></td></tr>
+        <tr><td>FAQ اختصاصی صنایع (۵ پرسش)</td><td>نمایش + JSON-LD <code>FAQPage</code></td></tr>
+        <tr><td>canonical صفحهٔ توان</td><td><code>power.html</code></td></tr>
+        <tr><td>canonical صفحهٔ صنعت</td><td><code>industry.html?ind=…</code></td></tr>
+        <tr><td>JSON-LD صفحهٔ صنعت</td><td><code>WebPage</code> + <code>BreadcrumbList</code></td></tr>
+        <tr><td>JSON-LD فهرست صنایع</td><td><code>CollectionPage</code> + <code>hasPart</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 class="sec">فایل‌های تغییرکرده در دور دوم (فقط preview-27)</h2>
+    <table>
+      <thead><tr><th>فایل</th><th>تغییر</th></tr></thead>
+      <tbody>
+        <tr><td><code>selection-data.js</code></td><td>نسخهٔ ۲۷٫۲ — افزودن ۳۰ مدل سورس/هد/چیلر به نقشهٔ توان با فیلد <code>kind</code></td></tr>
+        <tr><td><code>selection.css</code></td><td>افزودن استایل کارت «توان پیشنهادی» در ویزارد</td></tr>
+        <tr><td><code>industry.html</code></td><td>جدید — پوستهٔ صفحهٔ فرود صنعتی</td></tr>
+        <tr><td><code>app.js</code></td><td>عنصر «کارت توان» در گام ۴ ویزارد، رویداد <code>sahand:wizard-rendered</code>، مسیر و رندر <code>industry</code></td></tr>
+        <tr><td><code>site-extra.js</code></td><td>کارت توان ویزارد، مسیر و متای صفحهٔ صنعت، canonical، دو مجموعهٔ FAQ جدید، برچسب نوع توان قطعات</td></tr>
+        <tr><td>۱۳۱ فایل HTML</td><td>به‌روزرسانی نسخهٔ کش <code>app.js</code> / <code>site-extra.js</code> / <code>selection-data.js</code> / <code>selection.css</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 class="sec">تست‌های دور دوم (Chrome headless / CDP)</h2>
+    <ul class="card" style="list-style:disc;padding:16px 34px">
+      <li>۱۶ صفحهٔ کلیدی: ۰ خطای JS و ۰ خطای کنسول</li>
+      <li>ویزارد برش: فولاد ۵mm → ۱ کیلووات (۳ مدل)؛ استیل ۶mm → ۲ کیلووات؛ پیش‌پر شدن فرم استعلام بررسی شد</li>
+      <li>صفحهٔ محصول سورس/هد/چیلر: بخش توان با برچسب نوع درست + الزامات نصب</li>
+      <li>موبایل ۳۹۰px: بدون سرریز افقی در industry / power / industries / chooser / product</li>
+      <li>canonical: <code>power.html</code> خودارجاع، <code>industries.html?ind=</code> → <code>industry.html?ind=</code>، <code>industry.html?ind=</code> خودارجاع</li>
+    </ul>
+  </section>
+  <section>
+    <h2 class="sec">اصلاح جانبی صفحات تودرتو (products/ و services/)</h2>
+    <ul class="card" style="list-style:disc;padding:16px 34px">
+      <li>۱۰۵ فایل HTML تودرتو (صفحات canonical محصولات) اسکریپت <code>selection-data.js</code> و <code>selection.css</code> را نداشتند؛ بخش‌های «اجزای دستگاه/توان/الزامات نصب» روی آن‌ها نمایش داده نمی‌شد. هر ۱۳۱ فایل HTML پیش‌نمایش ۲۷ اکنون این دو منبع را دارد.</li>
+      <li>مسیر فونت و تصویر برند در این صفحات با <code>&lt;base href="../"&gt;</code> به <code>preview-27/assets/</code> اشاره می‌کرد که وجود ندارد؛ به <code>../preview-19/assets/</code> اصلاح شد و ۴۰۴ آن‌ها برطرف شد.</li>
+      <li>تأیید: <code>products/CT-001.html</code> → ۱۱ کارت جزء + بخش توان + ۵ الزام نصب، بدون خطای کنسول و بدون ۴۰۴.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="sec">دور سوم — مرجع علمی لیزر و فایل‌های کشف‌پذیری (SEO/AI)</h2>
+    <p>هدف این دور: تبدیل پیش‌نمایش ۲۷ به «مرجع علمی دستگاه‌های لیزر» و بازتولید فایل‌های کشف‌پذیری برای همین پیش‌نمایش (نسخهٔ قبلی به <code>preview-19</code> اشاره می‌کرد).</p>
+    <table>
+      <thead><tr><th>قلم</th><th>وضعیت</th></tr></thead>
+      <tbody>
+        <tr><td>صفحهٔ مرجع علمی <code>tech.html</code></td><td>جدید — ۴ خانوادهٔ لیزر (فایبر ۱۰۷۰–۱۰۸۰nm، CO₂ ۱۰٫۶μm، UV ۳۵۵nm، سبز ۵۳۲nm) با مزایا/محدودیت/کاربرد بهینه</td></tr>
+        <tr><td>جدول CO₂</td><td>۷ ردیف (۴۰ تا ۱۵۰ وات) × آکریل/چوب/چرم/مقوا + یادداشت منبع</td></tr>
+        <tr><td>راهنمای فرایند</td><td>۴ راهنما (برش، جوش، حکاکی/مارکینگ، تمیزکاری) — هر کدام پارامترهای کلیدی، مواد، عیب‌های رایج و راه‌حل، زیرسیستم‌ها، ایمنی، ۳ پرسش متداول</td></tr>
+        <tr><td>مراجع فنی</td><td>IEC 60825-1، ISO 11553-1، ISO 11146-1، ISO 12100، ANSI Z136.1، TEYU S&amp;A، Transon Laser، کاتالوگ Raycus و RayTools</td></tr>
+        <tr><td>نقشهٔ انتخاب</td><td>۹ ردیف (کاربرد/ماده/ضخامت → خانوادهٔ پیشنهادی)</td></tr>
+        <tr><td>صفحهٔ هدایت <code>tech.html?t=</code></td><td>۴ صفحهٔ تخصصی (cutting/welding/marking/cleaning) با canonical خودارجاع، ۲ جدول، ۶ مدل مرتبط و JSON-LD</td></tr>
+        <tr><td><code>sitemap.xml</code></td><td>بازتولید شد — ۱۷۱ آدرس با مسیرهای <code>preview-27</code> (شامل <code>tech.html?t=</code> و <code>industry.html?ind=</code>)</td></tr>
+        <tr><td><code>robots.txt</code></td><td>جدید — شامل Sitemap و اجازهٔ خزش مسیرهای پیش‌نمایش</td></tr>
+        <tr><td><code>llms.txt</code> / <code>llms-full.txt</code></td><td>بازتولید شد (۱۷٬۶۷۵ و ۱۰۲٬۳۱۸ کاراکتر) با اشاره به <code>preview-27</code></td></tr>
+        <tr><td>اصلاح نگاشت canonical</td><td><code>industry.html</code> لخت → <code>industries.html</code>؛ <code>industry.html?ind=</code> خودارجاع؛ <code>tech.html</code> و <code>tech.html?t=</code> خودارجاع</td></tr>
+        <tr><td>عنوان صفحهٔ صنعت</td><td><code>h1</code> صفحهٔ صنعت از حالت عمومی به نام صنعت (مثلاً «تابلو برق و اتوماسیون») اصلاح شد</td></tr>
+        <tr><td>مهار جدول در موبایل</td><td><code>min-width:0</code> و قواعد <code>max-width</code> جدول در <code>selection.css</code>؛ جدول‌های عریض داخل <code>.gx-table-wrap</code> اسکرول می‌شوند و عرض بدنه ثابت می‌ماند</td></tr>
+        <tr><td>افزودن <code>tech-data.js</code> به همهٔ صفحات</td><td>هر ۱۳۱ فایل HTML پیش‌نمایش ۲۷ اکنون <code>tech-data.js?v=28.3</code> را بارگذاری می‌کنند</td></tr>
+        <tr><td>منوی ناوبری و فوتر</td><td>پیوند «مرجع علمی لیزر» به نوار ناوبری و فوتر اضافه شد</td></tr>
+      </tbody>
+    </table>
+    <p>ابزار بازتولید سئو: <code>node tools/build-preview27-seo.mjs</code> (پشتیبانی از <code>--preview=</code> و <code>--strip-noindex</code>). خروجی آخرین اجرا: <code>pages: 126 (noindex: 126)</code>، <code>sitemap urls: 171</code>، <code>llms.txt: 17675</code>، <code>llms-full.txt: 102318</code>.</p>
+  </section>
+  <section>
+    <h2 class="sec">تست‌های دور سوم (Chrome headless / CDP، موتور محلی ۸۱۴۲)</h2>
+    <ul class="card" style="list-style:disc;padding:16px 34px">
+      <li><code>tech.html</code>: یک <code>h1</code> «مرجع علمی فناوری لیزر»، ۳ جدول/۱۸ ردیف، ۴ کارت راهنما، ۱۸ آیتم نصب، ۴ FAQ، ۲ JSON-LD، canonical خودارجاع، ۰ خطا</li>
+      <li><code>tech.html?t=cutting|welding|marking|cleaning</code>: <code>h1</code> برابر نام راهنما، ۲ جدول/۱۳ ردیف، ۶ مدل مرتبط، ۳ FAQ، ۲ JSON-LD، canonical خودارجاع، ۰ خطا</li>
+      <li><code>industry.html?ind=panel</code>: <code>h1</code> اصلاح‌شده و canonical خودارجاع؛ <code>industry.html</code> لخت → canonical به <code>industries.html</code></li>
+      <li>موبایل ۳۹۰px: <code>body.scrollWidth === innerWidth === 390</code> در tech/tech?t/industry/industries/power/chooser/products-CT-001؛ بدون سرریز</li>
+      <li>دورهای پیشین: ۴۰ صفحه، ۰ خطای JS/کنسول، ۰ خطای ۴۰۴</li>
+    </ul>
+  </section>
+  <section>
+    <h2 class="sec">دور سوم (تکمیلی) — اعتبارسنجی سراسری و بستن بک‌لاگ</h2>
+    <ul class="card" style="list-style:disc;padding:16px 34px">
+      <li>۹۷ صفحهٔ محصول (<code>products/&lt;code&gt;.html</code>): ۰ خطای JS، ۰ خطای کنسول، ۰ تصویر شکسته.</li>
+      <li>۲۷ صفحهٔ سطح‌بالا: ۰ خطای JS، ۰ خطای کنسول، ۰ تصویر شکسته.</li>
+      <li>۱۰۴ تصویر یکتای محصول در ۸ دستهٔ واقعی (<code>cutting, welding, marking, cleaning, consumables, parts, source, head</code>) — همه با کد ۲۰۰.</li>
+      <li>بررسی موجودی فایل تصویر همهٔ ۹۷ محصول (فیلد <code>image</code> و <code>drawings</code>): ۰ فایل گم‌شده.</li>
+      <li>موبایل زندهٔ ۳۹۰px روی <code>tech.html</code> / <code>tech.html?t=cleaning</code> / <code>industry.html?ind=panel</code> / <code>products.html?cat=cleaning</code>: <code>doc === win === 390</code> بدون سرریز.</li>
+      <li>بررسی زنده پس از انتشار: <code>robots.txt</code>، <code>sitemap.xml</code> (۱۷۱ آدرس، شامل ۴ آدرس <code>tech.html?t=</code> و ۱۲ آدرس <code>industry.html?ind=</code>)، <code>llms.txt</code> و <code>llms-full.txt</code> همه نسخهٔ <code>preview-27</code> را نشان می‌دهند.</li>
+      <li><strong>بک‌لاگ CO₂/UV:</strong> در کاتالوگ فعلی هیچ دستگاه CO₂ وجود ندارد و تنها دستگاه UV (<code>ML-004</code>) از قبل ردیف توان دارد؛ بنابراین بند افزودن ردیف CO₂/UV به <code>powerMap</code> منتفی است. اگر بعداً دستگاه CO₂ یا سبز اضافه شد، ردیف توان با فیلد <code>kind</code> افزوده شود.</li>
+      <li><strong>باقی‌ماندهٔ واقعی:</strong> فقط ارتقای برچسب «برآورد عمومی» به «مطابق برگهٔ فنی» برای مدل‌های تأییدشدهٔ Raycus (نیازمند تأیید کاربر) و اعتبارسنجی بصری انسانی روی موبایل واقعی.</li>
+    </ul>
+  </section>
+  <section>
+    <h2 class="sec">پشتیبان کامل روی دسکتاپ (۲۰۲۶/۱۲/۱۹)</h2>
+    <ul class="card" style="list-style:disc;padding:16px 34px">
+      <li>پوشهٔ <code>C:\Users\Sharif\Desktop\Sahand-20261219-a474f76</code> ساخته شد.</li>
+      <li><code>site-a474f76.zip</code> — ۵٬۱۴۴ فایل (همهٔ مخزن به جز <code>.git</code> و <code>node_modules</code>)، حدود ۴۶۷ مگابایت، نام‌گذاری مسیرها با جداکنندهٔ استاندارد <code>/</code> برای سازگاری بین‌سیستمی.</li>
+      <li><code>SHA256.txt</code> — هش هر فایل + هش خود زیپ (۵٬۱۴۵ خط، UTF-8 بدون BOM).</li>
+      <li><code>RESTORE.md</code> (راهنمای بازگشت از گیت و از زیپ)، <code>TOMORROW.md</code> (برنامهٔ کار بعدی)، <code>manifest.json</code> (فهرست فنی و نتیجهٔ اعتبارسنجی).</li>
+      <li>پشتیبان قبلی <code>Sahand-20261216-49ea45c</code> و پوشهٔ <code>archive/</code> آن دست‌نخورده باقی مانده‌اند؛ هیچ فایلی حذف نشد.</li>
+      <li>بازگشت: <code>git revert a474f76</code> یا <code>git revert 6316610</code>؛ یا بازیابی فایل‌به‌فایل از زیپ طبق <code>RESTORE.md</code>.</li>
+    </ul>
+  </section>
+  <section>
+    <h2 class="sec">سنجش عینی تصاویر محصول (پردازش پیکسلی)</h2>
+    <p>روش: با کتابخانهٔ <code>sharp</code>، هر ۱۱۷ تصویر مجموعهٔ استاندارد <code>preview-19/assets/repaired/uniform-scale-20261216</code> از نظر پس‌زمینه، اندازهٔ محصول و حضور نشان در گوشهٔ بالا-چپ پردازش شد.</p>
+    <table>
+      <thead><tr><th>سنجه</th><th>نتیجه</th></tr></thead>
+      <tbody>
+        <tr><td>پس‌زمینهٔ سفید (چهار گوشه ≥ ۲۴۸)</td><td>۱۱۷ از ۱۱۷ تصویر — رنگ گوشه‌ها دقیقاً <code>255,255,255</code></td></tr>
+        <tr><td>اندازهٔ محصول در کادر (کشیدگی بزرگ‌ترین ضلع)</td><td>میانگین ۸۸٬۸٪ · کمینه ۸۱٬۵٪ · بیشینه ۹۲٬۷٪ — همه یکدست</td></tr>
+        <tr><td>تصویر با محصول کوچک‌تر از ۵۵٪</td><td>صفر</td></tr>
+        <tr><td>ابعاد فایل‌ها</td><td>همه ۱۲۰۰×۱۲۰۰ (غیرکارت) و کارت‌ها همان مجموعه</td></tr>
+        <tr><td>نشان در گوشهٔ بالا-چپ</td><td>۱۰۰ تصویر غیرکارت دارای نشان در همان گوشه؛ ۱۷ تصویر کارت عمداً بدون نشان (برش مخصوص کارت)</td></tr>
+        <tr><td>پوشش نگاشت تصویر</td><td>۹۷ محصول ↔ ۹۷ رکورد در <code>imageOverrides</code> · ۲۰ رکورد در <code>productCardImageOverrides</code> · ۱۱۷ فایل بدون فایل بی‌استفاده</td></tr>
+      </tbody>
+    </table>
+    <p>نتیجه: شرط «پس‌زمینهٔ سفید، یک‌اندازه، محصول درشت، نشان بالا-چپ» به‌صورت عددی برقرار است و صفحه‌های محصول نیز همه به همین مجموعه اشاره می‌کنند.</p>
+  </section>
+  <section>
+    <h2 class="sec">بررسی ارم قدیمی/جدید در تصاویر و رابط کاربری (سنجش ماشینی)</h2>
+    <p>پرسش باقی‌مانده این بود که آیا تصویری با ارم قدیمی یا ارم بزرگ در سایت مانده است. این مورد با تطبیق الگو سنجیده شد:</p>
+    <ul class="card" style="list-style:disc;padding:16px 34px">
+      <li>ارم قدیمی: <code>preview-19/assets/logo.png</code> (۱۹۴۱×۵۴۴) · ارم جدید: <code>preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg</code> (۴۳۷×۱۵۳). فاصلهٔ پایهٔ دو ارم (MAD روی تصویر خاکستری ۴۰×۴۰) ۱۵۵٬۷ است؛ یعنی دو ارم کاملاً قابل تفکیک‌اند.</li>
+      <li>۱۱۷ تصویر مجموعهٔ استاندارد: در همه، نوار بالای تصویر (نشان) به ارم جدید نزدیک‌تر است تا ارم قدیمی. میانگین اختلاف: <code>dNew ≈ ۲۷</code> در برابر <code>dOld ≈ ۱۴۳</code>.</li>
+      <li>۱۰۱ تصویر با نوار نشان تمیز (ارم جدا از محصول): ۱۰۱ از ۱۰۱ → ارم جدید، صفر مورد ارم قدیمی.</li>
+      <li>اندازهٔ ارم: عرض میانه ۱۵٬۸٪ و فاصلهٔ چپ میانه ۳٬۴٪ عرض تصویر → کوچک و در بالا-چپ، نه بزرگ.</li>
+      <li>رابط کاربری: هیچ‌کدام از ۱۸ صفحهٔ کلیدی پس از اجرای JS تصویر ارم قدیمی، فاوآیکون قدیمی یا <code>og:image</code> قدیمی ندارند. shim موجود در <code>app.js</code> هر <code>assets/logo.png</code> باقی‌مانده را در زمان اجرا به ارم رسمی تبدیل می‌کند.</li>
+    </ul>
+    <p>نتیجه: شرط «هیچ ارم قدیمی و هیچ ارم بزرگی نمانده باشد» با سنجهٔ عددی و بررسی زمان اجرا برقرار است.</p>
+  </section>
+  <section>
+    <h2 class="sec">سرعت بارگذاری زنده و یک نکتهٔ باقی‌مانده</h2>
+    <table>
+      <thead><tr><th>صفحه (زندهٔ GitHub Pages)</th><th>DOMContentLoaded</th><th>load</th><th>فایل JS</th></tr></thead>
+      <tbody>
+        <tr><td><code>index.html</code></td><td>۵۶ms</td><td>۱۴۰ms</td><td>۷</td></tr>
+        <tr><td><code>products.html?cat=cutting</code></td><td>۴۱ms</td><td>۷۹ms</td><td>۷</td></tr>
+        <tr><td><code>tech.html</code></td><td>۳۱ms</td><td>۵۱ms</td><td>۷</td></tr>
+        <tr><td><code>products/CT-001.html</code></td><td>۲۵ms</td><td>۳۶ms</td><td>۷</td></tr>
+        <tr><td><code>atlas.html</code></td><td>۳۳ms</td><td>۴۲ms</td><td>۷</td></tr>
+        <tr><td><code>products.html</code></td><td>۲۴۶ms</td><td>۳۱۸ms</td><td>۷</td></tr>
+      </tbody>
+    </table>
+    <p>هفت فایل JS در هر صفحه بارگذاری می‌شود: <code>data.js</code>، <code>config.js</code>، <code>languages.js</code>، <code>app.js</code>، <code>site-extra.js</code>، <code>selection-data.js</code> و <code>tech-data.js</code>.</p>
+    <p><strong>بهینه‌سازی انجام‌شده:</strong> <code>tech-data.js</code> (۴۵ کیلوبایت) پیش‌تر در همهٔ ۱۳۲ صفحه بارگذاری می‌شد، در حالی که تنها مسیر <code>tech</code> از <code>window.SAHAND_TECH</code> استفاده می‌کند. اکنون این فایل فقط در <code>tech.html</code> بارگذاری می‌شود؛ بقیهٔ ۱۳۱ صفحه ۶ فایل JS دارند (به‌جای ۷) و یک هشدار محافظ در <code>site-extra.js</code> گذاشته شد تا اگر صفحه‌ای فراموش شد، در کنسول دیده شود. نسخهٔ کش <code>site-extra.js</code> به <code>v=27.3</code> رسید. تست رگرسیون: ۱۳۲ صفحه، ۰ خطا، ۰ سرریز.</p>
+    <p><strong>نکتهٔ باقی‌مانده (تصمیم کاربر):</strong> برای ۲۰ کد، نسخهٔ «کارت» بدون ارم استفاده می‌شود (مثل <code>CT-013-card.jpg</code>) در حالی که بقیهٔ همان جدول تصویر با ارم کوچک دارند؛ نتیجه این است که در یک ردیف، بعضی کارت‌ها ارم دارند و بعضی نه. اگر بخواهید همه یکدست شوند، باید تصمیم بگیرید که کارت‌ها «با ارم کوچک» باشند یا «بدون ارم».</p>
+  </section>
+  <section>
+    <h2 class="sec">آکادمی آموزش کارگاهی — جزوهٔ جلسه‌های ۱ و ۲ (۲۰۲۶/۱۲/۲۰)</h2>
+    <p>دو جلسهٔ آموزشی کارگاهی استاد (<code>Laser-Training.pdf</code> و <code>Laser-Training-Session-2.pdf</code>) استخراج، دسته‌بندی و به‌صورت یک بخش ساختاریافته در پیش‌نمایش ۲۷ اضافه شد: صفحهٔ <code>academy.html</code> (فهرست) و دو صفحهٔ جلسه با پارامتر <code>?s=1</code> و <code>?s=2</code>.</p>
+    <table>
+      <thead><tr><th>بخش</th><th>محتوا</th><th>مقصد</th></tr></thead>
+      <tbody>
+        <tr><td>چهار ستون دوره</td><td>شناخت دستگاه و اجزا · طبقه‌بندی و انتخاب · فرایندها (برش، جوش، حکاکی) · ایمنی و مرز کار اپراتور</td><td><code>academy.html</code></td></tr>
+        <tr><td>جلسهٔ ۱ — برش لیزری ورق فلزی</td><td>۸ سرفصل: میز کاری، سورس، چیلر، کنترلر، هد برش، سروو/درایو/محورها، دکل و انتقال حرکت، محور Z — با ۳ جدول فنی، ۶ نکتهٔ تکمیلی، ۵ نکتهٔ ایمنی، ۶ پرسش کارآموز</td><td><code>academy.html?s=1</code></td></tr>
+        <tr><td>جلسهٔ ۲ — جوش و حکاکی لیزری</td><td>۴ سرفصل: جوش دستی، حکاکی/اسکن هد/لنز، برد کنترل JCZ، مرور اجزای مشترک — با ۱ جدول فنی، ۶ نکتهٔ تکمیلی، ۴ نکتهٔ ایمنی، ۶ پرسش کارآموز</td><td><code>academy.html?s=2</code></td></tr>
+        <tr><td>واژه‌نامه و مسیر ادامه</td><td>۱۰ واژهٔ فنی + ۴ سرفصل جلسه‌های بعدی (پارامترها، عیب‌یابی، سرویس، ایمنی پیشرفته)</td><td><code>academy.html</code></td></tr>
+      </tbody>
+    </table>
+    <p><strong>فایل‌های جدید:</strong> <code>academy.html</code> (پوستهٔ صفحه، <code>noindex,follow</code> مثل بقیهٔ پیش‌نمایش ۲۷) و <code>academy-data.js</code> (<code>window.SAHAND_ACADEMY</code> — دادهٔ کامل جلسه‌ها، جدا از منطق رندر).</p>
+    <p><strong>فایل‌های تغییرکرده:</strong> <code>site-extra.js</code> (مسیر <code>academy</code>، canonical با <code>?s=</code>، رندررهای فهرست/جلسه، شاخهٔ <code>enhance</code> با <code>CollectionPage</code>/<code>TechArticle</code>/<code>FAQPage</code>، پیوند «آکادمی آموزش» در ناوبری و فوتر)، <code>app.js</code> (رندرر صفحهٔ <code>academy</code>)، <code>selection.css</code> (قواعد <code>.ac-*</code>)، همهٔ HTMLهای پیش‌نمایش ۲۷ (نسخهٔ کش: <code>site-extra.js?v=28.3</code>، <code>app.js?v=28.3</code>، <code>selection.css?v=3</code>)، <code>tools/build-preview27-seo.mjs</code> (خواندن <code>academy-data.js</code>، افزودن <code>academy.html</code> و <code>?s=1</code>/<code>?s=2</code> به sitemap و llms/llms-full)، و خروجی‌های <code>sitemap.xml</code>، <code>llms.txt</code>، <code>llms-full.txt</code>.</p>
+    <p><strong>QA محلی (Chrome headless، سرور 8142):</strong> <code>academy.html</code> → ۴ ستون، ۲ کارت جلسه، ۱۰ ردیف واژه‌نامه، ۵ پرسش متداول، ۰ خطای JS/کنسول؛ <code>?s=1</code> → ۸ سرفصل، ۳ جدول، ۶ نکته، ۵ ایمنی، ۶ پرسش، canonical با <code>?s=1</code>؛ <code>?s=2</code> → ۴ سرفصل، ۱ جدول، ۶ نکته، ۶ پرسش، canonical با <code>?s=2</code>؛ موبایل ۳۹۰px بدون سرریز (<code>docW = winW = 390</code>)؛ رگرسیون ۶ صفحهٔ دیگر (index، tech، products?cat=cleaning، atlas، power، products/CT-001) با ۰ خطا و پیوند آکادمی در ناوبری همه.</p>
+    <p><strong>قید محتوایی:</strong> نام‌های تجاری و کدهای شنیداری کلاس (FSCUT، BLT، WSX، BM، JCZ، SUP23، A&amp;S، Hanli، Yaskawa، Delta، Raycus) در متن با قید «نیازمند تأیید روی پلاک/کاتالوگ» آمده‌اند؛ عددی خارج از جزوهٔ کلاس ساخته نشده است.</p>
+    <p><strong>بازگشت:</strong> <code>git revert &lt;sha&gt;</code> برای commit همین دور؛ هیچ فایل قبلی حذف نشده است.</p>
+  </section>
+  <section id="academy-propagation-2026-12-20">
+    <h2 class="sec">انتشار آکادمی در پیش‌نمایش‌های ۲۱ تا ۲۶ (۲۰۲۶/۱۲/۲۰)</h2>
+    <p>محتوای آکادمی (همان <code>academy-data.js</code>) به شش پیش‌نمایش دیگر با معماری مشترک preview-19 منتقل شد: <code>preview-21</code>، <code>preview-22</code>، <code>preview-23</code>، <code>preview-24</code>، <code>preview-25</code>، <code>preview-26</code>. در هر پیش‌نمایش: <code>academy.html</code> (بر پایهٔ <code>index.html</code> همان پیش‌نمایش، با تم و انیمیشن خودش)، <code>academy-data.js</code>، <code>academy.css</code>؛ وصلهٔ <code>site-extra.js</code> (مسیر <code>academy</code>، canonical <code>?s=</code>، رندررها، پیوند ناوبری/فوتر) و <code>app.js</code> (رندرر <code>academy</code>)؛ به‌روزرسانی نسخهٔ کش (<code>site-extra.js?v=21-25</code>، <code>app.js?...-academy</code>)، <code>sitemap.xml</code>، <code>llms.txt</code>، <code>llms-full.txt</code> و گزارش هر پیش‌نمایش.</p>
+    <ul>
+      <li>آدرس‌ها: <code>/preview-21/academy.html</code> … <code>/preview-26/academy.html</code> (هر کدام با <code>?s=1</code> و <code>?s=2</code>).</li>
+      <li>QA محلی و زنده: فهرست ۴ ستون/۲ جلسه/۵ FAQ، <code>?s=1</code> ۸ سرفصل/۳ جدول/۶ پرسش، <code>?s=2</code> ۴ سرفصل/۱ جدول/۶ پرسش؛ ۰ خطای JS/کنسول؛ موبایل بدون سرریز؛ صفحهٔ اصلی/محصول سالم.</li>
+      <li>بازگشت: <code>git revert 65201850</code>. هیچ فایلی حذف نشده است.</li>
+    </ul>
+  </section>
+  <section id="cutting-3d-2026-12-20">
+    <h2 class="sec">انیمیشن سه‌بعدی آموزشی فرایند برش لیزری (۲۰۲۶/۱۲/۲۰)</h2>
+    <p>بر پایهٔ جزوهٔ جلسهٔ ۱ آکادمی (<code>Laser-Training.pdf</code>؛ اجزای دستگاه برش فایبر)، یک انیمیشن سه‌بعدی تعاملی با Three.js (r152، فایل محلی <code>assets/vendor/three.min.js</code>) در <code>preview-28/cutting-3d.html</code> ساخته شد.</p>
+    <ul>
+      <li><strong>فایل‌های جدید:</strong> <code>cutting-3d.html</code>، <code>cutting-3d.css</code>، <code>cutting-3d.js</code>، <code>assets/vendor/three.min.js</code> (کپی از preview-26).</li>
+      <li><strong>۱۱ مرحله:</strong> نمای کلی · میز کاری و ورق · سورس · مسیر فیبر تا هد · هد/نازل/گاز کمکی · چیلر و مدار خنک‌کاری · کنترلر و محورها · دکل/پینیون و رک · محور Z و حسگر ارتفاع · برش (پرتو، گاز، جرقه، شیار برش) · جمع‌بندی دو مسیر انرژی و حرکت.</li>
+      <li><strong>کنترل‌ها:</strong> پخش/توقف، قبلی/بعدی، نقاط ۱۱ مرحله، نوار پیشرفت، بازنشانی نما، چرخش با کشیدن ماوس و زوم با اسکرول، کلیدهای <kbd>Space</kbd>، <kbd>←</kbd> و <kbd>→</kbd>؛ احترام به <code>prefers-reduced-motion</code>.</li>
+      <li><strong>توضیح روی صفحه:</strong> برای هر مرحله عنوان، متن توضیح، فهرست نکات و برچسب‌های شناور روی قطعات (میز، دکل، هد، سورس، چیلر، کنترلر، فیبر، نازل، گاز، موتور Y، پینیون، رک، محور Z، حسگر، پرتو، جرقه).</li>
+      <li><strong>اتصال:</strong> رندرر <code>cutting-3d</code> در <code>app.js</code>، پیوند ناوبری «انیمیشن ۳بعدی» و پیوند فوتر در <code>site-extra.js</code>، دکمهٔ «تماشای انیمیشن سه‌بعدی برش» در جلسهٔ ۱ آکادمی و دکمهٔ آن در فهرست آکادمی.</li>
+      <li><strong>SEO:</strong> بازتولید <code>sitemap.xml</code>/<code>robots.txt</code>/<code>llms.txt</code>/<code>llms-full.txt</code> برای preview-28 با افزودن <code>cutting-3d.html</code> به صفحات کلیدی؛ توکن‌های کش <code>app.js?v=28.3</code> و <code>site-extra.js?v=28.3</code> در همهٔ ۲۹ صفحهٔ HTML.</li>
+      <li><strong>QA:</strong> ۰ خطای JS/کنسول؛ ۱۱ نقطه؛ کلیک بعدی/قبلی/نقاط؛ پخش/توقف؛ کلیدها؛ کشیدن و زوم؛ مرحلهٔ برش (پرتو/جرقه/شیار)؛ موبایل ۳۹۰px بدون سرریز؛ صفحه‌های آکادمی/اصلی/محصول سالم.</li>
+      <li><strong>بازگشت:</strong> <code>git revert &lt;sha&gt;</code> (فقط افزودنی؛ هیچ فایلی حذف نشده).</li>
+    </ul>
+  </section>
+  <section id="raytools-xc3000s-2026-12-22">
+    <h2 class="sec">افزودن محتوای کنترلر Raytools XC3000S از مستند رسمی (۲۰۲۶/۱۲/۲۲)</h2>
+    <p>راهنمای راه‌اندازی Raytools XC3000S (V1.2، ۲۰۲۳، ۱۰۱ صفحه) استخراج و خلاصه شد و بخش‌های مفید آن در چهار جای سایت قرار گرفت:</p>
+    <ul>
+      <li><strong>tech.html:</strong> بخش «کنترلر و سیستم حرکت (CNC / EtherCAT)» — مشخصات XC3000S، پنج واحد (EPC-2000، EPC-1020، EDS3000، EDS2010، EDS2000)، جدول سازگاری سروو/سورس/هد، نکات سیم‌کشی و مراحل راه‌اندازی (داده در <code>tech-data.js</code>، رندرر <code>techControllerHtml</code> در <code>site-extra.js</code>).</li>
+      <li><strong>atlas.html:</strong> گروه عیب‌یابی «کنترلر CNC و EtherCAT» (۵ مورد: F-axis/PR16/Pn000، بالا نیامدن هاست، slave not in OP، نویز EtherCAT، دیود شیر برقی) و گروه واژه‌نامهٔ «کنترلر و حرکت (CNC)» (۱۳ اصطلاح).</li>
+      <li><strong>academy.html:</strong> جلسهٔ ۳ «کنترلر، راه‌اندازی و عیب‌یابی XC3000S» با ۶ سرفصل، ۴ جدول، ۳ نکتهٔ استاد، ۵ نکتهٔ ایمنی و ۶ پرسش؛ ستون جدید «کنترلر و راه‌اندازی» در فهرست محورها.</li>
+      <li><strong>brands.html:</strong> بخش «برندهای سازگار با کنترلر XC3000S» (سروو، سورس، هد، ارتفاع‌سنج)؛ اسکریپت <code>tech-data.js</code> به این صفحه اضافه شد.</li>
+      <li><strong>منتشر نشد:</strong> رمز ابزار کانفیگ، اسکرین‌شات‌های داخلی نرم‌افزار و متن کپی‌رایت Raytools (فقط ارجاع به مستند).</li>
+      <li><strong>کش:</strong> توکن‌ها به <code>app.js?v=28.3</code>، <code>site-extra.js?v=28.3</code>، <code>tech-data.js?v=28.3</code>، <code>academy-data.js?v=28.3</code> به‌روز شد؛ sitemap/llms بازتولید شد (<code>academy.html?s=3</code> اضافه).</li>
+      <li><strong>QA:</strong> ۰ خطای JS/کنسول؛ دسکتاپ و موبایل ۳۹۰px بدون سرریز؛ tech/atlas/academy?s=3/brands سالم.</li>
+      <li><strong>بازگشت:</strong> <code>git revert &lt;sha&gt;</code>.</li>
+    </ul>
+  </section>
+  <section id="sahand-manual-2026-12-22">
+    <h2 class="sec">افزودن محتوای دفترچهٔ راهنمای دستگاه برش لیزر فایبر سهند (۲۰۲۶/۱۲/۲۲)</h2>
+    <p>دفترچهٔ رسمی «راهنمای استفاده از دستگاه برش لیزر فایبر» شرکت فن‌آوران لیزر سهند (۲۹ صفحه، ۵ فصل) استخراج و خلاصه شد و بخش‌های مفید آن در سه جای سایت قرار گرفت:</p>
+    <ul>
+      <li><strong>tech.html:</strong> بخش «جدول پارامتر برش دستگاه‌های سهند (۳ تا ۲۰ کیلووات)» — جدول‌های کمینهٔ تنظیمات برای فولاد کربنی و مستیل در توان‌های ۳، ۶، ۱۲، ۱۵ و ۲۰ کیلووات (۱۰ جدول)، جدول «تشخیص تنظیمات از روی لبهٔ برش» و یادداشت منبع (داده در <code>tech-data.js</code> با کلید <code>cuttingParams</code>، رندرر <code>techCuttingParamsHtml</code> در <code>site-extra.js</code>)؛ دکمهٔ میان‌بر «جدول پارامتر برش ۳ تا ۲۰ کیلووات» در راهنمای فرایند برش (<code>tech.html?t=cutting</code>).</li>
+      <li><strong>atlas.html:</strong> گروه عیب‌یابی «کنترلر ارتفاع BCS100 و خطاهای دستگاه برش» (۶ مورد: Network Timeout/IP 10.1.1.8، Capacitance Diminished، Capacitance Become 0، خطاهای Limit، Chiller Alarm، خطای موتور/سورس) و گروه واژه‌نامهٔ «نرم‌افزار برش و راه‌اندازی (CYPCUT / BCS100)» (۱۵ اصطلاح).</li>
+      <li><strong>academy.html:</strong> جلسهٔ ۴ «راه‌اندازی عملی، نگهداری و عیب‌یابی دستگاه برش» با ۶ سرفصل (روشن‌کردن و ترتیب چیلر→سروو→لیزر→فن، CYPCUT و ورود DXF، کالیبراسیون ارتفاع/گاز و Dry run، پارامترهای برش و جدول ۳ تا ۲۰ کیلووات، نگهداری روزانه/هفتگی و تعویض شیشهٔ محافظ و سنتر، عیب‌یابی BCS100)، ۴ جدول، ۴ نکته، ۷ نکتهٔ ایمنی و ۶ پرسش؛ ستون جدید «راه‌اندازی، نگهداری و عیب‌یابی» و به‌روزرسانی ستون‌های فرایند/ایمنی/کنترلر؛ ۱۴ اصطلاح جدید در واژه‌نامهٔ آکادمی.</li>
+      <li><strong>منتشر نشد:</strong> نشانی و شماره‌های تلفن قدیمی دفترچهٔ چاپی (با اطلاعات تماس فعلی سایت مغایر است؛ اطلاعات تماس سایت تغییر نکرد) و تصاویر اسکرین‌شات داخلی نرم‌افزار.</li>
+      <li><strong>کش:</strong> توکن‌ها به <code>app.js?v=28.3</code>، <code>site-extra.js?v=28.3</code>، <code>tech-data.js?v=28.3</code>، <code>academy-data.js?v=28.3</code> در همهٔ ۲۹ صفحهٔ HTML به‌روز شد؛ sitemap/llms بازتولید شد (<code>academy.html?s=4</code> اضافه).</li>
+      <li><strong>QA:</strong> ۰ خطای JS/کنسول؛ دسکتاپ و موبایل ۳۹۰px بدون سرریز؛ tech/atlas/academy/academy?s=4/brands/tech?t=cutting سالم؛ جدول‌ها و شمارش سرفصل‌ها بررسی شد.</li>
+      <li><strong>بازگشت:</strong> <code>git revert &lt;sha&gt;</code> (فقط افزودنی؛ هیچ فایلی حذف نشده).</li>
+    </ul>
+  </section>
+  <section id="booklet-2026-12-22">
+    <h2 class="sec">جزوهٔ جامع آموزش لیزر و انتشار آن در سایت (۱۴۰۵/۱۰/۰۱)</h2>
+    <p>از پانزده فایل PDF آموزشی و فنی موجود (جزوهٔ کارگاهی مدرس در دو جلسه، راهنمای جامع آموزش دستگاه‌های لیزر، دفترچهٔ رسمی دستگاه برش سهند، راهنمای کنترلر Raytools XC3000S، جزوهٔ مارکینگ AKM، تمیزکاری BLC، هد BM111/BRM، جوش HW980 و BW210، سورس JPT و Raycus) یک جزوهٔ پیوستهٔ فارسی نوشته و در سایت قابل دریافت شد.</p>
+    <ul>
+      <li><strong>جزوهٔ جامع:</strong> <code>assets/academy/جزوه-جامع-آموزش-لیزر-صنعتی.pdf</code> — ۷۶ صفحه، ۸ فصل: مبانی و ایمنی، برش، جوش، حکاکی/مارکینگ، تمیزکاری، سورس و قطعات، راه‌اندازی/نگهداری، جمع‌بندی و منابع. هر فصل: تصویر آموزشی، مثال کاربردی، جدول فنی، نکتهٔ ایمنی و پرسش‌وپاسخ با پاسخ.</li>
+      <li><strong>ساختار جزوه:</strong> جلد، «دربارهٔ جزوه» و نقشهٔ راه، فهرست، هشت فصل، واژه‌نامهٔ فنی، برگهٔ تمرین کارآموز، فهرست منابع و ۷ مورد «نیازمند بررسی فنی».</li>
+      <li><strong>پانویس واژه‌ها:</strong> هر چند صفحه یک کادر واژه‌نامه با تعریف کوتاه اصطلاح‌ها (طول موج، چگالی توان، فوکنس، عمق فوکوس، گاز کمکی، ...).</li>
+      <li><strong>سایت — downloads.html:</strong> بلوک «ACADEMY» با دانلود مستقیم جزوهٔ جامع (۷۶ صفحه)، جزوهٔ کارگاهی مدرس و پیوند مسیر آموزشی کامل.</li>
+      <li><strong>سایت — academy.html?course=complete:</strong> صفحهٔ دورهٔ پیوسته (<code>course-data.js</code>) با شش نمودار SVG (سیستم، برش، جوش، حکاکی، تمیزکاری، قطعات)، نقشهٔ درس‌ها، منابع و شناسهٔ هر درس، و دکمهٔ دانلود جزوهٔ جامع.</li>
+      <li><strong>کش:</strong> توکن <code>site-extra.js?v=28.3</code> به <code>?v=28.4</code> در همهٔ ۲۹ صفحهٔ HTML به‌روز شد؛ sitemap/robots/llms بازتولید شد.</li>
+      <li><strong>QA جزوه:</strong> ۷۶ صفحه، ۰ صفحهٔ مشکل‌دار (نه خالی و نه سرریز کنار پانویس)، میانگین پُرشدگی ۸٫۸٪؛ هیچ نویسه‌ای بیرون از پوشش فونت Vazirmatn در PDF نیست (نشانه‌های لامبدا/پی/زیرنویس/بالانویس به معادل خوانا تبدیل شد).</li>
+      <li><strong>دادهٔ مبنای جزوه:</strong> ۱۰ سند مرجع فارسی، ۹ گروه واژه‌نامه، ۸ گروه سیستم/قطعه، ۷ گروه عیب‌یابی، جدول CO₂، جدول پارامتر برش ۳ تا ۲۰ کیلووات و ۲۴ پرسش خودآزمایی با پاسخ.</li>
+      <li><strong>منتشر نشد:</strong> نشانی و تلفن‌های قدیمی دفترچهٔ چاپی (مغایر با اطلاعات تماس فعلی سایت)، متن و تصویر دارای حق نشر سازندگان ثالث (فقط ارجاع)، و اعداد به‌عنوان «کمینهٔ تنظیمات/برآورد عمومی» نه دستور قطعی یک مدل.</li>
+      <li><strong>بازگشت:</strong> <code>git revert &lt;sha&gt;</code>؛ فایلی حذف یا جای‌گزین نشد و جزوهٔ کارگاهی مدرس با نام خودش دست‌نخورده باقی است.</li>
+    </ul>
+  </section>
+  <section id="booklet-fix-eitaa-2026-12-22">
+    <h2 class="sec">اصلاح نمودارهای SVG، تأیید زنده و ارسال ایتا (۱۴۰۵/۱۰/۰۱)</h2>
+    <ul>
+      <li><strong>اصلاح:</strong> فایل <code>assets/academy/course/system.svg</code> از نظر XML بدشکل بود (یک «&amp;» خام در متن) و در صفحهٔ دوره به‌صورت تصویر شکسته (ارتفاع ۲۷ پیکسل، بدون اندازهٔ ذاتی) نمایش داده می‌شد؛ اصلاح شد و به هر شش نمودار <code>width="720" height="360"</code> افزوده شد. commit: <code>f7397c35</code>.</li>
+      <li><strong>تأیید زنده (متن‌محور، نه فقط HTTP 200):</strong> <code>downloads.html</code> بلوک «ACADEMY» با سه پیوند را رندر می‌کند و ۰ خطای کنسول دارد؛ <code>academy.html?course=complete</code> با ۶ درس رندر می‌شود؛ هر ۶ نمودار با <code>content-type: image/svg+xml</code> و <code>viewBox="0 0 720 360"</code> و <code>parsererror=۰</code> بارگذاری می‌شوند؛ فایل جزوه با اندازهٔ ۱٫۲۴۳٫۰۳۷ بایت سرو می‌شود.</li>
+      <li><strong>ارسال ایتا:</strong> جزوهٔ PDF (۷۶ صفحه، ۱٫۲ مگابایت) همراه با چهار نشانی (پیش‌نمایش، دانلود، دورهٔ پیوسته، گزارش) در گفت‌وگوی «Saved Messages» ایتا ارسال شد (ساعت ۱۷:۰۸).</li>
+      <li><strong>بازگشت:</strong> <code>git revert f7397c35</code>.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>پیوند جزوه، فصل‌بندی دوره و جدول‌های برش در دوره (۱۴۰۵/۱۰/۰۵)</h2>
+    <ul>
+      <li><strong>پیوند «جزوهٔ جامع» در هدر:</strong> تابع <code>navBooklet()</code> در <code>site-extra.js</code> پیوند <code>academy.html?course=complete</code> را با عنوان «جزوهٔ جامع» پس از «انیمیشن ۳بعدی» در <code>#main-nav</code> همهٔ صفحات اضافه می‌کند.</li>
+      <li><strong>کارت جزوه در <code>tech.html</code> و <code>atlas.html</code>:</strong> تابع <code>bookletCta()</code> بخش «جزوهٔ جامع آموزش لیزر صنعتی» با دکمهٔ دانلود PDF (<code>assets/academy/جزوه-جامع-آموزش-لیزر-صنعتی.pdf</code>) و پیوند دورهٔ پیوستهٔ وب را در انتهای این دو صفحه درج می‌کند.</li>
+      <li><strong>نسخهٔ وب فصل‌به‌فصل دوره:</strong> هر فصل نشانی مستقل دارد: <code>academy.html?course=complete&amp;ch=&lt;id&gt;</code> (شش فصل: foundation, cutting, welding, marking, cleaning, components). در نمای کامل، فهرست دوره و «پیوند مستقیم این فصل» هر درس به نشانی فصل می‌رود؛ در نمای فصل، فقط همان درس با ناوبری فصل قبل/بعد نمایش داده می‌شود. canonical، عنوان صفحه و JSON-LD برای هر فصل اختصاصی است؛ <code>ch</code> نامعتبر به نمای کامل برمی‌گردد.</li>
+      <li><strong>جدول‌های کامل پارامتر برش در درس برش:</strong> ماژول «برش لیزری ورق فلزی» با <code>tableRef: "cuttingParams"</code> جدول‌های ۳/۶/۱۲/۱۵/۲۰ کیلووات (فولاد کربنی و مستیل + جدول تشخیص از روی لبه) را از <code>tech-data.js</code> رندر می‌کند و به <code>tech.html#gx-cutting-params</code> ارجاع می‌دهد. <code>tech-data.js</code> به <code>academy.html</code> اضافه شد.</li>
+      <li><strong>sitemap و llms:</strong> ابزار <code>tools/build-preview27-seo.mjs</code> حالا <code>academy.html?course=complete</code> و شش نشانی فصل را در sitemap و llms.txt/llms-full.txt می‌آورد (۱۸۴ نشانی).</li>
+      <li><strong>تست:</strong> با مرورگر headless (CDP) روی سرور محلی: هدر دارای پیوند جزوه؛ CTA در tech/atlas؛ نمای کامل ۶ درس + ۱۱ جدول در درس برش؛ نمای فصل cutting فقط ۱ درس + canonical <code>?course=complete&amp;ch=cutting</code> + عنوان «برش لیزری ورق فلزی — فصل ۲ از ۶»؛ نمای فصل foundation؛ fallback برای ch نامعتبر؛ موبایل ۳۹۰px بدون سرریز افقی؛ همهٔ صفحات ۰ خطای کنسول.</li>
+      <li><strong>کش:</strong> <code>site-extra.js?v=28.5</code> در ۲۸ صفحهٔ HTML، <code>course-data.js?v=20261226.1</code> در academy.html، افزودن <code>tech-data.js?v=28.3</code> به academy.html.</li>
+      <li><strong>بازگشت:</strong> <code>git revert c4fbd7f2</code>.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>صفحهٔ محصول مهندسی V14 برای همهٔ محصولات — پیش‌نمایش ۲۹ (۱۴۰۵/۱۰/۰۵)</h2>
+    <ul>
+      <li><strong>مبنا:</strong> کپی کامل از <code>preview-28</code>؛ <code>preview-19</code> تا <code>preview-28</code> دست‌نخورده‌اند.</li>
+      <li><strong>منبع طراحی:</strong> چت اشتراکی مدیریت (<code>chatgpt.com/share/6b26257b-…</code>) که ساختار نسخهٔ V14 را برای دستگاه <code>DZ3015S</code> تعریف کرده بود. فایل HTML اصلی V9–V14 روی دیسک نبود؛ ساختار از متن چت بازسازی و سپس برای همهٔ ۸ خانوادهٔ محصول تعمیم داده شد.</li>
+      <li><strong>یازده بخش ثابت هر صفحهٔ محصول:</strong> ۱) هیرو (تصویر + نشان مدل روی نوار قرمز + چهار مشخصهٔ کلیدی + CTA) ۲) معرفی محصول ۳) شناسنامهٔ فنی با چهار محور (مشتریان هدف، شاسی، پل، زیرساخت و ایمنی) ۴) اجزای دستگاه و مزایا ۵) سرعت و توان برش (جدول‌ها) ۶) کاربردهای صنعتی ۷) راهنمای انتخاب پیش از خرید ۸) ابعاد و الزامات نصب ۹) خدمات و پشتیبانی ۱۰) پرسش‌های متداول ۱۱) استعلام خرید.</li>
+      <li><strong>فایل‌های جدید:</strong> <code>product-v14.css</code> (طراحی اسکوپ‌شدهٔ <code>.pv14</code>، رنگ سرمهٔ <code>#0b1727</code>/نوار قرمز <code>#c8232c</code>/CTA زرد <code>#f5c518</code>، واکنش‌گرا ۱۰۰۰/۶۸۰px) و <code>product-v14.js</code> (رندرر همهٔ ۸ دسته: cutting, welding, marking, cleaning, source, head, parts, consumables با محتوای اختصاصی هر دسته از <code>data.js</code> + <code>selection-data.js</code> + <code>tech-data.js</code>).</li>
+      <li><strong>دامنهٔ پوشش:</strong> ۹۷ محصول (۹۷ فایل <code>products/*.html</code> + <code>product.html?code=…</code>) همگی با تزریق <code>product-v14.css</code>، <code>tech-data.js</code> و <code>product-v14.js</code>.</li>
+      <li><strong>تغییرات وابستهٔ دیگر (فقط preview-29):</code> <code>site-extra.js</code> وقتی <code>#pv14-root</code> موجود باشد بلوک‌های اضافی و FAQ قدیمی را رد می‌کند؛ <code>app.js</code> به <code>v=28.3</code> رسید؛ <code>site-extra.js?v=29.1</code> در ۱۳۳ فایل HTML؛ <code>sitemap.xml</code>/<code>robots.txt</code>/<code>llms.txt</code>/<code>llms-full.txt</code> بازتولید شد (۱۸۴ نشانی، lastmod ۲۰۲۶-۱۲-۲۶).</li>
+      <li><strong>قواعد محتوایی:</strong> اعداد توان/ضخامت با برچسب «کمینهٔ تنظیمات / برآورد عمومی — نیازمند تأیید فنی»؛ صفحات پیش‌نمایش با <code>noindex,follow</code>.</li>
+      <li><strong>تست (CDP، سرور محلی ۱۲۸۰×۹۰۰):</strong> همهٔ ۹۷ کد محصول از <code>product.html?code=…</code> → <code>#pv14-root</code> با ۱۲ بخش، عنوان و مشخصات کلیدی درست، ۰ میزبان <code>[data-gx-host]</code> و ۰ خطای کنسول. آزمون سریع ۱۲ فایل دوقلوی <code>products/*.html</code> سبز؛ ۳ مورد ابتداییِ ناموفق (<code>CH-S&amp;A-…</code>) صرفاً خطای escape در نشانی آزمون بود و با <code>encodeURIComponent</code> (همان روش لینک‌سازی سایت) درست تأیید شد. چهار viewport (۱۴۴۰/۱۰۲۴/۷۶۸/۳۹۰) بدون سرریز افقی. ۱۹ صفحهٔ کلیدی سایت (index, products, academy, tech, atlas, downloads, power, chooser, basket, contact, gallery, articles, about, brands, films, compare, industries, showroom, cutting-3d) ۰ خطای JS.</li>
+      <li><strong>نمونهٔ جدول:</strong> CT-001 دوازده جدول (شامل جدول‌های پارامتر برش ۳/۶/۱۲/۱۵/۲۰ کیلووات) و ۱۱ جزء؛ سایر دسته‌ها ۴ تا ۸ جزء و ۶ پرسش متداول.</li>
+      <li><strong>بازگشت:</strong> افزودنی محض؛ <code>git revert &lt;sha&gt;</code>. پیش‌نمایش‌های ۱۹ تا ۲۸ دست‌نخورده و هیچ فایلی حذف نشده است.</li>
+    </ul>
+  </section>
+  <div class="foot">سهند لیزر — گزارش پیش‌نمایش ۲۹ · مبنا: preview-19 · تاریخ: ۱۴۰۵/۱۰/۰۵</div>
+</div>
+</body>
+</html>
