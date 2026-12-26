@@ -42,6 +42,7 @@ const DATA = evalWindow(join(DIR, "data.js"), "window.SAHAND_DATA");
 const SELECTION = evalWindow(join(DIR, "selection-data.js"), "window.SAHAND_SELECTION");
 const TECH = evalWindow(join(DIR, "tech-data.js"), "window.SAHAND_TECH");
 const ACADEMY = evalWindow(join(DIR, "academy-data.js"), "window.SAHAND_ACADEMY");
+const COURSE = readdirSync(DIR).includes("course-data.js") ? evalWindow(join(DIR, "course-data.js"), "window.SAHAND_COURSE") : null;
 
 const CATS = {
   cutting: "برش لیزر فایبر",
@@ -84,6 +85,10 @@ for (const a of DATA.articles || []) urls.push({ loc: BASE + "article.html?id=" 
 for (const ind of SELECTION.industries || []) urls.push({ loc: BASE + "industry.html?ind=" + ind.id, lastmod: TODAY });
 for (const g of Object.keys(TECH.guides || {})) urls.push({ loc: BASE + "tech.html?t=" + g, lastmod: TODAY });
 for (const s of ACADEMY.sessions || []) urls.push({ loc: BASE + "academy.html?s=" + s.id, lastmod: TODAY });
+if (COURSE) {
+  urls.push({ loc: BASE + "academy.html?course=complete", lastmod: TODAY });
+  for (const m of COURSE.modules || []) urls.push({ loc: BASE + "academy.html?course=complete&ch=" + m.id, lastmod: TODAY });
+}
 
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -154,6 +159,7 @@ const llms = [
   "## آکادمی آموزش کارگاهی / Workshop academy",
   "- فهرست جلسه‌ها: " + BASE + "academy.html",
   (ACADEMY.sessions || []).map((s) => "- " + s.no + " — " + s.title + ": " + BASE + "academy.html?s=" + s.id + " — " + (s.topics || []).map((t) => t.title).join("؛ ")).join("\n"),
+  ...(COURSE ? ["- دورهٔ پیوستهٔ وب (جزوهٔ جامع): " + BASE + "academy.html?course=complete", ...(COURSE.modules || []).map((m, i) => "  - فصل " + (i + 1) + " — " + m.title + ": " + BASE + "academy.html?course=complete&ch=" + m.id)] : []),
   "",
   "## صنایع / Industries",
   (SELECTION.industries || []).map((i) => "- " + i.name + ": " + BASE + "industry.html?ind=" + i.id + " — " + i.lead).join("\n"),
@@ -232,6 +238,12 @@ for (const gid of Object.keys(TECH.guides)) {
 }
 full.push("");
 full.push("## آکادمی آموزش کارگاهی (شرح کامل) / Workshop academy");
+if (COURSE) {
+  full.push("");
+  full.push("### دورهٔ پیوستهٔ وب — " + (COURSE.title || ""));
+  full.push("پیوند: " + BASE + "academy.html?course=complete");
+  for (const m of COURSE.modules || []) full.push("- " + m.title + ": " + BASE + "academy.html?course=complete&ch=" + m.id);
+}
 for (const s of ACADEMY.sessions || []) {
   full.push("");
   full.push("### " + s.no + " — " + s.title + " (" + s.level + "، " + s.duration + ")");

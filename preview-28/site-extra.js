@@ -1057,6 +1057,17 @@
     else nav.appendChild(link);
   }
 
+  function navBooklet() {
+    const nav = document.getElementById("main-nav");
+    if (!nav || nav.querySelector('a[href="academy.html?course=complete"]')) return;
+    const link = document.createElement("a");
+    link.href = "academy.html?course=complete";
+    link.textContent = "جزوهٔ جامع";
+    const ac = nav.querySelector('a[href="cutting-3d.html"]') || nav.querySelector('a[href="academy.html"]');
+    if (ac) ac.insertAdjacentElement("afterend", link);
+    else nav.appendChild(link);
+  }
+
   function stickyBar() {
     if (document.getElementById("gx-sticky")) return;
     const bar = document.createElement("div");
@@ -1173,7 +1184,12 @@
       const val = (new URLSearchParams(location.search).get(CANON_QUERY[key]) || "").trim();
       if (/^[A-Za-z0-9_-]+$/.test(val)) canonicalQuery = "?" + CANON_QUERY[key] + "=" + val;
     }
-    if (/^academy\.html$/i.test(path) && new URLSearchParams(location.search).get("course") === "complete") canonicalQuery = "?course=complete";
+    if (/^academy\.html$/i.test(path) && new URLSearchParams(location.search).get("course") === "complete") {
+      const ch = (new URLSearchParams(location.search).get("ch") || "").trim();
+      const course = window.SAHAND_COURSE;
+      const validCh = ch && course && (course.modules || []).some((m) => m.id === ch);
+      canonicalQuery = "?course=complete" + (validCh ? "&ch=" + ch : "");
+    }
     const url = absolute(canonicalPath) + canonicalQuery;
     const desc = document.head.querySelector('meta[name="description"]')?.getAttribute("content") || "";
     const title = document.title;
@@ -1712,15 +1728,58 @@
     const questions = "<section class=\"course-questions\"><h3>پرسش و پاسخ</h3>" + (m.questions || []).map((item, i) => "<details class=\"course-qa\"><summary>" + faNum(i + 1) + ". " + esc(item.q) + "</summary><p>" + esc(item.a) + "</p></details>").join("") + "</section>";
     const glossary = "<aside class=\"course-glossary\"><h3>واژه‌های این بخش</h3><dl>" + (m.glossary || []).map((item) => "<div><dt>" + esc(item.term) + "</dt><dd>" + esc(item.definition) + "</dd></div>").join("") + "</dl></aside>";
     const sourceChips = "<p class=\"course-citations\"><strong>منابع این درس:</strong> " + sources.map((source) => "<a href=\"#source-" + esc(source.id) + "\">" + esc(source.id.toUpperCase()) + "</a>").join(" · ") + "</p>";
-    return "<section class=\"sel-section course-module\" id=\"course-" + esc(m.id) + "\"><header class=\"course-module-head\"><span class=\"eyebrow\">LESSON " + faNum(index + 1) + " · " + esc(m.level) + "</span><h2>" + esc(m.title) + "</h2><p>" + esc(m.summary) + "</p></header><figure class=\"course-figure\"><img src=\"" + esc(m.image) + "\" alt=\"" + esc(m.alt) + "\" loading=\"lazy\" decoding=\"async\"><figcaption>نمودار آموزشی: " + esc(m.alt) + "</figcaption></figure><div class=\"course-sections\">" + sections + "</div>" + example + "<div class=\"course-practice-grid\">" + steps + safety + "</div>" + questions + glossary + sourceChips + "</section>";
+    const extraTables = (m.tableRef === "cuttingParams") ? courseCuttingParamsHtml() : "";
+    return "<section class=\"sel-section course-module\" id=\"course-" + esc(m.id) + "\"><header class=\"course-module-head\"><span class=\"eyebrow\">LESSON " + faNum(index + 1) + " · " + esc(m.level) + "</span><h2>" + esc(m.title) + "</h2><p>" + esc(m.summary) + "</p><a class=\"course-permalink\" href=\"academy.html?course=complete&ch=" + encodeURIComponent(m.id) + "\">پیوند مستقیم این فصل</a></header><figure class=\"course-figure\"><img src=\"" + esc(m.image) + "\" alt=\"" + esc(m.alt) + "\" loading=\"lazy\" decoding=\"async\"><figcaption>نمودار آموزشی: " + esc(m.alt) + "</figcaption></figure><div class=\"course-sections\">" + sections + "</div>" + extraTables + example + "<div class=\"course-practice-grid\">" + steps + safety + "</div>" + questions + glossary + sourceChips + "</section>";
+  }
+
+  function courseSourcesHtml(course) {
+    return "<section class=\"sel-section course-sources\" id=\"course-sources\"><div class=\"sel-head\"><span class=\"eyebrow\">SOURCE NOTES</span><h2>منابع و محدودهٔ استناد</h2><p>ارجاع هر درس به شناسهٔ منبع در این فهرست برمی‌گردد. منابع مدل‌محور برای مدل‌های دیگر قابل تعمیم نیستند.</p></div><ol>" + (course.sources || []).map((source) => "<li id=\"source-" + esc(source.id) + "\"><b>" + esc(source.id.toUpperCase()) + " · " + esc(source.title) + "</b><span>" + esc(source.publisher) + " — " + esc(source.locator) + "</span>" + (source.url ? "<a href=\"" + esc(source.url) + "\" target=\"_blank\" rel=\"noopener noreferrer\">بازکردن منبع/سایت سازنده</a>" : "<small>فایل آموزشی ارائه‌شده برای این پروژه</small>") + "</li>").join("") + "</ol></section>";
+  }
+
+  function courseCuttingParamsHtml() {
+    const t = techData();
+    const c = t && t.cuttingParams;
+    if (!c || !c.powers || !c.powers.length) return "";
+    const faD = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+    const blocks = c.powers.map((p) => {
+      const kw = faD(p.kw) + " کیلووات";
+      return "<div class=\"sel-head\"><h3>" + esc(kw) + "</h3></div>" +
+        techTable(kw + " — فولاد کربنی (آهن)", c.columns, p.carbon || []) +
+        techTable(kw + " — مستیل (استیل)", c.columns, p.stainless || []);
+    }).join("");
+    const edge = c.edge ? techTable(c.edge.caption, c.edge.head, c.edge.rows) : "";
+    return "<section class=\"course-tables\" id=\"course-cutting-params\"><div class=\"sel-head\"><span class=\"eyebrow\">" + esc(c.en || "CUTTING PARAMETERS") + "</span><h3>" + esc(c.title) + "</h3><p>" + esc(c.lead || "") + "</p></div>" +
+      (c.note ? "<p class=\"gx-note\">" + esc(c.note) + "</p>" : "") +
+      blocks + edge +
+      "<p class=\"gx-note\">همین جدول‌ها در <a href=\"tech.html#gx-cutting-params\">مرجع فنی لیزر — بخش پارامترهای برش</a> نیز آمده است." + (c.source ? " منبع: " + esc(c.source) : "") + "</p></section>";
+  }
+
+  function courseChapterNav(course, index) {
+    const modules = course.modules || [];
+    const prev = index > 0 ? modules[index - 1] : null;
+    const next = index < modules.length - 1 ? modules[index + 1] : null;
+    return "<nav class=\"button-row course-chapter-nav\" aria-label=\"ناوبری فصل‌های دوره\">" +
+      "<a class=\"button secondary\" href=\"academy.html?course=complete\">فهرست کامل دوره</a>" +
+      (prev ? "<a class=\"button secondary\" href=\"academy.html?course=complete&ch=" + encodeURIComponent(prev.id) + "\">فصل قبل: " + esc(prev.title) + "</a>" : "") +
+      (next ? "<a class=\"button primary\" href=\"academy.html?course=complete&ch=" + encodeURIComponent(next.id) + "\">فصل بعد: " + esc(next.title) + "</a>" : "") +
+      "</nav>";
   }
 
   function completeCourseHtml(course) {
     if (!course) return "";
-    const toc = "<nav class=\"course-toc\" aria-label=\"فهرست درس‌های دوره\"><h2>نقشهٔ راه دوره</h2><ol>" + (course.modules || []).map((module, index) => "<li><a href=\"#course-" + esc(module.id) + "\"><span>" + faNum(index + 1) + "</span>" + esc(module.title) + "</a></li>").join("") + "</ol></nav>";
-    const sources = "<section class=\"sel-section course-sources\" id=\"course-sources\"><div class=\"sel-head\"><span class=\"eyebrow\">SOURCE NOTES</span><h2>منابع و محدودهٔ استناد</h2><p>ارجاع هر درس به شناسهٔ منبع در این فهرست برمی‌گردد. منابع مدل‌محور برای مدل‌های دیگر قابل تعمیم نیستند.</p></div><ol>" + (course.sources || []).map((source) => "<li id=\"source-" + esc(source.id) + "\"><b>" + esc(source.id.toUpperCase()) + " · " + esc(source.title) + "</b><span>" + esc(source.publisher) + " — " + esc(source.locator) + "</span>" + (source.url ? "<a href=\"" + esc(source.url) + "\" target=\"_blank\" rel=\"noopener noreferrer\">بازکردن منبع/سایت سازنده</a>" : "<small>فایل آموزشی ارائه‌شده برای این پروژه</small>") + "</li>").join("") + "</ol></section>";
+    const modules = course.modules || [];
+    const ch = (new URLSearchParams(location.search).get("ch") || "").trim();
+    const chIndex = ch ? modules.findIndex((m) => m.id === ch) : -1;
+    const toc = "<nav class=\"course-toc\" aria-label=\"فهرست درس‌های دوره\"><h2>نقشهٔ راه دوره</h2><ol>" + modules.map((module, index) => "<li><a href=\"academy.html?course=complete&ch=" + encodeURIComponent(module.id) + "\"><span>" + faNum(index + 1) + "</span>" + esc(module.title) + "</a></li>").join("") + "</ol></nav>";
+    const sources = courseSourcesHtml(course);
     const intro = "<section class=\"sel-section course-intro\"><div class=\"sel-head\"><span class=\"eyebrow\">COMPLETE LASER COURSE</span><h2>از شناخت تا تصمیم فنی</h2><p>" + esc(course.lead) + "</p></div><p class=\"course-notice\" role=\"note\">" + esc(course.notice) + "</p><div class=\"button-row\"><a class=\"button primary\" href=\"assets/academy/جزوه-جامع-آموزش-لیزر-صنعتی.pdf\" download>دریافت جزوهٔ جامع (PDF)</a><a class=\"button secondary\" href=\"assets/academy/راهنمای-آموزش-لیزر-صنعتی.pdf\" download>جزوهٔ کارگاهی مدرس</a><a class=\"button secondary\" href=\"academy.html\">بازگشت به آکادمی</a><a class=\"button secondary\" href=\"tech.html\">مرجع فنی لیزر</a></div></section>";
-    return intro + toc + (course.modules || []).map((module, index) => courseModuleHtml(module, index, course)).join("") + sources + "<section class=\"sel-section course-next\"><div class=\"sel-head\"><span class=\"eyebrow\">CONTINUE LEARNING</span><h2>تمرین پایانی</h2><p>برای هر نمونه، مدل دستگاه و قطعات، ماده، نتیجهٔ هدف، تنظیم تأییدشده و نتیجهٔ آزمون را در برگهٔ فرایند ثبت کنید. هیچ مقدار مدل‌محوری را از یک دستگاه به دستگاه دیگر منتقل نکنید.</p></div><div class=\"button-row\"><a class=\"button primary\" href=\"academy.html?s=1\">تمرین برش</a><a class=\"button secondary\" href=\"academy.html?s=3\">راه‌اندازی کنترلر</a><a class=\"button secondary\" href=\"atlas.html\">واژه‌نامه و اطلس قطعات</a></div></section>";
+    const nextSection = "<section class=\"sel-section course-next\"><div class=\"sel-head\"><span class=\"eyebrow\">CONTINUE LEARNING</span><h2>تمرین پایانی</h2><p>برای هر نمونه، مدل دستگاه و قطعات، ماده، نتیجهٔ هدف، تنظیم تأییدشده و نتیجهٔ آزمون را در برگهٔ فرایند ثبت کنید. هیچ مقدار مدل‌محوری را از یک دستگاه به دستگاه دیگر منتقل نکنید.</p></div><div class=\"button-row\"><a class=\"button primary\" href=\"academy.html?s=1\">تمرین برش</a><a class=\"button secondary\" href=\"academy.html?s=3\">راه‌اندازی کنترلر</a><a class=\"button secondary\" href=\"atlas.html\">واژه‌نامه و اطلس قطعات</a></div></section>";
+    if (chIndex >= 0) {
+      const module = modules[chIndex];
+      const chapterHead = "<section class=\"sel-section course-intro\"><div class=\"sel-head\"><span class=\"eyebrow\">CHAPTER " + faNum(chIndex + 1) + " / " + faNum(modules.length) + "</span><h2>" + esc(module.title) + "</h2><p>" + esc(module.summary) + "</p></div>" + courseChapterNav(course, chIndex) + "</section>";
+      return chapterHead + courseModuleHtml(module, chIndex, course) + courseChapterNav(course, chIndex) + sources + nextSection;
+    }
+    return intro + toc + modules.map((module, index) => courseModuleHtml(module, index, course)).join("") + sources + nextSection;
   }
 
   function academyPillarCards(a) {
@@ -1843,6 +1902,10 @@
       "</div></section>";
   }
 
+  function bookletCta() {
+    return "<section class=\"sel-section\" id=\"gx-booklet-cta\"><div class=\"sel-head\"><span class=\"eyebrow\">COMPREHENSIVE BOOKLET</span><h2>جزوهٔ جامع آموزش لیزر صنعتی</h2><p>جزوهٔ ۷۶ صفحه‌ای از مبانی و ایمنی تا برش، جوش، حکاکی، تمیزکاری، سورس و قطعات، راه‌اندازی و نگهداری؛ همراه با تصویر، مثال، جدول و پرسش‌وپاسخ.</p></div><div class=\"button-row\"><a class=\"button primary\" href=\"assets/academy/جزوه-جامع-آموزش-لیزر-صنعتی.pdf\" download>دریافت جزوهٔ جامع (PDF)</a><a class=\"button secondary\" href=\"academy.html?course=complete\">مطالعهٔ دورهٔ پیوستهٔ وب</a><a class=\"button secondary\" href=\"academy.html\">آکادمی آموزش</a></div></section>";
+  }
+
   function enhance() {
     const site = document.getElementById("site");
     if (!site || !site.children.length) return;
@@ -1919,6 +1982,7 @@
       insert(site, "glossary", glossary());
       faqItems = GENERAL_FAQ.slice(0, 4);
       graph.push(techArticleGraph());
+      insert(site, "booklet", bookletCta());
     } else if (r === "power") {
       const proot = site.querySelector("#sel-power-root");
       if (proot) { proot.innerHTML = powerToolHtml(); renderPowerTool(proot); }
@@ -1945,6 +2009,7 @@
         graph.push({ "@type": "CollectionPage", name: "مرجع علمی فناوری لیزر", url: absolute("tech.html"), isPartOf: { "@id": SITE + "/#website" }, about: { "@id": SITE + "/#org" } });
       }
       taskMeta("مرجع علمی فناوری لیزر | برش، جوش، حکاکی و تمیزکاری | سهند لیزر", "مرجع فنی سهند لیزر: اصول برش، جوش، حکاکی و تمیزکاری لیزری، پارامترهای کلیدی، رفتار مواد، عیب‌یابی، ایمنی، جدول توان و CO₂ و مقایسهٔ خانواده‌های لیزر.");
+      insert(site, "booklet", bookletCta());
     } else if (r === "industries" || r === "industry") {
       const indId = new URLSearchParams(location.search).get("ind");
       const inds = (selData() && selData().industries) || [];
@@ -1975,11 +2040,23 @@
       const pageLead = document.querySelector("#site .page-intro p");
       if (fullCourse) {
         const courseTitle = fullCourse.title || "راهنمای پیوستهٔ آموزش لیزر صنعتی";
-        if (pageH1) pageH1.textContent = courseTitle;
-        if (pageLead) pageLead.textContent = fullCourse.subtitle || fullCourse.lead || "";
-        taskMeta(courseTitle + " | دورهٔ آموزشی لیزر صنعتی | سهند لیزر", fullCourse.lead || "آموزش مرحله‌ای برش، جوش، حکاکی، تمیزکاری و قطعات دستگاه لیزر.");
-        faqItems = null;
-        graph.push({ "@type": "TechArticle", headline: courseTitle, description: fullCourse.lead || "", inLanguage: "fa-IR", url: absolute("academy.html") + "?course=complete", author: { "@id": SITE + "/#org" }, publisher: { "@id": SITE + "/#org" }, isPartOf: { "@id": SITE + "/#website" }, hasPart: (fullCourse.modules || []).map((module) => ({ "@type": "LearningResource", name: module.title, description: module.summary, learningResourceType: "lesson" })) });
+        const chId = (new URLSearchParams(location.search).get("ch") || "").trim();
+        const chIndex = chId ? (fullCourse.modules || []).findIndex((m) => m.id === chId) : -1;
+        if (chIndex >= 0) {
+          const chapter = fullCourse.modules[chIndex];
+          const chapterLabel = "فصل " + faNum(chIndex + 1) + " از " + faNum(fullCourse.modules.length);
+          if (pageH1) pageH1.textContent = chapter.title;
+          if (pageLead) pageLead.textContent = chapter.summary || "";
+          taskMeta(chapter.title + " — " + chapterLabel + " | " + courseTitle + " | سهند لیزر", (chapter.summary || "") + " " + chapterLabel + " دورهٔ پیوستهٔ آموزش لیزر صنعتی سهند لیزر.");
+          faqItems = null;
+          graph.push({ "@type": "LearningResource", name: chapter.title, description: chapter.summary || "", inLanguage: "fa-IR", url: absolute("academy.html") + "?course=complete&ch=" + encodeURIComponent(chapter.id), learningResourceType: "lesson", author: { "@id": SITE + "/#org" }, publisher: { "@id": SITE + "/#org" }, isPartOf: { "@id": SITE + "/#website" } });
+        } else {
+          if (pageH1) pageH1.textContent = courseTitle;
+          if (pageLead) pageLead.textContent = fullCourse.subtitle || fullCourse.lead || "";
+          taskMeta(courseTitle + " | دورهٔ آموزشی لیزر صنعتی | سهند لیزر", fullCourse.lead || "آموزش مرحله‌ای برش، جوش، حکاکی، تمیزکاری و قطعات دستگاه لیزر.");
+          faqItems = null;
+          graph.push({ "@type": "TechArticle", headline: courseTitle, description: fullCourse.lead || "", inLanguage: "fa-IR", url: absolute("academy.html") + "?course=complete", author: { "@id": SITE + "/#org" }, publisher: { "@id": SITE + "/#org" }, isPartOf: { "@id": SITE + "/#website" }, hasPart: (fullCourse.modules || []).map((module) => ({ "@type": "LearningResource", name: module.title, description: module.summary, learningResourceType: "lesson" })) });
+        }
       } else if (sess) {
         if (pageH1) pageH1.textContent = sess.no + " — " + sess.title;
         if (pageLead) pageLead.textContent = sess.subtitle || sess.summary || "";
@@ -2012,6 +2089,7 @@
     navTech();
     navAcademy();
     navCutting3d();
+    navBooklet();
     addFooterReference();
     addCalculatorHandlers(site);
     productTechnical();
