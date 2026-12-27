@@ -1,0 +1,203 @@
+/* preview-29 — استاندارد صفحهٔ محصول (طرح مهندسی V14) */
+.pv14{
+  --pv-navy:#0b1727;
+  --pv-navy-2:#12233c;
+  --pv-navy-3:#1b3352;
+  --pv-red:#c8232c;
+  --pv-red-2:#9e1b23;
+  --pv-yellow:#f5c518;
+  --pv-ink:#eef3f9;
+  --pv-ink-dim:#a9bacd;
+  --pv-text:#1b2430;
+  --pv-muted:#5b6b7d;
+  --pv-line:#dbe3ee;
+  --pv-card:#ffffff;
+  --pv-soft:#f4f7fb;
+  --pv-radius:14px;
+  background:var(--pv-soft);
+  color:var(--pv-text);
+  overflow:hidden;
+}
+.pv14 .pv14-wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.pv14 .pv14-eyebrow{display:inline-block;font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--pv-red);text-transform:uppercase}
+.pv14 .pv14-head{max-width:760px;margin:0 0 26px}
+.pv14 .pv14-head h2{font-size:clamp(20px,2.6vw,30px);margin:8px 0 10px;color:var(--pv-navy);line-height:1.4}
+.pv14 .pv14-head p{margin:0;color:var(--pv-muted);line-height:1.9}
+.pv14 section{padding:56px 0}
+.pv14 section.pv14-band{padding:0}
+.pv14 .pv14-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.pv14 .pv14-btn:hover{transform:translateY(-1px)}
+.pv14 .pv14-btn-primary{background:var(--pv-yellow);color:#20180a;box-shadow:0 10px 24px rgba(245,197,24,.28)}
+.pv14 .pv14-btn-red{background:var(--pv-red);color:#fff;box-shadow:0 10px 24px rgba(200,35,44,.25)}
+.pv14 .pv14-btn-outline{background:transparent;color:var(--pv-ink);border-color:rgba(255,255,255,.35)}
+.pv14 .pv14-btn-ghost{background:#fff;color:var(--pv-navy);border-color:var(--pv-line)}
+.pv14 .pv14-row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ---------- 01 · HERO ---------- */
+.pv14 .pv14-hero{position:relative;background:linear-gradient(150deg,#0b1727 0%,#12233c 55%,#0b1727 100%);color:var(--pv-ink);padding:0}
+.pv14 .pv14-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
+.pv14 .pv14-hero::after{content:"";position:absolute;left:-120px;top:-120px;width:340px;height:340px;background:radial-gradient(circle,rgba(200,35,44,.35),transparent 68%);pointer-events:none}
+.pv14 .pv14-hero-grid{position:relative;display:grid;grid-template-columns:minmax(300px,1.05fr) 1fr;gap:40px;align-items:center;direction:ltr;padding:52px 0 0}
+.pv14 .pv14-hero-media{direction:rtl}
+.pv14 .pv14-hero-copy{direction:rtl}
+.pv14 .pv14-model{display:inline-flex;align-items:center;gap:10px;background:var(--pv-red);color:#fff;font-weight:800;letter-spacing:.06em;padding:8px 16px;border-radius:6px;font-size:14px}
+.pv14 .pv14-model small{font-weight:600;opacity:.85;letter-spacing:.12em}
+.pv14 .pv14-hero-copy h1{font-size:clamp(24px,3.4vw,42px);line-height:1.35;margin:16px 0 14px;color:#fff}
+.pv14 .pv14-hero-copy p{color:var(--pv-ink-dim);line-height:2;margin:0 0 20px;font-size:16px}
+.pv14 .pv14-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.pv14 .pv14-hero-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:22px}
+.pv14 .pv14-hspec{display:flex;gap:12px;align-items:flex-start}
+.pv14 .pv14-hspec svg{flex:0 0 26px;width:26px;height:26px;color:var(--pv-yellow)}
+.pv14 .pv14-hspec b{display:block;font-size:15px;color:#fff}
+.pv14 .pv14-hspec span{display:block;font-size:12.5px;color:var(--pv-ink-dim);letter-spacing:.02em}
+.pv14 .pv14-hero-media .pv14-frame{position:relative;background:linear-gradient(160deg,#f7f9fc,#e6edf6);border:1px solid rgba(255,255,255,.4);border-radius:16px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden}
+.pv14 .pv14-hero-media .pv14-frame::before{content:"";position:absolute;inset:10px;border:1px dashed rgba(11,23,39,.16);border-radius:10px;pointer-events:none}
+.pv14 .pv14-hero-media img{display:block;width:100%;height:auto;border-radius:10px;background:#fff;object-fit:contain;max-height:420px;margin:auto}
+.pv14 .pv14-hero-strip{position:relative;margin-top:44px;background:var(--pv-red);color:#fff}
+.pv14 .pv14-hero-strip .pv14-wrap{display:flex;flex-wrap:wrap;gap:10px 34px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;font-size:13.5px;letter-spacing:.03em}
+.pv14 .pv14-hero-strip span{opacity:.92}
+.pv14 .pv14-hero-strip b{font-weight:800;letter-spacing:.12em}
+
+/* ---------- shared cards ---------- */
+.pv14 .pv14-card{background:var(--pv-card);border:1px solid var(--pv-line);border-radius:var(--pv-radius);padding:22px;box-shadow:0 6px 24px rgba(17,38,66,.05)}
+.pv14 .pv14-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pv14 .pv14-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pv14 .pv14-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+
+/* ---------- 02 · INTRO ---------- */
+.pv14 .pv14-intro-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:32px;align-items:start}
+.pv14 .pv14-intro-text p{line-height:2.05;margin:0 0 14px;color:#2b3a4b}
+.pv14 .pv14-intro-text p.lead{font-size:17px;font-weight:600;color:var(--pv-navy)}
+.pv14 .pv14-pollist{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.pv14 .pv14-pollist li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--pv-line);border-radius:10px;padding:12px 14px;line-height:1.8}
+.pv14 .pv14-pollist li i{flex:0 0 20px;color:var(--pv-red);font-style:normal}
+.pv14 .pv14-intro-side{display:grid;gap:16px}
+.pv14 .pv14-tagcard{background:linear-gradient(150deg,var(--pv-navy),var(--pv-navy-2));color:var(--pv-ink);border-radius:var(--pv-radius);padding:22px;border:1px solid rgba(255,255,255,.12)}
+.pv14 .pv14-tagcard h3{margin:0 0 10px;color:#fff;font-size:18px}
+.pv14 .pv14-tagcard p{margin:0;color:var(--pv-ink-dim);line-height:1.9;font-size:14.5px}
+.pv14 .pv14-statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.pv14 .pv14-stat{background:#fff;border:1px solid var(--pv-line);border-radius:10px;padding:14px;text-align:center}
+.pv14 .pv14-stat b{display:block;font-size:18px;color:var(--pv-navy)}
+.pv14 .pv14-stat span{font-size:12px;color:var(--pv-muted)}
+
+/* ---------- 03 · ID CARD ---------- */
+.pv14 .pv14-id{border-radius:var(--pv-radius);overflow:hidden;border:1px solid var(--pv-line);background:#fff}
+.pv14 .pv14-id-top{background:linear-gradient(120deg,var(--pv-navy),var(--pv-navy-2));color:#fff;padding:20px 24px}
+.pv14 .pv14-id-top p{margin:0;color:var(--pv-ink-dim);line-height:1.9;font-size:14px}
+.pv14 .pv14-id-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.pv14 .pv14-id-item{border-top:1px solid var(--pv-line);border-left:1px solid var(--pv-line);padding:0}
+.pv14 .pv14-id-item:first-child{border-left:none}
+.pv14 .pv14-id details{margin:0}
+.pv14 .pv14-id summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;color:var(--pv-navy);display:flex;align-items:center;gap:12px}
+.pv14 .pv14-id summary::-webkit-details-marker{display:none}
+.pv14 .pv14-id summary i{width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:#f0f4fa;color:var(--pv-red);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
+.pv14 .pv14-id summary::after{content:"+";margin-inline-start:auto;color:var(--pv-muted);font-weight:800}
+.pv14 .pv14-id details[open] summary::after{content:"–"}
+.pv14 .pv14-id .pv14-id-body{padding:0 22px 20px;color:var(--pv-muted);line-height:1.95;font-size:14.5px}
+.pv14 .pv14-id details[open]{background:#fafcff}
+.pv14 .pv14-specwrap{margin-top:22px}
+.pv14 .pv14-specwrap h3{color:var(--pv-navy);margin:0 0 12px;font-size:18px}
+
+/* ---------- tables ---------- */
+.pv14 .pv14-tablewrap{overflow-x:auto;border:1px solid var(--pv-line);border-radius:12px;background:#fff}
+.pv14 table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+.pv14 thead th{background:var(--pv-navy);color:#fff;font-weight:700;padding:12px 14px;text-align:right;white-space:nowrap}
+.pv14 tbody td{padding:11px 14px;border-top:1px solid var(--pv-line);text-align:right}
+.pv14 tbody tr:nth-child(even){background:#f7fafd}
+.pv14 .pv14-note{margin:12px 0 0;color:var(--pv-muted);font-size:13px;line-height:1.9}
+
+/* ---------- 04 · components ---------- */
+.pv14 .pv14-comp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pv14 .pv14-comp-card{position:relative;background:#fff;border:1px solid var(--pv-line);border-radius:var(--pv-radius);padding:22px 22px 22px 26px;box-shadow:0 6px 22px rgba(17,38,66,.05);overflow:hidden}
+.pv14 .pv14-comp-card::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:linear-gradient(var(--pv-red),var(--pv-yellow))}
+.pv14 .pv14-comp-card .pv14-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#f0f4fa;color:var(--pv-navy);font-weight:800;font-size:13px;margin-bottom:12px}
+.pv14 .pv14-comp-card h3{margin:0 0 8px;color:var(--pv-navy);font-size:17px}
+.pv14 .pv14-comp-card p{margin:0 0 10px;color:var(--pv-muted);line-height:1.9;font-size:14px}
+.pv14 .pv14-comp-card .pv14-pick{background:#fff8e2;border:1px dashed #ecd48a;border-radius:10px;padding:10px 12px;font-size:13.5px;color:#6b5310;line-height:1.85}
+
+/* ---------- 05 · speed / performance ---------- */
+.pv14 .pv14-speed-pick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.pv14 .pv14-power-chip{background:#fff;border:1px solid var(--pv-line);border-radius:999px;padding:8px 16px;font-weight:700;color:var(--pv-navy);font-size:14px}
+.pv14 .pv14-speed-block{margin-bottom:18px}
+.pv14 .pv14-speed-block details{border:1px solid var(--pv-line);border-radius:12px;background:#fff;overflow:hidden}
+.pv14 .pv14-speed-block summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--pv-red),var(--pv-red-2));display:flex;gap:10px;align-items:center}
+.pv14 .pv14-speed-block summary::-webkit-details-marker{display:none}
+.pv14 .pv14-speed-body{padding:18px 20px}
+
+/* ---------- 06 · applications ---------- */
+.pv14 .pv14-app{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pv14 .pv14-app-card{background:#fff;border:1px solid var(--pv-line);border-radius:var(--pv-radius);padding:20px;box-shadow:0 6px 22px rgba(17,38,66,.05)}
+.pv14 .pv14-app-card h3{margin:0 0 8px;color:var(--pv-navy);font-size:16.5px}
+.pv14 .pv14-app-card p{margin:0;color:var(--pv-muted);font-size:14px;line-height:1.9}
+
+/* ---------- 07 · guide ---------- */
+.pv14 .pv14-guide{background:linear-gradient(150deg,var(--pv-navy),var(--pv-navy-2));color:var(--pv-ink);border-radius:var(--pv-radius);padding:34px;position:relative;overflow:hidden}
+.pv14 .pv14-guide::after{content:"";position:absolute;inset-inline-end:-60px;bottom:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(245,197,24,.28),transparent 70%)}
+.pv14 .pv14-guide h2{color:#fff;margin:6px 0 14px}
+.pv14 .pv14-guide p{color:var(--pv-ink-dim);line-height:2;max-width:820px}
+.pv14 .pv14-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px;position:relative;z-index:1}
+.pv14 .pv14-step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:18px}
+.pv14 .pv14-step b{display:block;color:var(--pv-yellow);font-size:13px;letter-spacing:.1em;margin-bottom:8px}
+.pv14 .pv14-step h3{margin:0 0 6px;color:#fff;font-size:15.5px}
+.pv14 .pv14-step p{margin:0;font-size:13.5px;color:var(--pv-ink-dim)}
+
+/* ---------- 08 · install ---------- */
+.pv14 .pv14-install-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.pv14 .pv14-install-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pv14 .pv14-install-list li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--pv-line);border-radius:11px;padding:14px 16px;line-height:1.85}
+.pv14 .pv14-install-list li i{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--pv-red);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.pv14 .pv14-drawings{display:grid;gap:14px}
+.pv14 .pv14-drawing{background:#fff;border:1px solid var(--pv-line);border-radius:12px;padding:12px;text-align:center}
+.pv14 .pv14-drawing img{width:100%;height:auto;border-radius:8px;background:#fff;cursor:zoom-in}
+.pv14 .pv14-drawing span{display:block;margin-top:8px;font-size:13px;color:var(--pv-muted)}
+
+/* ---------- 09 · services ---------- */
+.pv14 .pv14-service{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pv14 .pv14-service-card{background:#fff;border:1px solid var(--pv-line);border-top:4px solid var(--pv-yellow);border-radius:var(--pv-radius);padding:20px}
+.pv14 .pv14-service-card h3{margin:0 0 8px;color:var(--pv-navy);font-size:16.5px}
+.pv14 .pv14-service-card p{margin:0;color:var(--pv-muted);font-size:14px;line-height:1.9}
+
+/* ---------- 10 · FAQ ---------- */
+.pv14 .pv14-faq{display:grid;gap:12px}
+.pv14 .pv14-faq details{background:#fff;border:1px solid var(--pv-line);border-radius:12px;padding:0;overflow:hidden}
+.pv14 .pv14-faq summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:700;color:var(--pv-navy);display:flex;gap:10px;align-items:center}
+.pv14 .pv14-faq summary::-webkit-details-marker{display:none}
+.pv14 .pv14-faq summary::after{content:"+";margin-inline-start:auto;color:var(--pv-red);font-weight:800}
+.pv14 .pv14-faq details[open] summary::after{content:"–"}
+.pv14 .pv14-faq .pv14-a{padding:0 20px 18px;color:var(--pv-muted);line-height:2}
+
+/* ---------- 11 · CTA ---------- */
+.pv14 .pv14-cta{background:linear-gradient(120deg,var(--pv-red),var(--pv-red-2));color:#fff;border-radius:0;padding:0}
+.pv14 .pv14-cta .pv14-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;padding-top:44px;padding-bottom:44px}
+.pv14 .pv14-cta h2{margin:0 0 10px;color:#fff;font-size:clamp(20px,2.4vw,28px)}
+.pv14 .pv14-cta p{margin:0;color:rgba(255,255,255,.9);line-height:1.95}
+.pv14 .pv14-cta-actions{display:flex;flex-wrap:wrap;gap:12px}
+.pv14 .pv14-cta .pv14-btn-ghost{background:#fff;color:var(--pv-red-2);border-color:#fff}
+
+/* ---------- related ---------- */
+.pv14 .pv14-related{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pv14 .pv14-related-card{background:#fff;border:1px solid var(--pv-line);border-radius:var(--pv-radius);overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.pv14 .pv14-related-card img{width:100%;height:150px;object-fit:contain;background:#f6f9fc;border-bottom:1px solid var(--pv-line)}
+.pv14 .pv14-related-card .pv14-rc-body{padding:14px}
+.pv14 .pv14-related-card b{display:block;font-size:14.5px;color:var(--pv-navy);line-height:1.7}
+.pv14 .pv14-related-card span{font-size:12.5px;color:var(--pv-muted)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .pv14 .pv14-hero-grid{grid-template-columns:1fr;direction:rtl;padding-top:40px}
+  .pv14 .pv14-hero-media{order:-1}
+  .pv14 .pv14-intro-grid,.pv14 .pv14-install-grid,.pv14 .pv14-cta .pv14-wrap{grid-template-columns:1fr}
+  .pv14 .pv14-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pv14 .pv14-related{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pv14 .pv14-app,.pv14 .pv14-service,.pv14 .pv14-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:680px){
+  .pv14 section{padding:40px 0}
+  .pv14 .pv14-wrap{padding:0 16px}
+  .pv14 .pv14-hero-specs,.pv14 .pv14-id-items,.pv14 .pv14-comp,.pv14 .pv14-grid-2,.pv14 .pv14-grid-3,.pv14 .pv14-grid-4,.pv14 .pv14-app,.pv14 .pv14-service{grid-template-columns:1fr}
+  .pv14 .pv14-steps{grid-template-columns:1fr}
+  .pv14 .pv14-id-item{border-left:none}
+  .pv14 .pv14-hero-copy h1{font-size:24px}
+  .pv14 .pv14-model{font-size:12.5px}
+  .pv14 .pv14-hero-strip .pv14-wrap{justify-content:flex-start;gap:8px 20px}
+}
