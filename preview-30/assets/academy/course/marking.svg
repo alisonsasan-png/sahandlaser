@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+  <title id="title">Laser marking optical path</title><desc id="desc">A fiber source feeds a galvanometer scanner and F-theta lens that focuses a moving spot across a marking field.</desc>
+  <rect width="720" height="360" rx="24" fill="#f7f9fc"/>
+  <rect x="48" y="90" width="146" height="70" rx="16" fill="#e8f0fb" stroke="#236aa7" stroke-width="4"/><text x="121" y="132" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#172638">FIBER SOURCE</text>
+  <path d="M194 125h90" stroke="#c9373e" stroke-width="5"/>
+  <rect x="284" y="72" width="150" height="106" rx="16" fill="#fff2df" stroke="#c98520" stroke-width="4"/><text x="359" y="112" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#172638">GALVO</text><path d="M325 142l25-15m32 15l25-15" stroke="#536476" stroke-width="7"/>
+  <path d="M434 122h77" stroke="#c9373e" stroke-width="5"/>
+  <path d="M524 76q-38 55 0 110" fill="#d9e7f4" stroke="#236aa7" stroke-width="4"/><text x="575" y="130" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#172638">F-THETA</text>
+  <path d="M524 185L380 265M524 185L450 265" stroke="#c9373e" stroke-width="3" stroke-dasharray="8 7"/>
+  <path d="M270 275h320v34H270z" fill="#9aa8b7" stroke="#536476" stroke-width="4"/>
+  <path d="M340 290h195" stroke="#c98520" stroke-width="5" stroke-dasharray="10 7"/>
+  <text x="430" y="340" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#172638">MARKING FIELD / SCAN PATH</text>
+</svg>

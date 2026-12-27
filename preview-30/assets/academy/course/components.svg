@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+  <title id="title">Laser head components</title><desc id="desc">Exploded view showing fiber interface, collimation, protective window, focus optics, nozzle, and the workpiece.</desc>
+  <rect width="720" height="360" rx="24" fill="#f7f9fc"/>
+  <g transform="translate(70 0)">
+    <rect x="232" y="42" width="120" height="54" rx="12" fill="#dce6ef" stroke="#526477" stroke-width="4"/><text x="292" y="75" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#172638">FIBER</text>
+    <path d="M246 111h92v32h-92z" fill="#e8f0fb" stroke="#236aa7" stroke-width="4"/><text x="292" y="133" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#172638">COLLIMATOR</text>
+    <rect x="253" y="160" width="78" height="15" rx="7" fill="#7fc1c7" stroke="#278494" stroke-width="3"/><text x="374" y="173" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#172638">PROTECTIVE WINDOW</text>
+    <path d="M242 195h100v28H242z" fill="#fff2df" stroke="#c98520" stroke-width="4"/><text x="292" y="214" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#172638">FOCUS OPTIC</text>
+    <path d="M252 245h80l-16 54h-48z" fill="#c5d1de" stroke="#526477" stroke-width="4"/><text x="392" y="277" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172638">NOZZLE</text>
+    <path d="M292 96v14m0 34v16m0 15v20m0 28v22m0 54v18" stroke="#c9373e" stroke-width="3" stroke-dasharray="5 5"/>
+    <rect x="124" y="318" width="336" height="18" fill="#9aa8b7" stroke="#536476" stroke-width="3"/><text x="292" y="353" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#172638">WORKPIECE</text>
+    <path d="M390 247l-25-8m25 14l-25 0m25 8l-25 8" stroke="#b63f49" stroke-width="3"/>
+  </g>
+</svg>

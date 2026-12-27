@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+  <title id="title">Laser cleaning scan</title><desc id="desc">A scanning head removes a selected surface layer while extraction captures fumes and particles.</desc>
+  <rect width="720" height="360" rx="24" fill="#f7f9fc"/>
+  <rect x="70" y="273" width="580" height="48" rx="5" fill="#9aa8b7" stroke="#536476" stroke-width="4"/>
+  <path d="M70 273h274v-19h90v19h216" fill="#b57a55" stroke="#7e4a36" stroke-width="3"/>
+  <path d="M345 254h90v19h-90z" fill="#87b69b"/>
+  <path d="M255 66h210l-28 95h-154z" fill="#e8f0fb" stroke="#236aa7" stroke-width="4"/><path d="M311 161h98l-26 38h-46z" fill="#d9e7f4" stroke="#236aa7" stroke-width="4"/>
+  <path d="M340 199l-34 54m44-54l-10 54m27-54l13 54m5-54l35 54" stroke="#b63f49" stroke-width="4" stroke-dasharray="7 8"/>
+  <path d="M298 243h186" stroke="#278494" stroke-width="5" marker-end="url(#arr)"/>
+  <g fill="#c98520"><circle cx="367" cy="231" r="6"/><circle cx="390" cy="221" r="4"/><circle cx="411" cy="234" r="5"/></g>
+  <path d="M530 72c-30 28-28 58 0 85m30-102c-36 34-36 76 0 110" fill="none" stroke="#278494" stroke-width="4" stroke-dasharray="7 8"/>
+  <text x="360" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#172638">SCANNING CLEANING HEAD</text>
+  <text x="127" y="249" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172638">CONTAMINATED LAYER</text><text x="477" y="249" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#172638">CLEAN AREA</text><text x="550" y="190" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#172638">FUME EXTRACTION</text>
+  <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#278494"/></marker></defs>
+</svg>
