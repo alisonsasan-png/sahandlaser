@@ -1067,10 +1067,140 @@
     return '<section id="pv31-specs" class="pv31-section pv31-soft"><div class="pv14-wrap">' + sectionTitle("02", "TECHNICAL ID", L(lang, "شناسنامهٔ فنی دستگاه", "Technical specifications"), L(lang, "مشخصات پایه و چهار محور فنی برای شناخت دقیق‌تر دستگاه.", "Core specifications and four engineering dimensions of the machine."), lang) +
       '<div class="pv31-id-grid">' + items.map(function (x, i) { return '<details class="pv31-id-card"' + (i === 0 ? ' open' : '') + '><summary><span>' + fa(i + 1) + '</span>' + E(x[0]) + '</summary><p>' + E(x[1]) + '</p></details>'; }).join("") + '</div><div class="pv31-table-title"><h3>' + L(lang, "جدول مشخصات فنی", "Technical specification table") + '</h3></div>' + pvTable((lang === "en" && C ? C.name : p.name), [L(lang, "مشخصه", "Specification"), L(lang, "مقدار", "Value")], rows) + '</div></section>';
   }
+  function explorerSalesHtml(kind, p){
+    var power = powerOf(p) || 3000, codes = [], fallback = "contact.html?product=" + encodeURIComponent(p.code);
+    if (kind === "source") codes = cfgPick(cfgList("source"), power).list.map(function (x) { return x.code; });
+    else if (kind === "head") codes = cfgPick(cfgList("head"), power).list.map(function (x) { return x.code; });
+    else if (kind === "controller") codes = [power <= 3000 ? "CTRL-FSCUT2000C" : "CTRL-FSCUT2000E"];
+    else if (kind === "chiller") codes = cfgList("parts").filter(function (x) { return x.power === power; }).map(function (x) { return x.code; });
+    else if (kind === "consumables") fallback = "products.html?cat=consumables";
+    var links = codes.map(function (code) { var item = cfgProd(code); return item ? '<a href="product.html?code=' + encodeURIComponent(code) + '">مشاهدهٔ صفحهٔ فروش ' + E(code) + ' ↗</a>' : ""; }).filter(Boolean);
+    if (!links.length) links.push('<a href="' + E(fallback) + '">' + (kind === "consumables" ? "مشاهدهٔ قطعات مصرفی ↗" : "استعلام فروش و سازگاری این جزء ↗") + '</a>');
+    return links.join("");
+  }
+  function engineeringExplorerV31(p, lang){
+    var items = [
+      {k:"source",t:"منبع لیزر فایبر",d:"توان و کیفیت پرتو را تولید می‌کند و برای برش به هد از مسیر فیبر تحویل می‌دهد.",n:"برای نمونهٔ ۳ کیلووات، توان و مدل دقیق سورس باید با پلاک دستگاه و تأیید سازنده تطبیق داده شود."},
+      {k:"head",t:"هد برش و اپتیک",d:"پرتو را متمرکز می‌کند؛ نازل و لنز محافظ در کیفیت لبه و پایداری برش اثر دارند.",n:"نوع هد، فوکوس، نازل و لنز مصرفی را با توان سورس و جنس ورق هماهنگ کنید."},
+      {k:"motion",t:"دروازه و سامانهٔ حرکتی",d:"محورها، ریل‌ها، سرووها و انتقال حرکت، هد را روی مسیر برش جابه‌جا می‌کنند.",n:"دقت، شتاب، هم‌راستایی و امکان سرویس باید برای پیکربندی واقعی بررسی شود."},
+      {k:"controller",t:"کنترلر و نرم‌افزار",d:"فایل برش، حرکت محورها و فرمان‌های فرایند را مدیریت می‌کند.",n:"نسخهٔ کنترلر، نرم‌افزار و سازگاری آن با سورس و هد را در پیش‌فاکتور مشخص کنید."},
+      {k:"chiller",t:"چیلر و خنک‌کاری",d:"دمای اجزای حساس را در محدودهٔ کاری نگه می‌دارد و از توقف ناشی از گرما پیشگیری می‌کند.",n:"ظرفیت و مدارهای خنک‌کاری باید با سورس و هد انتخابی تطبیق داده شوند."},
+      {k:"bed",t:"میز و بستر برش",d:"ورق را روی تیغه‌ها نگه می‌دارد و فضای لازم برای عبور برش و جمع‌آوری پسماند را فراهم می‌کند.",n:"ابعاد کاری و ابعاد بیرونی دستگاه یکسان نیستند؛ عدد نهایی را از نقشهٔ سازنده بگیرید."},
+      {k:"gas",t:"گاز کمکی و رگولاتور",d:"گاز از نازل عبور می‌کند تا مذاب و آلودگی را از شیار برش خارج کند.",n:"نوع گاز، خلوص و فشار به جنس، ضخامت و دستورالعمل فرایند وابسته است."},
+      {k:"extractor",t:"مکنده و فیلتراسیون",d:"دود و ذرات حاصل از برش را از ناحیهٔ کار جمع‌آوری و فیلتر می‌کند.",n:"ظرفیت مکش و فیلتر باید با مواد مصرفی و شرایط تهویهٔ کارگاه سنجیده شود."},
+      {k:"consumables",t:"نازل و قطعات مصرفی",d:"نازل، لنز محافظ و قطعات مصرفی به حفظ کیفیت و پایداری فرایند کمک می‌کنند.",n:"قطعهٔ مصرفی را با مدل هد، قطر نازل و شرایط کاری واقعی تطبیق دهید."},
+      {k:"safety",t:"ایمنی و حفاظ",d:"حفاظ، اینترلاک، چراغ هشدار و توقف اضطراری، بخش‌های مهم ایمنی بهره‌برداری‌اند.",n:"چیدمان ایمنی و الزامات حفاظتی باید با ارزیابی ریسک و تأیید متخصص انجام شود."}
+    ];
+    return '<section id="pv31-parts" class="pv31-section pv31-explorer-section"><div class="pv14-wrap">' + sectionTitle("03", "ENGINEERING EXPLORER", L(lang, "از نمای کلی تا جزئیات قطعه", "From the full machine to every component"), L(lang, "روی نشانگرهای تصویر یا نام قطعه بزنید؛ نقش، نکتهٔ انتخاب و مسیر فروش هر جزء را ببینید.", "Select a marker or component to see its role, selection notes, and sales page."), lang) +
+      '<div class="pv31-explorer-layout"><div class="pv31-explorer-sidebar"><div class="pv31-explorer-list" role="group" aria-label="اجزای دستگاه">' + items.map(function (x, i) { return '<button type="button" class="pv31-explorer-item' + (i === 0 ? ' is-active' : '') + '" data-explorer-part="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"><span>' + fa(String(i + 1).padStart(2, "0")) + '</span><b>' + E(x.t) + '</b><small>' + E(x.d) + '</small></button>'; }).join("") + '</div><article class="pv31-explorer-detail" aria-live="polite">' + items.map(function (x, i) { return '<div data-explorer-detail="' + i + '"' + (i ? ' hidden' : '') + '><span>COMPONENT DETAIL</span><h3>' + E(x.t) + '</h3><p>' + E(x.d) + '</p><small>' + E(x.n) + '</small><div class="pv31-explorer-sales">' + explorerSalesHtml(x.k, p) + '</div></div>'; }).join("") + '</article></div>' +
+      '<div class="pv31-explorer-stage"><div class="pv31-explorer-views" role="group" aria-label="انتخاب نوع نمایش"><button type="button" class="is-active" data-explorer-view="image" aria-pressed="true">تصویر اجزا</button><button type="button" data-explorer-view="3d" aria-pressed="false">مدل چرخشی سه‌بعدی</button></div><div class="pv31-explorer-image-view" data-explorer-image><div class="pv31-explorer-visual" data-explorer-visual><div class="pv31-explorer-visual-inner" data-explorer-inner><img src="assets/ct010-engineering-explorer-v1.png" alt="نمای مفهومی دستگاه برش فایبر تک‌میز و اجزای پیرامونی آن" draggable="false">' +
+      items.map(function (x, i) { var pos = [[25,48],[56,48],[51,64],[80,60],[9,68],[48,76],[77,28],[92,35],[37,61],[68,61]][i]; return '<button type="button" class="pv31-explorer-hotspot' + (i === 0 ? ' is-active' : '') + '" data-explorer-hotspot="' + i + '" style="left:' + pos[0] + '%;top:' + pos[1] + '%" aria-label="نمایش ' + E(x.t) + '"><span>' + fa(i + 1) + '</span></button>'; }).join("") + '</div><span class="pv31-explorer-visual-note">تصویر مفهومی آموزشی · جای قطعات با مدل واقعی قابل تفاوت است</span></div>' +
+      '<div class="pv31-explorer-rotation"><label for="pv31-explorer-angle">زاویهٔ تصویر مفهومی</label><button type="button" data-explorer-angle-step="-8" aria-label="چرخش تصویر به چپ">−</button><input id="pv31-explorer-angle" type="range" min="-28" max="28" value="0" data-explorer-angle aria-label="تغییر زاویهٔ تصویر مفهومی"><button type="button" data-explorer-angle-step="8" aria-label="چرخش تصویر به راست">+</button><output data-explorer-angle-value>۰°</output></div><p class="pv31-explorer-hint">برای چرخش سه‌بعدی واقعی از تب «مدل چرخشی سه‌بعدی» استفاده کنید؛ در تصویر، نشانگرهای شماره‌دار قابل انتخاب‌اند.</p></div><div class="pv31-explorer-model" data-explorer-model hidden><canvas aria-label="مدل سه‌بعدی مفهومی دستگاه برش فایبر؛ با کشیدن ماوس بچرخانید و روی جزء کلیک کنید"></canvas><p data-explorer-model-status>مدل سه‌بعدی با انتخاب این نما بارگذاری می‌شود.</p></div>' +
+      '</div></div>' +
+      '<p class="pv31-explorer-caution">این تصویر برای آموزش و معرفی اجزاست و نقشهٔ ساخت یا تأیید چیدمان دقیق CT-010 نیست. مدل قطعات، توان و سازگاری نهایی باید از روی سفارش و تأیید فنی سازنده ثبت شود.</p></div></section>';
+  }
   function componentsV31(p, C, lang){
+    if (p.code === "CT-010") return engineeringExplorerV31(p, lang);
     var list = C ? C.features : ((S.components || {})[p.cat] || []).map(function (x) { return { t: x.name, d: x.role, k: x.pick }; });
     return '<section id="pv31-parts" class="pv31-section"><div class="pv14-wrap">' + sectionTitle("03", "PARTS & SYSTEM", L(lang, "قطعات و اجزای دستگاه", "Components and systems"), L(lang, "نقش هر جزء و نکته‌هایی که هنگام انتخاب یا سفارش باید بررسی شوند.", "What each component does and what to verify when selecting or ordering."), lang) +
       '<div class="pv31-parts-grid">' + list.slice(0, 8).map(function (x, i) { return '<article class="pv31-part-card"><span>' + fa(String(i + 1).padStart(2, "0")) + '</span><h3>' + E(x.t) + '</h3><p>' + E(x.d) + '</p><small>' + E(x.k || "") + '</small></article>'; }).join("") + '</div></div></section>';
+  }
+  function bindEngineeringExplorer(){
+    var section = document.querySelector("#pv31-parts.pv31-explorer-section");
+    if (!section || section.dataset.bound) return;
+    section.dataset.bound = "1";
+    var inner = section.querySelector("[data-explorer-inner]"), slider = section.querySelector("[data-explorer-angle]"), output = section.querySelector("[data-explorer-angle-value]"), angle = 0, dragStart = null;
+    function select(index){
+      section.querySelectorAll("[data-explorer-part]").forEach(function (button) { var on = Number(button.getAttribute("data-explorer-part")) === index; button.classList.toggle("is-active", on); button.setAttribute("aria-pressed", on ? "true" : "false"); });
+      section.querySelectorAll("[data-explorer-hotspot]").forEach(function (button) { button.classList.toggle("is-active", Number(button.getAttribute("data-explorer-hotspot")) === index); });
+      section.querySelectorAll("[data-explorer-detail]").forEach(function (panel) { panel.hidden = Number(panel.getAttribute("data-explorer-detail")) !== index; });
+      if (section.__pv31Model) section.__pv31Model.highlight(index);
+    }
+    section.__pv31SelectPart = select;
+    function setAngle(value){
+      angle = Math.max(-28, Math.min(28, Number(value) || 0));
+      if (inner) inner.style.transform = "perspective(1100px) rotateY(" + angle + "deg)";
+      if (section.__pv31Model) section.__pv31Model.root.rotation.y = angle * Math.PI / 180;
+      if (slider) slider.value = String(angle);
+      if (output) output.value = fa(String(angle)) + "°";
+    }
+    section.addEventListener("click", function (event) {
+      var part = event.target.closest && event.target.closest("[data-explorer-part],[data-explorer-hotspot]");
+      if (part) { select(Number(part.getAttribute("data-explorer-part") || part.getAttribute("data-explorer-hotspot"))); return; }
+      var step = event.target.closest && event.target.closest("[data-explorer-angle-step]");
+      if (step) setAngle(angle + Number(step.getAttribute("data-explorer-angle-step")));
+      var viewButton = event.target.closest && event.target.closest("[data-explorer-view]");
+      if (viewButton) {
+        var use3d = viewButton.getAttribute("data-explorer-view") === "3d";
+        section.querySelector("[data-explorer-image]").hidden = use3d;
+        section.querySelector("[data-explorer-model]").hidden = !use3d;
+        section.querySelectorAll("[data-explorer-view]").forEach(function (button) { var active = button === viewButton; button.classList.toggle("is-active", active); button.setAttribute("aria-pressed", active ? "true" : "false"); });
+        if (use3d) initEngineeringModel(section);
+      }
+    });
+    if (slider) slider.addEventListener("input", function () { setAngle(slider.value); });
+    if (inner) {
+      inner.addEventListener("pointerdown", function (event) { if (event.target.closest && event.target.closest(".pv31-explorer-hotspot")) return; dragStart = { x:event.clientX, angle:angle }; inner.setPointerCapture(event.pointerId); });
+      inner.addEventListener("pointermove", function (event) { if (dragStart) setAngle(dragStart.angle + (event.clientX - dragStart.x) * .35); });
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (name) { inner.addEventListener(name, function () { dragStart = null; }); });
+      inner.addEventListener("click", function (event) {
+        if (event.target !== inner.querySelector("img")) return;
+        var x = event.clientX, y = event.clientY, nearest = null, distance = Infinity;
+        section.querySelectorAll("[data-explorer-hotspot]").forEach(function (button) { var r = button.getBoundingClientRect(), dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2), d = dx * dx + dy * dy; if (d < distance) { distance = d; nearest = button; } });
+        if (nearest) select(Number(nearest.getAttribute("data-explorer-hotspot")));
+      });
+    }
+  }
+  function initEngineeringModel(section){
+    if (section.__pv31Model || section.dataset.modelLoading) return;
+    var host = section.querySelector("[data-explorer-model]"), canvas = host && host.querySelector("canvas"), status = host && host.querySelector("[data-explorer-model-status]");
+    if (!host || !canvas) return;
+    section.dataset.modelLoading = "1";
+    function start(THREE){
+      try {
+        var renderer = new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false,powerPreference:"low-power"});
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        var scene = new THREE.Scene(); scene.background = new THREE.Color(0x111a21);
+        var camera = new THREE.PerspectiveCamera(38,1,.1,100); camera.position.set(7.2,5.2,7.2); camera.lookAt(0,.65,0);
+        scene.add(new THREE.HemisphereLight(0xd5e8ff,0x202a33,2.1));
+        var key = new THREE.DirectionalLight(0xffffff,2.2); key.position.set(3,7,5); scene.add(key);
+        var fill = new THREE.DirectionalLight(0x2bc6ea,1.1); fill.position.set(-5,3,-4); scene.add(fill);
+        var root = new THREE.Group(); scene.add(root); var meshes = [];
+        function box(index,x,y,z,w,h,d,color){var mat=new THREE.MeshStandardMaterial({color:color,metalness:.52,roughness:.42,emissive:0x000000});var mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);mesh.position.set(x,y,z);mesh.userData.pv31Part=index;mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);meshes.push(mesh);return mesh;}
+        var grid = new THREE.GridHelper(8,24,0x40505b,0x26333b); grid.position.y=-.04; root.add(grid);
+        box(5,0,.66,0,3.5,.18,2.1,0x263746);
+        for(var s=0;s<13;s++) box(5,0,.77,-.88+s*.145,3.28,.08,.025,0x111820);
+        for(var leg=-1;leg<=1;leg+=2){box(9,leg*1.58,.32,0,.16,.66,.16,0x31485a);box(9,0,.28,leg*.92,3.32,.12,.14,0x31485a);}
+        box(2,-1.48,1.12,0,.12,.16,2.18,0x536676);box(2,1.48,1.12,0,.12,.16,2.18,0x536676);
+        box(2,0,1.42,-.22,3.2,.32,.25,0x43596b);
+        box(1,0,1.27,-.22,.34,.38,.34,0x9cabb7);box(1,0,1.01,-.22,.14,.2,.14,0x52687a);
+        var nozzle=new THREE.Mesh(new THREE.ConeGeometry(.08,.2,20),new THREE.MeshStandardMaterial({color:0xe6edf2,metalness:.8,roughness:.24}));nozzle.position.set(0,.82,-.22);nozzle.userData.pv31Part=8;root.add(nozzle);meshes.push(nozzle);
+        box(0,-2.18,.55,-.42,.68,1.05,.72,0x273747);box(0,-2.18,1.12,-.42,.26,.08,.3,0x16212b);
+        box(4,-2.18,.54,.72,.7,1.05,.65,0xc7d2da);for(var f=0;f<3;f++)box(4,-2.18,.66,.45+f*.24,.55,.018,.025,0x607481);
+        box(3,2.22,.92,.65,.58,1.42,.16,0x3d5263);box(3,2.22,1.82,.65,.54,.56,.06,0x15242e);
+        box(6,2.05,.74,-1.32,.16,1.4,.16,0x70aabc);box(6,2.33,.74,-1.32,.16,1.4,.16,0x4d85a0);
+        box(7,2.73,.88,-.62,.72,1.68,.75,0x75838c);box(7,2.73,1.82,-.62,.44,.22,.44,0xaab4bb);
+        box(9,1.76,.98,.8,.14,.26,.14,0xd02632);
+        function resize(){var r=host.getBoundingClientRect();if(r.width<1||r.height<1)return;renderer.setSize(r.width,Math.max(260,r.width*.63),false);camera.aspect=r.width/Math.max(260,r.width*.63);camera.updateProjectionMatrix();}
+        var ro = window.ResizeObserver ? new ResizeObserver(resize) : null;if(ro)ro.observe(host);resize();
+        var ray=new THREE.Raycaster(), pointer=new THREE.Vector2(), down=null;
+        function pick(event){var r=canvas.getBoundingClientRect();pointer.x=((event.clientX-r.left)/r.width)*2-1;pointer.y=-((event.clientY-r.top)/r.height)*2+1;ray.setFromCamera(pointer,camera);var hit=ray.intersectObjects(meshes,false)[0];if(hit&&hit.object.userData.pv31Part!==undefined&&section.__pv31SelectPart)section.__pv31SelectPart(hit.object.userData.pv31Part);}
+        canvas.addEventListener("pointerdown",function(e){down={x:e.clientX,y:e.clientY,rot:root.rotation.y};canvas.setPointerCapture(e.pointerId);});
+        canvas.addEventListener("pointermove",function(e){if(down)root.rotation.y=down.rot+(e.clientX-down.x)*.012;});
+        canvas.addEventListener("pointerup",function(e){if(down&&Math.abs(e.clientX-down.x)<5)pick(e);down=null;});canvas.addEventListener("pointercancel",function(){down=null;});
+        function frame(){if(!document.body.contains(section))return;renderer.render(scene,camera);requestAnimationFrame(frame);}requestAnimationFrame(frame);
+        section.__pv31Model={root:root,highlight:function(index){meshes.forEach(function(mesh){mesh.material.emissive.setHex(mesh.userData.pv31Part===index ? 0x725200 : 0x000000);mesh.material.emissiveIntensity=mesh.userData.pv31Part===index ? .45 : 0;});}};
+        section.__pv31Model.highlight(0);section.dataset.modelLoading="";if(status)status.hidden=true;
+      } catch(e) { section.dataset.modelLoading=""; if(status)status.textContent="مرورگر امکان نمایش مدل سه‌بعدی را نداد؛ تصویر برچسب‌دار همچنان در دسترس است."; }
+    }
+    if(window.THREE){start(window.THREE);return;}
+    var script=document.createElement("script");script.src="assets/vendor/three.min.js?v=152";script.onload=function(){if(window.THREE)start(window.THREE);else if(status)status.textContent="مدل سه‌بعدی بارگذاری نشد؛ تصویر برچسب‌دار در دسترس است.";};script.onerror=function(){section.dataset.modelLoading="";if(status)status.textContent="مدل سه‌بعدی بارگذاری نشد؛ تصویر برچسب‌دار در دسترس است.";};document.head.appendChild(script);
+  }
+  function smartConfigPanel(p){
+    var cfg = CFG[p.cat];
+    if (!cfg) return "";
+    var st = cfgDefaults(p, cfg);
+    return '<div class="pv31-smart-chooser"><div class="pv31-smart-heading"><span>SMART MACHINE CONFIGURATION</span><h3>دستگاه را بر اساس کار واقعی‌تان انتخاب کنید</h3><p>جنس و ضخامت را مشخص کنید تا توان، دستگاه و اجزای پیشنهادی یک‌جا نمایش داده شوند.</p></div><div class="pv14-cfg" data-pv14-cfg data-cat="' + E(p.cat) + '" data-code="' + E(p.code) + '"><div class="pv14-cfg-form">' + cfgFormHtml(cfg, st) + '</div><div class="pv14-cfg-result" aria-live="polite" data-pv14-cfg-result>' + cfgResultHtml(cfg.run(st, p), p) + '</div></div><p class="pv31-caution">پیکربندی بالا پیشنهاد اولیه بر اساس داده‌های ثبت‌شده است؛ سازگاری نهایی سورس، هد، چیلر و پارامترها باید برای مدل دقیق توسط کارشناس تأیید شود.</p></div>';
   }
   function performanceV31(p, C, lang){
     var title = p.cat === "cutting" ? L(lang, "سرعت برش؛ بر اساس جنس، ضخامت و توان", "Cutting performance by material, thickness and power") : L(lang, "عملکرد و توانمندی", "Performance and capabilities");
@@ -1091,6 +1221,7 @@
       else html = pvTable(title, [L(lang, "مشخصه", "Specification"), L(lang, "مقدار", "Value")], (C ? C.specs : []).slice(0, 8));
       html += '<p class="pv31-caution">' + L(lang, "این بخش فقط اطلاعات ثبت‌شده برای همین خانواده را نشان می‌دهد؛ پارامترهای نهایی با مدل دقیق و آزمون نمونه تأیید می‌شوند.", "This section shows recorded information for this product family; final parameters must be confirmed for the exact model and by sample testing.") + '</p>';
     }
+    if (p.code === "CT-010") html += smartConfigPanel(p);
     return '<section id="pv31-performance" class="pv31-section"><div class="pv14-wrap">' + sectionTitle("04", "PERFORMANCE", title, lead, lang) + html + '</div></section>';
   }
   function applicationArt(catName, index){
@@ -1228,6 +1359,8 @@
     root.lang = lang === "en" ? "en" : "fa";
     root.innerHTML = build(p, lang);
     bindV31(p, lang);
+    bindConfigurator(p);
+    bindEngineeringExplorer();
     setMeta(p, lang);
   }
   function mount(){
@@ -1237,6 +1370,7 @@
     if (document.getElementById("pv14-root")) return true;
     var p = products.filter(function (x) { return x.code === currentCode(); })[0];
     if (!p) return true;
+    if (p.code === "CT-010") document.body.classList.add("pv31-manager-reference");
     document.querySelectorAll("#site [data-gx-host]").forEach(function (el) { el.remove(); });
     window.__SAHAND_PV14 = p.code;
     var lang = window.__PV31_LANG || "fa";
