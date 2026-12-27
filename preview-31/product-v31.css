@@ -434,6 +434,10 @@ body.pv31-manager-reference .site-header .nav-links a:hover,body.pv31-manager-re
 .pv14 .pv31-explorer-views button.is-active,.pv14 .pv31-explorer-views button:focus-visible{background:#f5c518;border-color:#f5c518;color:#18212a;outline:2px solid #fff;outline-offset:2px}
 .pv14 .pv31-explorer-model{position:relative;border:1px solid #f5c518;background:#111a21;overflow:hidden;touch-action:none}
 .pv14 .pv31-explorer-model[hidden],.pv14 .pv31-explorer-image-view[hidden]{display:none!important}
+.pv14 .pv31-explorer-model-toolbar{position:relative;z-index:1;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 10px;background:#202a31;border-bottom:1px solid #46545d;direction:rtl}
+.pv14 .pv31-explorer-model-toolbar button{font:inherit;font-size:11px;font-weight:800;padding:7px 11px;border:1px solid #53636d;background:#303a42;color:#e8edf0;cursor:pointer}
+.pv14 .pv31-explorer-model-toolbar button.is-active,.pv14 .pv31-explorer-model-toolbar button:focus-visible{background:#f5c518;border-color:#f5c518;color:#18212a;outline:2px solid #fff;outline-offset:2px}
+.pv14 .pv31-explorer-model-toolbar span{margin-inline-start:auto;color:#c5d0d6;font-size:10px}
 .pv14 .pv31-explorer-model canvas{display:block;width:100%;height:auto;min-height:260px;cursor:grab;touch-action:none}
 .pv14 .pv31-explorer-model canvas:active{cursor:grabbing}
 .pv14 .pv31-explorer-model p{position:absolute;left:10px;bottom:7px;margin:0;padding:5px 8px;background:rgba(15,22,28,.85);color:#dce5ea;font-size:10px;pointer-events:none}
@@ -445,6 +449,7 @@ body.pv31-manager-reference .site-header .nav-links a:hover,body.pv31-manager-re
 .pv14 .pv31-explorer-rotation output{min-width:38px;text-align:center;color:#f5c518;font-size:11px}
 .pv14 .pv31-explorer-hint,.pv14 .pv31-explorer-caution{font-size:10px;line-height:1.8;color:#b8c3ca;margin:8px 0 0}
 .pv14 .pv31-explorer-caution{margin-top:16px;padding:10px 12px;background:#151c21;border:1px solid #3b4850;border-right:3px solid #f5c518}
+@media (max-width:680px){.pv14 .pv31-explorer-model-toolbar span{width:100%;margin:0}}
 @media (max-width:900px){.pv14 .pv31-explorer-layout{grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr)}.pv14 .pv31-explorer-visual{min-height:240px}}
 @media (max-width:1000px){
  .pv14 .pv31-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
