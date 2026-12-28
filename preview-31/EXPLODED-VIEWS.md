@@ -26,3 +26,16 @@ The JPEGs are the web-sized versions; the PNG masters are retained beside them. 
 - Cache tokens in `product.html` were advanced to load the updated CSS and JavaScript.
 - Public verification: the CT-004 query routes to the DZ3015S page, loads the 1536px exploded image, and exposes six matching component markers and sales links. The WL-001 query loads its independent welding image, eight markers and component links. Both fit the 328px viewport without horizontal overflow.
 - Rollback the full feature with `git revert 2fcec244 daa9e1cc 9146324b`; no existing artwork or source files were deleted.
+
+## Product-specific cutting and welding artwork — 2026-12-28
+
+The family-shared cutting and welding illustrations are now overridden by a distinct 1536 × 1024 JPEG for every product code in `exploded-product-manifest.json`. Matching full-resolution PNG masters are retained beside them:
+
+- Cutting: CT-001 through CT-013.
+- Welding: WL-001 through WL-010, WELD-1500, WELD-2000, and WELD-3000.
+
+`product-v31.js` chooses the compact JPEG by product code, then draws interactive markers and the adjacent component list. Component entries include role/selection notes and a link to a relevant product or category page. The dedicated DZ3015S page (`products/CT-004.html`) points to its own CT-004 artwork and aligns its six markers to the displayed subsystems. Existing family assets and original product photos remain in place.
+
+Each illustration was created using that product's catalog image as a visual reference and model-specific constraints (single/dual table, rotary, enclosure, tube cutter, handheld, QCW, jewelry, channel-letter, or robotic). The artwork is an AI-generated conceptual view of external subsystems, not a manufacturer CAD drawing. It must not be used to verify hidden construction, exact component placement, dimensions, or compatibility. Confirm those against the exact model's manufacturer drawing/BOM before sale or service.
+
+The generated PNG masters and JPEG web variants were checked for presence and 1536 × 1024 dimensions; JPEG payloads total about 6.1 MB. The dedicated CT-004/DZ3015S page uses the matching 1536 × 1024 WEBP illustration embedded in its supplied reference HTML, and its 3 kW source, BT240S head, and CWFL-3000 chiller links resolve to the matching Preview 31 product pages. The generic product JavaScript passes syntax checks. A local browser sweep confirmed all 26 product illustrations load, marker counts match component counts, sales links exist, and the 328px mobile viewport has no horizontal overflow. Marker/list selection, clicking the illustration, and rotation were exercised on representative cutting/welding pages. Public verification remains pending. Rollback: revert the Preview 31 commit that adds the product map, component lists, assets, and report entry; no pre-existing files are removed.

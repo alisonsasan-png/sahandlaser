@@ -11,6 +11,27 @@
   var products = D.products || [];
   var TEL = "+983131320012", TEL_FA = "۰۳۱ ۳۱۳۲ ۰۰۱۲", WA = "https://wa.me/989125855548";
   var EXPLODED_VIEWS = { cutting:"assets/exploded-view/cutting-v1.jpg", welding:"assets/exploded-view/welding-v1.jpg", marking:"assets/exploded-view/marking-v1.jpg", cleaning:"assets/exploded-view/cleaning-v1.jpg", source:"assets/exploded-view/source-v1.jpg", head:"assets/exploded-view/head-v1.jpg", parts:"assets/exploded-view/chiller-v1.jpg", consumables:"assets/exploded-view/consumables-v1.jpg" };
+  var EXPLODED_PRODUCT_VIEWS = {
+    "CT-001":"assets/exploded-view/products/CT-001-v1.jpg", "CT-002":"assets/exploded-view/products/CT-002-v1.jpg", "CT-003":"assets/exploded-view/products/CT-003-v1.jpg", "CT-004":"assets/exploded-view/products/CT-004-DZ3015S-v1.webp", "CT-005":"assets/exploded-view/products/CT-005-v1.jpg", "CT-006":"assets/exploded-view/products/CT-006-v1.jpg", "CT-007":"assets/exploded-view/products/CT-007-v1.jpg", "CT-008":"assets/exploded-view/products/CT-008-v1.jpg", "CT-009":"assets/exploded-view/products/CT-009-v1.jpg", "CT-010":"assets/exploded-view/products/CT-010-v1.jpg", "CT-011":"assets/exploded-view/products/CT-011-v1.jpg", "CT-012":"assets/exploded-view/products/CT-012-v1.jpg", "CT-013":"assets/exploded-view/products/CT-013-v1.jpg",
+    "WL-001":"assets/exploded-view/products/WL-001-v1.jpg", "WL-002":"assets/exploded-view/products/WL-002-v1.jpg", "WL-003":"assets/exploded-view/products/WL-003-v1.jpg", "WL-004":"assets/exploded-view/products/WL-004-v1.jpg", "WL-005":"assets/exploded-view/products/WL-005-v1.jpg", "WL-006":"assets/exploded-view/products/WL-006-v1.jpg", "WL-007":"assets/exploded-view/products/WL-007-v1.jpg", "WL-008":"assets/exploded-view/products/WL-008-v1.jpg", "WL-009":"assets/exploded-view/products/WL-009-v1.jpg", "WL-010":"assets/exploded-view/products/WL-010-v1.jpg", "WELD-1500":"assets/exploded-view/products/WELD-1500-v1.jpg", "WELD-2000":"assets/exploded-view/products/WELD-2000-v1.jpg", "WELD-3000":"assets/exploded-view/products/WELD-3000-v1.jpg"
+  };
+  var EXPLODED_PRODUCT_SPOTS = {
+    cutting:[[14,60],[55,14],[85,20],[20,18],[50,62],[87,68],[42,90],[89,50]],
+    welding:[[18,24],[48,12],[84,72],[86,25],[61,14],[85,50],[18,70],[50,51]]
+  };
+  var EXPLODED_PRODUCT_SPOTS_BY_CODE = {
+    "CT-003":[[12,20],[35,10],[13,44],[60,16],[52,54],[13,78],[88,20],[74,80]],
+    "CT-006":[[14,60],[51,12],[90,16],[20,20],[52,50],[86,67],[50,83]],
+    "CT-007":[[14,58],[53,17],[87,16],[22,18],[53,52],[86,68],[70,48]],
+    "CT-009":[[14,75],[50,14],[84,20],[24,19],[53,53],[86,71],[42,82],[86,44]],
+    "CT-011":[[14,66],[51,11],[86,18],[21,20],[52,52],[86,71],[41,82],[49,48]],
+    "CT-008":[[14,58],[52,12],[88,20],[20,18],[50,54],[86,70],[42,89],[51,52]],
+    "CT-012":[[14,58],[52,12],[88,20],[20,18],[50,54],[86,70],[42,89],[51,52]],
+    "WL-003":[[16,24],[48,12],[16,70],[86,25],[61,14],[85,50],[18,70]],
+    "WL-005":[[18,27],[84,26],[18,66],[51,17],[65,84],[86,51],[84,42]],
+    "WL-008":[[15,35],[80,22],[16,72],[86,50],[50,84],[86,79],[50,54]],
+    "WL-009":[[16,23],[51,18],[16,51],[86,52],[26,83],[82,44],[82,78]]
+  };
   var EXPLODED_SPOTS = {
     cutting:[[7,37],[50,42],[82,44],[50,54],[69,79],[21,48],[91,51],[12,80]],
     welding:[[50,31],[17,71],[28,61],[71,62],[89,62],[41,76],[57,83],[88,79]],
@@ -1081,6 +1102,7 @@
   function explorerKind(p, name){
     if (/نازل|لنز|شیشه|سرامیک|مصرفی|پنجره/.test(name)) return "consumables";
     if (p.cat === "parts") return "parts";
+    if (p.cat === "welding" && /هد|مشعل|بازو/.test(name)) return "welding-head";
     if (/سورس|منبع لیزر|منبع پرتو/.test(name)) return "source";
     if (/کنترلر|نرم.?افزار|رابط کاربری/.test(name)) return "controller";
     if (/هد/.test(name)) return "head";
@@ -1093,6 +1115,7 @@
   }
   function explorerCandidates(kind, p){
     var power = powerOf(p) || 3000, codes = [], candidates = [];
+    if (p.cat === "welding" && (kind === "welding-head" || kind === "controller")) return [];
     if (kind === "source") candidates = cfgPick(cfgList("source"), power).list;
     else if (kind === "head") candidates = cfgPick(cfgHeadList(), power).list;
     else if (kind === "controller") {
@@ -1113,7 +1136,8 @@
       return '<a href="product.html?code=' + encodeURIComponent(item.code) + '">مشاهدهٔ صفحهٔ فروش ' + E(item.code) + ' ↗</a>';
     });
     if (!links.length) {
-      var category = {source:"source",head:"head",controller:"head",chiller:"parts",parts:"parts",consumables:"consumables"}[kind] || p.cat;
+      var category = {source:"source",head:"head",controller:"head",chiller:"parts",parts:"parts",consumables:"consumables","welding-head":"welding"}[kind] || p.cat;
+      if (p.cat === "welding" && (kind === "controller" || kind === "welding-head")) category = "welding";
       var fallback = "products.html?cat=" + encodeURIComponent(category) + "&component=" + encodeURIComponent(partName);
       links.push('<a href="' + E(fallback) + '">مشاهدهٔ محصولات مرتبط و استعلام سازگاری ↗</a>');
     }
@@ -1136,20 +1160,53 @@
       {t:"سازگاری و صفحهٔ فروش",d:"قطعات مصرفی باید با مدل هد، ابعاد و فرایند مشخص سازگار باشند.",n:"کد محصول را همراه مدل هد و عکس قطعه برای تأیید نهایی ارسال کنید."}
     ];
     if (p.cat === "cutting") {
-      var rotary = /روتاری|rotary/i.test(p.name + " " + (modelOf(p) || ""));
-      rows = rows.filter(function (x) { return (rotary || !/روتاری|rotary/i.test(x.t)) && !/گاز کمکی/.test(x.t); });
-      if (p.code !== "CT-001" && p.code !== "CT-010") {
-        var consumable = catalogParts.filter(function (x) { return /نازل|مصرفی/.test(x.name); })[0];
-        if (consumable && !rows.some(function (x) { return x.t === consumable.name; })) rows.push({ t:consumable.name, d:consumable.role, n:consumable.pick });
+      rows = [
+        {t:"سورس فایبر",d:"سورس، پرتو لیزر موردنیاز فرایند برش را تولید می‌کند.",n:"توان و مدل سورس این تصویر مفهومی است؛ کد دقیق را در مشخصات همین محصول و پیش‌فاکتور تأیید کنید."},
+        {t:"هد برش و اپتیک",d:"هد، پرتو را روی قطعه متمرکز می‌کند و با نازل و گاز کمکی در کیفیت برش نقش دارد.",n:"مدل هد، لنز و نازل باید با توان سورس و نسخهٔ دستگاه تطبیق داده شود."},
+        {t:"کنترلر و رابط کاربری",d:"کنترلر مسیر حرکت و اجرای فایل برش را مدیریت می‌کند.",n:"برند و مدل کنترلر برای هر پیکربندی باید از برگهٔ فنی تأیید شود."},
+        {t:"سامانهٔ حرکت و گنتری",d:"ریل‌ها و درایوها حرکت هد را در محدودهٔ کاری دستگاه انجام می‌دهند.",n:"آرایش دقیق محور، سروو و ریل در این تصویر شماتیک است و به مدل وابسته است."},
+        {t:"شاسی و میز کار",d:"شاسی و میز، ورق و اجزای متحرک را نگه می‌دارند.",n:"ابعاد، نوع میز و ظرفیت بارگیری را با نقشهٔ رسمی همان مدل بررسی کنید."},
+        {t:"چیلر و خنک‌کاری",d:"چیلر گرمای اجزای متصل را دفع می‌کند.",n:"ظرفیت و مدار خنک‌کاری باید با سورس و هد انتخاب‌شده سازگار باشد."},
+        {t:"گاز کمکی و نازل",d:"گاز کمکی و نازل در خروج مذاب و کیفیت لبهٔ برش اثر می‌گذارند.",n:"نوع گاز، فشار و قطر نازل به جنس، ضخامت و جدول رسمی پارامترها وابسته است."}
+      ];
+      if (/CT-003|CT-006|CT-007|CT-011/.test(p.code)) {
+        if (/CT-006|CT-007/.test(p.code)) rows = rows.filter(function (x) { return x.t !== "گاز کمکی و نازل"; });
+        rows.push({t:"محور روتاری",d:"روتاری برای چرخاندن قطعهٔ لوله‌ای یا پروفیل در مدل‌های مجهز به این گزینه استفاده می‌شود.",n:"نوع فک، قطر مجاز و سازگاری روتاری را از کاتالوگ همین دستگاه تأیید کنید."});
       }
+      if (/CT-009|CT-013/.test(p.code)) rows.push({t:"سه‌نظام و تکیه‌گاه لوله",d:"سامانهٔ نگهدارنده، لوله یا پروفیل را در راستای محور برش می‌چرخاند و نگه می‌دارد.",n:"قطر و طول مجاز قطعه باید از نقشه و برگهٔ فنی مدل دقیق خوانده شود."});
+      if (/CT-008|CT-012/.test(p.code)) rows.push({t:"کابین و ایمنی",d:"محفظهٔ دستگاه به حفاظت نوری و کنترل دسترسی هنگام کار کمک می‌کند.",n:"ردهٔ ایمنی، اینترلاک‌ها و دستورالعمل بهره‌برداری را با مستندات سازنده بررسی کنید."});
+    }
+    if (p.cat === "welding") {
+      var weldType = /WL-008/.test(p.code) ? "robot" : /WL-009/.test(p.code) ? "jewelry" : /WL-005/.test(p.code) ? "spot" : /WL-010/.test(p.code) ? "channel" : "handheld";
+      rows = [
+        {t:"سورس لیزر جوش",d:"سورس انرژی نوری لازم برای ایجاد حوضچهٔ جوش را فراهم می‌کند.",n:"نوع CW یا QCW و توان واقعی را از مشخصات رسمی همین مدل تأیید کنید."},
+        {t:weldType === "robot" ? "بازوی ربات و هد جوش" : weldType === "jewelry" ? "هد نقطه‌جوش و میکروسکوپ" : weldType === "spot" ? "هد نقطه‌جوش QCW" : weldType === "channel" ? "هد و فیکسچر حروف کانالی" : "مشعل یا هد جوش دستی",d:weldType === "robot" ? "بازوی ربات مسیر هد را برای جوش خودکار کنترل می‌کند." : weldType === "jewelry" ? "میکروسکوپ و هد نقطه‌ای برای جانمایی و اتصال قطعات ظریف به‌کار می‌روند." : weldType === "spot" ? "هد نقطه‌ای برای جوش‌های موضعی و تکرارشونده به‌کار می‌رود." : weldType === "channel" ? "فیکسچر و هد، قطعات حروف و تابلو را در محل اتصال نگه می‌دارند." : "مشعل دستی پرتو را در طول اتصال هدایت می‌کند.",n:"شکل و اتصالات هد در تصویر مفهومی‌اند؛ مدل قطعه و سازگاری آن را قبل از خرید تأیید کنید."},
+        {t:"سامانهٔ خنک‌کاری",d:"خنک‌کاری، دمای اجزای وابسته را در محدودهٔ کاری نگه می‌دارد.",n:"نوع هواخنک یا آب‌خنک و ظرفیت واقعی بر اساس دفترچهٔ مدل تعیین شود."},
+        {t:"کنترلر و رابط کاربری",d:"کنترلر، پارامترهای فرایند و فرمان دستگاه را مدیریت می‌کند.",n:"نسخهٔ نرم‌افزار و کنترلر را در فهرست اقلام قرارداد ثبت کنید."},
+        {t:"فیبر انتقال و کابل‌ها",d:"فیبر و کابل‌ها انرژی و سیگنال را میان سورس و هد منتقل می‌کنند.",n:"شعاع خمش، طول و اتصالات را طبق راهنمای سازنده رعایت کنید."},
+        {t:"گاز محافظ و اتصالات",d:"گاز محافظ، بسته به جنس و فرایند، از ناحیهٔ جوش محافظت می‌کند.",n:"گاز، دبی و رگلاتور مناسب را از دستورالعمل فرایند تأیید کنید."}
+      ];
+      if (weldType === "handheld") rows.push({t:"تغذیه‌کنندهٔ سیم",d:"در پیکربندی‌های مجهز، سیم جوش را با نرخ تنظیم‌شده به حوضچه می‌رساند.",n:"وجود و سازگاری فیدر برای هر مدل باید جداگانه تأیید شود."});
+      if (weldType === "robot") rows.push({t:"سلول و ایمنی رباتیک",d:"فیکسچر، محدودهٔ حرکت و تجهیزات حفاظتی برای اجرای چرخهٔ خودکار هماهنگ می‌شوند.",n:"چیدمان نهایی، حفاظ و اینترلاک‌ها باید در طراحی یکپارچهٔ پروژه تأیید شوند."});
+      if (weldType === "jewelry" || weldType === "spot") rows.push({t:"میز و فیکسچر قطعه",d:"میز و فیکسچر قطعه را برای جوش نقطه‌ای دقیق و تکرارپذیر نگه می‌دارند.",n:"ابعاد و اقلام تحویلی میز را با فروشنده بررسی کنید."});
+      if (weldType === "jewelry") rows = [
+        {t:"سورس لیزر جوش",d:"سورس انرژی نوری موردنیاز برای جوش ظریف را فراهم می‌کند.",n:"نوع سورس و توان واقعی را از برگهٔ فنی همان محصول تأیید کنید."},
+        {t:"هد نقطه‌جوش و میکروسکوپ",d:"میکروسکوپ و اپتیک برای جانمایی و اتصال قطعات ظریف به‌کار می‌روند.",n:"بزرگ‌نمایی، نوع پالس و تنظیمات واقعی دستگاه به دفترچهٔ مدل وابسته است."},
+        {t:"سامانهٔ خنک‌کاری",d:"خنک‌کاری، دمای اجزای وابسته را در محدودهٔ کاری نگه می‌دارد.",n:"نوع و ظرفیت خنک‌کاری را از مشخصات سازنده بررسی کنید."},
+        {t:"کنترلر و رابط کاربری",d:"کنترلر پارامترهای پالس و فرمان دستگاه را مدیریت می‌کند.",n:"مدل کنترلر و قابلیت‌های واقعی آن را از برگهٔ فنی تأیید کنید."},
+        {t:"فیبر انتقال و کابل‌ها",d:"فیبر و کابل‌ها انرژی و سیگنال را میان سورس و هد منتقل می‌کنند.",n:"نوع اتصال و دستور نگهداری را طبق راهنمای سازنده رعایت کنید."},
+        {t:"میز و فیکسچر قطعه",d:"میز قطعه را برای دسترسی و جوش ظریف نگه می‌دارد.",n:"ابعاد و متعلقات تحویلی را با فروشنده بررسی کنید."},
+        {t:"ابزار و متعلقات کارگاه",d:"متعلقات کارگاهی برای نگهداری و جانمایی قطعات کوچک استفاده می‌شوند.",n:"این تصویر، محتویات بستهٔ فروش را تأیید نمی‌کند؛ اقلام را در پیش‌فاکتور ثبت کنید."}
+      ];
     }
     rows = rows.slice(0, 8);
     var items = rows.map(function (x) {
       var kind = explorerKind(p, x.t);
       return { k:kind, t:x.t, d:x.d, n:x.n || "سازگاری را با مدل دقیق و مستندات سازنده بررسی کنید." };
     });
-    var positions = items.map(function (_, i) { return (EXPLODED_SPOTS[p.cat] || [])[i] || [50,50]; });
-    var explodedImage = EXPLODED_VIEWS[p.cat] || EXPLODED_VIEWS.parts;
+    var productSpots = EXPLODED_PRODUCT_SPOTS_BY_CODE[p.code] || EXPLODED_PRODUCT_SPOTS[p.cat] || EXPLODED_SPOTS[p.cat] || [];
+    var positions = items.map(function (_, i) { return productSpots[i] || [50,50]; });
+    var explodedImage = EXPLODED_PRODUCT_VIEWS[p.code] || EXPLODED_VIEWS[p.cat] || EXPLODED_VIEWS.parts;
     var canUse3d = p.cat === "cutting" && (p.code === "CT-001" || p.code === "CT-010");
     var productAlt = E(p.name + " — نمای محصول و اجزای مرتبط");
     return '<section id="pv31-parts" class="pv31-section pv31-explorer-section"><div class="pv14-wrap">' + sectionTitle("03", "ENGINEERING EXPLORER", L(lang, "از نمای کلی تا جزئیات قطعه", "From the full product to its components"), L(lang, "روی تصویر یا نام هر قطعه بزنید تا نقش آن و مسیر فروش قطعات مرتبط را ببینید.", "Select the product image or a component to see its role and related sales pages."), lang) +

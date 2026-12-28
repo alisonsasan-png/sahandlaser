@@ -8,25 +8,25 @@
     var detail = document.querySelector("#components .component-detail");
     if (!imageBox || !image || !list || !detail || imageBox.dataset.enhanced) return;
     imageBox.dataset.enhanced = "1";
-    image.src = new URL("../assets/exploded-view/cutting-v1.jpg", document.baseURI).href;
+    image.src = new URL("../assets/exploded-view/products/CT-004-DZ3015S-v1.webp", document.baseURI).href;
     image.alt = "نمای مفهومی اکسپلود دستگاه برش لیزر فایبر 3015 و اجزای آن";
     image.loading = "eager";
     image.draggable = false;
 
     var hotspots = [
-      { key: "laser", left: 7, top: 37, label: "منبع لیزر فایبر" },
-      { key: "head", left: 50, top: 42, label: "هد و اپتیک برش" },
-      { key: "motion", left: 70, top: 72, label: "سامانه حرکتی" },
-      { key: "cnc", left: 82, top: 44, label: "کنترلر و نرم‌افزار" },
-      { key: "cooling", left: 21, top: 48, label: "چیلر و خنک‌کاری" },
-      { key: "gas", left: 58, top: 60, label: "گاز کمکی و نازل" }
+      { key: "laser", left: 13, top: 22, label: "منبع لیزر فایبر" },
+      { key: "head", left: 38, top: 18, label: "هد و اپتیک برش" },
+      { key: "motion", left: 82, top: 20, label: "سامانه حرکتی" },
+      { key: "cnc", left: 90, top: 49, label: "کنترلر و نرم‌افزار" },
+      { key: "cooling", left: 14, top: 78, label: "چیلر و خنک‌کاری" },
+      { key: "gas", left: 83, top: 80, label: "گاز کمکی و نازل" }
     ];
     var sales = {
-      laser: ["../product.html?code=FS008", "صفحهٔ فروش سورس ۶ کیلووات"],
-      head: ["../product.html?code=CP-RAY-BM114E", "صفحهٔ فروش هد برش"],
+      laser: ["../product.html?code=FS006", "صفحهٔ فروش سورس ۳ کیلووات"],
+      head: ["../product.html?code=CH001", "صفحهٔ فروش هد برش BT240S"],
       motion: ["../products.html?cat=parts", "دیدن قطعات و سامانهٔ حرکتی"],
-      cnc: ["../product.html?code=CTRL-FSCUT2000E", "صفحهٔ فروش کنترلر برش"],
-      cooling: ["../product.html?code=CH-S%26A-6000", "صفحهٔ فروش چیلر ۶ کیلووات"],
+      cnc: ["../product.html?code=CTRL-FSCUT2000C", "صفحهٔ فروش کنترلر برش FSCUT2000C"],
+      cooling: ["../product.html?code=CC003", "صفحهٔ فروش چیلر S&A CWFL-3000"],
       gas: ["../products.html?cat=consumables", "دیدن نازل و مواد مصرفی"]
     };
     var layer = document.createElement("div");
