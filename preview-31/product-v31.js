@@ -1441,13 +1441,14 @@
     if (!isProductRoute()) return true;
     var main = document.getElementById("main");
     if (!main) return false;
-    if (document.getElementById("pv14-root")) return true;
     var p = products.filter(function (x) { return x.code === currentCode(); })[0];
     if (!p) return true;
     if (p.code === "CT-004") {
-      window.location.replace("products/CT-004.html");
+      if (/\/products\/CT-004\.html$/i.test(location.pathname)) return true;
+      window.location.replace(new URL("products/CT-004.html", location.href).href);
       return true;
     }
+    if (document.getElementById("pv14-root")) return true;
     if (p.code === "CT-010") document.body.classList.add("pv31-manager-reference");
     document.querySelectorAll("#site [data-gx-host]").forEach(function (el) { el.remove(); });
     window.__SAHAND_PV14 = p.code;
