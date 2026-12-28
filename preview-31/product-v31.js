@@ -1067,47 +1067,94 @@
     return '<section id="pv31-specs" class="pv31-section pv31-soft"><div class="pv14-wrap">' + sectionTitle("02", "TECHNICAL ID", L(lang, "شناسنامهٔ فنی دستگاه", "Technical specifications"), L(lang, "مشخصات پایه و چهار محور فنی برای شناخت دقیق‌تر دستگاه.", "Core specifications and four engineering dimensions of the machine."), lang) +
       '<div class="pv31-id-grid">' + items.map(function (x, i) { return '<details class="pv31-id-card"' + (i === 0 ? ' open' : '') + '><summary><span>' + fa(i + 1) + '</span>' + E(x[0]) + '</summary><p>' + E(x[1]) + '</p></details>'; }).join("") + '</div><div class="pv31-table-title"><h3>' + L(lang, "جدول مشخصات فنی", "Technical specification table") + '</h3></div>' + pvTable((lang === "en" && C ? C.name : p.name), [L(lang, "مشخصه", "Specification"), L(lang, "مقدار", "Value")], rows) + '</div></section>';
   }
+  function explorerKind(p, name){
+    if (/نازل|لنز|شیشه|سرامیک|مصرفی|پنجره/.test(name)) return "consumables";
+    if (p.cat === "parts") return "parts";
+    if (/سورس|منبع لیزر|منبع پرتو/.test(name)) return "source";
+    if (/کنترلر|نرم.?افزار|رابط کاربری/.test(name)) return "controller";
+    if (/هد/.test(name)) return "head";
+    if (/چیلر|خنک/.test(name)) return "chiller";
+    if (/گاز|سیم جوش/.test(name)) return "parts";
+    if (p.cat === "consumables") return "consumables";
+    if (p.cat === "source") return "source";
+    if (p.cat === "head") return /اپتیک/.test(name) ? "consumables" : "head";
+    return "parts";
+  }
+  function explorerCandidates(kind, p){
+    var power = powerOf(p) || 3000, codes = [], candidates = [];
+    if (kind === "source") candidates = cfgPick(cfgList("source"), power).list;
+    else if (kind === "head") candidates = cfgPick(cfgHeadList(), power).list;
+    else if (kind === "controller") {
+      codes = power <= 3000 ? ["CTRL-FSCUT2000C", "CTRL-FSCUT2000E"] : ["CTRL-FSCUT2000E", "CTRL-FSCUT4000E"];
+      candidates = codes.map(cfgProd).filter(Boolean);
+    } else if (kind === "chiller") candidates = cfgPick(cfgList("parts").filter(function (x) { return /^(CC\d|CH-S&A-|CH-HANLI-)/i.test(x.code); }), power).list;
+    else if (kind === "consumables") candidates = products.filter(function (x) { return x.cat === "consumables"; });
+    else candidates = [];
+    candidates = candidates.map(function (x) { return typeof x === "string" ? cfgProd(x) : (x && x.image ? x : cfgProd(x && x.code)); })
+      .filter(function (x) { return x && x.code !== p.code; });
+    return candidates;
+  }
+  function explorerTarget(kind, p){
+    return explorerCandidates(kind, p).filter(function (x) { return !!x.image; })[0] || null;
+  }
   function explorerSalesHtml(kind, p, partName){
-    var power = powerOf(p) || 3000, codes = [], fallback = "contact.html?product=" + encodeURIComponent(p.code + " — " + partName) + "&component=" + encodeURIComponent(kind);
-    if (kind === "source") codes = cfgPick(cfgList("source"), power).list.map(function (x) { return x.code; });
-    else if (kind === "head") codes = cfgPick(cfgList("head"), power).list.map(function (x) { return x.code; });
-    else if (kind === "controller") codes = [power <= 3000 ? "CTRL-FSCUT2000C" : "CTRL-FSCUT2000E"];
-    else if (kind === "chiller") codes = cfgList("parts").filter(function (x) { return x.power === power; }).map(function (x) { return x.code; });
-    else if (kind === "consumables") fallback = "products.html?cat=consumables";
-    var links = codes.map(function (code) { var item = cfgProd(code); return item ? '<a href="product.html?code=' + encodeURIComponent(code) + '">مشاهدهٔ صفحهٔ فروش ' + E(code) + ' ↗</a>' : ""; }).filter(Boolean);
-    if (!links.length) links.push('<a href="' + E(fallback) + '">' + (kind === "consumables" ? "مشاهدهٔ قطعات مصرفی ↗" : "استعلام فروش و سازگاری «" + E(partName) + "» ↗") + '</a>');
+    var candidates = explorerCandidates(kind, p).slice(0, 3), links = candidates.map(function (item) {
+      return '<a href="product.html?code=' + encodeURIComponent(item.code) + '">مشاهدهٔ صفحهٔ فروش ' + E(item.code) + ' ↗</a>';
+    });
+    if (!links.length) {
+      var category = {source:"source",head:"head",controller:"head",chiller:"parts",parts:"parts",consumables:"consumables"}[kind] || p.cat;
+      var fallback = "products.html?cat=" + encodeURIComponent(category) + "&component=" + encodeURIComponent(partName);
+      links.push('<a href="' + E(fallback) + '">مشاهدهٔ محصولات مرتبط و استعلام سازگاری ↗</a>');
+    }
     return links.join("");
   }
-  function engineeringExplorerV31(p, lang){
-    var isCT001 = p.code === "CT-001";
-    var explorerImage = isCT001 ? "assets/ct001-engineering-explorer-v1.png" : "assets/ct010-engineering-explorer-v1.png";
-    var items = [
-      {k:"source",t:"منبع لیزر فایبر",d:"توان و کیفیت پرتو را تولید می‌کند و برای برش به هد از مسیر فیبر تحویل می‌دهد.",n:"برای نمونهٔ ۳ کیلووات، توان و مدل دقیق سورس باید با پلاک دستگاه و تأیید سازنده تطبیق داده شود."},
-      {k:"head",t:"هد برش و اپتیک",d:"پرتو را متمرکز می‌کند؛ نازل و لنز محافظ در کیفیت لبه و پایداری برش اثر دارند.",n:"نوع هد، فوکوس، نازل و لنز مصرفی را با توان سورس و جنس ورق هماهنگ کنید."},
-      {k:"motion",t:"دروازه و سامانهٔ حرکتی",d:"محورها، ریل‌ها، سرووها و انتقال حرکت، هد را روی مسیر برش جابه‌جا می‌کنند.",n:"دقت، شتاب، هم‌راستایی و امکان سرویس باید برای پیکربندی واقعی بررسی شود."},
-      {k:"controller",t:"کنترلر و نرم‌افزار",d:"فایل برش، حرکت محورها و فرمان‌های فرایند را مدیریت می‌کند.",n:"نسخهٔ کنترلر، نرم‌افزار و سازگاری آن با سورس و هد را در پیش‌فاکتور مشخص کنید."},
-      {k:"chiller",t:"چیلر و خنک‌کاری",d:"دمای اجزای حساس را در محدودهٔ کاری نگه می‌دارد و از توقف ناشی از گرما پیشگیری می‌کند.",n:"ظرفیت و مدارهای خنک‌کاری باید با سورس و هد انتخابی تطبیق داده شوند."},
-      {k:"bed",t:"میز و بستر برش",d:"ورق را روی تیغه‌ها نگه می‌دارد و فضای لازم برای عبور برش و جمع‌آوری پسماند را فراهم می‌کند.",n:"ابعاد کاری و ابعاد بیرونی دستگاه یکسان نیستند؛ عدد نهایی را از نقشهٔ سازنده بگیرید."},
-      {k:"gas",t:"گاز کمکی و رگولاتور",d:"گاز از نازل عبور می‌کند تا مذاب و آلودگی را از شیار برش خارج کند.",n:"نوع گاز، خلوص و فشار به جنس، ضخامت و دستورالعمل فرایند وابسته است."},
-      {k:"extractor",t:"مکنده و فیلتراسیون",d:"دود و ذرات حاصل از برش را از ناحیهٔ کار جمع‌آوری و فیلتر می‌کند.",n:"ظرفیت مکش و فیلتر باید با مواد مصرفی و شرایط تهویهٔ کارگاه سنجیده شود."},
-      {k:"consumables",t:"نازل و قطعات مصرفی",d:"نازل، لنز محافظ و قطعات مصرفی به حفظ کیفیت و پایداری فرایند کمک می‌کنند.",n:"قطعهٔ مصرفی را با مدل هد، قطر نازل و شرایط کاری واقعی تطبیق دهید."},
-      {k:"safety",t:"ایمنی و حفاظ",d:"حفاظ، اینترلاک، چراغ هشدار و توقف اضطراری، بخش‌های مهم ایمنی بهره‌برداری‌اند.",n:"چیدمان ایمنی و الزامات حفاظتی باید با ارزیابی ریسک و تأیید متخصص انجام شود."}
+  function engineeringExplorerV31(p, C, lang){
+    var catalogParts = (S.components || {})[p.cat] || [];
+    var rows = catalogParts.map(function (x) { return { t:x.name, d:x.role, n:x.pick }; });
+    if (!rows.length && C && C.features) rows = C.features.map(function (x) { return { t:x.t, d:x.d, n:x.k }; });
+    if (p.cat === "parts" && /^(CC\d|CH-S&A-|CH-HANLI-)/i.test(p.code)) rows = [
+      {t:"مدار خنک‌کاری",d:"چیلر با گردش سیال، گرمای تجهیزات متصل را دفع می‌کند.",n:"نوع سیال، دبی، فشار و مدارهای موردنیاز را از دفترچهٔ همین مدل تطبیق دهید."},
+      {t:"پمپ و گردش آب",d:"پمپ، سیال را در مدار چیلر و تجهیزات متصل به گردش درمی‌آورد.",n:"مشخصات پمپ و اتصالات داخلی به مدل سازنده وابسته است؛ پیش از سرویس، دفترچه را بررسی کنید."},
+      {t:"مبدل و دفع گرما",d:"مبدل حرارتی، گرمای سیال را به محیط منتقل می‌کند.",n:"ظرفیت سرمایش و شرایط محیطی را با بار واقعی سورس و هد تأیید کنید."},
+      {t:"کنترل دما و هشدار",d:"سامانهٔ کنترل، وضعیت دما و خطاهای قابل‌نمایش دستگاه را پایش می‌کند.",n:"نوع کنترل، آلارم‌ها و روش سرویس را فقط بر اساس مستندات همین مدل قطعی بدانید."}
     ];
-    if (isCT001) items[0].n = "برای نمونهٔ " + fa(powerOf(p) || 1500) + " وات، توان و مدل دقیق سورس باید با پلاک دستگاه و تأیید سازنده تطبیق داده شود.";
-    var hotspotPositions = isCT001 ? [[14,22],[34,18],[61,16],[87,18],[12,70],[29,85],[10,43],[88,43],[67,86],[88,70]] : [[24,38],[52,45],[65,39],[82,58],[8,46],[51,67],[76,30],[93,36],[53,54],[64,67]];
-    return '<section id="pv31-parts" class="pv31-section pv31-explorer-section"><div class="pv14-wrap">' + sectionTitle("03", "ENGINEERING EXPLORER", L(lang, "از نمای کلی تا جزئیات قطعه", "From the full machine to every component"), L(lang, "روی نشانگرهای تصویر یا نام قطعه بزنید؛ نقش، نکتهٔ انتخاب و مسیر فروش هر جزء را ببینید.", "Select a marker or component to see its role, selection notes, and sales page."), lang) +
-      '<div class="pv31-explorer-layout"><div class="pv31-explorer-sidebar"><div class="pv31-explorer-list" role="group" aria-label="اجزای دستگاه">' + items.map(function (x, i) { return '<button type="button" class="pv31-explorer-item' + (i === 0 ? ' is-active' : '') + '" data-explorer-part="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"><span>' + fa(String(i + 1).padStart(2, "0")) + '</span><b>' + E(x.t) + '</b><small>' + E(x.d) + '</small></button>'; }).join("") + '</div><article class="pv31-explorer-detail" aria-live="polite">' + items.map(function (x, i) { return '<div data-explorer-detail="' + i + '"' + (i ? ' hidden' : '') + '><span>COMPONENT DETAIL</span><h3>' + E(x.t) + '</h3><p>' + E(x.d) + '</p><small>' + E(x.n) + '</small><div class="pv31-explorer-sales">' + explorerSalesHtml(x.k, p, x.t) + '</div></div>'; }).join("") + '</article></div>' +
-      '<div class="pv31-explorer-stage"><div class="pv31-explorer-views" role="group" aria-label="انتخاب نوع نمایش"><button type="button" class="is-active" data-explorer-view="image" aria-pressed="true">تصویر اجزا</button><button type="button" data-explorer-view="3d" aria-pressed="false">نمای انفجاری سه‌بعدی</button></div><div class="pv31-explorer-image-view" data-explorer-image><div class="pv31-explorer-visual" data-explorer-visual><div class="pv31-explorer-visual-inner" data-explorer-inner><img src="' + explorerImage + '" alt="نمای مفهومی دستگاه برش فایبر تک‌میز ' + E(modelOf(p) || p.code) + ' و اجزای پیرامونی آن" draggable="false">' +
-      items.map(function (x, i) { var pos = hotspotPositions[i]; return '<button type="button" class="pv31-explorer-hotspot' + (i === 0 ? ' is-active' : '') + '" data-explorer-hotspot="' + i + '" style="left:' + pos[0] + '%;top:' + pos[1] + '%" aria-label="نمایش ' + E(x.t) + '"><span>' + fa(i + 1) + '</span></button>'; }).join("") + '</div><span class="pv31-explorer-visual-note">تصویر مفهومی آموزشی · جای قطعات با مدل واقعی قابل تفاوت است</span></div>' +
-      '<div class="pv31-explorer-rotation"><label for="pv31-explorer-angle">زاویهٔ تصویر مفهومی</label><button type="button" data-explorer-angle-step="-8" aria-label="چرخش تصویر به چپ">−</button><input id="pv31-explorer-angle" type="range" min="-28" max="28" value="0" data-explorer-angle aria-label="تغییر زاویهٔ تصویر مفهومی"><button type="button" data-explorer-angle-step="8" aria-label="چرخش تصویر به راست">+</button><output data-explorer-angle-value>۰°</output></div><p class="pv31-explorer-hint">برای دیدن جداسازی قطعات، نمای انفجاری را انتخاب کنید؛ با کشیدن مدل آن را بچرخانید و روی هر قطعه بزنید.</p></div><div class="pv31-explorer-model" data-explorer-model hidden><div class="pv31-explorer-model-toolbar"><button type="button" class="is-active" data-explorer-explode aria-pressed="true">نمای انفجاری</button><button type="button" data-explorer-assembled aria-pressed="false">نمای مونتاژشده</button><span>برای چرخش، مدل را بکشید؛ برای جزئیات، روی قطعه کلیک کنید.</span></div><canvas aria-label="مدل انفجاری سه‌بعدی مفهومی دستگاه برش فایبر؛ قطعات جدا و قابل انتخاب"></canvas><p data-explorer-model-status>مدل سه‌بعدی با انتخاب این نما بارگذاری می‌شود.</p></div>' +
+    if (p.cat === "consumables") rows = [
+      {t:"بدنه و اتصال به هد",d:"هندسهٔ بدنه و رزوه یا رابط، تعیین می‌کند قطعه با چه هد یا نگهدارنده‌ای جفت شود.",n:"کد قطعه و مدل هد را پیش از سفارش با کاتالوگ سازنده تطبیق دهید."},
+      {t:"دهانه و لایهٔ نازل",d:"قطر دهانه و تک‌لایه یا دولایه بودن، مسیر گاز و کاربرد قطعه را مشخص می‌کند.",n:"اندازه و نوع را از روی قطعهٔ فعلی یا دفترچه تأیید کنید؛ شباهت ظاهری کافی نیست."},
+      {t:"مسیر گاز و محافظت اپتیک",d:"در قطعات مرتبط، مسیر گاز و پنجرهٔ محافظ باید تمیز و بدون آسیب باشند.",n:"این توضیح عمومی خانواده است و برای هر کد، اجزای داخلی جداگانه فرض نمی‌کند."},
+      {t:"سازگاری و صفحهٔ فروش",d:"قطعات مصرفی باید با مدل هد، ابعاد و فرایند مشخص سازگار باشند.",n:"کد محصول را همراه مدل هد و عکس قطعه برای تأیید نهایی ارسال کنید."}
+    ];
+    if (p.cat === "cutting") {
+      var rotary = /روتاری|rotary/i.test(p.name + " " + (modelOf(p) || ""));
+      rows = rows.filter(function (x) { return rotary || !/روتاری|rotary/i.test(x.t); });
+      if (p.code !== "CT-001" && p.code !== "CT-010") {
+        rows = rows.filter(function (x) { return !/مکنده|فیلتراسیون/.test(x.t); });
+        var consumable = catalogParts.filter(function (x) { return /نازل|مصرفی/.test(x.name); })[0];
+        if (consumable && !rows.some(function (x) { return x.t === consumable.name; })) rows.push({ t:consumable.name, d:consumable.role, n:consumable.pick });
+        rows = rows.slice(0, 8);
+      }
+    } else rows = rows.slice(0, 8);
+    var items = rows.map(function (x) {
+      var kind = explorerKind(p, x.t);
+      return { k:kind, t:x.t, d:x.d, n:x.n || "سازگاری را با مدل دقیق و مستندات سازنده بررسی کنید.", target:explorerTarget(kind, p) };
+    });
+    var count = items.length, cols = Math.ceil(count / 2), width = count > 8 ? 18 : (count <= 4 ? 24 : 22);
+    var positions = items.map(function (_, i) {
+      var col = i % cols, row = Math.floor(i / cols), left = cols === 1 ? 38 : 2 + col * (96 - width) / (cols - 1);
+      return [Math.round(left), row ? 78 : 4];
+    });
+    var canUse3d = p.cat === "cutting" && (p.code === "CT-001" || p.code === "CT-010");
+    var productAlt = E(p.name + " — نمای محصول و اجزای مرتبط");
+    return '<section id="pv31-parts" class="pv31-section pv31-explorer-section"><div class="pv14-wrap">' + sectionTitle("03", "ENGINEERING EXPLORER", L(lang, "از نمای کلی تا جزئیات قطعه", "From the full product to its components"), L(lang, "روی تصویر یا نام هر قطعه بزنید تا نقش آن و مسیر فروش قطعات مرتبط را ببینید.", "Select the product image or a component to see its role and related sales pages."), lang) +
+      '<div class="pv31-explorer-layout"><div class="pv31-explorer-sidebar"><div class="pv31-explorer-list" role="group" aria-label="اجزای محصول">' + items.map(function (x, i) { return '<button type="button" class="pv31-explorer-item' + (i === 0 ? ' is-active' : '') + '" data-explorer-part="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"><span>' + fa(String(i + 1).padStart(2, "0")) + '</span><b>' + E(x.t) + '</b><small>' + E(x.d) + '</small></button>'; }).join("") + '</div><article class="pv31-explorer-detail" aria-live="polite">' + items.map(function (x, i) { return '<div data-explorer-detail="' + i + '"' + (i ? ' hidden' : '') + '><span>COMPONENT DETAIL</span><h3>' + E(x.t) + '</h3><p>' + E(x.d) + '</p><small>' + E(x.n) + '</small><div class="pv31-explorer-sales">' + explorerSalesHtml(x.k, p, x.t) + '</div></div>'; }).join("") + '</article></div>' +
+      '<div class="pv31-explorer-stage">' + (canUse3d ? '<div class="pv31-explorer-views" role="group" aria-label="انتخاب نوع نمایش"><button type="button" class="is-active" data-explorer-view="image" aria-pressed="true">نمای قطعات و تصویر</button><button type="button" data-explorer-view="3d" aria-pressed="false">نمای سه‌بعدی مفهومی</button></div>' : '') + '<div class="pv31-explorer-image-view" data-explorer-image><div class="pv31-explorer-visual" data-explorer-visual><div class="pv31-explorer-visual-inner" data-explorer-inner><figure class="pv31-explorer-main"><img src="' + E(p.image) + '" alt="' + productAlt + '" draggable="false"></figure>' +
+      items.map(function (x, i) { var pos = positions[i], target = x.target; return '<button type="button" class="pv31-explorer-hotspot pv31-explorer-part-chip' + (i === 0 ? ' is-active' : '') + '" data-explorer-hotspot="' + i + '" style="left:' + pos[0] + '%;top:' + pos[1] + '%;width:' + width + '%" aria-label="نمایش ' + E(x.t) + '"><span class="pv31-explorer-chip-number">' + fa(i + 1) + '</span>' + (target ? '<img src="' + E(target.image) + '" alt="" loading="lazy">' : '<i aria-hidden="true">+</i>') + '<b>' + E(x.t) + '</b></button>'; }).join("") + '</div><span class="pv31-explorer-visual-note">تصویر و قطعات ثبت‌شده برای همین خانواده · محل نشانگرها شماتیک است</span></div>' +
+      '<div class="pv31-explorer-rotation"><label for="pv31-explorer-angle">چرخش نمای محصول</label><button type="button" data-explorer-angle-step="-8" aria-label="چرخش تصویر به چپ">−</button><input id="pv31-explorer-angle" type="range" min="-28" max="28" value="0" data-explorer-angle aria-label="تغییر زاویهٔ نمای محصول"><button type="button" data-explorer-angle-step="8" aria-label="چرخش تصویر به راست">+</button><output data-explorer-angle-value>۰°</output></div><p class="pv31-explorer-hint">برای مرور قطعات، نشانگرهای روی تصویر یا فهرست را انتخاب کنید؛ لغزنده یا کشیدن تصویر زاویهٔ دید را تغییر می‌دهد.</p></div>' + (canUse3d ? '<div class="pv31-explorer-model" data-explorer-model hidden><div class="pv31-explorer-model-toolbar"><button type="button" class="is-active" data-explorer-explode aria-pressed="true">نمای انفجاری</button><button type="button" data-explorer-assembled aria-pressed="false">نمای مونتاژشده</button><span>مدل سه‌بعدی مفهومی است و برای نمایش عملکرد کلی استفاده می‌شود.</span></div><canvas aria-label="مدل سه‌بعدی مفهومی دستگاه برش لیزر"></canvas><p data-explorer-model-status>مدل سه‌بعدی با انتخاب این نما بارگذاری می‌شود.</p></div>' : '') +
       '</div></div>' +
-      '<p class="pv31-explorer-caution">این تصویر برای آموزش و معرفی اجزای ' + E(modelOf(p) || p.code) + ' است و نقشهٔ ساخت یا تأیید چیدمان کارخانه‌ای نیست. مدل قطعات، توان و سازگاری نهایی باید از روی سفارش و تأیید فنی سازنده ثبت شود.</p></div></section>';
+      '<p class="pv31-explorer-caution">تصویر محصول از کاتالوگ همان کد گرفته شده است. کارت‌های قطعات، اجزای ثبت‌شدهٔ خانواده و محصولات مرتبط موجود در مخزن را نشان می‌دهند؛ محل دقیق قطعه و سازگاری نهایی باید برای سفارش با مشخصات سازنده تأیید شود.</p></div></section>';
   }
   function componentsV31(p, C, lang){
-    if (p.code === "CT-010" || p.code === "CT-001") return engineeringExplorerV31(p, lang);
-    var list = C ? C.features : ((S.components || {})[p.cat] || []).map(function (x) { return { t: x.name, d: x.role, k: x.pick }; });
-    return '<section id="pv31-parts" class="pv31-section"><div class="pv14-wrap">' + sectionTitle("03", "PARTS & SYSTEM", L(lang, "قطعات و اجزای دستگاه", "Components and systems"), L(lang, "نقش هر جزء و نکته‌هایی که هنگام انتخاب یا سفارش باید بررسی شوند.", "What each component does and what to verify when selecting or ordering."), lang) +
-      '<div class="pv31-parts-grid">' + list.slice(0, 8).map(function (x, i) { return '<article class="pv31-part-card"><span>' + fa(String(i + 1).padStart(2, "0")) + '</span><h3>' + E(x.t) + '</h3><p>' + E(x.d) + '</p><small>' + E(x.k || "") + '</small></article>'; }).join("") + '</div></div></section>';
+    return engineeringExplorerV31(p, C, lang);
   }
   function bindEngineeringExplorer(){
     var section = document.querySelector("#pv31-parts.pv31-explorer-section");
@@ -1236,7 +1283,7 @@
       else html = pvTable(title, [L(lang, "مشخصه", "Specification"), L(lang, "مقدار", "Value")], (C ? C.specs : []).slice(0, 8));
       html += '<p class="pv31-caution">' + L(lang, "این بخش فقط اطلاعات ثبت‌شده برای همین خانواده را نشان می‌دهد؛ پارامترهای نهایی با مدل دقیق و آزمون نمونه تأیید می‌شوند.", "This section shows recorded information for this product family; final parameters must be confirmed for the exact model and by sample testing.") + '</p>';
     }
-    if (p.code === "CT-010" || p.code === "CT-001") html += smartConfigPanel(p);
+    if (CFG[p.cat]) html += smartConfigPanel(p);
     return '<section id="pv31-performance" class="pv31-section"><div class="pv14-wrap">' + sectionTitle("04", "PERFORMANCE", title, lead, lang) + html + '</div></section>';
   }
   function applicationArt(catName, index){
