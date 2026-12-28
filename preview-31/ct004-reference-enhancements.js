@@ -8,22 +8,25 @@
     var detail = document.querySelector("#components .component-detail");
     if (!imageBox || !image || !list || !detail || imageBox.dataset.enhanced) return;
     imageBox.dataset.enhanced = "1";
+    image.src = new URL("../assets/exploded-view/cutting-v1.jpg", document.baseURI).href;
+    image.alt = "نمای مفهومی اکسپلود دستگاه برش لیزر فایبر 3015 و اجزای آن";
+    image.loading = "eager";
     image.draggable = false;
 
     var hotspots = [
-      { key: "laser", left: 17, top: 57, label: "منبع لیزر فایبر" },
-      { key: "head", left: 51, top: 34, label: "هد و اپتیک برش" },
-      { key: "motion", left: 64, top: 87, label: "سامانه حرکتی" },
-      { key: "cnc", left: 81, top: 40, label: "کنترلر و نرم‌افزار" },
-      { key: "cooling", left: 24, top: 70, label: "چیلر و خنک‌کاری" },
-      { key: "gas", left: 94, top: 61, label: "گاز کمکی" }
+      { key: "laser", left: 7, top: 37, label: "منبع لیزر فایبر" },
+      { key: "head", left: 50, top: 42, label: "هد و اپتیک برش" },
+      { key: "motion", left: 70, top: 72, label: "سامانه حرکتی" },
+      { key: "cnc", left: 82, top: 44, label: "کنترلر و نرم‌افزار" },
+      { key: "cooling", left: 21, top: 48, label: "چیلر و خنک‌کاری" },
+      { key: "gas", left: 58, top: 60, label: "گاز کمکی و نازل" }
     ];
     var sales = {
-      laser: ["../products.html?cat=source", "دیدن سورس‌های لیزر"],
-      head: ["../products.html?cat=head", "دیدن هدهای برش"],
+      laser: ["../product.html?code=FS008", "صفحهٔ فروش سورس ۶ کیلووات"],
+      head: ["../product.html?code=CP-RAY-BM114E", "صفحهٔ فروش هد برش"],
       motion: ["../products.html?cat=parts", "دیدن قطعات و سامانهٔ حرکتی"],
-      cnc: ["../products.html?cat=parts", "دیدن کنترلرها و قطعات"],
-      cooling: ["../products.html?cat=parts", "دیدن چیلرها و قطعات"],
+      cnc: ["../product.html?code=CTRL-FSCUT2000E", "صفحهٔ فروش کنترلر برش"],
+      cooling: ["../product.html?code=CH-S%26A-6000", "صفحهٔ فروش چیلر ۶ کیلووات"],
       gas: ["../products.html?cat=consumables", "دیدن نازل و مواد مصرفی"]
     };
     var layer = document.createElement("div");
@@ -82,6 +85,18 @@
     layer.addEventListener("click", function (event) {
       var button = event.target.closest("[data-component-hotspot]");
       if (button) select(button.dataset.componentHotspot, true);
+    });
+    imageBox.addEventListener("click", function (event) {
+      if (event.target.closest("[data-component-hotspot]") || !event.target.closest("img")) return;
+      var nearest = null, distance = Infinity;
+      layer.querySelectorAll("[data-component-hotspot]").forEach(function (button) {
+        var rect = button.getBoundingClientRect();
+        var dx = event.clientX - (rect.left + rect.width / 2);
+        var dy = event.clientY - (rect.top + rect.height / 2);
+        var next = dx * dx + dy * dy;
+        if (next < distance) { distance = next; nearest = button; }
+      });
+      if (nearest) select(nearest.dataset.componentHotspot, true);
     });
     list.addEventListener("click", function (event) {
       var button = event.target.closest(".component-item[data-key]");

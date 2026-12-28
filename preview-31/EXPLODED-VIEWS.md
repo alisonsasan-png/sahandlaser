@@ -21,6 +21,7 @@ The JPEGs are the web-sized versions; the PNG masters are retained beside them. 
 
 - Clicking a numbered marker or the illustration selects the nearest component and updates its description and sales links.
 - The component list remains available for keyboard and touch use.
+- The dedicated DZ3015S page at `products/CT-004.html` uses the same cutting exploded artwork, with six matching markers and sales links; its script URL has a cache token.
 - Existing smart product recommendations and available 3D previews remain in place.
 - Cache tokens in `product.html` were advanced to load the updated CSS and JavaScript.
 - Rollback: revert the commit containing this change with `git revert <commit-sha>`; no existing artwork or source files were deleted.
