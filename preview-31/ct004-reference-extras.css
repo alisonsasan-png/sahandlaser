@@ -1,0 +1,15 @@
+.component-image{position:relative;overflow:hidden;touch-action:pan-y;transform-origin:center}
+.component-visual-column{display:flex;min-width:0;flex-direction:column;gap:9px}
+.component-image>img{transform-origin:center;transition:transform .16s ease;cursor:grab;user-select:none}
+.component-image>img:active{cursor:grabbing}
+.component-hotspot-layer{position:absolute;inset:0;z-index:3;pointer-events:none}
+.component-hotspot{position:absolute;z-index:4;display:grid;place-items:center;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid #fff;border-radius:50%;background:#f6c544;color:#17222b;font:800 12px Vazirmatn,sans-serif;box-shadow:0 0 0 5px rgba(246,197,68,.25),0 2px 12px #0008;cursor:pointer;transition:transform .15s,background .15s}
+.component-hotspot{pointer-events:auto}
+.component-hotspot:hover,.component-hotspot:focus-visible,.component-hotspot.active{transform:scale(1.13);background:#c92532;color:#fff;outline:2px solid #fff;outline-offset:2px}
+.component-rotation{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#17222b;color:#eaf3f7}
+.component-rotation label{font-size:12px;font-weight:700;white-space:nowrap}
+.component-rotation input{flex:1;min-width:70px;accent-color:#f6c544}
+.component-rotation output{min-width:42px;color:#f6c544;text-align:center;font-size:12px}
+.component-sales-link{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:9px 13px;background:#c92532;color:#fff!important;text-decoration:none;font-size:12px;font-weight:800}
+.component-sales-link:hover,.component-sales-link:focus-visible{background:#a61d28;outline:2px solid #f6c544;outline-offset:2px}
+@media(max-width:680px){.component-rotation{flex-wrap:wrap}.component-rotation label{width:100%}}
