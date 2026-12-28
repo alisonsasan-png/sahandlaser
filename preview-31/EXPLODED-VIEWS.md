@@ -24,4 +24,5 @@ The JPEGs are the web-sized versions; the PNG masters are retained beside them. 
 - The dedicated DZ3015S page at `products/CT-004.html` uses the same cutting exploded artwork, with six matching markers and sales links; its script URL has a cache token.
 - Existing smart product recommendations and available 3D previews remain in place.
 - Cache tokens in `product.html` were advanced to load the updated CSS and JavaScript.
-- Rollback: revert the commit containing this change with `git revert <commit-sha>`; no existing artwork or source files were deleted.
+- Public verification: the CT-004 query routes to the DZ3015S page, loads the 1536px exploded image, and exposes six matching component markers and sales links. The WL-001 query loads its independent welding image, eight markers and component links. Both fit the 328px viewport without horizontal overflow.
+- Rollback the full feature with `git revert 2fcec244 daa9e1cc 9146324b`; no existing artwork or source files were deleted.
