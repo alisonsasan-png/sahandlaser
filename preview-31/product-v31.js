@@ -10,6 +10,17 @@
   var T = window.SAHAND_TECH || {};
   var products = D.products || [];
   var TEL = "+983131320012", TEL_FA = "۰۳۱ ۳۱۳۲ ۰۰۱۲", WA = "https://wa.me/989125855548";
+  var EXPLODED_VIEWS = { cutting:"assets/exploded-view/cutting-v1.jpg", welding:"assets/exploded-view/welding-v1.jpg", marking:"assets/exploded-view/marking-v1.jpg", cleaning:"assets/exploded-view/cleaning-v1.jpg", source:"assets/exploded-view/source-v1.jpg", head:"assets/exploded-view/head-v1.jpg", parts:"assets/exploded-view/chiller-v1.jpg", consumables:"assets/exploded-view/consumables-v1.jpg" };
+  var EXPLODED_SPOTS = {
+    cutting:[[7,37],[50,42],[82,44],[50,54],[69,79],[21,48],[91,51],[12,80]],
+    welding:[[50,31],[17,71],[28,61],[71,62],[89,62],[41,76],[57,83],[88,79]],
+    marking:[[43,31],[18,74],[72,29],[25,84],[87,39],[62,83],[82,79],[51,48]],
+    cleaning:[[50,37],[17,75],[20,45],[77,40],[44,85],[82,78],[62,75],[36,58]],
+    source:[[43,45],[25,76],[57,79],[79,78],[80,37],[49,85],[16,50],[65,49]],
+    head:[[16,51],[47,62],[63,61],[82,61],[70,79],[34,62],[54,77],[87,50]],
+    parts:[[48,51],[18,53],[83,32],[81,75],[65,73],[21,53],[60,24],[50,81]],
+    consumables:[[12,50],[40,50],[62,50],[88,50],[54,50],[29,50],[73,50],[48,50]]
+  };
 
   function E(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function fa(s){ return String(s == null ? "" : s).replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[+d]; }); }
@@ -1126,32 +1137,28 @@
     ];
     if (p.cat === "cutting") {
       var rotary = /روتاری|rotary/i.test(p.name + " " + (modelOf(p) || ""));
-      rows = rows.filter(function (x) { return rotary || !/روتاری|rotary/i.test(x.t); });
+      rows = rows.filter(function (x) { return (rotary || !/روتاری|rotary/i.test(x.t)) && !/گاز کمکی/.test(x.t); });
       if (p.code !== "CT-001" && p.code !== "CT-010") {
-        rows = rows.filter(function (x) { return !/مکنده|فیلتراسیون/.test(x.t); });
         var consumable = catalogParts.filter(function (x) { return /نازل|مصرفی/.test(x.name); })[0];
         if (consumable && !rows.some(function (x) { return x.t === consumable.name; })) rows.push({ t:consumable.name, d:consumable.role, n:consumable.pick });
-        rows = rows.slice(0, 8);
       }
-    } else rows = rows.slice(0, 8);
+    }
+    rows = rows.slice(0, 8);
     var items = rows.map(function (x) {
       var kind = explorerKind(p, x.t);
-      return { k:kind, t:x.t, d:x.d, n:x.n || "سازگاری را با مدل دقیق و مستندات سازنده بررسی کنید.", target:explorerTarget(kind, p) };
+      return { k:kind, t:x.t, d:x.d, n:x.n || "سازگاری را با مدل دقیق و مستندات سازنده بررسی کنید." };
     });
-    var count = items.length, cols = Math.ceil(count / 2), width = count > 8 ? 18 : (count <= 4 ? 24 : 22);
-    var positions = items.map(function (_, i) {
-      var col = i % cols, row = Math.floor(i / cols), left = cols === 1 ? 38 : 2 + col * (96 - width) / (cols - 1);
-      return [Math.round(left), row ? 78 : 4];
-    });
+    var positions = items.map(function (_, i) { return (EXPLODED_SPOTS[p.cat] || [])[i] || [50,50]; });
+    var explodedImage = EXPLODED_VIEWS[p.cat] || EXPLODED_VIEWS.parts;
     var canUse3d = p.cat === "cutting" && (p.code === "CT-001" || p.code === "CT-010");
     var productAlt = E(p.name + " — نمای محصول و اجزای مرتبط");
     return '<section id="pv31-parts" class="pv31-section pv31-explorer-section"><div class="pv14-wrap">' + sectionTitle("03", "ENGINEERING EXPLORER", L(lang, "از نمای کلی تا جزئیات قطعه", "From the full product to its components"), L(lang, "روی تصویر یا نام هر قطعه بزنید تا نقش آن و مسیر فروش قطعات مرتبط را ببینید.", "Select the product image or a component to see its role and related sales pages."), lang) +
       '<div class="pv31-explorer-layout"><div class="pv31-explorer-sidebar"><div class="pv31-explorer-list" role="group" aria-label="اجزای محصول">' + items.map(function (x, i) { return '<button type="button" class="pv31-explorer-item' + (i === 0 ? ' is-active' : '') + '" data-explorer-part="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '"><span>' + fa(String(i + 1).padStart(2, "0")) + '</span><b>' + E(x.t) + '</b><small>' + E(x.d) + '</small></button>'; }).join("") + '</div><article class="pv31-explorer-detail" aria-live="polite">' + items.map(function (x, i) { return '<div data-explorer-detail="' + i + '"' + (i ? ' hidden' : '') + '><span>COMPONENT DETAIL</span><h3>' + E(x.t) + '</h3><p>' + E(x.d) + '</p><small>' + E(x.n) + '</small><div class="pv31-explorer-sales">' + explorerSalesHtml(x.k, p, x.t) + '</div></div>'; }).join("") + '</article></div>' +
-      '<div class="pv31-explorer-stage">' + (canUse3d ? '<div class="pv31-explorer-views" role="group" aria-label="انتخاب نوع نمایش"><button type="button" class="is-active" data-explorer-view="image" aria-pressed="true">نمای قطعات و تصویر</button><button type="button" data-explorer-view="3d" aria-pressed="false">نمای سه‌بعدی مفهومی</button></div>' : '') + '<div class="pv31-explorer-image-view" data-explorer-image><div class="pv31-explorer-visual" data-explorer-visual><div class="pv31-explorer-visual-inner" data-explorer-inner><figure class="pv31-explorer-main"><img src="' + E(p.image) + '" alt="' + productAlt + '" draggable="false"></figure>' +
-      items.map(function (x, i) { var pos = positions[i], target = x.target; return '<button type="button" class="pv31-explorer-hotspot pv31-explorer-part-chip' + (i === 0 ? ' is-active' : '') + '" data-explorer-hotspot="' + i + '" style="left:' + pos[0] + '%;top:' + pos[1] + '%;width:' + width + '%" aria-label="نمایش ' + E(x.t) + '"><span class="pv31-explorer-chip-number">' + fa(i + 1) + '</span>' + (target ? '<img src="' + E(target.image) + '" alt="" loading="lazy">' : '<i aria-hidden="true">+</i>') + '<b>' + E(x.t) + '</b></button>'; }).join("") + '</div><span class="pv31-explorer-visual-note">تصویر و قطعات ثبت‌شده برای همین خانواده · محل نشانگرها شماتیک است</span></div>' +
+      '<div class="pv31-explorer-stage">' + (canUse3d ? '<div class="pv31-explorer-views" role="group" aria-label="انتخاب نوع نمایش"><button type="button" class="is-active" data-explorer-view="image" aria-pressed="true">نمای اکسپلود</button><button type="button" data-explorer-view="3d" aria-pressed="false">مدل سه‌بعدی مفهومی</button></div>' : '') + '<div class="pv31-explorer-image-view" data-explorer-image><div class="pv31-explorer-visual" data-explorer-visual><div class="pv31-explorer-visual-inner" data-explorer-inner><figure class="pv31-explorer-main"><img src="' + E(explodedImage) + '" alt="نمای مفهومی اکسپلود ' + productAlt + '" loading="lazy" draggable="false"></figure>' +
+      items.map(function (x, i) { var pos = positions[i]; return '<button type="button" class="pv31-explorer-hotspot' + (i === 0 ? ' is-active' : '') + '" data-explorer-hotspot="' + i + '" style="left:' + pos[0] + '%;top:' + pos[1] + '%" aria-pressed="' + (i === 0 ? 'true' : 'false') + '" aria-label="نمایش ' + E(x.t) + '" title="' + E(x.t) + '"><span>' + fa(i + 1) + '</span></button>'; }).join("") + '</div><p class="pv31-explorer-visual-note">نمای مفهومی اکسپلود؛ شماره‌ها با فهرست اجزا مرتبط‌اند.</p></div>' +
       '<div class="pv31-explorer-rotation"><label for="pv31-explorer-angle">چرخش نمای محصول</label><button type="button" data-explorer-angle-step="-8" aria-label="چرخش تصویر به چپ">−</button><input id="pv31-explorer-angle" type="range" min="-28" max="28" value="0" data-explorer-angle aria-label="تغییر زاویهٔ نمای محصول"><button type="button" data-explorer-angle-step="8" aria-label="چرخش تصویر به راست">+</button><output data-explorer-angle-value>۰°</output></div><p class="pv31-explorer-hint">برای مرور قطعات، نشانگرهای روی تصویر یا فهرست را انتخاب کنید؛ لغزنده یا کشیدن تصویر زاویهٔ دید را تغییر می‌دهد.</p></div>' + (canUse3d ? '<div class="pv31-explorer-model" data-explorer-model hidden><div class="pv31-explorer-model-toolbar"><button type="button" class="is-active" data-explorer-explode aria-pressed="true">نمای انفجاری</button><button type="button" data-explorer-assembled aria-pressed="false">نمای مونتاژشده</button><span>مدل سه‌بعدی مفهومی است و برای نمایش عملکرد کلی استفاده می‌شود.</span></div><canvas aria-label="مدل سه‌بعدی مفهومی دستگاه برش لیزر"></canvas><p data-explorer-model-status>مدل سه‌بعدی با انتخاب این نما بارگذاری می‌شود.</p></div>' : '') +
       '</div></div>' +
-      '<p class="pv31-explorer-caution">تصویر محصول از کاتالوگ همان کد گرفته شده است. کارت‌های قطعات، اجزای ثبت‌شدهٔ خانواده و محصولات مرتبط موجود در مخزن را نشان می‌دهند؛ محل دقیق قطعه و سازگاری نهایی باید برای سفارش با مشخصات سازنده تأیید شود.</p></div></section>';
+      '<p class="pv31-explorer-caution">تصویر اکسپلود، تصویرسازی مفهومی برای شناخت زیرسامانه‌های خانوادهٔ محصول است؛ جای دقیق و جزئیات قطعات ممکن است با مدل واقعی تفاوت داشته باشد. مشخصات و سازگاری قطعات را برای سفارش با سازنده تأیید کنید.</p></div></section>';
   }
   function componentsV31(p, C, lang){
     return engineeringExplorerV31(p, C, lang);
@@ -1163,11 +1170,16 @@
     var inner = section.querySelector("[data-explorer-inner]"), slider = section.querySelector("[data-explorer-angle]"), output = section.querySelector("[data-explorer-angle-value]"), angle = 0, dragStart = null;
     function select(index){
       section.querySelectorAll("[data-explorer-part]").forEach(function (button) { var on = Number(button.getAttribute("data-explorer-part")) === index; button.classList.toggle("is-active", on); button.setAttribute("aria-pressed", on ? "true" : "false"); });
-      section.querySelectorAll("[data-explorer-hotspot]").forEach(function (button) { button.classList.toggle("is-active", Number(button.getAttribute("data-explorer-hotspot")) === index); });
+      section.querySelectorAll("[data-explorer-hotspot]").forEach(function (button) { var on = Number(button.getAttribute("data-explorer-hotspot")) === index; button.classList.toggle("is-active", on); button.setAttribute("aria-pressed", on ? "true" : "false"); });
       section.querySelectorAll("[data-explorer-detail]").forEach(function (panel) { panel.hidden = Number(panel.getAttribute("data-explorer-detail")) !== index; });
       if (section.__pv31Model) section.__pv31Model.highlight(index);
     }
     section.__pv31SelectPart = select;
+    section.querySelectorAll("[data-explorer-hotspot]").forEach(function (button) {
+      var choose = function () { select(Number(button.getAttribute("data-explorer-hotspot"))); };
+      button.addEventListener("pointerdown", choose);
+      button.addEventListener("click", choose);
+    });
     function setAngle(value){
       angle = Math.max(-28, Math.min(28, Number(value) || 0));
       if (inner) inner.style.transform = "perspective(1100px) rotateY(" + angle + "deg)";
@@ -1201,7 +1213,7 @@
       inner.addEventListener("pointermove", function (event) { if (dragStart) setAngle(dragStart.angle + (event.clientX - dragStart.x) * .35); });
       ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (name) { inner.addEventListener(name, function () { dragStart = null; }); });
       inner.addEventListener("click", function (event) {
-        if (event.target !== inner.querySelector("img")) return;
+        if (!event.target.closest || !event.target.closest(".pv31-explorer-main")) return;
         var x = event.clientX, y = event.clientY, nearest = null, distance = Infinity;
         section.querySelectorAll("[data-explorer-hotspot]").forEach(function (button) { var r = button.getBoundingClientRect(), dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2), d = dx * dx + dy * dy; if (d < distance) { distance = d; nearest = button; } });
         if (nearest) select(Number(nearest.getAttribute("data-explorer-hotspot")));

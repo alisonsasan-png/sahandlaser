@@ -477,24 +477,15 @@ body.pv31-manager-reference .site-header .nav-links a:hover,body.pv31-manager-re
  .pv14 .pv31-explorer-rotation{flex-wrap:wrap}
 }
 
-/* preview-31 — product-specific interactive component explorer */
-.pv14 .pv31-explorer-visual-inner{min-height:470px}
-.pv14 .pv31-explorer-visual-inner{background:radial-gradient(ellipse at center,#34414a 0%,#172128 62%,#111a20 100%)}
-.pv14 .pv31-explorer-main{position:absolute;z-index:1;left:24%;top:21%;width:52%;height:58%;margin:0;padding:10px;background:#fff;border:1px solid #f5c518;box-shadow:0 10px 32px rgba(0,0,0,.28)}
-.pv14 .pv31-explorer-visual-inner .pv31-explorer-main img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;background:#fff;pointer-events:none}
-.pv14 .pv31-explorer-visual-inner .pv31-explorer-part-chip{z-index:3;display:grid;grid-template-columns:22px 42px minmax(0,1fr);align-items:center;gap:5px;margin:0;padding:6px 7px;min-height:72px;height:76px;border:1px solid #f5c518;border-radius:2px;background:#27323a;color:#fff;text-align:right;box-shadow:0 4px 15px rgba(0,0,0,.3);font:inherit;transform:none;white-space:normal}
-.pv14 .pv31-explorer-visual-inner .pv31-explorer-part-chip:hover,.pv14 .pv31-explorer-visual-inner .pv31-explorer-part-chip:focus-visible,.pv14 .pv31-explorer-visual-inner .pv31-explorer-part-chip.is-active{background:#3b4851;color:#fff;outline:2px solid #fff;outline-offset:1px;transform:translateY(-2px)}
-.pv14 .pv31-explorer-part-chip .pv31-explorer-chip-number{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f5c518;color:#17212a;font-size:10px;font-weight:900}
-.pv14 .pv31-explorer-visual-inner .pv31-explorer-part-chip img{display:block;width:42px;height:48px;aspect-ratio:auto;object-fit:contain;padding:2px;background:#fff;border:1px solid #d3dce1}
-.pv14 .pv31-explorer-part-chip>i{display:grid;place-items:center;width:42px;height:48px;background:#151d23;color:#f5c518;font-size:25px;font-style:normal}
-.pv14 .pv31-explorer-part-chip>b{display:-webkit-box;overflow:hidden;color:#f4f7f9;font-size:10px;line-height:1.55;-webkit-box-orient:vertical;-webkit-line-clamp:3}
-.pv14 .pv31-explorer-visual-note{z-index:4}
-.pv14 .pv31-explorer-part-chip img,.pv14 .pv31-explorer-part-chip>i{position:static;aspect-ratio:auto;object-fit:contain}
+/* preview-31 — independent exploded-view artwork with clickable part markers */
+.pv14 .pv31-explorer-visual-inner{position:relative;aspect-ratio:3/2;min-height:0;overflow:hidden;background:#071a2b;cursor:grab;touch-action:pan-y}
+.pv14 .pv31-explorer-visual-inner:active{cursor:grabbing}
+.pv14 .pv31-explorer-main{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;padding:0;background:#071a2b;border:1px solid #f5c518;box-shadow:0 10px 32px rgba(0,0,0,.28)}
+.pv14 .pv31-explorer-visual-inner .pv31-explorer-main img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;background:#071a2b;pointer-events:auto}
+.pv14 .pv31-explorer-hotspot{position:absolute;z-index:3;display:grid;place-items:center;width:34px;height:34px;margin:0;padding:0;border:2px solid #f5c518;border-radius:50%;background:rgba(16,29,39,.9);color:#fff;box-shadow:0 0 0 5px rgba(245,197,24,.18),0 4px 14px rgba(0,0,0,.45);font-family:inherit;font-size:12px;font-weight:700;line-height:1;transform:translate(-50%,-50%);cursor:pointer;transition:background .18s ease,box-shadow .18s ease,scale .18s ease}
+.pv14 .pv31-explorer-hotspot:hover,.pv14 .pv31-explorer-hotspot:focus-visible,.pv14 .pv31-explorer-hotspot.is-active{background:#f5c518;color:#111a20;box-shadow:0 0 0 8px rgba(245,197,24,.24),0 4px 14px rgba(0,0,0,.4);scale:1.08;outline:2px solid #fff;outline-offset:2px}
+.pv14 .pv31-explorer-visual-note{margin:10px 0 0;padding:8px 11px;background:#151c21;border-right:3px solid #f5c518;color:#c4d4dc;font-size:11px}
 @media(max-width:680px){
- .pv14 .pv31-explorer-visual-inner{min-height:365px}
- .pv14 .pv31-explorer-main{left:24%;top:25%;width:52%;height:48%;padding:6px}
- .pv14 .pv31-explorer-visual-inner .pv31-explorer-part-chip{width:23%!important;height:60px;min-height:60px;grid-template-columns:18px minmax(0,1fr);gap:3px;padding:4px}
- .pv14 .pv31-explorer-part-chip .pv31-explorer-chip-number{width:18px;height:18px;font-size:9px}
- .pv14 .pv31-explorer-visual-inner .pv31-explorer-part-chip img,.pv14 .pv31-explorer-part-chip>i{display:none}
- .pv14 .pv31-explorer-part-chip>b{grid-column:1/-1;font-size:9px;line-height:1.4;-webkit-line-clamp:2}
+ .pv14 .pv31-explorer-hotspot{width:28px;height:28px;font-size:10px;box-shadow:0 0 0 3px rgba(245,197,24,.18),0 3px 10px rgba(0,0,0,.45)}
+ .pv14 .pv31-explorer-hotspot:hover,.pv14 .pv31-explorer-hotspot:focus-visible,.pv14 .pv31-explorer-hotspot.is-active{box-shadow:0 0 0 5px rgba(245,197,24,.24),0 3px 10px rgba(0,0,0,.4)}
 }
