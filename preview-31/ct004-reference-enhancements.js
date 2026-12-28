@@ -14,12 +14,12 @@
     image.draggable = false;
 
     var hotspots = [
-      { key: "laser", left: 13, top: 22, label: "منبع لیزر فایبر" },
-      { key: "head", left: 38, top: 18, label: "هد و اپتیک برش" },
-      { key: "motion", left: 82, top: 20, label: "سامانه حرکتی" },
-      { key: "cnc", left: 90, top: 49, label: "کنترلر و نرم‌افزار" },
-      { key: "cooling", left: 14, top: 78, label: "چیلر و خنک‌کاری" },
-      { key: "gas", left: 83, top: 80, label: "گاز کمکی و نازل" }
+      { key: "laser", left: 18, top: 80, label: "منبع لیزر فایبر" },
+      { key: "head", left: 50, top: 32, label: "هد و اپتیک برش" },
+      { key: "motion", left: 77, top: 82, label: "سامانه حرکتی" },
+      { key: "cnc", left: 78, top: 19, label: "کنترلر و نرم‌افزار" },
+      { key: "cooling", left: 12, top: 34, label: "چیلر و خنک‌کاری" },
+      { key: "gas", left: 91, top: 68, label: "گاز کمکی و نازل" }
     ];
     var sales = {
       laser: ["../product.html?code=FS006", "صفحهٔ فروش سورس ۳ کیلووات"],
