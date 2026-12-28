@@ -1236,7 +1236,7 @@
       else html = pvTable(title, [L(lang, "مشخصه", "Specification"), L(lang, "مقدار", "Value")], (C ? C.specs : []).slice(0, 8));
       html += '<p class="pv31-caution">' + L(lang, "این بخش فقط اطلاعات ثبت‌شده برای همین خانواده را نشان می‌دهد؛ پارامترهای نهایی با مدل دقیق و آزمون نمونه تأیید می‌شوند.", "This section shows recorded information for this product family; final parameters must be confirmed for the exact model and by sample testing.") + '</p>';
     }
-    if (p.code === "CT-010") html += smartConfigPanel(p);
+    if (p.code === "CT-010" || p.code === "CT-001") html += smartConfigPanel(p);
     return '<section id="pv31-performance" class="pv31-section"><div class="pv14-wrap">' + sectionTitle("04", "PERFORMANCE", title, lead, lang) + html + '</div></section>';
   }
   function applicationArt(catName, index){
