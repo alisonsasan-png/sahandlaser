@@ -1,0 +1,83 @@
+{
+  "preview": 33,
+  "status": "local-unpublished",
+  "base": {
+    "preview": 31,
+    "publishedMainCommit": "32c6803973d8e0029c6bbe99ddcc311f39908ea3",
+    "note": "Preview 33 was reconstructed from the latest published Preview 31 because earlier unpublished local Preview 32/33 files were unavailable during workspace recovery."
+  },
+  "photoPolicy": {
+    "sourceDirectory": "../preview-19/assets/repaired/uniform-scale-20261216/",
+    "useCatalogProductPhoto": true,
+    "fabricateMissingComponentPhotos": false,
+    "missingPhotoBehavior": "Show an explicit no-independent-photo placeholder and a category/inquiry link.",
+    "compatibilityWarning": "A related catalog photo does not certify that the pictured part is installed in the selected machine BOM."
+  },
+  "samples": [
+    {
+      "product": "CT-001",
+      "catalogPhotoComponents": ["FS004", "CH002", "CTRL-FSCUT2000C", "CC001", "CN001"],
+      "withoutIndependentPhoto": ["motion/gantry", "frame/worktable"]
+    },
+    {
+      "product": "CT-004",
+      "catalogPhotoComponents": ["FS008", "CP-RAY-BM114E", "CTRL-FSCUT2000E", "CH-S&A-6000", "CN001"],
+      "withoutIndependentPhoto": ["motion/gantry", "frame/worktable"]
+    },
+    {
+      "product": "WL-001",
+      "catalogPhotoComponents": ["FS004", "CC001"],
+      "withoutIndependentPhoto": ["welding-head", "controller", "fiber-cable", "shielding-gas", "wire-feeder"]
+    },
+    {
+      "product": "WL-008",
+      "catalogPhotoComponents": ["FS005", "CC002"],
+      "withoutIndependentPhoto": ["robot-arm/head", "controller", "fiber-cable", "shielding-gas", "robot-cell-safety"]
+    },
+    {
+      "product": "ML-001",
+      "catalogPhotoComponents": ["FS001"],
+      "withoutIndependentPhoto": ["galvo-scanner", "field-lens", "marking-controller", "table/z-axis", "fume-extractor", "safety"]
+    },
+    {
+      "product": "CL-001",
+      "catalogPhotoComponents": [],
+      "withoutIndependentPhoto": ["cleaning-source", "cleaning-head", "controller", "cooling", "fume-extractor", "safety"]
+    },
+    {
+      "product": "CH002",
+      "catalogPhotoComponents": ["CP-LENS-RAY"],
+      "withoutIndependentPhoto": ["internal-optics", "distance-sensor", "gas/cooling-fittings"]
+    },
+    {
+      "product": "CC001",
+      "catalogPhotoComponents": [],
+      "withoutIndependentPhoto": ["pump", "heat-exchanger", "temperature-control", "internal-circuit"]
+    },
+    {
+      "product": "CN001",
+      "catalogPhotoComponents": [],
+      "withoutIndependentPhoto": ["nozzle-body-internals", "gas-path", "fitment-details"]
+    }
+  ],
+  "interaction": {
+    "selectPart": "Click a component photo/placeholder or the matching component-list item to update the detail panel.",
+    "salesLink": "Each photo card links to its catalog product page; unresolved parts link to the relevant category/inquiry path.",
+    "rotation": "The existing angle slider and step controls remain active."
+  },
+  "validation": {
+    "representativeProductRoutes": ["CT-001", "CT-004", "WL-001", "WL-008", "ML-001", "CL-001", "FS004", "CH002", "CC001", "CN001"],
+    "mobileViewport": "Previous 328px sweep passed before location badges; latest location-badge check: 457px with no horizontal document overflow across 8 representative categories.",
+    "visualPhotoChecks": ["CT-001", "CT-004"],
+    "installationLocationRoutes": ["CT-001", "WL-001", "ML-001", "CL-001", "FS004", "CH002", "CC001", "CN001"],
+    "interactionCheck": "Clicking CT-001 component hotspot 1 updated the detail panel and showed its installation-location label.",
+    "specialReferenceRoute": "products/DZ3015S-reference.html enhancer loaded locally.",
+    "publication": "Not committed or pushed."
+  },
+  "installationLocation": {
+    "cardPlacement": "All real component-photo cards are drawn outside the machine image.",
+    "statuses": ["inside", "outside", "mounted", "verify"],
+    "visualMapping": "Connector lines terminate at colored schematic markers; mobile cards retain their text badges when connector lines are hidden.",
+    "accuracyNote": "Generic installation positions are schematic. Exact placement requires the assembly drawing or BOM for the specific model; uncertain cases use verify."
+  }
+}
