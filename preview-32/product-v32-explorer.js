@@ -1,7 +1,7 @@
 (function () {
   "use strict";
-  if (window.__SAHAND_PV32_EXPLORER) return;
-  window.__SAHAND_PV32_EXPLORER = true;
+  if (window.__SAHAND_PV32_EXPLORER === "exploded-real-v2") return;
+  window.__SAHAND_PV32_EXPLORER = "exploded-real-v2";
 
   var DATA = window.SAHAND_DATA || {};
   var SELECT = window.SAHAND_SELECTION || {};
@@ -168,25 +168,44 @@
     return product.cat === "source" ? "source" : product.cat === "head" ? "head" : product.cat === "parts" ? "parts" : product.cat === "consumables" ? "consumables" : product.cat;
   }
 
+  function explodedStage(product, list, image) {
+    var placements = list.length <= 2 ? ["left", "right"] : list.length <= 4 ? ["top-left", "top-right", "bottom-left", "bottom-right"] : ["top-left", "top-right", "middle-left", "middle-right", "bottom-left", "bottom-right"];
+    var anchors = {
+      "top-left": [14, 15, 36, 33], "top-right": [86, 15, 64, 33],
+      "middle-left": [14, 50, 31, 50], "middle-right": [86, 50, 69, 50],
+      "bottom-left": [14, 85, 36, 67], "bottom-right": [86, 85, 64, 67],
+      left: [12, 50, 32, 50], right: [88, 50, 68, 50]
+    };
+    var lines = list.map(function (_, index) {
+      var a = anchors[placements[index]];
+      return '<path class="pv32-exploded-line" data-pv32-line="' + index + '" d="M ' + a[0] + ' ' + a[1] + ' L ' + a[2] + ' ' + a[3] + '"></path><circle class="pv32-exploded-anchor" data-pv32-anchor="' + index + '" cx="' + a[2] + '" cy="' + a[3] + '" r=".7"></circle>';
+    }).join("");
+    var components = list.map(function (part, index) {
+      var candidate = part.candidate;
+      var src = photoUrl(candidate);
+      return '<button type="button" class="pv32-exploded-part pv32-exploded-' + placements[index] + '" data-pv32-part="' + index + '" aria-pressed="' + (!index) + '" aria-label="' + esc(part.title) + (candidate ? "؛ عکس واقعی کاتالوگ" : "؛ عکس واقعی موجود نیست") + '">' +
+        '<span class="pv32-exploded-index">' + fa(String(index + 1).padStart(2, "0")) + '</span>' +
+        (src ? '<span class="pv32-exploded-photo"><img src="' + esc(src) + '" alt="' + esc(candidate.name) + '" loading="lazy" draggable="false"><i>عکس واقعی کاتالوگ</i></span>' : '<span class="pv32-exploded-photo pv32-exploded-missing"><b>عکس واقعی این قطعه در مخزن نیست</b></span>') +
+        '<b class="pv32-exploded-label">' + esc(part.title) + '</b><small>' + esc(part.place) + '</small></button>';
+    }).join("");
+    var productName = product.name || product.code;
+    return '<div class="pv32-exploded-canvas" data-pv32-canvas>' +
+      '<svg class="pv32-exploded-connectors" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + lines + '</svg>' +
+      '<figure class="pv32-exploded-machine"><button type="button" data-pv32-zoom="machine" aria-label="بزرگ‌نمایی تصویر ' + esc(productName) + '"><img src="' + esc(image) + '" alt="تصویر واقعی دستگاه ' + esc(productName) + '" loading="eager" draggable="false"></button><figcaption><b>' + esc(productName) + '</b><span>' + esc(product.code) + '</span></figcaption></figure>' +
+      components + '</div>';
+  }
+
   function buildSection(product, oldSection) {
     var list = makeRows(product);
     var image = photoUrl(product);
     var category = categoryOf(product);
     var productName = product.name || product.code;
-    var html = '<section id="pv32-parts" class="pv32-explorer-section" data-pv32-ready="1"><div class="pv32-wrap">' +
-      '<header class="pv32-explorer-head"><div><span class="pv32-explorer-kicker">ENGINEERING EXPLORER / 03 · PREVIEW 32</span><h2>از نمای کلی تا قطعات واقعی</h2></div><p>تصویر دستگاه و قطعات موجود در کاتالوگ را جداگانه ببینید؛ برای جزئیات هر جزء روی عکس یا نام آن بزنید.</p></header>' +
+    var html = '<section id="pv32-parts" class="pv32-explorer-section" data-pv32-ready="exploded-real-v2"><div class="pv32-wrap">' +
+      '<header class="pv32-explorer-head"><div><span class="pv32-explorer-kicker">ENGINEERING EXPLORER / 03 · PREVIEW 32</span><h2>نمای انفجاری دستگاه با عکس قطعات واقعی</h2></div><p>دستگاه در مرکز و قطعات واقعیِ موجود در کاتالوگ در اطراف آن جدا شده‌اند. روی هر جزء بزنید تا شرح و لینک فروش آن را ببینید.</p></header>' +
       '<div class="pv32-explorer-layout"><aside class="pv32-explorer-sidebar"><div class="pv32-explorer-list" role="group" aria-label="اجزای دستگاه">' +
       list.map(function (part, index) { return '<button type="button" class="pv32-explorer-item' + (!index ? ' is-active' : '') + '" data-pv32-part="' + index + '" aria-pressed="' + (!index) + '"><span>' + fa(String(index + 1).padStart(2, "0")) + '</span><span><b>' + esc(part.title) + '</b><small>' + esc(part.role) + '</small></span><span aria-hidden="true">＋</span></button>'; }).join("") +
       '</div><article class="pv32-explorer-detail" aria-live="polite"><span>COMPONENT DETAIL</span><h3 data-pv32-title>' + esc(list[0] && list[0].title || "اجزای محصول") + '</h3><p data-pv32-role>' + esc(list[0] && list[0].role || "") + '</p><small data-pv32-note>' + esc(list[0] && list[0].note || "") + '</small><div class="pv32-explorer-sales" data-pv32-link></div></article></aside>' +
-      '<div class="pv32-explorer-stage"><div class="pv32-explorer-stage-head"><b>نمای ترکیبی محصول و قطعات</b><span>REAL CATALOG PHOTOS</span></div><div class="pv32-explorer-canvas" data-pv32-canvas>' +
-      '<figure class="pv32-explorer-machine"><button type="button" data-pv32-zoom="machine" aria-label="بزرگ‌نمایی تصویر ' + esc(productName) + '"><img src="' + esc(image) + '" alt="تصویر محصول ' + esc(productName) + '" loading="eager" draggable="false"></button><figcaption><b>' + esc(productName) + '</b><span>' + esc(product.code) + '</span></figcaption></figure>' +
-      '<div class="pv32-explorer-tiles">' + list.map(function (part, index) {
-        var candidate = part.candidate;
-        var src = photoUrl(candidate);
-        return '<button type="button" class="pv32-explorer-tile' + (!index ? ' is-active' : '') + '" data-pv32-part="' + index + '" aria-pressed="' + (!index) + '">' +
-          (src ? '<em>کاتالوگ</em><img src="' + esc(src) + '" alt="' + esc(candidate.name) + '" loading="lazy">' : '<span class="pv32-explorer-empty">عکس واقعیِ مدل‌محور برای این جزء در مخزن ثبت نشده</span>') +
-          '<b>' + esc(part.title) + '</b><small>' + esc(part.place) + '</small></button>';
-      }).join("") + '</div></div>' +
+      '<div class="pv32-explorer-stage"><div class="pv32-explorer-stage-head"><b>نمای انفجاری با عکس‌های واقعی قطعات</b><span>REAL CATALOG PHOTOS · ' + esc(product.code) + '</span></div>' + explodedStage(product, list, image) +
       '<div class="pv32-explorer-rotation"><label for="pv32-angle">چرخش نمای ترکیبی (نمایشی)</label><button type="button" data-pv32-angle="-4" aria-label="چرخش به چپ">−</button><input id="pv32-angle" type="range" min="-8" max="8" value="0" data-pv32-angle-slider aria-label="چرخش نمای ترکیبی"><button type="button" data-pv32-angle="4" aria-label="چرخش به راست">＋</button><output data-pv32-angle-value>۰°</output></div>' +
       '<p class="pv32-explorer-note">عکس‌های برچسب‌خوردهٔ «کاتالوگ» از تصاویر موجود محصولات قطعات هستند. نمایش کنار دستگاه، جای دقیق نصب یا سازگاری آن قطعه را تأیید نمی‌کند؛ محل و کد نهایی را با نقشهٔ سازنده و فهرست اقلام همان مدل تطبیق دهید. برای جزء فاقد عکس واقعی، تصویر ساختگی جایگزین نشده است.</p></div></div>' +
       '<div class="pv32-zoom" data-pv32-modal hidden role="dialog" aria-modal="true" aria-label="بزرگ‌نمایی تصویر"><div class="pv32-zoom-card"><button type="button" class="pv32-zoom-close" data-pv32-close aria-label="بستن">×</button><img data-pv32-modal-image alt=""><p data-pv32-modal-title></p></div></div></div></section>';
@@ -214,6 +233,9 @@
         button.classList.toggle("is-active", active);
         button.setAttribute("aria-pressed", active ? "true" : "false");
       });
+      section.querySelectorAll("[data-pv32-line],[data-pv32-anchor]").forEach(function (line) {
+        line.classList.toggle("is-active", Number(line.getAttribute("data-pv32-line") || line.getAttribute("data-pv32-anchor")) === index);
+      });
       title.textContent = part.title;
       role.textContent = part.role;
       note.textContent = part.note + (part.candidate ? " · محل‌نما: " + part.place : " · " + part.place);
@@ -239,7 +261,7 @@
         slider.dispatchEvent(new Event("input", { bubbles: true }));
       }
     });
-    section.querySelectorAll(".pv32-explorer-tile").forEach(function (tile, index) {
+    section.querySelectorAll(".pv32-exploded-part").forEach(function (tile, index) {
       var img = tile.querySelector("img");
       if (img) tile.addEventListener("dblclick", function () { openImage(img.currentSrc || img.src, img.alt); });
       tile.addEventListener("contextmenu", function (event) { event.preventDefault(); if (img) openImage(img.currentSrc || img.src, img.alt); });
@@ -262,7 +284,7 @@
     if (!products.length) return false;
     var code = codeFromLocation();
     var product = items.get(code);
-    if (!product) return false;
+    if (!product || !["cutting", "welding", "marking", "cleaning"].includes(product.cat)) return false;
     if (code === "CT-004" && /\/products\/CT-004\.html$/i.test(location.pathname)) {
       var pageMachineImage = Array.prototype.find.call(document.images, function (image) {
         return /DZ3015S/i.test(image.alt || "");
@@ -274,8 +296,8 @@
       });
     }
     var existing = document.querySelector("#pv31-parts, #pv32-parts, #components");
-    if (!existing || existing.id === "pv32-parts") return false;
-    if (existing.dataset.pv32Ready === "1") return false;
+    if (!existing || (existing.id === "pv32-parts" && existing.dataset.pv32Ready === "exploded-real-v2")) return false;
+    if (existing.dataset.pv32Ready === "exploded-real-v2") return false;
     buildSection(product, existing);
     return true;
   }

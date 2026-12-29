@@ -1,9 +1,9 @@
 {
   "preview": 31,
-  "revision": "product-specific-exploded-v1",
+  "revision": "catalog-photo-exploded-v2",
   "created": "2026-12-28",
   "artworkType": "Product-specific conceptual exploded illustration; not manufacturing CAD",
-  "layout": "Generated product images: 1536x1024 PNG masters with JPEG web variants; CT-004's dedicated DZ3015S page uses the supplied 1536x1024 WEBP illustration embedded in its reference HTML",
+  "layout": "Preview 32's live exploded composition places the product photo centrally and separates available real catalog component photos around it with interactive labels and leader lines. Legacy concept illustrations listed below remain archived and are not used by this live composition.",
   "products": [
     {"code":"CT-001","image":"assets/exploded-view/products/CT-001-v1.jpg","master":"assets/exploded-view/products/CT-001-v1.png","source":"repository-root/CT-001.png","variant":"single-table SH3015"},
     {"code":"CT-002","image":"assets/exploded-view/products/CT-002-v1.jpg","master":"assets/exploded-view/products/CT-002-v1.png","source":"repository-root/CT-002.png","variant":"dual-exchange-table SH3015"},
@@ -35,6 +35,14 @@
   "review": {
     "dimensions": "All 26 served JPEGs and retained PNG masters verified as 1536x1024.",
     "limitations": "External subsystem placement and appearance are illustrative. Exact internal layout, component model, dimensions, and compatibility require the manufacturer drawing or bill of materials.",
-    "rollback": "Revert the Preview 31 commit containing this manifest, page mapping, images, and report update. No previous image was removed."
+    "rollback": "Revert the Preview 32 exploded-real-v2 code commit. No previous image was removed."
+  },
+  "liveComposition": {
+    "families": {"cutting": 13, "welding": 13, "marking": 9, "cleaning": 5},
+    "totalMachinePages": 40,
+    "excluded": ["source", "head", "parts", "consumables"],
+    "photoRule": "Use only existing real product/catalog photos. If an actual component photo is unavailable, show a labeled empty slot; never fabricate a replacement.",
+    "interaction": "Click a component photo, number, or list row to synchronize the selected part, description, and sales link.",
+    "precision": "The composition communicates component separation but is not CAD and does not certify exact installation position or compatibility."
   }
 }

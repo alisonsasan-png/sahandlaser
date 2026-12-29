@@ -2158,13 +2158,13 @@
     if (!document.querySelector('link[data-pv32-explorer]')) {
       const style = document.createElement("link");
       style.rel = "stylesheet";
-      style.href = new URL("product-v32.css?v=1", base).href;
+      style.href = new URL("product-v32.css?v=2-exploded-real", base).href;
       style.dataset.pv32Explorer = "1";
       document.head.appendChild(style);
     }
     if (!document.querySelector('script[data-pv32-explorer]')) {
       const script = document.createElement("script");
-      script.src = new URL("product-v32-explorer.js?v=3", base).href;
+      script.src = new URL("product-v32-explorer.js?v=4-exploded-real", base).href;
       script.dataset.pv32Explorer = "1";
       document.head.appendChild(script);
     }
