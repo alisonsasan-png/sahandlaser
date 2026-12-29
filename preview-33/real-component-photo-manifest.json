@@ -72,7 +72,7 @@
     "installationLocationRoutes": ["CT-001", "WL-001", "ML-001", "CL-001", "FS004", "CH002", "CC001", "CN001"],
     "interactionCheck": "Clicking CT-001 component hotspot 1 updated the detail panel and showed its installation-location label.",
     "specialReferenceRoute": "products/DZ3015S-reference.html enhancer loaded locally.",
-    "publication": "Not committed or pushed."
+    "publication": "CT-001 sample and runtime dependencies pushed to main in bffa1ade5e8dde85fa617e741cbf3556d493e9cc; remaining Preview 33 files are local only."
   },
   "installationLocation": {
     "cardPlacement": "All real component-photo cards are drawn outside the machine image.",
