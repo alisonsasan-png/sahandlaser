@@ -1,0 +1,40 @@
+{
+  "preview": 31,
+  "revision": "product-specific-exploded-v1",
+  "created": "2026-12-28",
+  "artworkType": "Product-specific conceptual exploded illustration; not manufacturing CAD",
+  "layout": "Generated product images: 1536x1024 PNG masters with JPEG web variants; CT-004's dedicated DZ3015S page uses the supplied 1536x1024 WEBP illustration embedded in its reference HTML",
+  "products": [
+    {"code":"CT-001","image":"assets/exploded-view/products/CT-001-v1.jpg","master":"assets/exploded-view/products/CT-001-v1.png","source":"repository-root/CT-001.png","variant":"single-table SH3015"},
+    {"code":"CT-002","image":"assets/exploded-view/products/CT-002-v1.jpg","master":"assets/exploded-view/products/CT-002-v1.png","source":"repository-root/CT-002.png","variant":"dual-exchange-table SH3015"},
+    {"code":"CT-003","image":"assets/exploded-view/products/CT-003-v1.jpg","master":"assets/exploded-view/products/CT-003-v1.png","source":"repository-root/CT-003.png","variant":"dual-table SH3015R with rotary"},
+    {"code":"CT-004","image":"assets/exploded-view/products/CT-004-DZ3015S-v1.webp","master":"assets/exploded-view/products/CT-004-DZ3015S-v1.webp","source":"embedded exploded illustration from preview-31/products/CT-004.html, supplied 3015S reference","variant":"DZ3015S single-table 3015, 3000W; dedicated reference artwork"},
+    {"code":"CT-005","image":"assets/exploded-view/products/CT-005-v1.jpg","master":"assets/exploded-view/products/CT-005-v1.png","source":"repository-root/CT-005.png","variant":"single-table SH6020 standard"},
+    {"code":"CT-006","image":"assets/exploded-view/products/CT-006-v1.jpg","master":"assets/exploded-view/products/CT-006-v1.png","source":"repository-root/CT-006.png","variant":"dual-table SH6020R with rotary"},
+    {"code":"CT-007","image":"assets/exploded-view/products/CT-007-v1.jpg","master":"assets/exploded-view/products/CT-007-v1.png","source":"repository-root/CT-007.png","variant":"single-table SH6020R with rotary"},
+    {"code":"CT-008","image":"assets/exploded-view/products/CT-008-v1.jpg","master":"assets/exploded-view/products/CT-008-v1.png","source":"repository-root/CT-008.png","variant":"enclosed SH6020C"},
+    {"code":"CT-009","image":"assets/exploded-view/products/CT-009-v1.jpg","master":"assets/exploded-view/products/CT-009-v1.png","source":"repository-root/CT-009.png","variant":"horizontal tube/profile QG-6024DZ"},
+    {"code":"CT-010","image":"assets/exploded-view/products/CT-010-v1.jpg","master":"assets/exploded-view/products/CT-010-v1.png","source":"repository-root/CT-010.png","variant":"single-table 3015 professional"},
+    {"code":"CT-011","image":"assets/exploded-view/products/CT-011-v1.jpg","master":"assets/exploded-view/products/CT-011-v1.png","source":"repository-root/CT-011.png","variant":"dual-table 3015 with rotary"},
+    {"code":"CT-012","image":"assets/exploded-view/products/CT-012-v1.jpg","master":"assets/exploded-view/products/CT-012-v1.png","source":"repository-root/CT-012.png","variant":"enclosed 3015 professional"},
+    {"code":"CT-013","image":"assets/exploded-view/products/CT-013-v1.jpg","master":"assets/exploded-view/products/CT-013-v1.png","source":"repository-root/CT-013.png","variant":"standard tube cutter"},
+    {"code":"WL-001","image":"assets/exploded-view/products/WL-001-v1.jpg","master":"assets/exploded-view/products/WL-001-v1.png","source":"preview-19/assets/welding-products/WL-001-main.png","variant":"Smart Series / Mini 4-in-1 handheld"},
+    {"code":"WL-002","image":"assets/exploded-view/products/WL-002-v1.jpg","master":"assets/exploded-view/products/WL-002-v1.png","source":"preview-19/assets/welding-products/WL-002-main.png","variant":"Medium Series handheld"},
+    {"code":"WL-003","image":"assets/exploded-view/products/WL-003-v1.jpg","master":"assets/exploded-view/products/WL-003-v1.png","source":"preview-19/assets/welding-products/WL-003-main.png","variant":"air-cooled handheld"},
+    {"code":"WL-004","image":"assets/exploded-view/products/WL-004-v1.jpg","master":"assets/exploded-view/products/WL-004-v1.png","source":"preview-19/assets/welding-products/WL-004-main.png","variant":"portable air-cooled handheld"},
+    {"code":"WL-005","image":"assets/exploded-view/products/WL-005-v1.jpg","master":"assets/exploded-view/products/WL-005-v1.png","source":"preview-19/assets/welding-products/WL-005-main.png","variant":"QCW spot-welding station"},
+    {"code":"WL-006","image":"assets/exploded-view/products/WL-006-v1.jpg","master":"assets/exploded-view/products/WL-006-v1.png","source":"preview-19/assets/welding-products/WL-006-main.png","variant":"HP Series handheld"},
+    {"code":"WL-007","image":"assets/exploded-view/products/WL-007-v1.jpg","master":"assets/exploded-view/products/WL-007-v1.png","source":"preview-19/assets/welding-products/WL-007-main.png","variant":"Modern Series handheld"},
+    {"code":"WL-008","image":"assets/exploded-view/products/WL-008-v1.jpg","master":"assets/exploded-view/products/WL-008-v1.png","source":"preview-19/assets/welding-products/WL-008-main.png","variant":"robotic welding cell"},
+    {"code":"WL-009","image":"assets/exploded-view/products/WL-009-v1.jpg","master":"assets/exploded-view/products/WL-009-v1.png","source":"preview-19/assets/welding-products/WL-009-main.png","variant":"jewelry spot-welding microscope station"},
+    {"code":"WL-010","image":"assets/exploded-view/products/WL-010-v1.jpg","master":"assets/exploded-view/products/WL-010-v1.png","source":"preview-19/assets/welding-products/WL-010-main.png","variant":"channel-letter welding station"},
+    {"code":"WELD-1500","image":"assets/exploded-view/products/WELD-1500-v1.jpg","master":"assets/exploded-view/products/WELD-1500-v1.png","source":"preview-19/assets/welding-products/WELD-1500-main.png","variant":"1500 W handheld configuration"},
+    {"code":"WELD-2000","image":"assets/exploded-view/products/WELD-2000-v1.jpg","master":"assets/exploded-view/products/WELD-2000-v1.png","source":"preview-19/assets/welding-products/WELD-2000-main.png","variant":"2000 W handheld configuration"},
+    {"code":"WELD-3000","image":"assets/exploded-view/products/WELD-3000-v1.jpg","master":"assets/exploded-view/products/WELD-3000-v1.png","source":"preview-19/assets/welding-products/WELD-3000-main.png","variant":"3000 W handheld configuration"}
+  ],
+  "review": {
+    "dimensions": "All 26 served JPEGs and retained PNG masters verified as 1536x1024.",
+    "limitations": "External subsystem placement and appearance are illustrative. Exact internal layout, component model, dimensions, and compatibility require the manufacturer drawing or bill of materials.",
+    "rollback": "Revert the Preview 31 commit containing this manifest, page mapping, images, and report update. No previous image was removed."
+  }
+}
