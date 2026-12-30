@@ -98,6 +98,15 @@ if (fs.existsSync(sources)) {
   for (const domain of ["en.raycuslaser.com", "en.jptoe.com", "teyuchiller.com", "trumpf.com", "osha.gov"]) check(sourceHtml.includes(domain), `source page lists ${domain}`);
 }
 
+const fitment = path.join(root, "preview-34", "component-fitment.html");
+check(fs.existsSync(fitment), "component fitment audit page exists");
+if (fs.existsSync(fitment)) {
+  const fitmentHtml = fs.readFileSync(fitment, "utf8");
+  for (const marker of ["BOM", "Raycus", "RayTools", "CWFL", "JPT", "Sino-Galvo", "data-filter", "مدرک لازم"]) check(fitmentHtml.includes(marker), `component fitment audit contains ${marker}`);
+}
+const dashboard = fs.readFileSync(path.join(root, "preview-41", "index.html"), "utf8");
+check(dashboard.includes("component-fitment.html"), "preview-41 links to the component fitment audit");
+
 if (labScripts[0]) {
   const handlers = new Map();
   const makeElement = (id, dataset = {}) => ({
