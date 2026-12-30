@@ -517,3 +517,4 @@ Sweep کامل با CDP روی سرور محلی (preview-27):
 - فرم عمومی BOM پس از انتشار commit `f812cd4` در desktop/tablet/mobile با QA نتیجهٔ `ALL CLEAN` داد؛ مولد دانلود اصلاح‌شده در HTML عمومی حاضر است.
 - workflow کیفیت `.github/workflows/preview-quality.yml` اضافه شد؛ در هر push/PR، BOM، قراردادهای preview، لینک‌های Preview 34/35/36/38/39/40/41 و whitespace بررسی می‌شوند.
 - اجرای واقعی workflow `Preview quality` برای commit `03112da` با نتیجهٔ `success` پایان یافت.
+- اجرای بعدی همین workflow برای commit `c414265` نیز با نتیجهٔ `success` پایان یافت؛ Pages همان commit هنوز در حال انتشار است.
