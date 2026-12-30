@@ -19,6 +19,8 @@ jobs:
           node-version: 20
       - name: Validate BOM intake
         run: node tools/validate-bom-intake.mjs
+      - name: Dry-run BOM evidence importer
+        run: node tools/apply-bom-intake.mjs
       - name: Validate preview contracts
         run: node preview-shared/validate-previews.mjs
       - name: Crawl preview links

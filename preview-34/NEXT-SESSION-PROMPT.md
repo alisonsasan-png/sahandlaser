@@ -208,3 +208,6 @@ git revert <sha>                  # یک commit برگشتی می‌سازد (ت
 ## آخرین افزودهٔ قابل استفاده
 
 صفحهٔ `official-component-catalog.html` خانواده‌های مرجع قطعات را با لینک رسمی سازنده و وضعیت «مرجع، نه قطعهٔ نصب‌شده» نشان می‌دهد. پس از دریافت BOM، ردیف‌های همان صفحه و `real-component-photo-manifest.json` را با مدل دقیق و مدرک نصب به‌روزرسانی کن.
+## روند سریع پس از دریافت BOM
+
+ابتدا `node tools/validate-bom-intake.mjs preview-34/BOM-INTAKE-40-DEVICES.csv` را اجرا کن. سپس dry-run ابزار `node tools/apply-bom-intake.mjs preview-34/BOM-INTAKE-40-DEVICES.csv` را ببین؛ فقط بعد از بازبینی مسئول فنی، همان دستور را با `--apply` اجرا کن. فایل خروجی را در commit جداگانه ثبت و جدول‌های fitment را از روی آن به‌روزرسانی کن.

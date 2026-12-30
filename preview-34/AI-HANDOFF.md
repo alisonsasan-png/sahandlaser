@@ -524,3 +524,8 @@ Sweep کامل با CDP روی سرور محلی (preview-27):
 - صفحهٔ `preview-34/official-component-catalog.html` اضافه شد تا خانواده‌های مرجع Raycus، JPT، Hanli، TEYU/S&A، RayTools، WSX، Sino-Galvo، Friendess و JCZ را با عکس مرجع، کاربرد کوتاه و لینک رسمی نشان دهد.
 - این صفحه عمداً «fitment» را قطعی نمی‌کند؛ هر مدل نصب‌شده همچنان به BOM، پلاک یا عکس مونتاژ همان دستگاه نیاز دارد.
 - صفحهٔ ممیزی قطعات به این کاتالوگ لینک می‌دهد. تصاویر ثالث همچنان در دفتر مجوز با وضعیت بازبینی ثبت شده‌اند.
+## ابزار اعمال BOM — ۲۰۲۶-۱۲-۳۰
+
+- `tools/apply-bom-intake.mjs` اضافه شد. اجرای عادی فقط CSV را اعتبارسنجی و خلاصه می‌کند؛ هیچ فایلی را تغییر نمی‌دهد.
+- پس از تکمیل و بازبینی CSV، اجرای `node tools/apply-bom-intake.mjs preview-34/BOM-INTAKE-40-DEVICES.csv --apply` فایل `preview-34/BOM-EVIDENCE-APPLIED.json` را می‌سازد و فقط ردیف‌های `review`، `confirmed` و `rejected` را وارد می‌کند.
+- این فایل «شاهد ورودی» است و به‌تنهایی ادعای نصب قطعه نیست؛ برای وضعیت `confirmed`، مدل قطعه و تأیید فنی باید در CSV وجود داشته باشد.
