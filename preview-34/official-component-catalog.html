@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>کاتالوگ مرجع قطعات لیزر | سهند لیزر</title>
+  <link rel="icon" href="../preview-19/assets/repaired/brand/sahand-laser-official-2026.jpg">
+  <style>
+    :root{font-family:Tahoma,"Segoe UI",sans-serif;color:#173144;background:#f3f7fa;line-height:1.8}*{box-sizing:border-box}body{margin:0}header{background:#122638;color:#fff;padding:25px max(18px,calc((100% - 1180px)/2))}header a{color:#d9f4ff}main{max-width:1180px;margin:22px auto;padding:0 18px}.card{background:#fff;border:1px solid #dbe5ec;border-radius:12px;padding:16px;margin-bottom:15px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters button{font:inherit;border:1px solid #c7d8e4;background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer}.filters button[aria-pressed=true]{background:#1c7891;color:#fff}.table{overflow:auto}.table table{width:100%;min-width:980px;border-collapse:collapse}.table th,.table td{padding:11px;border-bottom:1px solid #e3ebef;text-align:right;vertical-align:top}.table th{background:#173247;color:#fff}.table img{width:112px;height:78px;object-fit:contain;background:#fff;border:1px solid #e4ebef;border-radius:7px}.badge{display:inline-block;padding:2px 8px;border-radius:16px;font-size:12px;background:#fff0d5;color:#80530c}.ok{background:#ddf2e7;color:#17633e}.small{font-size:12px;color:#607381}a{color:#0b6d83}tr[data-hidden=true]{display:none}.note{border-right:4px solid #d59d2e;background:#fff4dc;padding:12px}@media(max-width:680px){header{padding:20px 18px}}
+  </style>
+</head>
+<body>
+  <header><a href="component-fitment.html">بازگشت به ممیزی قطعات</a><h1>کاتالوگ مرجع قطعات لیزر</h1><p>تصاویر و مدل‌های زیر مرجع سازنده یا خانوادهٔ قطعه‌اند. نصب قطعه روی هر دستگاه فقط با BOM یا پلاک همان دستگاه تأیید می‌شود.</p></header>
+  <main>
+    <section class="card">
+      <p><strong>هدف این صفحه:</strong> کارشناس فروش بتواند خانوادهٔ سورس، چیلر، هد، کنترلر و اپتیک را بشناسد و برای مشتری توضیح درست بدهد. این جدول جای BOM دستگاه را نمی‌گیرد.</p>
+      <div class="filters" aria-label="فیلتر قطعات">
+        <button type="button" data-filter="all" aria-pressed="true">همه</button>
+        <button type="button" data-filter="source" aria-pressed="false">سورس</button>
+        <button type="button" data-filter="chiller" aria-pressed="false">چیلر</button>
+        <button type="button" data-filter="head" aria-pressed="false">هد و اپتیک</button>
+        <button type="button" data-filter="controller" aria-pressed="false">کنترلر</button>
+      </div>
+    </section>
+    <section class="card table"><table><thead><tr><th>تصویر مرجع</th><th>خانواده / برند</th><th>کارکرد کوتاه</th><th>منبع رسمی</th><th>وضعیت استفاده</th></tr></thead><tbody id="rows"></tbody></table></section>
+    <section class="note"><strong>قاعدهٔ فنی:</strong> توان، سازگاری الکتریکی، کانکتور، آب‌بندی، طول موج، قطر اپتیک و نسخهٔ نرم‌افزار باید با پلاک و دفترچهٔ همان قطعه تطبیق داده شود. عبارت «مرجع» به معنی «قطعهٔ نصب‌شده» نیست.</section>
+  </main>
+  <script>
+  (function(){
+    var items=[
+      {cat:'source',file:'assets/real-components/raycus-c1500-supplier.jpg',name:'Raycus C1500 family',fa:'سورس فایبر برای سامانه‌های برش و جوش',url:'https://en.raycuslaser.com/',status:'تصویر مرجع؛ suffix و نصب نیازمند پلاک'},
+      {cat:'source',file:'assets/real-components/raycus-c3000s-family-artwork.jpg',name:'Raycus RFL-C3000 family',fa:'سورس فایبر توان متوسط تا بالا',url:'https://en.raycuslaser.com/',status:'تصویر مرجع؛ مدل دقیق تأیید نشده'},
+      {cat:'source',file:'assets/real-components/raycus-c6000s-family-artwork.jpg',name:'Raycus C6000 family',fa:'سورس فایبر توان بالاتر برای برش',url:'https://en.raycuslaser.com/',status:'تصویر مرجع؛ مدل دقیق تأیید نشده'},
+      {cat:'source',file:'assets/real-components/jpt-m7-60w-mopa-reference.png',name:'JPT M7 60/100W',fa:'سورس MOPA برای مارکینگ با کنترل پالس',url:'https://en.jptoe.com/products/lasers/mopa-fiber-lasers/m7-20-100w',status:'مرجع سازنده؛ fitment تأیید نشده'},
+      {cat:'source',file:'assets/real-components/jpt-seal-355-uv-reference.png',name:'JPT SEAL-355-3SE',fa:'سورس UV با طول موج 355 نانومتر',url:'https://en.jptoe.com/products/lasers/dpss-lasers/seal-355-3-5',status:'مرجع سازنده؛ به ML-004 تعمیم داده نشود'},
+      {cat:'chiller',file:'assets/real-components/hanli-hl3000-supplier.jpg',name:'Hanli HL-3000 family',fa:'خنک‌کاری مدار سورس و هد در ظرفیت مناسب',url:'https://www.hanlichiller.com/',status:'خانوادهٔ مرجع؛ suffix و نصب نیازمند پلاک'},
+      {cat:'chiller',file:'assets/real-components/hanli-hl6000-supplier.jpg',name:'Hanli HL-6000 family',fa:'چیلر صنعتی برای توان‌های بالاتر',url:'https://www.hanlichiller.com/',status:'خانوادهٔ مرجع؛ ظرفیت واقعی باید بررسی شود'},
+      {cat:'chiller',file:'assets/real-components/sna-cwfl3000-supplier.jpg',name:'TEYU S&A CWFL-3000',fa:'چیلر دو مدار برای سامانهٔ فایبر',url:'https://www.teyuchiller.com/',status:'مرجع سازنده؛ نصب نیازمند BOM'},
+      {cat:'chiller',file:'assets/real-components/sna-cwfl12000-supplier.jpg',name:'TEYU S&A CWFL-12000',fa:'چیلر توان بالا با مدارهای مستقل',url:'https://www.teyuchiller.com/',status:'مرجع سازنده؛ مدل دقیق تأیید نشده'},
+      {cat:'head',file:'assets/real-components/lens-raytools-supplier.jpg',name:'RayTools head / optics family',fa:'هد برش و اپتیک متمرکزکنندهٔ پرتو',url:'https://www.raytools.ch/',status:'مرجع خانواده؛ کد و نسخه نیازمند تطبیق'},
+      {cat:'head',file:'assets/real-components/lens-wsx-supplier.jpg',name:'WSX optics family',fa:'قطعات اپتیکی و حفاظتی هدهای فایبر',url:'https://www.wsxlaser.com/',status:'مرجع خانواده؛ قطر و پوشش تأیید نشده'},
+      {cat:'head',file:'assets/real-components/sinogalvo-cleaning-head-300w.jpg',name:'Sino-Galvo cleaning head family',fa:'هد اسکن برای تمیزکاری لیزری',url:'https://www.galvo-scanner.com/galvo-scanner/laser-cleaning-galvo-scanner/',status:'مرجع سازنده؛ توان و fitment تأیید نشده'},
+      {cat:'head',file:'assets/real-components/sinogalvo-f-theta-1064.jpg',name:'Sino-Galvo 1064nm F-theta',fa:'لنز میدان برای فوکوس یکنواخت مارکینگ',url:'https://www.galvo-scanner.com/laser-marking-accessories/f-theta-lens/1064nm-f-theta-lens.html',status:'مرجع 1064nm؛ برای UV مناسب فرض نشود'},
+      {cat:'controller',file:'assets/real-components/fscut-2000e-supplier-artwork.jpg',name:'Friendess FSCUT2000E',fa:'کنترل مسیر، ارتفاع و فرایند برش فایبر',url:'https://www.fscut.com/',status:'مرجع سازنده؛ برد نصب‌شده نیازمند عکس'},
+      {cat:'controller',file:'assets/real-components/fscut-4000e-supplier-artwork.jpg',name:'Friendess FSCUT4000E',fa:'کنترلر خانوادهٔ برش فایبر توان بالاتر',url:'https://www.fscut.com/',status:'مرجع خانواده؛ revision تأیید نشده'},
+      {cat:'controller',file:'assets/real-components/jcz-lmcv4-fiber-controller.jpg',name:'JCZ LMCV4',fa:'کنترلر مارکینگ فایبر و ارتباط با اسکن‌هد',url:'https://www.ezcad.com/products/lmcv4/',status:'مرجع سازنده؛ نصب روی ML تأیید نشده'}
+    ];
+    var rows=document.getElementById('rows');
+    rows.innerHTML=items.map(function(x){return '<tr data-cat="'+x.cat+'"><td><img src="'+x.file+'" alt="تصویر مرجع '+x.name+'" loading="lazy"></td><td><strong>'+x.name+'</strong><br><span class="small">'+x.fa+'</span></td><td>'+x.fa+'</td><td><a href="'+x.url+'" target="_blank" rel="noopener">صفحهٔ رسمی ↗</a></td><td><span class="badge">'+x.status+'</span></td></tr>'}).join('');
+    document.querySelectorAll('[data-filter]').forEach(function(button){button.addEventListener('click',function(){var f=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(function(x){x.setAttribute('aria-pressed',x===button?'true':'false')});document.querySelectorAll('#rows tr').forEach(function(row){row.dataset.hidden=f!=='all'&&row.dataset.cat!==f?'true':'false'})})});
+  })();
+  </script>
+</body>
+</html>
