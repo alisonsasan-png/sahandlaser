@@ -504,3 +504,4 @@ Sweep کامل با CDP روی سرور محلی (preview-27):
 - این تغییر مستنداتی است؛ هیچ تصویر، فایل محصول یا نسخهٔ قبلی حذف نشده است. بازگشت با `git revert <commit-sha>` انجام می‌شود.
 - نسخهٔ ماشین‌خوان همین گزارش در `MODEL-EVIDENCE-INDEX.json` منتشر شد و از `MODEL-EVIDENCE-INDEX.html` لینک دارد.
 - پس از انتشار commit `e55ccb3`، workflow گیت‌هاب با نتیجهٔ `success` پایان یافت؛ مسیر عمومی HTML و JSON با پاسخ HTTP ۲۰۰ بررسی شد.
+- ماتریس تحویل ده‌مرحله‌ای در `DELIVERY-COMPLETION-MATRIX.md` و نسخهٔ عمومی `DELIVERY-COMPLETION-MATRIX.html` اضافه شد؛ این فایل مرز کار انجام‌شده و ورودی‌های لازم از شرکت را روشن می‌کند.
