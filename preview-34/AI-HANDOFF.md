@@ -529,3 +529,7 @@ Sweep کامل با CDP روی سرور محلی (preview-27):
 - `tools/apply-bom-intake.mjs` اضافه شد. اجرای عادی فقط CSV را اعتبارسنجی و خلاصه می‌کند؛ هیچ فایلی را تغییر نمی‌دهد.
 - پس از تکمیل و بازبینی CSV، اجرای `node tools/apply-bom-intake.mjs preview-34/BOM-INTAKE-40-DEVICES.csv --apply` فایل `preview-34/BOM-EVIDENCE-APPLIED.json` را می‌سازد و فقط ردیف‌های `review`، `confirmed` و `rejected` را وارد می‌کند.
 - این فایل «شاهد ورودی» است و به‌تنهایی ادعای نصب قطعه نیست؛ برای وضعیت `confirmed`، مدل قطعه و تأیید فنی باید در CSV وجود داشته باشد.
+## ممیزی CDP نمای انفجاری — ۲۰۲۶-۱۲-۳۰
+
+- پس از اصلاح commit `33f8909`، صفحهٔ محصول در Previewهای 34، 35 و36 با CDP واقعی باز شد: `#pv34-parts` موجود، شش tile قطعه موجود، لینک `official-component-catalog.html` فعال و خطای JavaScript صفر بود.
+- خطای favicon wrapperهای 35 و36 با commit `09feda7` اصلاح شد؛ favicon رسمی به هر سه صفحهٔ هر wrapper اضافه شد. اگر Chrome همچنان درخواست پیش‌فرض `/favicon.ico` را ثبت کند، خطا مربوط به fallback مرورگر است و محتوای favicon رسمی با HTTP 200 در دسترس است.
