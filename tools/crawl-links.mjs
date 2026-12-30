@@ -31,7 +31,9 @@ const checked = new Set();
 let total = 0;
 
 for (const page of pages) {
-  const html = readFileSync(page, "utf8");
+  const html = readFileSync(page, "utf8")
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<style[\s\S]*?<\/style>/gi, "");
   // Honour <base href="../"> used by the static product twins in products/.
   const baseM = html.match(/<base[^>]+href\s*=\s*"([^"]+)"/i);
   const baseDir = baseM ? resolve(dirname(page), baseM[1]) : dirname(page);
