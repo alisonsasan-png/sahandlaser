@@ -515,3 +515,4 @@ Sweep کامل با CDP روی سرور محلی (preview-27):
 - ابزار `tools/validate-bom-intake.mjs` اضافه شد؛ CSV چهل‌دستگاهی را از نظر کدهای مورد انتظار، ردیف تکراری، وضعیت و الزام فیلدهای تأییدشده بررسی می‌کند.
 - ممیزی BOM یک خطای واقعی پیدا کرد: CSV اولیه یک ستون اضافه داشت. `tools/normalize-bom-intake.mjs` فایل را به ۲۰ ستون صحیح تبدیل کرد و مولد دانلود HTML نیز اصلاح شد؛ اکنون `errors=0` و فقط ۴۰ ردیف `pending` باقی است.
 - فرم عمومی BOM پس از انتشار commit `f812cd4` در desktop/tablet/mobile با QA نتیجهٔ `ALL CLEAN` داد؛ مولد دانلود اصلاح‌شده در HTML عمومی حاضر است.
+- workflow کیفیت `.github/workflows/preview-quality.yml` اضافه شد؛ در هر push/PR، BOM، قراردادهای preview، لینک‌های Preview 34/35/36/38/39/40/41 و whitespace بررسی می‌شوند.

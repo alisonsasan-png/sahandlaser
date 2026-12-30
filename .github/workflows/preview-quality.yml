@@ -1,0 +1,31 @@
+name: Preview quality
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate BOM intake
+        run: node tools/validate-bom-intake.mjs
+      - name: Validate preview contracts
+        run: node preview-shared/validate-previews.mjs
+      - name: Crawl preview links
+        shell: bash
+        run: |
+          for preview in 34 35 36 38 39 40 41; do
+            node tools/crawl-links.mjs "$preview"
+          done
+      - name: Check whitespace errors
+        run: git diff --check
