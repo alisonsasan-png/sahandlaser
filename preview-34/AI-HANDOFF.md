@@ -508,3 +508,4 @@ Sweep کامل با CDP روی سرور محلی (preview-27):
 - اسکنر لینک استاتیک `tools/crawl-links.mjs 34` اصلاح شد تا رشته‌های `href/src` داخل JavaScript را به‌اشتباه لینک فایل تلقی نکند؛ نتیجهٔ معتبر Preview 34: `143` صفحه، `1715` لینک و `0` لینک شکسته.
 - ممیزی استاتیک پیش‌نمایش‌های ۳۴، ۳۵، ۳۶، ۳۸، ۳۹، ۴۰ و ۴۱ همگی `0` لینک شکسته گزارش کردند؛ ممیزی عمومی ۱۲ مسیر کلیدی شامل PDF و آزمایشگاه آموزشی `12/12 HTTP 200` بود.
 - QA عمومی جدول `MODEL-EVIDENCE-INDEX.html` در موبایل یک سرریز ۲۵۷ پیکسلی پیدا کرد؛ CSS responsive برای جدول اضافه شد و پس از انتشار باید دوباره با cache-buster بررسی شود.
+- پس از commit `6b9a4e9` و انتشار موفق GitHub Pages، QA عمومی `MODEL-EVIDENCE-INDEX.html` در desktop/tablet/mobile نتیجهٔ `ALL CLEAN` داد؛ favicon نیز بدون خطای console بار شد.
