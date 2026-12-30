@@ -511,3 +511,4 @@ Sweep کامل با CDP روی سرور محلی (preview-27):
 - پس از commit `6b9a4e9` و انتشار موفق GitHub Pages، QA عمومی `MODEL-EVIDENCE-INDEX.html` در desktop/tablet/mobile نتیجهٔ `ALL CLEAN` داد؛ favicon نیز بدون خطای console بار شد.
 - راهنمای عملی عکس‌برداری پلاک، محل نصب و نام‌گذاری فایل‌ها در `nameplate-photo-guide.html` اضافه شد تا تکمیل BOM برای همکار فنی بدون حدس انجام شود.
 - پس از commit `97883c1` و انتشار موفق، QA عمومی راهنمای عکس‌برداری در desktop/tablet/mobile نتیجهٔ `ALL CLEAN` داد.
+- ابزار `tools/verify-backup.mjs` اضافه شد؛ پس از همگام‌سازی اسکنر لینک و گزارش QA، هر `5914` فایل tracked در بکاپ موجود است و `missing=0`, `different=0` ثبت شد.
