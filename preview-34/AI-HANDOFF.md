@@ -518,3 +518,4 @@ Sweep کامل با CDP روی سرور محلی (preview-27):
 - workflow کیفیت `.github/workflows/preview-quality.yml` اضافه شد؛ در هر push/PR، BOM، قراردادهای preview، لینک‌های Preview 34/35/36/38/39/40/41 و whitespace بررسی می‌شوند.
 - اجرای واقعی workflow `Preview quality` برای commit `03112da` با نتیجهٔ `success` پایان یافت.
 - اجرای بعدی همین workflow برای commit `c414265` نیز با نتیجهٔ `success` پایان یافت؛ Pages همان commit هنوز در حال انتشار است.
+- اجرای نهایی workflow و Pages برای commit `5f816ab` نیز با نتیجهٔ `success` پایان یافت؛ مسیرهای کلیدی عمومی HTTP ۲۰۰ هستند.

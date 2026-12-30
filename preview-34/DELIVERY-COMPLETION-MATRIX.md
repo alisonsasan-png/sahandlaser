@@ -16,6 +16,7 @@
 | ۸. تقویت SEO | انجام‌شده در سطح پیش‌نمایش | sitemap، robots، llms و داده‌های SEO هر Preview؛ پیش‌نمایش‌ها noindex هستند |
 | ۹. پیشنهادهای تکمیلی و داشبورد کیفیت | انجام‌شده | Preview 41، گزارش مدیریت و validator `158/158` |
 | ۱۰. بکاپ و راهنمای ادامه برای هوش مصنوعی بعدی | انجام‌شده | `C:\SahandLaser-Work-Backup-2026-12-30`، `AI-HANDOFF.md` و `NEXT-SESSION-PROMPT.md` |
+| ۱۱. کنترل کیفیت خودکار در push/PR | انجام‌شده | `.github/workflows/preview-quality.yml`؛ اجرای commit `5f816ab` موفق |
 
 ## مواردی که بدون ورودی شرکت قابل تکمیل نیستند
 
