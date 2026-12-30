@@ -510,3 +510,4 @@ Sweep کامل با CDP روی سرور محلی (preview-27):
 - QA عمومی جدول `MODEL-EVIDENCE-INDEX.html` در موبایل یک سرریز ۲۵۷ پیکسلی پیدا کرد؛ CSS responsive برای جدول اضافه شد و پس از انتشار باید دوباره با cache-buster بررسی شود.
 - پس از commit `6b9a4e9` و انتشار موفق GitHub Pages، QA عمومی `MODEL-EVIDENCE-INDEX.html` در desktop/tablet/mobile نتیجهٔ `ALL CLEAN` داد؛ favicon نیز بدون خطای console بار شد.
 - راهنمای عملی عکس‌برداری پلاک، محل نصب و نام‌گذاری فایل‌ها در `nameplate-photo-guide.html` اضافه شد تا تکمیل BOM برای همکار فنی بدون حدس انجام شود.
+- پس از commit `97883c1` و انتشار موفق، QA عمومی راهنمای عکس‌برداری در desktop/tablet/mobile نتیجهٔ `ALL CLEAN` داد.
