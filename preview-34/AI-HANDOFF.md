@@ -533,3 +533,7 @@ Sweep کامل با CDP روی سرور محلی (preview-27):
 
 - پس از اصلاح commit `33f8909`، صفحهٔ محصول در Previewهای 34، 35 و36 با CDP واقعی باز شد: `#pv34-parts` موجود، شش tile قطعه موجود، لینک `official-component-catalog.html` فعال و خطای JavaScript صفر بود.
 - خطای favicon wrapperهای 35 و36 با commit `09feda7` اصلاح شد؛ favicon رسمی به هر سه صفحهٔ هر wrapper اضافه شد. اگر Chrome همچنان درخواست پیش‌فرض `/favicon.ico` را ثبت کند، خطا مربوط به fallback مرورگر است و محتوای favicon رسمی با HTTP 200 در دسترس است.
+## ممیزی عمومی نهایی Preview 34/35/36 — ۲۰۲۶-۱۲-۳۰
+
+- پس از انتشار commit `c73984c`، CDP عمومی هر سه مسیر محصول را بررسی کرد: نمای انفجاری فعال، ۶ قطعه، لینک کاتالوگ و favicon موجود بود.
+- در بررسی شبکهٔ همان سه مسیر، `4xx` صفر، خطای JavaScript صفر و خطای resource صفر ثبت شد.
