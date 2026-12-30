@@ -1,0 +1,30 @@
+{
+  "preview": 34,
+  "reviewedAt": "2026-12-30",
+  "policy": "A family document or supplier image is not installed-fitment evidence. Confirm installed parts with nameplate, BOM, assembly photo, or model-specific official document.",
+  "statusVocabulary": {
+    "family-reference": "Document or image identifies a component family.",
+    "candidate-capacity": "Capacity/interface may fit; installation is unverified.",
+    "installed-unverified": "A possible installed part is named, but the evidence is incomplete.",
+    "confirmed": "Model-specific evidence has been reviewed and accepted by technical staff."
+  },
+  "documents": [
+    {"id":"sahand-cutting-manual","family":"cutting-machine","file":"LaserCuttingMachineUserManualSAHAND.pdf","proves":["startup","safety","machine workflow"],"doesNotProve":["one BOM for every CT model"]},
+    {"id":"xc3000s-guide","family":"motion-control","file":"راهنمای-XC3000S-ترجمه-فارسی.pdf","proves":["motion-control architecture","I/O","commissioning","alarms"],"doesNotProve":["installation on every CT model"]},
+    {"id":"raycus-cw-family","family":"cutting-source","file":"RFL-C1000W+H through RFL-C8000X user manuals","proves":["Raycus model families","rated power","interfaces","cooling requirements"],"doesNotProve":["installed source on a Sahand machine"]},
+    {"id":"raycus-cutting-charts","family":"cutting-parameters","file":"Raycus cutting chart-library.pdf","proves":["reference relationship between material, thickness, gas, speed and power"],"doesNotProve":["final production parameters"]},
+    {"id":"raycus-qcw","family":"welding-source","file":"Raycus QCW.pdf","proves":["QCW family reference"],"doesNotProve":["WL fitment"]},
+    {"id":"sa-chiller","family":"chiller","file":"s&a-chiller-catalogue.pdf; S&A Chiller CW3000.pdf","proves":["S&A CW/CWFL family naming and capacity reference"],"doesNotProve":["CW and CWFL equivalence","installed model"]},
+    {"id":"hanli-chiller","family":"chiller","file":"کاتالوگ چیلر hanli hl.pdf","proves":["Hanli HL family reference"],"doesNotProve":["installed suffix"]},
+    {"id":"raytools-heads","family":"cutting-head","file":"BM110, BM111, BM114, BM115, BT220 and BLT310 manuals","proves":["head structure","protective lens","nozzle","focus","maintenance"],"doesNotProve":["revision and fiber interface of each device"]},
+    {"id":"raytools-consumables","family":"consumables","file":"raytools manuall.pdf","proves":["nozzle, protective glass and beam-centering reference"],"doesNotProve":["thread and dimensions of every sold part"]},
+    {"id":"internal-training","family":"training","file":"Laser-Training.pdf; Laser-Training-Session-2.pdf","proves":["basic concepts","workflow","safety","sales vocabulary"],"doesNotProve":["model-specific repair instructions"]}
+  ],
+  "productFamilies": [
+    {"codes":"CT-001…CT-013","category":"cutting","expectedComponents":["source","cutting-head","chiller","motion-controller","nozzle","protective-lens"],"currentStatus":"candidate-capacity","requiredEvidence":["source nameplate","head nameplate","chiller nameplate","controller revision","model BOM"]},
+    {"codes":"WL-001…WL-010","category":"welding","expectedComponents":["CW/QCW source","welding-head","cooling","welding-nozzle"],"currentStatus":"family-reference","requiredEvidence":["source model","gun/head model","cooling model","model BOM"]},
+    {"codes":"ML-001…ML-008","category":"marking","expectedComponents":["source","scan-head","F-theta lens","JCZ controller"],"currentStatus":"family-reference","requiredEvidence":["wavelength","source power","field size","controller plate","model BOM"]},
+    {"codes":"CL-001…CL-004","category":"cleaning","expectedComponents":["cleaning source","galvo head","cooling"],"currentStatus":"family-reference","requiredEvidence":["source model","head model","power","cooling circuit","model BOM"]},
+    {"codes":"FS001…FS008 / CH* / CC* / CP* / CN*","category":"parts","expectedComponents":["sold component"],"currentStatus":"installed-unverified","requiredEvidence":["full model suffix","power/interface","thread or optical dimensions","compatibility approval"]}
+  ]
+}
